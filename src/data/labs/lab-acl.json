@@ -1,0 +1,551 @@
+{
+ "id": "lab-acl",
+ "title": "Liste de acces IPv4",
+ "source": "original",
+ "difficulty": 3,
+ "durationMin": 35,
+ "topics": [
+  "m3-acl",
+  "m3-securitate"
+ ],
+ "intro": "Rețeaua unei școli funcționează, dar fără niciun filtru: oricine ajunge oriunde. Adresarea, rutarea și accesul Telnet la routere sunt configurate. Tu adaugi doar listele de acces.\n\nRețele:\n- ADMIN, `10.1.10.0/24`, R1 `Gi0/0/0`: PC_ADMIN `10.1.10.10`\n- ELEVI, `10.1.20.0/24`, R1 `Gi0/0/1`: PC_ELEV `10.1.20.10`\n- OASPETI, `10.1.30.0/24`, R1 `Gi0/0/2`: PC_OASPETE `10.1.30.10`\n- WEB, `10.1.100.0/24`, R2 `Gi0/0/0`: SRV_WEB `10.1.100.10` (HTTP, HTTPS, FTP)\n- DATE, `10.1.200.0/24`, R2 `Gi0/0/1`: SRV_DATE `10.1.200.10` (HTTP, FTP)\n- R1 `Gi0/1/0` - R2 `Gi0/1/0`: `10.1.0.0/30`, R1 are `10.1.0.1`, R2 are `10.1.0.2`\n\nSe verifică atât traficul care trebuie blocat, cât și cel care trebuie să funcționeze în continuare.",
+ "topology": {
+  "devices": [
+   {
+    "id": "R1",
+    "kind": "router",
+    "x": 350,
+    "y": 260,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "GigabitEthernet0/0/1",
+     "GigabitEthernet0/0/2",
+     "GigabitEthernet0/1/0"
+    ],
+    "startup": [
+     "hostname R1",
+     "interface GigabitEthernet0/0/0",
+     "ip address 10.1.10.1 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/0/1",
+     "ip address 10.1.20.1 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/0/2",
+     "ip address 10.1.30.1 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/1/0",
+     "ip address 10.1.0.1 255.255.255.252",
+     "no shutdown",
+     "ip route 10.1.100.0 255.255.255.0 10.1.0.2",
+     "ip route 10.1.200.0 255.255.255.0 10.1.0.2",
+     "line vty 0 4",
+     "password acadnet",
+     "login",
+     "transport input telnet"
+    ]
+   },
+   {
+    "id": "R2",
+    "kind": "router",
+    "x": 620,
+    "y": 260,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "GigabitEthernet0/0/1",
+     "GigabitEthernet0/1/0"
+    ],
+    "startup": [
+     "hostname R2",
+     "interface GigabitEthernet0/0/0",
+     "ip address 10.1.100.1 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/0/1",
+     "ip address 10.1.200.1 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/1/0",
+     "ip address 10.1.0.2 255.255.255.252",
+     "no shutdown",
+     "ip route 0.0.0.0 0.0.0.0 10.1.0.1",
+     "line vty 0 4",
+     "password acadnet",
+     "login",
+     "transport input telnet"
+    ]
+   },
+   {
+    "id": "PC_ADMIN",
+    "kind": "pc",
+    "x": 120,
+    "y": 110,
+    "config": {
+     "ip": "10.1.10.10",
+     "mask": "255.255.255.0",
+     "gateway": "10.1.10.1"
+    }
+   },
+   {
+    "id": "PC_ELEV",
+    "kind": "pc",
+    "x": 120,
+    "y": 260,
+    "config": {
+     "ip": "10.1.20.10",
+     "mask": "255.255.255.0",
+     "gateway": "10.1.20.1"
+    }
+   },
+   {
+    "id": "PC_OASPETE",
+    "kind": "pc",
+    "x": 120,
+    "y": 410,
+    "config": {
+     "ip": "10.1.30.10",
+     "mask": "255.255.255.0",
+     "gateway": "10.1.30.1"
+    }
+   },
+   {
+    "id": "SRV_WEB",
+    "kind": "server",
+    "x": 850,
+    "y": 160,
+    "config": {
+     "ip": "10.1.100.10",
+     "mask": "255.255.255.0",
+     "gateway": "10.1.100.1",
+     "services": [
+      "http",
+      "https",
+      "ftp"
+     ]
+    }
+   },
+   {
+    "id": "SRV_DATE",
+    "kind": "server",
+    "x": 850,
+    "y": 360,
+    "config": {
+     "ip": "10.1.200.10",
+     "mask": "255.255.255.0",
+     "gateway": "10.1.200.1",
+     "services": [
+      "http",
+      "ftp"
+     ]
+    }
+   }
+  ],
+  "links": [
+   {
+    "a": "R1:GigabitEthernet0/0/0",
+    "b": "PC_ADMIN:FastEthernet0"
+   },
+   {
+    "a": "R1:GigabitEthernet0/0/1",
+    "b": "PC_ELEV:FastEthernet0"
+   },
+   {
+    "a": "R1:GigabitEthernet0/0/2",
+    "b": "PC_OASPETE:FastEthernet0"
+   },
+   {
+    "a": "R1:GigabitEthernet0/1/0",
+    "b": "R2:GigabitEthernet0/1/0"
+   },
+   {
+    "a": "R2:GigabitEthernet0/0/0",
+    "b": "SRV_WEB:FastEthernet0"
+   },
+   {
+    "a": "R2:GigabitEthernet0/0/1",
+    "b": "SRV_DATE:FastEthernet0"
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "ACL standard numerotat",
+   "points": 20,
+   "text": "Pe R2 creează ACL-ul standard cu numărul `10`, care blochează accesul rețelei OASPETI la rețeaua DATE și permite orice altă sursă. Aplică-l cât mai aproape de destinație.",
+   "hints": [
+    "Un ACL standard verifică doar adresa sursă, de aceea se pune lângă destinație.",
+    "La finalul oricărui ACL există un `deny any` implicit.",
+    "Interfața potrivită este `Gi0/0/1` pe R2, direcția `out`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R2",
+     "section": "interface GigabitEthernet0/0/1",
+     "has": "ip access-group 10 out",
+     "desc": "ACL-ul 10 nu este aplicat pe interfața și în direcția potrivite"
+    },
+    {
+     "type": "ping",
+     "from": "PC_OASPETE",
+     "to": "SRV_DATE",
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC_OASPETE",
+     "to": "SRV_DATE",
+     "proto": "tcp",
+     "port": 80,
+     "expect": false
+    },
+    {
+     "type": "ping",
+     "from": "PC_ADMIN",
+     "to": "SRV_DATE",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_ELEV",
+     "to": "SRV_DATE",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_OASPETE",
+     "to": "SRV_WEB",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "R2": [
+     "enable",
+     "configure terminal",
+     "access-list 10 deny 10.1.30.0 0.0.0.255",
+     "access-list 10 permit any",
+     "interface GigabitEthernet0/0/1",
+     "ip access-group 10 out",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t2",
+   "title": "ACL extins numerotat",
+   "points": 25,
+   "text": "Pe R1 creează ACL-ul extins cu numărul `110` și aplică-l pe traficul care intră din rețeaua ELEVI (`Gi0/0/1`, `in`):\n- elevii pot accesa SRV_WEB doar prin HTTP și HTTPS; orice alt trafic către SRV_WEB, inclusiv ping, este blocat\n- restul traficului elevilor este permis",
+   "hints": [
+    "Regulile se verifică în ordine: întâi excepțiile permise, apoi blocarea, apoi restul.",
+    "HTTP folosește portul TCP 80, iar HTTPS portul TCP 443."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "interface GigabitEthernet0/0/1",
+     "has": "ip access-group 110 in"
+    },
+    {
+     "type": "connect",
+     "from": "PC_ELEV",
+     "to": "SRV_WEB",
+     "proto": "tcp",
+     "port": 80,
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC_ELEV",
+     "to": "SRV_WEB",
+     "proto": "tcp",
+     "port": 443,
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC_ELEV",
+     "to": "SRV_WEB",
+     "proto": "tcp",
+     "port": 21,
+     "expect": false
+    },
+    {
+     "type": "ping",
+     "from": "PC_ELEV",
+     "to": "SRV_WEB",
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC_ELEV",
+     "to": "SRV_DATE",
+     "proto": "tcp",
+     "port": 21,
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_ELEV",
+     "to": "PC_ADMIN",
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC_ADMIN",
+     "to": "SRV_WEB",
+     "proto": "tcp",
+     "port": 21,
+     "expect": true
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "access-list 110 permit tcp 10.1.20.0 0.0.0.255 host 10.1.100.10 eq 80",
+     "access-list 110 permit tcp 10.1.20.0 0.0.0.255 host 10.1.100.10 eq 443",
+     "access-list 110 deny ip any host 10.1.100.10",
+     "access-list 110 permit ip any any",
+     "interface GigabitEthernet0/0/1",
+     "ip access-group 110 in",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t3",
+   "title": "ACL extins cu nume",
+   "points": 25,
+   "text": "Pe R1 creează ACL-ul extins cu numele `FILTRU_OASPETI` și aplică-l pe traficul care intră din rețeaua OASPETI (`Gi0/0/2`, `in`). Din rețeaua OASPETI este permis doar traficul către SRV_WEB prin HTTP, HTTPS și ping. Orice alt trafic este blocat, inclusiv Telnet către routere.",
+   "hints": [
+    "ACL-ul cu nume se creează cu `ip access-list extended NUME`.",
+    "Pentru ping este suficient să permiți ICMP către server.",
+    "Nu ai nevoie de o regulă de blocare la final, ea există implicit."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "interface GigabitEthernet0/0/2",
+     "has": "ip access-group FILTRU_OASPETI in"
+    },
+    {
+     "type": "connect",
+     "from": "PC_OASPETE",
+     "to": "SRV_WEB",
+     "proto": "tcp",
+     "port": 80,
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC_OASPETE",
+     "to": "SRV_WEB",
+     "proto": "tcp",
+     "port": 443,
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_OASPETE",
+     "to": "SRV_WEB",
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC_OASPETE",
+     "to": "SRV_WEB",
+     "proto": "tcp",
+     "port": 21,
+     "expect": false
+    },
+    {
+     "type": "ping",
+     "from": "PC_OASPETE",
+     "to": "PC_ADMIN",
+     "expect": false
+    },
+    {
+     "type": "ping",
+     "from": "PC_OASPETE",
+     "to": "PC_ELEV",
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC_OASPETE",
+     "to": "10.1.30.1",
+     "proto": "tcp",
+     "port": 23,
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC_OASPETE",
+     "to": "10.1.0.2",
+     "proto": "tcp",
+     "port": 23,
+     "expect": false
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "ip access-list extended FILTRU_OASPETI",
+     "permit tcp 10.1.30.0 0.0.0.255 host 10.1.100.10 eq 80",
+     "permit tcp 10.1.30.0 0.0.0.255 host 10.1.100.10 eq 443",
+     "permit icmp 10.1.30.0 0.0.0.255 host 10.1.100.10",
+     "exit",
+     "interface GigabitEthernet0/0/2",
+     "ip access-group FILTRU_OASPETI in",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t4",
+   "title": "Restricționarea liniilor VTY",
+   "points": 15,
+   "text": "Pe R1 și pe R2 creează ACL-ul standard cu numele `DOAR_ADMIN` și aplică-l pe liniile VTY 0-4, astfel încât doar rețeaua ADMIN să poată deschide sesiuni Telnet către routere.",
+   "hints": [
+    "Pe linii, un ACL se aplică cu `access-class`, nu cu `ip access-group`.",
+    "ACL-ul trebuie creat pe fiecare router."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "line vty 0 4",
+     "has": "access-class DOAR_ADMIN in"
+    },
+    {
+     "type": "config",
+     "device": "R2",
+     "section": "line vty 0 4",
+     "has": "access-class DOAR_ADMIN in"
+    },
+    {
+     "type": "connect",
+     "from": "PC_ADMIN",
+     "to": "10.1.10.1",
+     "proto": "tcp",
+     "port": 23,
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC_ADMIN",
+     "to": "10.1.0.2",
+     "proto": "tcp",
+     "port": 23,
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC_ELEV",
+     "to": "10.1.20.1",
+     "proto": "tcp",
+     "port": 23,
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC_ELEV",
+     "to": "10.1.0.2",
+     "proto": "tcp",
+     "port": 23,
+     "expect": false
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "ip access-list standard DOAR_ADMIN",
+     "permit 10.1.10.0 0.0.0.255",
+     "exit",
+     "line vty 0 4",
+     "access-class DOAR_ADMIN in",
+     "end"
+    ],
+    "R2": [
+     "enable",
+     "configure terminal",
+     "ip access-list standard DOAR_ADMIN",
+     "permit 10.1.10.0 0.0.0.255",
+     "exit",
+     "line vty 0 4",
+     "access-class DOAR_ADMIN in",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t5",
+   "title": "Doar răspunsuri de la server",
+   "points": 15,
+   "text": "SRV_DATE nu trebuie să poată iniția comunicații cu alte rețele, dar trebuie să răspundă la cele primite. Pe R2 creează ACL-ul extins cu numele `DOAR_RASPUNSURI`, aplicat pe `Gi0/0/1`, direcția `in`, care permite numai:\n- traficul TCP care aparține unor conexiuni deja stabilite\n- răspunsurile la ping (echo-reply)",
+   "hints": [
+    "Cuvântul `established` selectează segmentele TCP cu ACK sau RST setat.",
+    "ICMP acceptă la finalul regulii tipul mesajului, de exemplu `echo-reply`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R2",
+     "section": "interface GigabitEthernet0/0/1",
+     "has": "ip access-group DOAR_RASPUNSURI in"
+    },
+    {
+     "type": "connect",
+     "from": "PC_ADMIN",
+     "to": "SRV_DATE",
+     "proto": "tcp",
+     "port": 21,
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC_ADMIN",
+     "to": "SRV_DATE",
+     "proto": "tcp",
+     "port": 80,
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_ADMIN",
+     "to": "SRV_DATE",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "SRV_DATE",
+     "to": "PC_ADMIN",
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "SRV_DATE",
+     "to": "SRV_WEB",
+     "proto": "tcp",
+     "port": 80,
+     "expect": false
+    }
+   ],
+   "solution": {
+    "R2": [
+     "enable",
+     "configure terminal",
+     "ip access-list extended DOAR_RASPUNSURI",
+     "permit tcp any any established",
+     "permit icmp any any echo-reply",
+     "exit",
+     "interface GigabitEthernet0/0/1",
+     "ip access-group DOAR_RASPUNSURI in",
+     "end"
+    ]
+   }
+  }
+ ]
+}

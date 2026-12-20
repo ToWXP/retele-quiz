@@ -1,0 +1,430 @@
+{
+ "id": "lab-depanare",
+ "title": "Depanarea unei rețele defecte",
+ "source": "original",
+ "difficulty": 3,
+ "durationMin": 35,
+ "topics": [
+  "m3-depanare",
+  "m2-vlan",
+  "m2-dhcpv4",
+  "m2-ospf",
+  "m3-acl"
+ ],
+ "intro": "Un coleg a configurat rețeaua în grabă și nimic nu merge cum trebuie. Găsește greșelile și repară-le, fără să schimbi adresarea sau structura rețelei. Fiecare sarcină pleacă de la un simptom raportat.\n\nCum trebuie să arate rețeaua:\n- VLAN 10 `ELEVI`, `10.10.10.0/24`, gateway `10.10.10.1`: PC1, pe SW1 `Fa0/1`\n- VLAN 20 `PROFESORI`, `10.10.20.0/24`, gateway `10.10.20.1`: PC2, pe SW2 `Fa0/1`\n- SW1 `Gi0/1` - R1 `Gi0/0/0` și SW1 `Gi0/2` - SW2 `Gi0/2`: trunk-uri care transportă ambele VLAN-uri\n- R1 rutează între VLAN-uri și este server DHCP pentru ambele\n- R1 `Gi0/0/1` - R2 `Gi0/0/0`: `10.0.0.0/30`\n- SRV1, `172.16.50.10/24`, este conectat la R2 `Gi0/0/1`\n- R1 și R2 schimbă rute prin OSPF, proces 1, aria 0, cu temporizatoarele implicite\n\nPC-urile nu au încă adresă: setează-le pe DHCP cu `ip dhcp`. După o reparație, dă din nou comanda ca să reînnoiești adresa. Folosește comenzile `show` înainte să modifici ceva.",
+ "topology": {
+  "devices": [
+   {
+    "id": "R1",
+    "kind": "router",
+    "x": 350,
+    "y": 100,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "GigabitEthernet0/0/1"
+    ],
+    "startup": [
+     "hostname R1",
+     "ip dhcp excluded-address 10.10.10.1 10.10.10.10",
+     "ip dhcp excluded-address 10.10.20.1 10.10.20.10",
+     "ip dhcp pool ELEVI",
+     "network 10.10.10.0 255.255.255.0",
+     "default-router 10.10.10.1",
+     "dns-server 172.16.50.10",
+     "exit",
+     "ip dhcp pool PROFESORI",
+     "network 10.10.20.0 255.255.255.0",
+     "default-router 10.10.20.254",
+     "dns-server 172.16.50.10",
+     "exit",
+     "interface GigabitEthernet0/0/0",
+     "no shutdown",
+     "interface GigabitEthernet0/0/0.10",
+     "encapsulation dot1Q 10",
+     "ip address 10.10.10.1 255.255.255.0",
+     "ip access-group 120 in",
+     "interface GigabitEthernet0/0/0.20",
+     "encapsulation dot1Q 20",
+     "ip address 10.10.20.1 255.255.255.0",
+     "interface GigabitEthernet0/0/1",
+     "ip address 10.0.0.1 255.255.255.252",
+     "no shutdown",
+     "router ospf 1",
+     "router-id 1.1.1.1",
+     "network 10.10.10.0 0.0.0.255 area 0",
+     "network 10.10.20.0 0.0.0.255 area 0",
+     "network 10.0.0.0 0.0.0.3 area 0",
+     "exit",
+     "access-list 120 deny ip 10.10.10.0 0.0.0.255 host 172.16.50.10",
+     "access-list 120 permit tcp 10.10.10.0 0.0.0.255 host 172.16.50.10 eq 80",
+     "access-list 120 permit ip any any"
+    ]
+   },
+   {
+    "id": "R2",
+    "kind": "router",
+    "x": 620,
+    "y": 100,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "GigabitEthernet0/0/1"
+    ],
+    "startup": [
+     "hostname R2",
+     "interface GigabitEthernet0/0/0",
+     "ip address 10.0.0.2 255.255.255.252",
+     "ip ospf hello-interval 5",
+     "no shutdown",
+     "interface GigabitEthernet0/0/1",
+     "ip address 172.16.50.1 255.255.255.0",
+     "no shutdown",
+     "router ospf 1",
+     "router-id 2.2.2.2",
+     "network 10.0.0.0 0.0.0.3 area 0",
+     "network 172.16.5.0 0.0.0.255 area 0"
+    ]
+   },
+   {
+    "id": "SRV1",
+    "kind": "server",
+    "x": 850,
+    "y": 100,
+    "config": {
+     "ip": "172.16.50.10",
+     "mask": "255.255.255.0",
+     "gateway": "172.16.50.1",
+     "services": [
+      "http",
+      "ftp",
+      "dns"
+     ]
+    }
+   },
+   {
+    "id": "SW1",
+    "kind": "switch",
+    "x": 350,
+    "y": 280,
+    "startup": [
+     "hostname SW1",
+     "vlan 10",
+     "name ELEVI",
+     "vlan 20",
+     "name PROFESORI",
+     "vlan 100",
+     "name TEST",
+     "interface FastEthernet0/1",
+     "switchport mode access",
+     "switchport access vlan 100",
+     "interface GigabitEthernet0/1",
+     "switchport mode trunk",
+     "interface GigabitEthernet0/2",
+     "switchport mode trunk"
+    ]
+   },
+   {
+    "id": "SW2",
+    "kind": "switch",
+    "x": 650,
+    "y": 280,
+    "startup": [
+     "hostname SW2",
+     "vlan 10",
+     "name ELEVI",
+     "vlan 20",
+     "name PROFESORI",
+     "interface FastEthernet0/1",
+     "switchport mode access",
+     "switchport access vlan 20",
+     "interface GigabitEthernet0/2",
+     "switchport mode trunk",
+     "switchport trunk allowed vlan 10"
+    ]
+   },
+   {
+    "id": "PC1",
+    "kind": "pc",
+    "x": 350,
+    "y": 460,
+    "config": {}
+   },
+   {
+    "id": "PC2",
+    "kind": "pc",
+    "x": 650,
+    "y": 460,
+    "config": {}
+   }
+  ],
+  "links": [
+   {
+    "a": "R1:GigabitEthernet0/0/0",
+    "b": "SW1:GigabitEthernet0/1"
+   },
+   {
+    "a": "R1:GigabitEthernet0/0/1",
+    "b": "R2:GigabitEthernet0/0/0"
+   },
+   {
+    "a": "R2:GigabitEthernet0/0/1",
+    "b": "SRV1:FastEthernet0"
+   },
+   {
+    "a": "SW1:GigabitEthernet0/2",
+    "b": "SW2:GigabitEthernet0/2"
+   },
+   {
+    "a": "SW1:FastEthernet0/1",
+    "b": "PC1:FastEthernet0"
+   },
+   {
+    "a": "SW2:FastEthernet0/1",
+    "b": "PC2:FastEthernet0"
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "PC1 nu primește adresă",
+   "points": 15,
+   "text": "PC1 este setat pe DHCP, dar nu primește nicio adresă. Găsește cauza și repar-o: PC1 trebuie să primească o adresă din VLAN-ul 10 și să ajungă la gateway.",
+   "hints": [
+    "Pornește de la portul la care este conectat PC1.",
+    "Compară `show vlan brief` de pe SW1 cu descrierea rețelei."
+   ],
+   "checks": [
+    {
+     "type": "pcip",
+     "device": "PC1",
+     "inSubnet": "10.10.10.0/24",
+     "gateway": "10.10.10.1"
+    },
+    {
+     "type": "ping",
+     "from": "PC1",
+     "to": "10.10.10.1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "SW1": [
+     "enable",
+     "configure terminal",
+     "interface FastEthernet0/1",
+     "switchport access vlan 10",
+     "end"
+    ],
+    "PC1": [
+     "ip dhcp"
+    ]
+   }
+  },
+  {
+   "id": "t2",
+   "title": "PC2 nu primește adresă",
+   "points": 15,
+   "text": "Nici PC2 nu primește adresă, deși portul lui este în VLAN-ul corect. După reparație, PC2 trebuie să aibă o adresă din VLAN-ul 20 și să primească răspuns la ping de la `10.10.20.1`.",
+   "hints": [
+    "Urmărește drumul cadrelor din VLAN 20 de la PC2 până la R1.",
+    "Verifică la ambele capete ce VLAN-uri sunt permise, cu `show interfaces trunk`."
+   ],
+   "checks": [
+    {
+     "type": "pcip",
+     "device": "PC2",
+     "inSubnet": "10.10.20.0/24"
+    },
+    {
+     "type": "ping",
+     "from": "PC2",
+     "to": "10.10.20.1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "SW2": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/2",
+     "switchport trunk allowed vlan 10,20",
+     "end"
+    ],
+    "PC2": [
+     "ip dhcp"
+    ]
+   }
+  },
+  {
+   "id": "t3",
+   "title": "PC2 nu iese din rețeaua lui",
+   "points": 15,
+   "text": "PC2 are acum adresă și comunică în VLAN-ul lui, dar nu ajunge în nicio altă rețea, nici măcar la `10.10.10.1`. Repară cauza pe echipamentul vinovat, nu prin adresare statică pe PC.",
+   "hints": [
+    "Uită-te cu `ipconfig` la toți parametrii primiți de PC2.",
+    "După ce repari serverul DHCP, reînnoiește adresa pe PC2."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "ip dhcp pool PROFESORI",
+     "has": "default-router 10.10.20.1",
+     "desc": "Parametrii primiți de PC2 prin DHCP nu sunt încă toți corecți"
+    },
+    {
+     "type": "pcip",
+     "device": "PC2",
+     "inSubnet": "10.10.20.0/24",
+     "gateway": "10.10.20.1"
+    },
+    {
+     "type": "ping",
+     "from": "PC2",
+     "to": "10.10.10.1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "ip dhcp pool PROFESORI",
+     "no default-router",
+     "default-router 10.10.20.1",
+     "end"
+    ],
+    "PC2": [
+     "ip dhcp"
+    ]
+   }
+  },
+  {
+   "id": "t4",
+   "title": "R1 și R2 nu devin vecini OSPF",
+   "points": 20,
+   "text": "R1 și R2 își răspund la ping pe legătura directă, dar `show ip ospf neighbor` nu afișează nimic. Refă adiacența OSPF, cu temporizatoarele implicite la ambele capete.",
+   "hints": [
+    "Doi vecini OSPF trebuie să aibă aceeași arie, aceeași mască și aceleași temporizatoare.",
+    "Compară `show ip ospf interface` pe cele două routere."
+   ],
+   "checks": [
+    {
+     "type": "neighbor",
+     "device": "R1",
+     "proto": "ospf",
+     "with": "R2"
+    }
+   ],
+   "solution": {
+    "R2": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0/0",
+     "no ip ospf hello-interval",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t5",
+   "title": "Rețeaua serverului lipsește",
+   "points": 15,
+   "text": "Adiacența funcționează, dar R1 nu are rută către rețeaua lui SRV1. Repară anunțarea rețelei în OSPF, fără rute statice. PC2 trebuie să ajungă la SRV1.",
+   "hints": [
+    "Verifică pe R2 ce rețele sunt incluse în OSPF, cu `show ip protocols`.",
+    "Compară, cifră cu cifră, adresa din comanda `network` cu cea a interfeței."
+   ],
+   "checks": [
+    {
+     "type": "route",
+     "device": "R1",
+     "prefix": "172.16.50.0/24",
+     "source": "O"
+    },
+    {
+     "type": "ping",
+     "from": "PC2",
+     "to": "SRV1",
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC2",
+     "to": "SRV1",
+     "proto": "tcp",
+     "port": 80,
+     "expect": true
+    }
+   ],
+   "solution": {
+    "R2": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "no network 172.16.5.0 0.0.0.255 area 0",
+     "network 172.16.50.0 0.0.0.255 area 0",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t6",
+   "title": "Elevii nu pot deschide pagina web",
+   "points": 20,
+   "text": "Politica școlii, implementată pe R1 cu ACL-ul 120: elevii (VLAN 10) pot accesa SRV1 doar prin HTTP, iar restul traficului către SRV1, inclusiv ping și FTP, este blocat. Către alte destinații nu există restricții. Acum PC1 nu poate deschide nici pagina web. Corectează ACL-ul, fără să îl elimini de pe interfață.",
+   "hints": [
+    "Regulile unui ACL se verifică de sus în jos și se oprește la prima potrivire.",
+    "Afișează ordinea regulilor cu `show access-lists`.",
+    "O variantă simplă: șterge ACL-ul 120 și scrie-l din nou în ordinea corectă."
+   ],
+   "checks": [
+    {
+     "type": "connect",
+     "from": "PC1",
+     "to": "SRV1",
+     "proto": "tcp",
+     "port": 80,
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC1",
+     "to": "SRV1",
+     "proto": "tcp",
+     "port": 21,
+     "expect": false
+    },
+    {
+     "type": "ping",
+     "from": "PC1",
+     "to": "SRV1",
+     "expect": false
+    },
+    {
+     "type": "ping",
+     "from": "PC1",
+     "to": "PC2",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC2",
+     "to": "SRV1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "no access-list 120",
+     "access-list 120 permit tcp 10.10.10.0 0.0.0.255 host 172.16.50.10 eq 80",
+     "access-list 120 deny ip 10.10.10.0 0.0.0.255 host 172.16.50.10",
+     "access-list 120 permit ip any any",
+     "end"
+    ]
+   }
+  }
+ ]
+}

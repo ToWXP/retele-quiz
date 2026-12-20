@@ -1,0 +1,516 @@
+{
+ "id": "lab-ospf",
+ "title": "OSPFv2 multi-area",
+ "source": "original",
+ "difficulty": 2,
+ "durationMin": 35,
+ "topics": [
+  "m2-ospf",
+  "m3-ospf-multi"
+ ],
+ "intro": "Trei routere rulează OSPF cu ID-ul de proces `1`. R1 este ieșirea spre Internet, iar R2 face legătura între aria 0 și aria 10. Toate adresele IP sunt deja configurate.\n\nRețele:\n- LAN1 (R1 `Gi0/0/0`, PC1): `192.168.1.0/24`, aria 0\n- R1 `Gi0/0/1` - R2 `Gi0/0/0`: `10.0.12.0/30`, aria 0\n- R2 `Gi0/0/1` - R3 `Gi0/0/1`: `10.0.23.0/30`, aria 10\n- LAN3 (R3 `Gi0/0/0`, PC3): `192.168.3.0/24`, aria 10\n- R1 `Gi0/0/2` - ISP: `203.0.113.0/30`, ISP are `203.0.113.1`; această rețea nu intră în OSPF\n\nServerul SRV (`198.51.100.10`) se află în Internet. ISP este configurat și nu se modifică.",
+ "topology": {
+  "devices": [
+   {
+    "id": "ISP",
+    "kind": "router",
+    "x": 200,
+    "y": 90,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "GigabitEthernet0/0/1"
+    ],
+    "startup": [
+     "hostname ISP",
+     "interface GigabitEthernet0/0/0",
+     "ip address 203.0.113.1 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/0/1",
+     "ip address 198.51.100.1 255.255.255.0",
+     "no shutdown",
+     "ip route 192.168.0.0 255.255.0.0 203.0.113.2",
+     "ip route 10.0.0.0 255.0.0.0 203.0.113.2"
+    ]
+   },
+   {
+    "id": "SRV",
+    "kind": "server",
+    "x": 450,
+    "y": 90,
+    "config": {
+     "ip": "198.51.100.10",
+     "mask": "255.255.255.0",
+     "gateway": "198.51.100.1",
+     "services": [
+      "http"
+     ]
+    }
+   },
+   {
+    "id": "R1",
+    "kind": "router",
+    "x": 200,
+    "y": 280,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "GigabitEthernet0/0/1",
+     "GigabitEthernet0/0/2"
+    ],
+    "startup": [
+     "hostname R1",
+     "interface GigabitEthernet0/0/0",
+     "ip address 192.168.1.1 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/0/1",
+     "ip address 10.0.12.1 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/0/2",
+     "ip address 203.0.113.2 255.255.255.252",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "R2",
+    "kind": "router",
+    "x": 500,
+    "y": 280,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "GigabitEthernet0/0/1"
+    ],
+    "startup": [
+     "hostname R2",
+     "interface GigabitEthernet0/0/0",
+     "ip address 10.0.12.2 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/0/1",
+     "ip address 10.0.23.1 255.255.255.252",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "R3",
+    "kind": "router",
+    "x": 800,
+    "y": 280,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "GigabitEthernet0/0/1"
+    ],
+    "startup": [
+     "hostname R3",
+     "interface GigabitEthernet0/0/0",
+     "ip address 192.168.3.1 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/0/1",
+     "ip address 10.0.23.2 255.255.255.252",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "PC1",
+    "kind": "pc",
+    "x": 200,
+    "y": 470,
+    "config": {
+     "ip": "192.168.1.10",
+     "mask": "255.255.255.0",
+     "gateway": "192.168.1.1"
+    }
+   },
+   {
+    "id": "PC3",
+    "kind": "pc",
+    "x": 800,
+    "y": 470,
+    "config": {
+     "ip": "192.168.3.10",
+     "mask": "255.255.255.0",
+     "gateway": "192.168.3.1"
+    }
+   }
+  ],
+  "links": [
+   {
+    "a": "ISP:GigabitEthernet0/0/0",
+    "b": "R1:GigabitEthernet0/0/2"
+   },
+   {
+    "a": "ISP:GigabitEthernet0/0/1",
+    "b": "SRV:FastEthernet0"
+   },
+   {
+    "a": "R1:GigabitEthernet0/0/1",
+    "b": "R2:GigabitEthernet0/0/0"
+   },
+   {
+    "a": "R2:GigabitEthernet0/0/1",
+    "b": "R3:GigabitEthernet0/0/1"
+   },
+   {
+    "a": "R1:GigabitEthernet0/0/0",
+    "b": "PC1:FastEthernet0"
+   },
+   {
+    "a": "R3:GigabitEthernet0/0/0",
+    "b": "PC3:FastEthernet0"
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "Proces și router-id",
+   "points": 15,
+   "text": "Pornește procesul OSPF 1 pe R1, R2 și R3, cu router-id-urile `1.1.1.1`, `2.2.2.2` și, respectiv, `3.3.3.3`.",
+   "hints": [
+    "Comanda `router ospf 1` creează procesul.",
+    "Router-id-ul se setează în modul de configurare al procesului."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "router ospf 1",
+     "has": "router-id 1.1.1.1"
+    },
+    {
+     "type": "config",
+     "device": "R2",
+     "section": "router ospf 1",
+     "has": "router-id 2.2.2.2"
+    },
+    {
+     "type": "config",
+     "device": "R3",
+     "section": "router ospf 1",
+     "has": "router-id 3.3.3.3"
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "router-id 1.1.1.1",
+     "end"
+    ],
+    "R2": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "router-id 2.2.2.2",
+     "end"
+    ],
+    "R3": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "router-id 3.3.3.3",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t2",
+   "title": "Rețele și arii",
+   "points": 25,
+   "text": "Activează OSPF pe toate rețelele din introducere, în ariile indicate, mai puțin pe legătura cu ISP. PC1 și PC3 trebuie să comunice.",
+   "hints": [
+    "În `network` se folosește masca inversă (wildcard): pentru `/30` este `0.0.0.3`.",
+    "R2 are câte o interfață în fiecare arie.",
+    "Verifică vecinii cu `show ip ospf neighbor`."
+   ],
+   "checks": [
+    {
+     "type": "neighbor",
+     "device": "R1",
+     "proto": "ospf",
+     "with": "R2"
+    },
+    {
+     "type": "neighbor",
+     "device": "R2",
+     "proto": "ospf",
+     "with": "R3"
+    },
+    {
+     "type": "route",
+     "device": "R1",
+     "prefix": "192.168.3.0/24",
+     "desc": "R1 nu învață prin OSPF rețeaua LAN3"
+    },
+    {
+     "type": "route",
+     "device": "R3",
+     "prefix": "192.168.1.0/24",
+     "desc": "R3 nu învață prin OSPF rețeaua LAN1"
+    },
+    {
+     "type": "route",
+     "device": "R1",
+     "prefix": "10.0.23.0/30"
+    },
+    {
+     "type": "ping",
+     "from": "PC1",
+     "to": "PC3",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "network 192.168.1.0 0.0.0.255 area 0",
+     "network 10.0.12.0 0.0.0.3 area 0",
+     "end"
+    ],
+    "R2": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "network 10.0.12.0 0.0.0.3 area 0",
+     "network 10.0.23.0 0.0.0.3 area 10",
+     "end"
+    ],
+    "R3": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "network 10.0.23.0 0.0.0.3 area 10",
+     "network 192.168.3.0 0.0.0.255 area 10",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t3",
+   "title": "Interfețe pasive",
+   "points": 15,
+   "text": "Oprește trimiterea mesajelor OSPF către PC-uri, pe interfețele `Gi0/0/0` ale lui R1 și R3. Rețelele LAN rămân anunțate în OSPF.",
+   "hints": [
+    "Interfața pasivă se declară în procesul OSPF, nu pe interfață."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "router ospf 1",
+     "matches": "^passive-interface (default|GigabitEthernet0/0/0)$",
+     "desc": "R1: interfața Gi0/0/0 nu este pasivă"
+    },
+    {
+     "type": "config",
+     "device": "R3",
+     "section": "router ospf 1",
+     "matches": "^passive-interface (default|GigabitEthernet0/0/0)$",
+     "desc": "R3: interfața Gi0/0/0 nu este pasivă"
+    },
+    {
+     "type": "neighbor",
+     "device": "R1",
+     "proto": "ospf",
+     "with": "R2"
+    },
+    {
+     "type": "neighbor",
+     "device": "R2",
+     "proto": "ospf",
+     "with": "R3"
+    },
+    {
+     "type": "ping",
+     "from": "PC1",
+     "to": "PC3",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "passive-interface GigabitEthernet0/0/0",
+     "end"
+    ],
+    "R3": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "passive-interface GigabitEthernet0/0/0",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t4",
+   "title": "Ruta implicită în OSPF",
+   "points": 20,
+   "text": "Pe R1 configurează o rută implicită statică spre ISP și distribuie-o prin OSPF, astfel încât R2 și R3 să o învețe automat. PC3 trebuie să ajungă la SRV.",
+   "hints": [
+    "Ruta statică are next-hop-ul `203.0.113.1`.",
+    "Distribuirea se face din procesul OSPF, cu `default-information originate`."
+   ],
+   "checks": [
+    {
+     "type": "route",
+     "device": "R1",
+     "prefix": "0.0.0.0/0"
+    },
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "router ospf 1",
+     "matches": "^default-information originate",
+     "desc": "R1 nu distribuie ruta implicită în OSPF"
+    },
+    {
+     "type": "route",
+     "device": "R2",
+     "prefix": "0.0.0.0/0"
+    },
+    {
+     "type": "route",
+     "device": "R3",
+     "prefix": "0.0.0.0/0"
+    },
+    {
+     "type": "ping",
+     "from": "PC1",
+     "to": "SRV",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC3",
+     "to": "SRV",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "ip route 0.0.0.0 0.0.0.0 203.0.113.1",
+     "router ospf 1",
+     "default-information originate",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t5",
+   "title": "Temporizatoare OSPF",
+   "points": 15,
+   "text": "Pe legătura R2 - R3, la ambele capete, setează intervalul hello la 5 secunde și intervalul dead la 15 secunde. Adiacența trebuie să se refacă.",
+   "hints": [
+    "Temporizatoarele se setează pe interfață și trebuie să fie identice la ambele capete.",
+    "Intervalul dead implicit este de 4 ori hello, deci 15 trebuie scris explicit."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R2",
+     "section": "interface GigabitEthernet0/0/1",
+     "has": "ip ospf hello-interval 5"
+    },
+    {
+     "type": "config",
+     "device": "R2",
+     "section": "interface GigabitEthernet0/0/1",
+     "has": "ip ospf dead-interval 15"
+    },
+    {
+     "type": "config",
+     "device": "R3",
+     "section": "interface GigabitEthernet0/0/1",
+     "has": "ip ospf hello-interval 5"
+    },
+    {
+     "type": "config",
+     "device": "R3",
+     "section": "interface GigabitEthernet0/0/1",
+     "has": "ip ospf dead-interval 15"
+    },
+    {
+     "type": "neighbor",
+     "device": "R2",
+     "proto": "ospf",
+     "with": "R3"
+    },
+    {
+     "type": "ping",
+     "from": "PC1",
+     "to": "PC3",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "R2": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0/1",
+     "ip ospf hello-interval 5",
+     "ip ospf dead-interval 15",
+     "end"
+    ],
+    "R3": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0/1",
+     "ip ospf hello-interval 5",
+     "ip ospf dead-interval 15",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t6",
+   "title": "Alegerea DR",
+   "points": 10,
+   "text": "Pe legătura R1 - R2, R1 trebuie să aibă prioritatea OSPF `200`, iar R2 nu trebuie să participe deloc la alegerea DR/BDR.",
+   "hints": [
+    "Prioritatea se setează pe interfață.",
+    "Un router cu prioritatea 0 nu poate deveni DR sau BDR."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "interface GigabitEthernet0/0/1",
+     "has": "ip ospf priority 200"
+    },
+    {
+     "type": "config",
+     "device": "R2",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "ip ospf priority 0"
+    },
+    {
+     "type": "neighbor",
+     "device": "R1",
+     "proto": "ospf",
+     "with": "R2"
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0/1",
+     "ip ospf priority 200",
+     "end"
+    ],
+    "R2": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0/0",
+     "ip ospf priority 0",
+     "end"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,548 @@
+{
+ "id": "lab-stp-etherchannel",
+ "title": "STP și EtherChannel",
+ "source": "original",
+ "difficulty": 2,
+ "durationMin": 30,
+ "topics": [
+  "m2-stp",
+  "m2-etherchannel"
+ ],
+ "intro": "Trei switch-uri formează un triunghi cu legături redundante. Vrei ca SW1 și SW2 să împartă rolul de root bridge și ca legăturile duble să fie folosite la capacitate maximă.\n\nLegături între switch-uri (toate sunt deja trunk):\n- SW1 - SW2: `Fa0/1` și `Fa0/2` la ambele capete\n- SW1 - SW3: `Fa0/3` și `Fa0/4` la ambele capete\n- SW2 - SW3: `Fa0/5` la ambele capete\n\nPe SW2 și SW3, `Fa0/10` (VLAN 10) și `Fa0/11` (VLAN 20) sunt porturi de acces către PC-uri. VLAN-urile, porturile de acces și adresele IP sunt configurate.",
+ "topology": {
+  "devices": [
+   {
+    "id": "SW3",
+    "kind": "switch",
+    "x": 700,
+    "y": 290,
+    "startup": [
+     "hostname SW3",
+     "vlan 10",
+     "name ELEVI",
+     "vlan 20",
+     "name PROFESORI",
+     "interface FastEthernet0/3",
+     "switchport mode trunk",
+     "interface FastEthernet0/4",
+     "switchport mode trunk",
+     "interface FastEthernet0/5",
+     "switchport mode trunk",
+     "interface FastEthernet0/10",
+     "switchport mode access",
+     "switchport access vlan 10",
+     "interface FastEthernet0/11",
+     "switchport mode access",
+     "switchport access vlan 20"
+    ]
+   },
+   {
+    "id": "SW2",
+    "kind": "switch",
+    "x": 300,
+    "y": 290,
+    "startup": [
+     "hostname SW2",
+     "vlan 10",
+     "name ELEVI",
+     "vlan 20",
+     "name PROFESORI",
+     "interface FastEthernet0/1",
+     "switchport mode trunk",
+     "interface FastEthernet0/2",
+     "switchport mode trunk",
+     "interface FastEthernet0/5",
+     "switchport mode trunk",
+     "interface FastEthernet0/10",
+     "switchport mode access",
+     "switchport access vlan 10",
+     "interface FastEthernet0/11",
+     "switchport mode access",
+     "switchport access vlan 20"
+    ]
+   },
+   {
+    "id": "SW1",
+    "kind": "switch",
+    "x": 500,
+    "y": 90,
+    "startup": [
+     "hostname SW1",
+     "vlan 10",
+     "name ELEVI",
+     "vlan 20",
+     "name PROFESORI",
+     "interface FastEthernet0/1",
+     "switchport mode trunk",
+     "interface FastEthernet0/2",
+     "switchport mode trunk",
+     "interface FastEthernet0/3",
+     "switchport mode trunk",
+     "interface FastEthernet0/4",
+     "switchport mode trunk"
+    ]
+   },
+   {
+    "id": "PC1",
+    "kind": "pc",
+    "x": 200,
+    "y": 470,
+    "config": {
+     "ip": "10.0.10.1",
+     "mask": "255.255.255.0"
+    }
+   },
+   {
+    "id": "PC2",
+    "kind": "pc",
+    "x": 400,
+    "y": 470,
+    "config": {
+     "ip": "10.0.20.1",
+     "mask": "255.255.255.0"
+    }
+   },
+   {
+    "id": "PC3",
+    "kind": "pc",
+    "x": 600,
+    "y": 470,
+    "config": {
+     "ip": "10.0.10.3",
+     "mask": "255.255.255.0"
+    }
+   },
+   {
+    "id": "PC4",
+    "kind": "pc",
+    "x": 800,
+    "y": 470,
+    "config": {
+     "ip": "10.0.20.3",
+     "mask": "255.255.255.0"
+    }
+   }
+  ],
+  "links": [
+   {
+    "a": "SW1:FastEthernet0/1",
+    "b": "SW2:FastEthernet0/1"
+   },
+   {
+    "a": "SW1:FastEthernet0/2",
+    "b": "SW2:FastEthernet0/2"
+   },
+   {
+    "a": "SW1:FastEthernet0/3",
+    "b": "SW3:FastEthernet0/3"
+   },
+   {
+    "a": "SW1:FastEthernet0/4",
+    "b": "SW3:FastEthernet0/4"
+   },
+   {
+    "a": "SW2:FastEthernet0/5",
+    "b": "SW3:FastEthernet0/5"
+   },
+   {
+    "a": "SW2:FastEthernet0/10",
+    "b": "PC1:FastEthernet0"
+   },
+   {
+    "a": "SW2:FastEthernet0/11",
+    "b": "PC2:FastEthernet0"
+   },
+   {
+    "a": "SW3:FastEthernet0/10",
+    "b": "PC3:FastEthernet0"
+   },
+   {
+    "a": "SW3:FastEthernet0/11",
+    "b": "PC4:FastEthernet0"
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "EtherChannel cu LACP",
+   "points": 20,
+   "text": "Grupează cele două legături SW1 - SW2 în `Port-channel 1`, la ambele capete, folosind LACP. SW1 inițiază negocierea, iar SW2 doar răspunde. Legătura agregată este trunk static.",
+   "hints": [
+    "Modurile LACP sunt `active` (inițiază) și `passive` (răspunde).",
+    "Verifică starea cu `show etherchannel summary`: porturile trebuie să aibă litera `P`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/1",
+     "has": "channel-group 1 mode active"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/2",
+     "has": "channel-group 1 mode active"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface Port-channel1",
+     "has": "switchport mode trunk"
+    },
+    {
+     "type": "etherchannel",
+     "device": "SW1",
+     "group": 1,
+     "ports": [
+      "FastEthernet0/1",
+      "FastEthernet0/2"
+     ]
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "section": "interface FastEthernet0/1",
+     "has": "channel-group 1 mode passive"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "section": "interface FastEthernet0/2",
+     "has": "channel-group 1 mode passive"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "section": "interface Port-channel1",
+     "has": "switchport mode trunk"
+    },
+    {
+     "type": "etherchannel",
+     "device": "SW2",
+     "group": 1,
+     "ports": [
+      "FastEthernet0/1",
+      "FastEthernet0/2"
+     ]
+    }
+   ],
+   "solution": {
+    "SW1": [
+     "enable",
+     "configure terminal",
+     "interface range FastEthernet0/1 - 2",
+     "channel-group 1 mode active",
+     "exit",
+     "interface Port-channel1",
+     "switchport mode trunk",
+     "end"
+    ],
+    "SW2": [
+     "enable",
+     "configure terminal",
+     "interface range FastEthernet0/1 - 2",
+     "channel-group 1 mode passive",
+     "exit",
+     "interface Port-channel1",
+     "switchport mode trunk",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t2",
+   "title": "EtherChannel cu PAgP",
+   "points": 20,
+   "text": "Grupează cele două legături SW1 - SW3 în `Port-channel 2`, la ambele capete, folosind PAgP. SW1 inițiază negocierea, iar SW3 doar răspunde. Legătura agregată este trunk static.",
+   "hints": [
+    "PAgP este protocolul Cisco, cu modurile `desirable` (inițiază) și `auto` (răspunde)."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/3",
+     "has": "channel-group 2 mode desirable"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/4",
+     "has": "channel-group 2 mode desirable"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface Port-channel2",
+     "has": "switchport mode trunk"
+    },
+    {
+     "type": "etherchannel",
+     "device": "SW1",
+     "group": 2,
+     "ports": [
+      "FastEthernet0/3",
+      "FastEthernet0/4"
+     ]
+    },
+    {
+     "type": "config",
+     "device": "SW3",
+     "section": "interface FastEthernet0/3",
+     "has": "channel-group 2 mode auto"
+    },
+    {
+     "type": "config",
+     "device": "SW3",
+     "section": "interface FastEthernet0/4",
+     "has": "channel-group 2 mode auto"
+    },
+    {
+     "type": "config",
+     "device": "SW3",
+     "section": "interface Port-channel2",
+     "has": "switchport mode trunk"
+    },
+    {
+     "type": "etherchannel",
+     "device": "SW3",
+     "group": 2,
+     "ports": [
+      "FastEthernet0/3",
+      "FastEthernet0/4"
+     ]
+    }
+   ],
+   "solution": {
+    "SW1": [
+     "enable",
+     "configure terminal",
+     "interface range FastEthernet0/3 - 4",
+     "channel-group 2 mode desirable",
+     "exit",
+     "interface Port-channel2",
+     "switchport mode trunk",
+     "end"
+    ],
+    "SW3": [
+     "enable",
+     "configure terminal",
+     "interface range FastEthernet0/3 - 4",
+     "channel-group 2 mode auto",
+     "exit",
+     "interface Port-channel2",
+     "switchport mode trunk",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t3",
+   "title": "Alegerea root bridge-ului",
+   "points": 25,
+   "text": "Împarte rolurile STP folosind valori explicite de prioritate:\n- SW1 este root pentru VLAN 10 (prioritate `4096`) și rezervă pentru VLAN 20 (prioritate `8192`)\n- SW2 este root pentru VLAN 20 (prioritate `4096`) și rezervă pentru VLAN 10 (prioritate `8192`)",
+   "hints": [
+    "Câștigă switch-ul cu prioritatea cea mai mică.",
+    "Comanda este `spanning-tree vlan VLAN priority VALOARE`."
+   ],
+   "checks": [
+    {
+     "type": "stpRoot",
+     "vlan": 10,
+     "device": "SW1"
+    },
+    {
+     "type": "stpRoot",
+     "vlan": 20,
+     "device": "SW2"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "has": "spanning-tree vlan 10 priority 4096"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "has": "spanning-tree vlan 20 priority 8192"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "has": "spanning-tree vlan 20 priority 4096"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "has": "spanning-tree vlan 10 priority 8192"
+    }
+   ],
+   "solution": {
+    "SW1": [
+     "enable",
+     "configure terminal",
+     "spanning-tree vlan 10 priority 4096",
+     "spanning-tree vlan 20 priority 8192",
+     "end"
+    ],
+    "SW2": [
+     "enable",
+     "configure terminal",
+     "spanning-tree vlan 20 priority 4096",
+     "spanning-tree vlan 10 priority 8192",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t4",
+   "title": "Rapid PVST+",
+   "points": 15,
+   "text": "Trece toate cele trei switch-uri pe Rapid PVST+, pentru o convergență mai rapidă. PC-urile din același VLAN trebuie să comunice în continuare.",
+   "hints": [
+    "Modul STP se schimbă global, cu `spanning-tree mode`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "SW1",
+     "has": "spanning-tree mode rapid-pvst"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "has": "spanning-tree mode rapid-pvst"
+    },
+    {
+     "type": "config",
+     "device": "SW3",
+     "has": "spanning-tree mode rapid-pvst"
+    },
+    {
+     "type": "ping",
+     "from": "PC1",
+     "to": "PC3",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC2",
+     "to": "PC4",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "SW1": [
+     "enable",
+     "configure terminal",
+     "spanning-tree mode rapid-pvst",
+     "end"
+    ],
+    "SW2": [
+     "enable",
+     "configure terminal",
+     "spanning-tree mode rapid-pvst",
+     "end"
+    ],
+    "SW3": [
+     "enable",
+     "configure terminal",
+     "spanning-tree mode rapid-pvst",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t5",
+   "title": "PortFast și BPDU Guard",
+   "points": 20,
+   "text": "Pe SW2 și SW3 activează PortFast și BPDU Guard direct pe interfețele `Fa0/10` și `Fa0/11`. Legăturile dintre switch-uri nu trebuie afectate.",
+   "hints": [
+    "PortFast se folosește doar pe porturile către dispozitive finale.",
+    "BPDU Guard se activează pe interfață cu `spanning-tree bpduguard enable`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "SW2",
+     "section": "interface FastEthernet0/10",
+     "has": "spanning-tree portfast"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "section": "interface FastEthernet0/10",
+     "has": "spanning-tree bpduguard enable"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "section": "interface FastEthernet0/11",
+     "has": "spanning-tree portfast"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "section": "interface FastEthernet0/11",
+     "has": "spanning-tree bpduguard enable"
+    },
+    {
+     "type": "config",
+     "device": "SW3",
+     "section": "interface FastEthernet0/10",
+     "has": "spanning-tree portfast"
+    },
+    {
+     "type": "config",
+     "device": "SW3",
+     "section": "interface FastEthernet0/10",
+     "has": "spanning-tree bpduguard enable"
+    },
+    {
+     "type": "config",
+     "device": "SW3",
+     "section": "interface FastEthernet0/11",
+     "has": "spanning-tree portfast"
+    },
+    {
+     "type": "config",
+     "device": "SW3",
+     "section": "interface FastEthernet0/11",
+     "has": "spanning-tree bpduguard enable"
+    },
+    {
+     "type": "ping",
+     "from": "PC1",
+     "to": "PC3",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC2",
+     "to": "PC4",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "SW2": [
+     "enable",
+     "configure terminal",
+     "interface range FastEthernet0/10 - 11",
+     "spanning-tree portfast",
+     "spanning-tree bpduguard enable",
+     "end"
+    ],
+    "SW3": [
+     "enable",
+     "configure terminal",
+     "interface range FastEthernet0/10 - 11",
+     "spanning-tree portfast",
+     "spanning-tree bpduguard enable",
+     "end"
+    ]
+   }
+  }
+ ]
+}

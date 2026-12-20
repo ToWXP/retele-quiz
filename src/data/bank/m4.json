@@ -1,0 +1,2414 @@
+{
+ "module": 4,
+ "questions": [
+  {
+   "id": "m4-protectie-001",
+   "type": "single",
+   "topic": "m4-protectie",
+   "difficulty": 1,
+   "question": "O companie folosește un firewall la perimetru, un IPS, segmentare prin VLAN-uri, antimalware pe stații și criptarea discurilor, astfel încât ocolirea unei măsuri să nu lase datele fără protecție. Ce principiu aplică?",
+   "options": [
+    "Defense in depth",
+    "Security through obscurity",
+    "Job rotation",
+    "Separation of duties",
+    "Single sign-on",
+    "Least privilege"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Defense in depth înseamnă mai multe straturi de protecție diferite: dacă unul cedează, următoarele continuă să protejeze datele. Least privilege limitează drepturile unui utilizator la strictul necesar, nu descrie suprapunerea măsurilor."
+  },
+  {
+   "id": "m4-protectie-002",
+   "type": "single",
+   "topic": "m4-protectie",
+   "difficulty": 1,
+   "question": "Ce document stabilește ce au voie și ce nu au voie să facă angajații cu echipamentele și cu rețeaua companiei?",
+   "options": [
+    "Planul de recuperare în caz de dezastru (DRP)",
+    "Politica de utilizare acceptabilă (AUP)",
+    "Acordul de confidențialitate (NDA)",
+    "Analiza impactului asupra afacerii (BIA)",
+    "Acordul privind nivelul serviciilor (SLA)"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "AUP (Acceptable Use Policy) enumeră utilizările permise și interzise ale resurselor și, de regulă, consecințele încălcării lor. SLA descrie nivelul unui serviciu între furnizor și client, iar NDA obligă doar la păstrarea confidențialității."
+  },
+  {
+   "id": "m4-protectie-003",
+   "type": "multi",
+   "topic": "m4-protectie",
+   "difficulty": 2,
+   "question": "Care afirmații descriu corect modelul „security artichoke”, comparat cu „security onion”? (alegeți 2 variante)",
+   "options": [
+    "Modelul se aplică numai rețelelor care nu sunt conectate la Internet.",
+    "Modelul presupune un singur strat de protecție, aflat la perimetrul rețelei.",
+    "Modelul clasifică datele în funcție de gradul lor de sensibilitate.",
+    "Modelul corespunde rețelelor fără frontiere, în care un dispozitiv mobil poate deveni punct de intrare.",
+    "Atacatorul poate ajunge la date sensibile îndepărtând doar unele „frunze”, nu toate straturile.",
+    "Atacatorul trebuie să străpungă pe rând fiecare strat, de la exterior spre interior."
+   ],
+   "answers": [
+    3,
+    4
+   ],
+   "explanation": "În modelul „onion” straturile trebuie decojite pe rând. Rețelele fără frontiere, cu dispozitive mobile și servicii cloud, au schimbat situația: fiecare „frunză” de anghinare poate expune direct o parte din date, iar atacatorul nu mai are nevoie să le îndepărteze pe toate."
+  },
+  {
+   "id": "m4-protectie-004",
+   "type": "match",
+   "topic": "m4-protectie",
+   "difficulty": 2,
+   "question": "Asociați fiecare metodă de detecție antimalware cu modul ei de funcționare.",
+   "left": [
+    "Bazată pe semnături",
+    "Bazată pe euristici",
+    "Bazată pe comportament"
+   ],
+   "right": [
+    "Recunoaște caracteristici ale fișierelor malițioase deja cunoscute",
+    "Permite rularea doar a aplicațiilor dintr-o listă aprobată",
+    "Recunoaște trăsături generale comune mai multor tipuri de malware",
+    "Analizează acțiunile suspecte ale programului în timpul execuției"
+   ],
+   "answers": [
+    0,
+    2,
+    3
+   ],
+   "explanation": "Semnăturile identifică doar malware cunoscut, euristicile caută trăsături generale, iar analiza comportamentală urmărește ce face efectiv programul, deci poate prinde amenințări noi. Rularea exclusivă a aplicațiilor aprobate este allowlisting, nu o metodă de detecție."
+  },
+  {
+   "id": "m4-protectie-005",
+   "type": "single",
+   "topic": "m4-protectie",
+   "difficulty": 2,
+   "question": "Stațiile infectate încearcă să rezolve numele unui server de comandă și control cunoscut, dar serverul DNS al companiei le răspunde cu adresa unui server administrat de echipa de securitate. Ce tehnologie este folosită?",
+   "options": [
+    "DNS tunneling",
+    "Honeynet",
+    "DNS sinkhole",
+    "Domain shadowing",
+    "Split tunneling",
+    "Round-robin DNS"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Un DNS sinkhole răspunde intenționat cu o adresă controlată de apărători, ceea ce rupe legătura cu serverul atacatorului și dezvăluie stațiile infectate. DNS tunneling și domain shadowing sunt tehnici ale atacatorilor, iar un honeynet este o rețea de sisteme-momeală."
+  },
+  {
+   "id": "m4-protectie-006",
+   "type": "multi",
+   "topic": "m4-protectie",
+   "difficulty": 2,
+   "question": "Care afirmații despre application allowlisting (whitelisting) pe stațiile de lucru sunt corecte? (alegeți 2 variante)",
+   "options": [
+    "Permite implicit orice aplicație care nu este interzisă explicit.",
+    "Poate opri programe malițioase noi, pentru care nu există încă semnături.",
+    "Filtrează conexiunile după porturile TCP și UDP folosite.",
+    "Necesită o listă actualizată a tuturor aplicațiilor malițioase cunoscute.",
+    "Identifică programele malițioase analizând acțiunile lor în timpul execuției.",
+    "O aplicație care nu apare în listă este blocată implicit."
+   ],
+   "answers": [
+    1,
+    5
+   ],
+   "explanation": "Allowlisting permite doar ce este aprobat explicit, deci un executabil necunoscut nu rulează, chiar dacă nu are semnătură. Lista de aplicații interzise cu restul permis implicit descrie blocklisting."
+  },
+  {
+   "id": "m4-protectie-007",
+   "type": "numeric",
+   "topic": "m4-protectie",
+   "difficulty": 3,
+   "question": "Un serviciu are garantată o disponibilitate de 99,99% pe an. Câte minute de nefuncționare sunt admise într-un an de 365 de zile? (rotunjiți la cel mai apropiat număr întreg)",
+   "accept": [
+    "53"
+   ],
+   "explanation": "Un an are 365 × 24 × 60 = 525.600 de minute. Nefuncționarea admisă este 0,01%, adică 52,56 minute, rotunjit 53. La „cinci de nouă” (99,999%) ar fi doar circa 5,26 minute."
+  },
+  {
+   "id": "m4-protectie-008",
+   "type": "single",
+   "topic": "m4-protectie",
+   "difficulty": 3,
+   "question": "Un server de fișiere cu patru discuri trebuie să rămână funcțional dacă se defectează simultan oricare două dintre ele. Ce nivel RAID îndeplinește cerința?",
+   "options": [
+    "RAID 10",
+    "RAID 5",
+    "RAID 3",
+    "RAID 6",
+    "RAID 0"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "RAID 6 păstrează două seturi de paritate distribuită, deci suportă pierderea oricăror două discuri. RAID 10 rezistă la două defecte doar dacă discurile aparțin unor perechi în oglindă diferite, iar RAID 5 suportă un singur disc defect."
+  },
+  {
+   "id": "m4-acces-001",
+   "type": "match",
+   "topic": "m4-acces",
+   "difficulty": 1,
+   "question": "Asociați fiecare componentă AAA cu situația care o ilustrează.",
+   "left": [
+    "Authentication",
+    "Authorization",
+    "Accounting"
+   ],
+   "right": [
+    "Operatorul conectat poate rula `show`, dar nu și `configure terminal`",
+    "Routerul criptează traficul dintre două sedii",
+    "Serverul înregistrează ora conectării și comenzile executate",
+    "Routerul verifică numele de utilizator și parola introduse la conectarea prin SSH"
+   ],
+   "answers": [
+    3,
+    0,
+    2
+   ],
+   "explanation": "Autentificarea stabilește cine este utilizatorul, autorizarea ce are voie să facă, iar contabilizarea păstrează evidența acțiunilor sale. Criptarea traficului ține de confidențialitate (VPN), nu de AAA."
+  },
+  {
+   "id": "m4-acces-002",
+   "type": "text",
+   "topic": "m4-acces",
+   "difficulty": 1,
+   "question": "Ce comandă, introdusă în modul global de configurare, activează AAA pe un router Cisco?",
+   "accept": [
+    "aaa new-model"
+   ],
+   "explanation": "`aaa new-model` activează subsistemul AAA; fără ea, celelalte comenzi `aaa ...` nu sunt disponibile. După activare, liniile VTY folosesc imediat autentificarea prin AAA, deci e bine să existe deja un utilizator local.",
+   "cli": true
+  },
+  {
+   "id": "m4-acces-003",
+   "type": "single",
+   "topic": "m4-acces",
+   "difficulty": 1,
+   "question": "Care combinație reprezintă autentificare cu doi factori diferiți?",
+   "options": [
+    "Card de acces și cheie USB de securitate",
+    "Parolă și răspuns la o întrebare secretă",
+    "Amprentă și scanarea irisului",
+    "Nume de utilizator și parolă",
+    "Parolă și cod generat de un token fizic",
+    "Parolă și cod PIN memorat"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Factorii sunt: ceva ce știi, ceva ce ai, ceva ce ești. Parola este ceva ce știi, iar tokenul ceva ce ai. Parola împreună cu un PIN, amprenta cu irisul și cardul cu cheia USB folosesc de două ori același tip de factor."
+  },
+  {
+   "id": "m4-acces-004",
+   "type": "multi",
+   "topic": "m4-acces",
+   "difficulty": 2,
+   "question": "Care caracteristici aparțin protocolului TACACS+? (alegeți 3 variante)",
+   "options": [
+    "Combină autentificarea și autorizarea într-un singur proces.",
+    "Separă autentificarea, autorizarea și contabilizarea.",
+    "Criptează doar parola utilizatorului.",
+    "Criptează întregul corp al pachetului.",
+    "Folosește porturile UDP 1812 și 1813.",
+    "Folosește portul TCP 49."
+   ],
+   "answers": [
+    1,
+    3,
+    5
+   ],
+   "explanation": "TACACS+ rulează peste TCP 49, criptează tot corpul pachetului (antetul rămâne în clar) și tratează separat cele trei funcții AAA, de aceea permite autorizarea pe comenzi. Celelalte trei afirmații descriu RADIUS."
+  },
+  {
+   "id": "m4-acces-005",
+   "type": "single",
+   "topic": "m4-acces",
+   "difficulty": 2,
+   "question": "Ce porturi oficiale (IANA) folosește RADIUS?",
+   "options": [
+    "UDP 1812 pentru autentificare și autorizare, UDP 1813 pentru accounting",
+    "TCP 49 atât pentru autentificare și autorizare, cât și pentru accounting",
+    "UDP 1813 pentru autentificare și autorizare, UDP 1812 pentru accounting",
+    "UDP 1646 pentru autentificare și autorizare, UDP 1645 pentru accounting",
+    "TCP 1812 pentru autentificare și autorizare, TCP 1813 pentru accounting"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "RADIUS folosește UDP 1812 (autentificare și autorizare) și UDP 1813 (accounting). Porturile vechi, încă întâlnite pe echipamente Cisco, sunt 1645 pentru autentificare și 1646 pentru accounting. TCP 49 aparține TACACS+."
+  },
+  {
+   "id": "m4-acces-006",
+   "type": "match",
+   "topic": "m4-acces",
+   "difficulty": 2,
+   "question": "Asociați fiecare model de control al accesului cu descrierea sa.",
+   "left": [
+    "DAC",
+    "MAC",
+    "RBAC",
+    "ABAC"
+   ],
+   "right": [
+    "Drepturile sunt acordate în funcție de postul ocupat în organizație",
+    "Decizia combină atribute ale utilizatorului, ale resursei și ale mediului",
+    "Sistemul compară eticheta de securitate a resursei cu nivelul de autorizare al utilizatorului",
+    "Proprietarul resursei hotărăște cine are acces la ea"
+   ],
+   "answers": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "explanation": "DAC lasă decizia proprietarului, MAC o impune prin etichete (modelul cel mai strict, folosit în domeniul militar), RBAC leagă drepturile de rol, iar ABAC evaluează atribute precum departamentul, tipul fișierului sau ora accesului."
+  },
+  {
+   "id": "m4-acces-007",
+   "type": "single",
+   "topic": "m4-acces",
+   "difficulty": 2,
+   "question": "Într-o rețea cu fir protejată prin IEEE 802.1X, care este rolul switch-ului la care se conectează stația?",
+   "options": [
+    "Supplicant: criptează cadrele stației până la serverul RADIUS",
+    "Authenticator: preia datele clientului prin EAPOL și le transmite serverului RADIUS",
+    "Authentication server: verifică parola utilizatorului în baza sa de date",
+    "Authenticator: compară adresa MAC a stației cu lista din port security",
+    "Supplicant: trimite propriile credențiale pentru ca stația să primească acces"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Stația este supplicant, switch-ul este authenticator (intermediar care ține portul blocat până la răspuns), iar serverul RADIUS este authentication server. Switch-ul nu verifică el însuși credențialele; verificarea adreselor MAC este o altă funcție."
+  },
+  {
+   "id": "m4-acces-008",
+   "type": "multi",
+   "topic": "m4-acces",
+   "difficulty": 2,
+   "question": "Care sunt cei trei piloni ai modelului Zero Trust, așa cum îi prezintă Cisco? (alegeți 3 variante)",
+   "options": [
+    "Zero Trust pentru fluxurile de documente (workflow)",
+    "Zero Trust pentru grupurile Windows (workgroup)",
+    "Zero Trust pentru forța de muncă (workforce)",
+    "Zero Trust pentru perimetrul rețelei (perimeter)",
+    "Zero Trust pentru sarcinile de lucru (workloads)",
+    "Zero Trust pentru locul de muncă (workplace)"
+   ],
+   "answers": [
+    2,
+    4,
+    5
+   ],
+   "explanation": "Cisco împarte Zero Trust în workforce (utilizatorii și dispozitivele lor), workloads (aplicații, API-uri, containere) și workplace (rețeaua și tot ce se conectează la ea, inclusiv IoT). Zero Trust renunță tocmai la ideea că perimetrul separă zona de încredere de restul."
+  },
+  {
+   "id": "m4-acces-009",
+   "type": "single",
+   "topic": "m4-acces",
+   "difficulty": 3,
+   "question": "Serverul TACACS+ este accesibil și respinge parola introdusă de utilizatorul `admin`. În baza locală a routerului există utilizatorul `admin` cu exact parola introdusă. Ce se întâmplă?",
+   "code": "aaa new-model\nusername admin algorithm-type scrypt secret Acad2026\naaa authentication login default group tacacs+ local",
+   "options": [
+    "Accesul este permis, deoarece routerul încearcă și următoarea metodă din listă.",
+    "Routerul cere parola de `enable`, ca metodă de rezervă.",
+    "Accesul este refuzat, deoarece `local` se folosește numai dacă serverul nu răspunde.",
+    "Autentificarea este sărită, deoarece cele două metode dau rezultate diferite.",
+    "Accesul este permis, deoarece baza locală are prioritate față de server."
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Următoarea metodă din listă este încercată doar când cea curentă întoarce o eroare (de exemplu, serverul nu răspunde). Un refuz explicit este un răspuns valid și oprește procesul. Mulți confundă refuzul cu indisponibilitatea serverului."
+  },
+  {
+   "id": "m4-acces-010",
+   "type": "single",
+   "topic": "m4-acces",
+   "difficulty": 3,
+   "question": "Cum se face autentificarea la conectarea pe consolă și la conectarea prin SSH, pentru configurația de mai jos?",
+   "code": "enable secret Enable2026\nusername admin algorithm-type scrypt secret Acad2026\naaa new-model\naaa authentication login default local\naaa authentication login CONSOLA enable\n!\nline con 0\n login authentication CONSOLA\nline vty 0 4\n transport input ssh",
+   "options": [
+    "Consola: utilizatorul și parola din baza locală. SSH: parola de enable.",
+    "Consola: parola de enable. SSH: refuzat, deoarece lipsește `login local` pe VTY.",
+    "Consola și SSH: utilizatorul și parola din baza locală.",
+    "Consola: parola de enable. SSH: utilizatorul și parola din baza locală.",
+    "Consola: fără parolă. SSH: utilizatorul și parola din baza locală."
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Lista cu nume CONSOLA este aplicată explicit pe consolă și folosește metoda `enable`. Lista `default` se aplică automat tuturor liniilor fără o listă proprie, deci VTY folosește baza locală, fără să fie nevoie de `login local`."
+  },
+  {
+   "id": "m4-acces-011",
+   "type": "order",
+   "topic": "m4-acces",
+   "difficulty": 3,
+   "question": "Ordonați mesajele schimbate la o autentificare 802.1X reușită, inițiată de client (simplificat, fără Access-Challenge).",
+   "options": [
+    "Switch-ul trimite EAP-Request/Identity",
+    "Clientul trimite EAPOL-Start",
+    "Switch-ul trimite serverului RADIUS Access-Request",
+    "Serverul răspunde cu RADIUS Access-Accept",
+    "Clientul răspunde cu EAP-Response/Identity",
+    "Switch-ul trimite EAP-Success și trece portul în starea „authorized”"
+   ],
+   "answers": [
+    1,
+    0,
+    4,
+    2,
+    3,
+    5
+   ],
+   "explanation": "Între client și switch circulă EAPOL, iar între switch și server RADIUS. Switch-ul cere identitatea, o împachetează într-un Access-Request și deschide portul abia după Access-Accept. Până atunci, pe port trece practic doar traficul de autentificare."
+  },
+  {
+   "id": "m4-firewall-001",
+   "type": "single",
+   "topic": "m4-firewall",
+   "difficulty": 1,
+   "question": "Stabiliți dacă afirmația este adevărată sau falsă: Un IDS care primește o copie a traficului printr-un port SPAN poate opri primul pachet malițios înainte ca acesta să ajungă la țintă.",
+   "options": [
+    "Adevărat",
+    "Fals"
+   ],
+   "answers": [
+    1
+   ],
+   "fixedOrder": true,
+   "explanation": "Un IDS lucrează offline, pe o copie a traficului, deci pachetul original își continuă drumul spre destinație indiferent de alertă. Doar un IPS, montat inline, poate arunca primul pachet."
+  },
+  {
+   "id": "m4-firewall-002",
+   "type": "single",
+   "topic": "m4-firewall",
+   "difficulty": 1,
+   "question": "Un firewall de tip packet filtering (stateless) permite traficul web de la stații spre Internet, dar paginile nu se încarcă fiindcă nu există nicio regulă pentru sensul opus. Care este explicația?",
+   "options": [
+    "Firewall-ul așteaptă ca utilizatorul să se autentifice la nivelul aplicație.",
+    "Firewall-ul stateless permite numai trafic UDP, iar paginile web folosesc TCP.",
+    "Firewall-ul a șters prea repede sesiunea din tabela de stări.",
+    "Firewall-ul stateless poate citi doar adresele MAC, nu și porturile.",
+    "Firewall-ul tratează fiecare pachet independent și nu știe că răspunsul aparține unei conexiuni permise."
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Un filtru stateless nu are tabelă de stări, deci răspunsurile trebuie permise prin reguli explicite. Un firewall stateful ar recunoaște răspunsul ca parte a unei sesiuni inițiate din interior și l-ar lăsa să treacă."
+  },
+  {
+   "id": "m4-firewall-003",
+   "type": "match",
+   "topic": "m4-firewall",
+   "difficulty": 2,
+   "question": "Asociați fiecare tip de detecție folosit de un IPS cu exemplul potrivit.",
+   "left": [
+    "Bazată pe tipare (semnături)",
+    "Bazată pe anomalii",
+    "Bazată pe politici",
+    "Bazată pe honeypot"
+   ],
+   "right": [
+    "Alertă când pachetul conține un șir specific unui exploit cunoscut",
+    "Alertă când cineva accesează un server-momeală",
+    "Alertă când traficul diferă mult de profilul normal învățat",
+    "Alertă când apare Telnet, deși administratorul l-a interzis"
+   ],
+   "answers": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "explanation": "Detecția pe tipare caută urme cunoscute, cea pe anomalii compară cu un nivel de referință, cea pe politici verifică reguli stabilite de administrator, iar honeypotul atrage atacatorii către un sistem fără rol real."
+  },
+  {
+   "id": "m4-firewall-004",
+   "type": "multi",
+   "topic": "m4-firewall",
+   "difficulty": 2,
+   "question": "Care afirmații descriu un IPS de rețea instalat inline? (alegeți 2 variante)",
+   "options": [
+    "Poate genera alerte, dar nu poate bloca traficul.",
+    "Poate introduce latență și jitter în traficul care îl traversează.",
+    "Analizează numai o copie a traficului, primită de la un port SPAN.",
+    "Supraîncărcarea lui nu poate afecta traficul din rețea.",
+    "Poate arunca pachetul care declanșează semnătura, înainte ca acesta să ajungă la țintă.",
+    "Vede apelurile de sistem făcute de procesele de pe fiecare stație."
+   ],
+   "answers": [
+    1,
+    4
+   ],
+   "explanation": "Fiind în calea traficului, IPS-ul poate bloca pachetul declanșator, dar orice întârziere sau defect se simte în rețea. Copia prin SPAN, lipsa blocării și lipsa impactului descriu un IDS, iar apelurile de sistem sunt vizibile doar unui HIPS."
+  },
+  {
+   "id": "m4-firewall-005",
+   "type": "single",
+   "topic": "m4-firewall",
+   "difficulty": 2,
+   "question": "Ce capabilitate deosebește un next-generation firewall (NGFW) de un firewall stateful clasic?",
+   "options": [
+    "Recunoașterea și controlul aplicațiilor, indiferent de portul folosit",
+    "Filtrarea după adresa IP sursă și destinație",
+    "Urmărirea stării sesiunilor TCP",
+    "Permiterea automată a răspunsurilor la conexiunile inițiate din interior",
+    "Filtrarea după porturile TCP și UDP"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "NGFW adaugă controlul aplicațiilor, IPS integrat și informații despre amenințări. Filtrarea după adrese și porturi, urmărirea sesiunilor și permiterea răspunsurilor există deja la un firewall stateful."
+  },
+  {
+   "id": "m4-firewall-006",
+   "type": "single",
+   "topic": "m4-firewall",
+   "difficulty": 2,
+   "question": "Clienții se conectează prin HTTPS la un server web, iar traficul rămâne criptat pe tot parcursul până la aplicația de pe server. Nu există decriptare TLS în rețea. Ce soluție poate observa acțiunile malițioase de după decriptare?",
+   "options": [
+    "Un colector NetFlow",
+    "Un HIPS instalat pe server",
+    "Un IPS de rețea inline, pe legătura spre Internet",
+    "Un IDS conectat la un port SPAN",
+    "Un ACL extins pe interfața routerului"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "HIPS rulează pe server și vede procesele, fișierele și datele după decriptare. Senzorii de rețea văd doar conținut criptat, iar ACL-urile și NetFlow lucrează cu adrese, porturi și volume."
+  },
+  {
+   "id": "m4-firewall-007",
+   "type": "single",
+   "topic": "m4-firewall",
+   "difficulty": 3,
+   "question": "Care dintre atacurile de mai jos poate fi detectat cu o semnătură atomică, adică examinând un singur pachet, fără informații despre pachetele anterioare?",
+   "options": [
+    "Un ping sweep în toată rețeaua 10.0.0.0/24",
+    "TCP SYN flood generat de mii de adrese sursă",
+    "Atacul LAND: un segment SYN cu adresa sursă identică cu adresa destinație",
+    "Scanarea a 1000 de porturi ale aceluiași server într-un minut",
+    "Ghicirea parolei SSH prin sute de încercări succesive"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Semnătura atomică se potrivește pe un singur pachet, iar adresele sursă și destinație identice se văd direct în antet. Scanările, brute force și flood-urile se recunosc doar corelând mai multe pachete în timp, deci cer semnături compuse (stateful)."
+  },
+  {
+   "id": "m4-firewall-008",
+   "type": "text",
+   "topic": "m4-firewall",
+   "difficulty": 3,
+   "question": "Sesiunea SPAN 1 are deja definită interfața sursă. Scrieți comanda completă, din modul global de configurare, care trimite copia traficului către un IDS conectat la interfața GigabitEthernet0/24.",
+   "accept": [
+    "monitor session 1 destination interface gigabitethernet0/24",
+    "monitor session 1 destination interface gigabitethernet 0/24",
+    "monitor session 1 destination interface gi0/24",
+    "monitor session 1 destination interface gi 0/24",
+    "monitor session 1 destination interface g0/24",
+    "monitor session 1 destination interface g 0/24",
+    "monitor session 1 destination interface gig0/24",
+    "monitor session 1 destination interface gig 0/24",
+    "monitor session 1 dest int g0/24",
+    "monitor session 1 dest int gi0/24"
+   ],
+   "explanation": "O sesiune SPAN locală are o sursă (`monitor session 1 source interface ...`) și o destinație cu același număr de sesiune (`monitor session 1 destination interface ...`). IDS-ul se conectează la portul destinație și primește doar o copie a cadrelor.",
+   "cli": true
+  },
+  {
+   "id": "m4-zpf-001",
+   "type": "text",
+   "topic": "m4-zpf",
+   "difficulty": 1,
+   "question": "Zona INSIDE există deja. Ce comandă, introdusă în modul de configurare al interfeței, asociază interfața cu zona INSIDE?",
+   "accept": [
+    "zone-member security INSIDE"
+   ],
+   "explanation": "Asocierea se face pe interfață cu `zone-member security <nume>`. Comanda `zone security <nume>` este globală și doar creează zona.",
+   "cli": true
+  },
+  {
+   "id": "m4-zpf-002",
+   "type": "single",
+   "topic": "m4-zpf",
+   "difficulty": 1,
+   "question": "Ce se întâmplă, fără altă configurare, cu traficul care nu se potrivește cu nicio clasă definită de administrator într-un `policy-map type inspect`?",
+   "options": [
+    "Este inspectat ca trafic TCP sau UDP generic.",
+    "Este permis fără inspecție, deoarece nu îl interzice nicio regulă.",
+    "Este trimis zonei self, care decide dacă îl acceptă.",
+    "Este aruncat, deoarece ajunge în class-default, a cărei acțiune implicită este drop.",
+    "Este verificat cu ACL-ul de pe interfața de ieșire și apoi permis."
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Fiecare policy-map de tip inspect se termină cu `class class-default`, cu acțiunea implicită drop. Este echivalentul regulii implicite „deny any” de la ACL-uri."
+  },
+  {
+   "id": "m4-zpf-003",
+   "type": "order",
+   "topic": "m4-zpf",
+   "difficulty": 2,
+   "question": "Ordonați comenzile conform celor cinci pași recomandați de Cisco pentru configurarea unui Zone-Based Policy Firewall.",
+   "options": [
+    "`zone-pair security IN-OUT source INSIDE destination OUTSIDE`",
+    "`zone security INSIDE`",
+    "`class-map type inspect match-any WEB`",
+    "`policy-map type inspect POL-IN-OUT`",
+    "`zone-member security INSIDE`"
+   ],
+   "answers": [
+    1,
+    2,
+    3,
+    0,
+    4
+   ],
+   "explanation": "Pașii sunt: crearea zonelor, identificarea traficului (class-map), definirea acțiunii (policy-map), crearea perechii de zone și legarea politicii, apoi asocierea interfețelor. Interfețele se adaugă la final pentru ca traficul să nu fie întrerupt înainte ca politica să existe."
+  },
+  {
+   "id": "m4-zpf-004",
+   "type": "single",
+   "topic": "m4-zpf",
+   "difficulty": 2,
+   "question": "Politica aplicată perechii INSIDE → OUTSIDE folosește acțiunea `pass` pentru HTTP. Nu există nicio pereche OUTSIDE → INSIDE. Ce se întâmplă când o stație din INSIDE deschide o pagină HTTP de pe un server din OUTSIDE?",
+   "options": [
+    "Cererea trece, iar răspunsul este permis de zona self.",
+    "Cererea este blocată înainte de a ieși din router.",
+    "Cererea și răspunsul trec, deoarece `pass` ține evidența sesiunii.",
+    "Cererea și răspunsul trec, dar routerul scrie un mesaj în jurnal.",
+    "Cererea ajunge la server, dar răspunsul este blocat la întoarcere."
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "`pass` permite traficul într-un singur sens și nu creează stare de sesiune. Răspunsul ar avea nevoie de o politică separată pentru sensul opus. Acțiunea `inspect` permite automat răspunsurile, deci ea era potrivită aici."
+  },
+  {
+   "id": "m4-zpf-005",
+   "type": "text",
+   "topic": "m4-zpf",
+   "difficulty": 2,
+   "question": "Vă aflați în modul de configurare al perechii de zone (`config-sec-zone-pair`). Ce comandă atașează politica de inspecție numită POL-IN-OUT?",
+   "accept": [
+    "service-policy type inspect POL-IN-OUT"
+   ],
+   "explanation": "În interiorul perechii de zone, politica se leagă cu `service-policy type inspect <nume>`. Spre deosebire de QoS, nu se specifică `input` sau `output`: sensul este dat de sursa și destinația perechii.",
+   "cli": true
+  },
+  {
+   "id": "m4-zpf-006",
+   "type": "multi",
+   "topic": "m4-zpf",
+   "difficulty": 2,
+   "question": "Care afirmații despre zona `self` sunt corecte? (alegeți 2 variante)",
+   "options": [
+    "Interfețele de management trebuie asociate manual cu ea.",
+    "Implicit, traficul dintre ea și celelalte zone este permis.",
+    "Trebuie creată de administrator cu `zone security self`.",
+    "Se referă la traficul destinat routerului sau generat de router.",
+    "Implicit, blochează conexiunile SSH către router după crearea primei zone.",
+    "Controlează traficul care trece prin router de la un LAN la altul."
+   ],
+   "answers": [
+    1,
+    3
+   ],
+   "explanation": "Zona self există automat și cuprinde adresele IP ale routerului, nu traficul de tranzit. Este excepția de la regula „implicit drop”: traficul către și de la router este permis până când o pereche de zone care include self primește o politică."
+  },
+  {
+   "id": "m4-zpf-007",
+   "type": "multi",
+   "topic": "m4-zpf",
+   "difficulty": 2,
+   "question": "Care reguli ZPF privind zonele și interfețele sunt corecte? (alegeți 3 variante)",
+   "options": [
+    "Traficul dintre două interfețe din aceeași zonă este blocat implicit.",
+    "O interfață fără zonă comunică liber cu interfețele care aparțin unor zone.",
+    "Mai multe interfețe pot aparține aceleiași zone.",
+    "O interfață poate aparține unei singure zone la un moment dat.",
+    "O zonă trebuie creată înainte de a-i asocia o interfață.",
+    "O pereche de zone acoperă automat și conexiunile inițiate din sens opus."
+   ],
+   "answers": [
+    2,
+    3,
+    4
+   ],
+   "explanation": "Zona trebuie să existe înainte, o interfață stă într-o singură zonă, iar o zonă poate grupa mai multe interfețe, între care traficul este permis implicit. Perechile sunt unidirecționale, iar traficul dintre o interfață cu zonă și una fără zonă este aruncat."
+  },
+  {
+   "id": "m4-zpf-008",
+   "type": "single",
+   "topic": "m4-zpf",
+   "difficulty": 2,
+   "question": "Ce comandă afișează sesiunile active inspectate de ZPF pentru fiecare pereche de zone?",
+   "options": [
+    "`show running-config | section class-map`",
+    "`show ip nat translations`",
+    "`show class-map type inspect`",
+    "`show policy-map type inspect zone-pair sessions`",
+    "`show ip access-lists`",
+    "`show zone security`"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "`show policy-map type inspect zone-pair sessions` arată, pentru fiecare pereche, politica, contoarele și sesiunile stabilite. `show zone security` afișează doar zonele și interfețele lor, iar `show class-map type inspect` doar criteriile de potrivire."
+  },
+  {
+   "id": "m4-zpf-009",
+   "type": "match",
+   "topic": "m4-zpf",
+   "difficulty": 3,
+   "question": "Pe un router cu ZPF, fără politici în afara celor menționate, ce se întâmplă cu traficul de tranzit în fiecare situație?",
+   "left": [
+    "Ambele interfețe sunt în aceeași zonă",
+    "Interfața de intrare este într-o zonă, iar cea de ieșire nu este în nicio zonă",
+    "Interfețele sunt în zone diferite și nu există zone-pair între ele",
+    "Niciuna dintre interfețe nu aparține unei zone",
+    "Interfețele sunt în zone diferite, iar zone-pair-ul există, dar nu are politică"
+   ],
+   "right": [
+    "Traficul este aruncat",
+    "Traficul este trimis zonei self",
+    "Traficul este permis"
+   ],
+   "answers": [
+    2,
+    0,
+    0,
+    2,
+    0
+   ],
+   "explanation": "Traficul trece implicit doar dacă cele două interfețe se află în aceeași situație: aceeași zonă sau nicio zonă. Între zone diferite trece numai ce permite o politică aplicată pe zone-pair; fără pereche sau fără politică, se aruncă."
+  },
+  {
+   "id": "m4-zpf-010",
+   "type": "single",
+   "topic": "m4-zpf",
+   "difficulty": 3,
+   "question": "Utilizatorii din LAN (Gi0/0) nu pot deschide pagini web din Internet (Gi0/1). Care este cauza?",
+   "code": "zone security INSIDE\nzone security OUTSIDE\nclass-map type inspect match-any WEB\n match protocol http\n match protocol https\n match protocol dns\npolicy-map type inspect POL-WEB\n class type inspect WEB\n  inspect\nzone-pair security ZP-WEB source OUTSIDE destination INSIDE\n service-policy type inspect POL-WEB\ninterface GigabitEthernet0/0\n zone-member security INSIDE\ninterface GigabitEthernet0/1\n zone-member security OUTSIDE",
+   "options": [
+    "Class-map-ul trebuia definit cu `match-all`.",
+    "Perechea de zone este definită în sensul greșit.",
+    "Interfața Gi0/1 trebuia asociată zonei self.",
+    "Politica trebuia aplicată pe interfața Gi0/0, nu pe perechea de zone.",
+    "Acțiunea din policy-map trebuia să fie `pass`."
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Conexiunile sunt inițiate din LAN, deci perechea trebuia să aibă `source INSIDE destination OUTSIDE`. Cu `inspect`, răspunsurile ar fi fost permise automat. În forma actuală, traficul INSIDE → OUTSIDE nu are pereche și este aruncat, iar din Internet se pot iniția conexiuni web spre LAN."
+  },
+  {
+   "id": "m4-zpf-011",
+   "type": "single",
+   "topic": "m4-zpf",
+   "difficulty": 3,
+   "question": "Politica de mai jos este aplicată corect pe perechea INSIDE → OUTSIDE. Ce efect are asupra unei conexiuni HTTPS pornite din INSIDE?",
+   "code": "class-map type inspect match-all WEB\n match protocol http\n match protocol https\npolicy-map type inspect POL-WEB\n class type inspect WEB\n  inspect\n class class-default\n  drop",
+   "options": [
+    "Este inspectat numai primul pachet, restul ajung în class-default.",
+    "Conexiunea este inspectată, deoarece se potrivește cu `match protocol https`.",
+    "Conexiunea este aruncată, deoarece nu îndeplinește simultan ambele condiții.",
+    "Conexiunea este permisă fără inspecție, deoarece este criptată.",
+    "Conexiunea este permisă, dar răspunsul serverului este aruncat."
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Cu `match-all`, traficul trebuie să respecte toate condițiile, iar o conexiune nu poate fi simultan HTTP și HTTPS. Nimic nu ajunge în clasa WEB, deci totul cade în class-default, adică drop. Pentru o listă de protocoale se folosește `match-any`."
+  },
+  {
+   "id": "m4-cloud-001",
+   "type": "match",
+   "topic": "m4-cloud",
+   "difficulty": 1,
+   "question": "Asociați fiecare model de servicii cloud cu situația potrivită.",
+   "left": [
+    "SaaS",
+    "PaaS",
+    "IaaS"
+   ],
+   "right": [
+    "Firma închiriază mașini virtuale și își instalează singură sistemul de operare",
+    "Firma își cumpără servere și le instalează în sediul propriu",
+    "Dezvoltatorii își încarcă propriul cod într-un mediu de rulare pregătit de furnizor",
+    "Angajații folosesc din browser o aplicație de e-mail administrată integral de furnizor"
+   ],
+   "answers": [
+    3,
+    2,
+    0
+   ],
+   "explanation": "SaaS oferă aplicația gata de folosit, PaaS oferă platforma pe care rulează codul clientului, iar IaaS oferă resurse de bază: calcul, stocare și rețea. Serverele proprii din sediu reprezintă o soluție on-premises."
+  },
+  {
+   "id": "m4-cloud-002",
+   "type": "single",
+   "topic": "m4-cloud",
+   "difficulty": 1,
+   "question": "Mai multe spitale din aceeași regiune folosesc împreună o infrastructură cloud construită special pentru cerințele lor comune de securitate și conformitate. Ce model de implementare este?",
+   "options": [
+    "Public cloud",
+    "Hybrid cloud",
+    "Private cloud",
+    "Community cloud",
+    "Edge computing"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Community cloud este partajat de organizații cu nevoi comune, de exemplu aceleași reglementări. Private cloud servește o singură organizație, iar hybrid cloud combină două sau mai multe modele legate între ele."
+  },
+  {
+   "id": "m4-cloud-003",
+   "type": "single",
+   "topic": "m4-cloud",
+   "difficulty": 2,
+   "question": "O aplicație rulează pe o mașină virtuală închiriată în model IaaS. Cine trebuie să instaleze actualizările de securitate ale sistemului de operare din mașina virtuală?",
+   "options": [
+    "Furnizorul cloud, deoarece administrează hipervizorul",
+    "Furnizorul de Internet prin care se accesează mașina virtuală",
+    "Producătorul serverelor fizice din centrul de date",
+    "Furnizorul cloud, deoarece deține hardware-ul",
+    "Clientul care administrează mașina virtuală"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "În IaaS furnizorul răspunde de centrul de date, hardware, rețeaua fizică și hipervizor, iar clientul de sistemul de operare guest, aplicații și date. Furnizorul ar fi preluat sistemul de operare abia la PaaS sau SaaS."
+  },
+  {
+   "id": "m4-cloud-004",
+   "type": "match",
+   "topic": "m4-cloud",
+   "difficulty": 2,
+   "question": "O firmă își dezvoltă propria aplicație și o rulează într-un serviciu PaaS. Cine este responsabil pentru fiecare element?",
+   "left": [
+    "Codul aplicației",
+    "Datele introduse în aplicație",
+    "Actualizările sistemului de operare pe care rulează platforma",
+    "Securitatea hipervizorului"
+   ],
+   "right": [
+    "Clientul",
+    "Furnizorul cloud"
+   ],
+   "answers": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "explanation": "În PaaS furnizorul administrează tot ce se află sub aplicație: sistem de operare, mediu de rulare, hipervizor și hardware. Clientul rămâne responsabil pentru aplicația și datele sale."
+  },
+  {
+   "id": "m4-cloud-005",
+   "type": "single",
+   "topic": "m4-cloud",
+   "difficulty": 2,
+   "question": "Un program malițios care rulează într-o mașină virtuală exploatează o vulnerabilitate și ajunge să execute cod direct pe hipervizor. Cum se numește acest atac?",
+   "options": [
+    "VM escape",
+    "VM sprawl",
+    "Snapshot rollback",
+    "Live migration",
+    "Cross-site scripting"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "VM escape înseamnă ieșirea din izolarea mașinii virtuale către hipervizor, de unde pot fi afectate toate celelalte mașini. VM sprawl este înmulțirea necontrolată a mașinilor virtuale uitate și neactualizate."
+  },
+  {
+   "id": "m4-cloud-006",
+   "type": "single",
+   "topic": "m4-cloud",
+   "difficulty": 2,
+   "question": "Ce soluție se plasează între utilizatorii unei companii și serviciile cloud pentru a oferi vizibilitate și pentru a impune politicile de securitate ale companiei?",
+   "options": [
+    "Content Delivery Network (CDN)",
+    "Cloud Access Security Broker (CASB)",
+    "Certificate Authority (CA)",
+    "Hipervizor de tip 1",
+    "Load balancer"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "CASB este un punct de control între consumatori și furnizorii cloud: descoperă aplicațiile folosite, aplică politici și previne scurgerea datelor. CDN și load balancer-ul se ocupă în primul rând de livrarea și distribuirea traficului."
+  },
+  {
+   "id": "m4-cloud-007",
+   "type": "multi",
+   "topic": "m4-cloud",
+   "difficulty": 3,
+   "question": "Care responsabilități rămân ale clientului indiferent dacă folosește IaaS, PaaS sau SaaS? (alegeți 2 variante)",
+   "options": [
+    "Administrarea conturilor și a drepturilor propriilor utilizatori",
+    "Controlul accesului fizic în centrul de date",
+    "Actualizarea hipervizorului",
+    "Actualizarea sistemului de operare pe care rulează aplicația",
+    "Corectarea vulnerabilităților din codul aplicației",
+    "Clasificarea propriilor date și stabilirea persoanelor cu care sunt partajate"
+   ],
+   "answers": [
+    0,
+    5
+   ],
+   "explanation": "Datele și conturile utilizatorilor rămân mereu în grija clientului, chiar și la SaaS. Sistemul de operare îi revine doar la IaaS, codul aplicației la IaaS și PaaS, iar centrul de date și hipervizorul aparțin întotdeauna furnizorului."
+  },
+  {
+   "id": "m4-cloud-008",
+   "type": "multi",
+   "topic": "m4-cloud",
+   "difficulty": 3,
+   "question": "Care afirmații compară corect containerele cu mașinile virtuale? (alegeți 2 variante)",
+   "options": [
+    "Containerele sunt izolate între ele mai puternic decât mașinile virtuale.",
+    "O vulnerabilitate a kernelului gazdei poate afecta toate containerele care rulează pe ea.",
+    "Containerele de pe aceeași gazdă folosesc în comun kernelul sistemului de operare al gazdei.",
+    "Fiecare container include un sistem de operare complet, cu propriul kernel.",
+    "Toate mașinile virtuale de pe o gazdă trebuie să aibă același sistem de operare.",
+    "Containerele ocupă, de regulă, mai mult spațiu și pornesc mai greu decât mașinile virtuale."
+   ],
+   "answers": [
+    1,
+    2
+   ],
+   "explanation": "Containerele împart kernelul gazdei, de aceea sunt mici și pornesc repede, dar izolarea lor este mai slabă. Mașinile virtuale au fiecare propriul sistem de operare, care poate diferi de la una la alta."
+  },
+  {
+   "id": "m4-cripto-001",
+   "type": "match",
+   "topic": "m4-cripto",
+   "difficulty": 1,
+   "question": "Asociați fiecare algoritm de hashing cu lungimea rezultatului său.",
+   "left": [
+    "MD5",
+    "SHA-1",
+    "SHA-256",
+    "SHA-512"
+   ],
+   "right": [
+    "160 de biți",
+    "256 de biți",
+    "512 biți",
+    "56 de biți",
+    "128 de biți"
+   ],
+   "answers": [
+    4,
+    0,
+    1,
+    2
+   ],
+   "explanation": "MD5 produce 128 de biți, SHA-1 160 de biți, iar la familia SHA-2 numărul din nume este chiar lungimea hash-ului. MD5 și SHA-1 nu mai sunt recomandate. 56 de biți este lungimea cheii DES, nu un hash."
+  },
+  {
+   "id": "m4-cripto-002",
+   "type": "single",
+   "topic": "m4-cripto",
+   "difficulty": 1,
+   "question": "Ana vrea să îi trimită lui Bogdan un mesaj pe care numai el să îl poată citi, folosind criptare asimetrică. Cu ce cheie criptează Ana mesajul?",
+   "options": [
+    "O cheie secretă pe care Bogdan a publicat-o pe site",
+    "Cheia privată a lui Bogdan",
+    "Cheia publică a lui Bogdan",
+    "Cheia publică a Anei",
+    "Cheia privată a Anei"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Ce este criptat cu cheia publică a lui Bogdan se decriptează numai cu cheia lui privată, pe care o are doar el. Criptarea cu cheia privată a Anei ar dovedi cine a trimis mesajul, dar l-ar putea citi oricine are cheia ei publică."
+  },
+  {
+   "id": "m4-cripto-003",
+   "type": "single",
+   "topic": "m4-cripto",
+   "difficulty": 2,
+   "question": "Pentru a semna digital un document, ce operație face semnatarul, conform descrierii din cursurile Cisco?",
+   "options": [
+    "Criptează întregul document cu o cheie AES comună.",
+    "Criptează hash-ul documentului cu propria cheie publică.",
+    "Criptează hash-ul documentului cu cheia publică a destinatarului.",
+    "Criptează hash-ul documentului cu propria cheie privată.",
+    "Calculează hash-ul documentului și îl trimite necriptat."
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Semnătura este hash-ul criptat cu cheia privată a semnatarului: oricine o poate verifica folosind cheia lui publică, dar numai el o poate produce. Cheia publică a destinatarului se folosește pentru confidențialitate, nu pentru semnare."
+  },
+  {
+   "id": "m4-cripto-004",
+   "type": "numeric",
+   "topic": "m4-cripto",
+   "difficulty": 2,
+   "question": "Un grup de 12 angajați folosește criptare simetrică, iar fiecare pereche de angajați trebuie să aibă propria cheie secretă. Câte chei sunt necesare în total?",
+   "accept": [
+    "66"
+   ],
+   "explanation": "Numărul de perechi este n(n-1)/2 = 12 × 11 / 2 = 66. Creșterea rapidă a numărului de chei este motivul pentru care distribuirea lor este dificilă la algoritmii simetrici."
+  },
+  {
+   "id": "m4-cripto-005",
+   "type": "multi",
+   "topic": "m4-cripto",
+   "difficulty": 2,
+   "question": "Care afirmații despre AES sunt corecte? (alegeți 2 variante)",
+   "options": [
+    "Aplică de trei ori succesiv algoritmul DES.",
+    "Poate folosi chei de 128, 192 sau 256 de biți.",
+    "Este un cifru pe flux (stream cipher), la fel ca SEAL.",
+    "Folosește o cheie publică pentru criptare și una privată pentru decriptare.",
+    "Criptează blocuri de 128 de biți, indiferent de lungimea cheii.",
+    "Criptează blocuri de 64 de biți, la fel ca DES."
+   ],
+   "answers": [
+    1,
+    4
+   ],
+   "explanation": "AES este un cifru simetric pe blocuri: blocul are mereu 128 de biți, iar cheia 128, 192 sau 256. Blocul de 64 de biți aparține lui DES și 3DES, iar aplicarea de trei ori a lui DES definește 3DES."
+  },
+  {
+   "id": "m4-cripto-006",
+   "type": "single",
+   "topic": "m4-cripto",
+   "difficulty": 2,
+   "question": "Un fișier este trimis împreună cu hash-ul său SHA-256, printr-un canal pe care un atacator îl poate modifica. De ce nu este suficient, iar HMAC ar fi mai bun?",
+   "options": [
+    "SHA-256 detectează doar erorile de transmisie mai mari de 256 de biți.",
+    "SHA-256 este reversibil, deci atacatorul obține fișierul original din hash.",
+    "HMAC folosește o pereche de chei, publică și privată, ceea ce asigură non-repudierea.",
+    "HMAC criptează și conținutul fișierului, deci atacatorul nu îl mai poate citi.",
+    "Atacatorul poate schimba fișierul și recalcula hash-ul, dar nu poate calcula HMAC fără cheia secretă."
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Un hash simplu detectează modificările accidentale, dar oricine îl poate recalcula. HMAC adaugă o cheie secretă cunoscută numai de cele două părți, deci oferă integritate și autentificarea originii. HMAC nu criptează mesajul și nu oferă non-repudiere, fiindcă ambele părți au aceeași cheie."
+  },
+  {
+   "id": "m4-cripto-007",
+   "type": "single",
+   "topic": "m4-cripto",
+   "difficulty": 2,
+   "question": "Un browser vrea să afle în timp real dacă un anumit certificat a fost revocat, fără să descarce întreaga listă a certificatelor revocate. Ce folosește?",
+   "options": [
+    "OCSP",
+    "Diffie-Hellman",
+    "CRL",
+    "SCEP",
+    "PKCS #10"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "OCSP (Online Certificate Status Protocol) răspunde cu starea unui singur certificat. CRL este chiar lista completă, publicată periodic de CA. SCEP și PKCS #10 se folosesc la cererea și înrolarea certificatelor."
+  },
+  {
+   "id": "m4-cripto-008",
+   "type": "multi",
+   "topic": "m4-cripto",
+   "difficulty": 2,
+   "question": "Ce servicii de securitate oferă o semnătură digitală aplicată unui document necriptat? (alegeți 3 variante)",
+   "options": [
+    "Integritatea datelor",
+    "Autorizarea accesului",
+    "Confidențialitatea",
+    "Disponibilitatea",
+    "Autenticitatea originii",
+    "Non-repudierea"
+   ],
+   "answers": [
+    0,
+    4,
+    5
+   ],
+   "explanation": "Verificarea semnăturii arată că documentul nu a fost modificat și că provine de la deținătorul cheii private, care nu mai poate nega că l-a semnat. Documentul rămâne lizibil pentru oricine, deci nu există confidențialitate."
+  },
+  {
+   "id": "m4-cripto-009",
+   "type": "order",
+   "topic": "m4-cripto",
+   "difficulty": 3,
+   "question": "Ana îi trimite lui Bogdan un document semnat digital. Ordonați pașii.",
+   "options": [
+    "Ana criptează hash-ul cu propria cheie privată",
+    "Ana calculează hash-ul documentului",
+    "Bogdan compară rezultatul cu hash-ul pe care îl calculează din documentul primit",
+    "Ana trimite documentul împreună cu semnătura",
+    "Bogdan decriptează semnătura cu cheia publică a Anei"
+   ],
+   "answers": [
+    1,
+    0,
+    3,
+    4,
+    2
+   ],
+   "explanation": "Semnătura este hash-ul criptat cu cheia privată a Anei. Bogdan obține hash-ul original cu cheia ei publică și îl compară cu cel calculat de el: dacă sunt egale, documentul este nemodificat și provine de la Ana."
+  },
+  {
+   "id": "m4-cripto-010",
+   "type": "numeric",
+   "topic": "m4-cripto",
+   "difficulty": 3,
+   "question": "Într-un schimb Diffie-Hellman, p = 23 și g = 5. Ana alege valoarea secretă a = 4 și primește de la Bogdan valoarea publică B = 10. Ce valoare are cheia secretă comună?",
+   "accept": [
+    "18"
+   ],
+   "explanation": "Ana calculează B^a mod p = 10^4 mod 23 = 10000 mod 23 = 18. Verificare: Bogdan are b = 3 (5^3 mod 23 = 10), primește A = 5^4 mod 23 = 4 și obține 4^3 mod 23 = 64 mod 23 = 18."
+  },
+  {
+   "id": "m4-cripto-011",
+   "type": "single",
+   "topic": "m4-cripto",
+   "difficulty": 3,
+   "question": "Folosind numai perechi de chei asimetrice, Ana vrea ca mesajul ei să fie citit doar de Bogdan, iar Bogdan să fie sigur că mesajul vine de la ea. Ce trebuie să facă Ana?",
+   "options": [
+    "Criptează o singură dată, cu cheia ei privată.",
+    "Criptează cu cheia ei privată, apoi criptează rezultatul cu cheia publică a lui Bogdan.",
+    "Criptează cu cheia ei publică, apoi criptează rezultatul cu cheia privată a lui Bogdan.",
+    "Criptează cu cheia publică a lui Bogdan, apoi îi trimite și cheia ei privată.",
+    "Criptează o singură dată, cu cheia publică a lui Bogdan."
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Cheia privată a Anei asigură autentificarea, iar cheia publică a lui Bogdan asigură confidențialitatea. Numai cheia publică a lui Bogdan nu dovedește cine a trimis, iar numai cheia privată a Anei nu ascunde conținutul. O cheie privată nu se transmite niciodată."
+  },
+  {
+   "id": "m4-date-001",
+   "type": "single",
+   "topic": "m4-date",
+   "difficulty": 1,
+   "question": "De ce este important ca toate echipamentele de rețea și serverele să fie sincronizate prin NTP, din punctul de vedere al analizei de securitate?",
+   "options": [
+    "Pentru ca traficul NetFlow să fie transmis cu prioritate",
+    "Pentru ca jurnalele să nu poată fi șterse de un atacator",
+    "Pentru ca evenimentele din jurnale diferite să poată fi corelate în ordinea corectă",
+    "Pentru ca mesajele syslog să fie criptate în timpul transmiterii",
+    "Pentru ca nivelul de severitate să fie calculat în funcție de oră"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Reconstruirea unui incident cere compararea orelor din jurnalele mai multor sisteme. Dacă ceasurile diferă, succesiunea evenimentelor devine greșită. NTP nu criptează și nu protejează jurnalele."
+  },
+  {
+   "id": "m4-date-002",
+   "type": "single",
+   "topic": "m4-date",
+   "difficulty": 1,
+   "question": "Un analist capturează traficul unui utilizator care accesează un site prin HTTPS. Nu se face decriptare TLS. Ce informație NU poate citi analistul din pachete?",
+   "options": [
+    "Cantitatea de date transferată",
+    "Adresa IP a serverului",
+    "Portul TCP destinație",
+    "Conținutul paginii web cerute",
+    "Durata conexiunii"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "TLS criptează datele aplicației, deci conținutul paginii este ascuns. Antetele IP și TCP rămân în clar, astfel că adresele, porturile, volumul și durata conexiunii se văd în continuare."
+  },
+  {
+   "id": "m4-date-003",
+   "type": "match",
+   "topic": "m4-date",
+   "difficulty": 2,
+   "question": "Asociați fiecare tip de date pentru monitorizarea securității cu exemplul potrivit.",
+   "left": [
+    "Date de alertă",
+    "Date de sesiune",
+    "Date de tranzacție",
+    "Captură completă de pachete"
+   ],
+   "right": [
+    "Stația A a comunicat cu serverul B pe portul 443, 12 minute, 8 MB",
+    "Fișierul pcap din care se poate extrage documentul transferat",
+    "Jurnalul serverului web arată cererea `GET /index.html` și codul 200",
+    "Traficul de azi este cu 300% peste media ultimei luni",
+    "Snort anunță că un pachet s-a potrivit cu o semnătură"
+   ],
+   "answers": [
+    4,
+    0,
+    2,
+    1
+   ],
+   "explanation": "Sesiunea rezumă cine a comunicat cu cine, tranzacția arată cererile și răspunsurile din interiorul sesiunii, iar captura completă păstrează și conținutul. Comparația cu media istorică aparține datelor statistice."
+  },
+  {
+   "id": "m4-date-004",
+   "type": "numeric",
+   "topic": "m4-date",
+   "difficulty": 2,
+   "question": "Un echipament trimite un mesaj syslog cu facility local4 (codul 20) și severitatea informational (6). Ce valoare are câmpul PRI?",
+   "accept": [
+    "166"
+   ],
+   "explanation": "PRI = facility × 8 + severitate = 20 × 8 + 6 = 166. Invers, împărțind PRI la 8 se obține facility (câtul) și severitatea (restul)."
+  },
+  {
+   "id": "m4-date-005",
+   "type": "single",
+   "topic": "m4-date",
+   "difficulty": 2,
+   "question": "O stație trimite mii de interogări DNS pentru subdomenii lungi, aparent aleatoare, ale aceluiași domeniu, deși nu navighează pe Internet. Ce indică cel mai probabil acest comportament?",
+   "options": [
+    "Expirarea normală a înregistrărilor din cache-ul DNS",
+    "O actualizare dinamică a rezervărilor DHCP",
+    "Un atac ARP poisoning asupra stației",
+    "Un transfer de zonă DNS între două servere autorizate",
+    "Exfiltrarea datelor prin DNS tunneling"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "La DNS tunneling datele furate sunt codificate în subdomenii și ajung la serverul DNS al atacatorului, prin interogări care trec de firewall. Transferul de zonă se face între servere, iar expirarea cache-ului produce interogări pentru nume obișnuite."
+  },
+  {
+   "id": "m4-date-006",
+   "type": "multi",
+   "topic": "m4-date",
+   "difficulty": 2,
+   "question": "Care afirmații despre NetFlow sunt corecte? (alegeți 2 variante)",
+   "options": [
+    "Permite reconstituirea unui fișier transferat prin HTTP.",
+    "Blochează automat fluxurile care depășesc o limită.",
+    "Păstrează conținutul complet al fiecărui pachet.",
+    "Acordă fiecărui flux un nivel de severitate între 0 și 7.",
+    "Înregistrează metadate despre fluxuri: adrese, porturi, protocol și volum.",
+    "Poate arăta ce stații au comunicat între ele și cât trafic au schimbat."
+   ],
+   "answers": [
+    4,
+    5
+   ],
+   "explanation": "NetFlow seamănă cu o factură telefonică: arată cine, cu cine, când și cât, nu ce s-a discutat. Conținutul se obține numai cu captură completă de pachete. Severitatea între 0 și 7 aparține mesajelor syslog."
+  },
+  {
+   "id": "m4-date-007",
+   "type": "multi",
+   "topic": "m4-date",
+   "difficulty": 3,
+   "question": "Un switch are configurația de mai jos. Care dintre mesajele generate de el sunt trimise serverului syslog? (alegeți 3 variante)",
+   "code": "logging host 10.1.1.5\nlogging trap warnings",
+   "options": [
+    "`%LINEPROTO-5-UPDOWN`",
+    "`%SYS-2-MALLOCFAIL`",
+    "`%SYS-5-CONFIG_I`",
+    "`%SEC-6-IPACCESSLOGP`",
+    "`%PM-4-ERR_DISABLE`",
+    "`%LINK-3-UPDOWN`"
+   ],
+   "answers": [
+    1,
+    4,
+    5
+   ],
+   "explanation": "Cifra din mesaj este severitatea. `logging trap warnings` trimite nivelul 4 și toate nivelurile mai grave, adică 0-4. Mesajele cu severitatea 5 (notifications) și 6 (informational) nu ajung la server."
+  },
+  {
+   "id": "m4-date-008",
+   "type": "text",
+   "topic": "m4-date",
+   "difficulty": 3,
+   "question": "Scrieți comanda `tcpdump` care capturează de pe interfața eth0 numai traficul care folosește portul 53, indiferent de protocolul de transport. (fără `sudo` și fără alte opțiuni)",
+   "accept": [
+    "tcpdump -i eth0 port 53",
+    "tcpdump -ieth0 port 53",
+    "tcpdump --interface eth0 port 53",
+    "tcpdump --interface=eth0 port 53",
+    "tcpdump -i eth0 'port 53'",
+    "tcpdump -i eth0 \"port 53\""
+   ],
+   "explanation": "Opțiunea `-i` alege interfața, iar `port 53` este filtrul de captură, valabil atât pentru sursă și destinație, cât și pentru TCP și UDP. Filtrul `udp port 53` ar pierde interogările DNS trimise prin TCP."
+  },
+  {
+   "id": "m4-alerte-001",
+   "type": "match",
+   "topic": "m4-alerte",
+   "difficulty": 1,
+   "question": "Asociați fiecare clasificare a alertelor cu situația corespunzătoare.",
+   "left": [
+    "True positive",
+    "False positive",
+    "True negative",
+    "False negative"
+   ],
+   "right": [
+    "Nu există alertă, dar atacul are loc",
+    "Există alertă și atacul este real",
+    "Există alertă, dar activitatea este legitimă",
+    "Nu există alertă și nu are loc niciun atac"
+   ],
+   "answers": [
+    1,
+    2,
+    3,
+    0
+   ],
+   "explanation": "„Positive” înseamnă că s-a generat o alertă, iar „negative” că nu s-a generat. „True” arată că sistemul a avut dreptate, iar „false” că a greșit."
+  },
+  {
+   "id": "m4-alerte-002",
+   "type": "single",
+   "topic": "m4-alerte",
+   "difficulty": 1,
+   "question": "Un server a fost compromis în urmă cu trei săptămâni, iar niciun sistem de securitate nu a semnalat atacul. Cum se clasifică această situație?",
+   "options": [
+    "False negative",
+    "Benign positive",
+    "True negative",
+    "False positive",
+    "True positive"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Atacul a existat, dar alerta a lipsit: false negative. Este situația cea mai periculoasă, deoarece atacatorul acționează nedetectat. False positive consumă timpul analiștilor, dar nu înseamnă că există un atac."
+  },
+  {
+   "id": "m4-alerte-003",
+   "type": "multi",
+   "topic": "m4-alerte",
+   "difficulty": 2,
+   "question": "Care dintre următoarele elemente fac parte din 5-tuple, setul de valori folosit pentru identificarea unei conversații în rețea? (alegeți 3 variante)",
+   "options": [
+    "Numărul de secvență TCP",
+    "Adresa MAC sursă",
+    "Protocolul",
+    "Adresa IP destinație",
+    "Valoarea TTL",
+    "Portul sursă"
+   ],
+   "answers": [
+    2,
+    3,
+    5
+   ],
+   "explanation": "Cele cinci elemente sunt: adresa IP sursă, portul sursă, adresa IP destinație, portul destinație și protocolul. Adresa MAC se schimbă la fiecare hop, iar TTL și numărul de secvență variază de la un pachet la altul."
+  },
+  {
+   "id": "m4-alerte-004",
+   "type": "single",
+   "topic": "m4-alerte",
+   "difficulty": 2,
+   "question": "Un analist face mai strictă o semnătură IDS, astfel încât să se declanșeze doar pentru potriviri foarte precise. Care este efectul așteptat?",
+   "options": [
+    "Scad alertele fals pozitive și dispare riscul de false negative.",
+    "Scad alertele fals pozitive, dar crește riscul de false negative.",
+    "Numărul alertelor rămâne același, dar crește severitatea lor.",
+    "Cresc alertele fals pozitive și scade riscul de false negative.",
+    "Cresc atât alertele fals pozitive, cât și cele true positive."
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "O semnătură mai strictă ignoră mai mult trafic legitim, dar poate rata variante ușor modificate ale atacului. Reglarea (tuning) este un compromis între cele două tipuri de erori."
+  },
+  {
+   "id": "m4-alerte-005",
+   "type": "single",
+   "topic": "m4-alerte",
+   "difficulty": 2,
+   "question": "Un analist investighează un posibil atac. Nu cunoaște toate etapele și condițiile exploitului, așa că estimează, pe baza datelor disponibile, șansele ca acesta să fi reușit. Ce tip de analiză folosește?",
+   "options": [
+    "Analiza impactului asupra afacerii",
+    "Analiză deterministă",
+    "Analiză probabilistică",
+    "Analiză statică de cod",
+    "Analiză pe bază de semnături"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Analiza probabilistică lucrează cu incertitudini și estimează șansele ca un eveniment să se producă. Analiza deterministă presupune că toate condițiile exploitului sunt cunoscute și verifică dacă fiecare etapă a fost îndeplinită."
+  },
+  {
+   "id": "m4-alerte-006",
+   "type": "match",
+   "topic": "m4-alerte",
+   "difficulty": 2,
+   "question": "Asociați fiecare instrument din Security Onion cu rolul său principal.",
+   "left": [
+    "Snort",
+    "Zeek",
+    "Wazuh",
+    "Wireshark"
+   ],
+   "right": [
+    "HIDS care monitorizează stațiile prin agenți",
+    "NIDS care compară pachetele cu un set de reguli",
+    "Permite inspectarea detaliată a pachetelor dintr-o captură",
+    "Distribuie certificate digitale utilizatorilor",
+    "Transformă traficul în jurnale detaliate despre conexiuni și protocoale"
+   ],
+   "answers": [
+    1,
+    4,
+    0,
+    2
+   ],
+   "explanation": "Snort detectează pe bază de semnături la nivel de rețea, Zeek descrie comportamentul traficului prin jurnale, Wazuh urmărește fișierele și jurnalele stațiilor, iar Wireshark este un analizor de protocoale. Certificatele sunt emise de o CA."
+  },
+  {
+   "id": "m4-alerte-007",
+   "type": "single",
+   "topic": "m4-alerte",
+   "difficulty": 3,
+   "question": "Ce trafic declanșează următoarea regulă Snort?",
+   "code": "alert tcp $EXTERNAL_NET any -> $HTTP_SERVERS 80 (msg:\"Acces la fisier sensibil\"; flow:to_server,established; content:\"/etc/passwd\"; sid:1000001; rev:1;)",
+   "options": [
+    "O conexiune HTTPS din exterior către portul 443, care conține textul `/etc/passwd`",
+    "Orice segment TCP venit din exterior către portul 80 al unui server web",
+    "Răspunsul serverului web către un client extern, care conține textul `/etc/passwd`",
+    "O cerere HTTP venită din exterior către portul 80 al unui server web, care conține textul `/etc/passwd`",
+    "O cerere HTTP trimisă de un server web către portul 80 al unui site extern"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Regula cere simultan sensul (din exterior spre serverele web), portul destinație 80, o sesiune stabilită și textul din `content`. `flow:to_server` exclude răspunsurile serverului, iar lipsa textului căutat nu declanșează alerta."
+  },
+  {
+   "id": "m4-alerte-008",
+   "type": "numeric",
+   "topic": "m4-alerte",
+   "difficulty": 3,
+   "question": "Un IDS a analizat 2000 de evenimente, dintre care 50 au fost atacuri reale. A generat 120 de alerte, iar 45 dintre ele corespund unor atacuri reale. Câte evenimente sunt „true negative”?",
+   "accept": [
+    "1875"
+   ],
+   "explanation": "Evenimentele normale sunt 2000 - 50 = 1950. Alertele false sunt 120 - 45 = 75, deci pentru 1950 - 75 = 1875 de evenimente normale nu s-a generat, în mod corect, nicio alertă. Atacurile ratate (false negative) sunt 50 - 45 = 5."
+  },
+  {
+   "id": "m4-atacuri-001",
+   "type": "match",
+   "topic": "m4-atacuri",
+   "difficulty": 1,
+   "question": "Asociați fiecare tip de malware cu descrierea sa.",
+   "left": [
+    "Virus",
+    "Vierme (worm)",
+    "Cal troian",
+    "Ransomware"
+   ],
+   "right": [
+    "Se atașează de un program și se activează când utilizatorul îl rulează",
+    "Blochează accesul la date, de regulă prin criptare, și cere bani",
+    "Pare un program util, dar execută pe ascuns acțiuni malițioase",
+    "Distribuie rute false altor routere",
+    "Se răspândește singur în rețea, exploatând vulnerabilități"
+   ],
+   "answers": [
+    0,
+    4,
+    2,
+    1
+   ],
+   "explanation": "Virusul are nevoie de un program gazdă și de acțiunea utilizatorului, viermele se propagă autonom, troianul se bazează pe înșelarea utilizatorului, iar ransomware-ul urmărește o răscumpărare."
+  },
+  {
+   "id": "m4-atacuri-002",
+   "type": "single",
+   "topic": "m4-atacuri",
+   "difficulty": 1,
+   "question": "Ce atac realizează un e-mail fals, adaptat cu informații personale despre un anumit contabil al firmei, care îi cere parola?",
+   "options": [
+    "Dumpster diving",
+    "Baiting",
+    "Tailgating",
+    "Shoulder surfing",
+    "Spear phishing"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Spear phishing este un phishing țintit, personalizat pentru o persoană sau un grup restrâns. Phishing-ul obișnuit este trimis în masă, iar tailgating, shoulder surfing și dumpster diving sunt atacuri care presupun prezență fizică."
+  },
+  {
+   "id": "m4-atacuri-003",
+   "type": "single",
+   "topic": "m4-atacuri",
+   "difficulty": 2,
+   "question": "Pe un server web se observă situația de mai jos, iar clienții legitimi nu se mai pot conecta. Ce atac este cel mai probabil?",
+   "code": "Proto  Local Address      Foreign Address        State\ntcp    203.0.113.10:80    198.51.100.7:40112     SYN_RECV\ntcp    203.0.113.10:80    192.0.2.88:51877       SYN_RECV\ntcp    203.0.113.10:80    198.51.100.201:12093   SYN_RECV\ntcp    203.0.113.10:80    192.0.2.14:33410       SYN_RECV\n... (alte câteva mii de linii identice ca stare)",
+   "options": [
+    "TCP SYN flood",
+    "ARP poisoning",
+    "TCP reset attack",
+    "UDP flood",
+    "Ping of death"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Serverul a răspuns cu SYN-ACK și așteaptă ACK-ul final, care nu mai vine. Miile de conexiuni semideschise epuizează resursele serverului. Un atac cu RST ar închide conexiuni existente, iar UDP flood nu produce stări TCP."
+  },
+  {
+   "id": "m4-atacuri-004",
+   "type": "single",
+   "topic": "m4-atacuri",
+   "difficulty": 2,
+   "question": "Într-un atac de tip amplificare și reflexie, atacatorul trimite mesaje ICMP echo request către multe stații. Ce adresă IP sursă pune în pachete?",
+   "options": [
+    "Adresa de loopback 127.0.0.1, pentru a ascunde originea",
+    "Adresa victimei, pentru ca toate răspunsurile să ajungă la ea",
+    "Adresa de broadcast a rețelei, pentru a multiplica răspunsurile",
+    "Propria adresă reală, pentru a primi răspunsurile",
+    "Adresa default gateway-ului, pentru ca pachetele să fie rutate"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Stațiile răspund la adresa sursă din pachet. Falsificând-o cu adresa victimei, atacatorul face ca toate răspunsurile să o inunde. Adresa de broadcast poate fi destinația cererii, nu sursa."
+  },
+  {
+   "id": "m4-atacuri-005",
+   "type": "single",
+   "topic": "m4-atacuri",
+   "difficulty": 2,
+   "question": "Un atacator vrea să întrerupă imediat o conexiune TCP dintre două stații, trimițând un segment falsificat. Ce flag TCP folosește?",
+   "options": [
+    "PSH",
+    "SYN",
+    "RST",
+    "ECE",
+    "URG"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Un segment RST acceptat ca valid închide pe loc conexiunea, fără schimbul obișnuit de FIN și ACK. SYN inițiază conexiuni, iar PSH și URG privesc modul de livrare a datelor."
+  },
+  {
+   "id": "m4-atacuri-006",
+   "type": "multi",
+   "topic": "m4-atacuri",
+   "difficulty": 2,
+   "question": "Care afirmații despre atacul UDP flood sunt corecte? (alegeți 2 variante)",
+   "options": [
+    "Adresa sursă poate fi falsificată ușor, deoarece UDP nu folosește handshake.",
+    "Atacul umple tabela de conexiuni semideschise a victimei.",
+    "Victima răspunde fiecărei datagrame cu un segment RST.",
+    "Atacatorul trebuie să ghicească numerele de secvență UDP.",
+    "Atacul funcționează numai dacă porturile vizate sunt deschise.",
+    "Pentru porturile închise, victima consumă resurse trimițând mesaje ICMP Port Unreachable."
+   ],
+   "answers": [
+    0,
+    5
+   ],
+   "explanation": "Pachetele UDP sunt trimise în număr mare, adesea spre porturi aleatoare, iar victima răspunde cu ICMP Port Unreachable pentru cele închise. UDP nu are conexiuni, numere de secvență sau flaguri precum RST."
+  },
+  {
+   "id": "m4-atacuri-007",
+   "type": "single",
+   "topic": "m4-atacuri",
+   "difficulty": 2,
+   "question": "Ce mesaj ICMP poate fi folosit de un atacator din LAN pentru a convinge o stație să își trimită traficul prin sistemul lui?",
+   "options": [
+    "ICMP time exceeded",
+    "ICMP port unreachable",
+    "ICMP timestamp reply",
+    "ICMP redirect",
+    "ICMP echo reply"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "ICMP redirect anunță stația că există un gateway mai bun spre o destinație, iar atacatorul se poate indica pe sine, devenind man-in-the-middle. De aceea mesajele redirect se ignoră sau se blochează. Time exceeded ajută doar la descoperirea traseului."
+  },
+  {
+   "id": "m4-atacuri-008",
+   "type": "order",
+   "topic": "m4-atacuri",
+   "difficulty": 2,
+   "question": "Ordonați etapele unui atac tipic de recunoaștere, de la prima la ultima, conform cursurilor Cisco.",
+   "options": [
+    "Rularea instrumentelor de exploatare",
+    "Scanarea vulnerabilităților serviciilor găsite",
+    "Ping sweep, pentru a afla ce adrese IP sunt active",
+    "Scanarea porturilor deschise pe adresele active",
+    "Căutarea informațiilor publice despre țintă (site, whois)"
+   ],
+   "answers": [
+    4,
+    2,
+    3,
+    1,
+    0
+   ],
+   "explanation": "Fiecare etapă folosește rezultatul celei anterioare: întâi adresele țintei, apoi stațiile active, porturile deschise, vulnerabilitățile serviciilor și, la final, exploatarea lor."
+  },
+  {
+   "id": "m4-atacuri-009",
+   "type": "numeric",
+   "topic": "m4-atacuri",
+   "difficulty": 3,
+   "question": "Un atacator urmărește o sesiune TCP. Ultimul segment trimis de client are Seq = 1000 și conține 200 de octeți de date, iar serverul l-a confirmat integral. Ce număr de secvență trebuie să aibă un segment injectat în numele clientului, pentru ca serverul să îl accepte ca următorul în ordine?",
+   "accept": [
+    "1200"
+   ],
+   "explanation": "Segmentul ocupă octeții 1000-1199, deci serverul confirmă cu Ack = 1200 și așteaptă ca următorul octet să fie 1200. De aceea deturnarea sesiunilor TCP cere cunoașterea sau ghicirea numerelor de secvență."
+  },
+  {
+   "id": "m4-atacuri-010",
+   "type": "match",
+   "topic": "m4-atacuri",
+   "difficulty": 3,
+   "question": "Asociați fiecare tehnică de ascundere prin DNS cu descrierea sa.",
+   "left": [
+    "Fast flux",
+    "Double IP flux",
+    "Domain generation algorithm",
+    "Domain shadowing"
+   ],
+   "right": [
+    "Adresele IP asociate unui domeniu malițios se schimbă foarte des",
+    "Se schimbă des atât adresele domeniului, cât și serverele lui DNS autoritative",
+    "Datele furate sunt codificate în interogări DNS",
+    "Se creează pe ascuns subdomenii sub un domeniu legitim compromis",
+    "Malware-ul generează zilnic nume de domenii noi, pentru a-și găsi serverul de control"
+   ],
+   "answers": [
+    0,
+    1,
+    4,
+    3
+   ],
+   "explanation": "Fast flux schimbă doar adresele, iar double IP flux și serverele DNS autoritative. DGA schimbă chiar numele domeniului, iar domain shadowing profită de reputația unui domeniu legitim. Codificarea datelor în interogări este DNS tunneling."
+  },
+  {
+   "id": "m4-atacuri-011",
+   "type": "multi",
+   "topic": "m4-atacuri",
+   "difficulty": 3,
+   "question": "Rețeaua internă a unei firme folosește prefixul public 203.0.113.0/24. Care adrese sursă trebuie blocate la intrarea dinspre Internet, ca protecție împotriva IP spoofing? (alegeți 3 variante)",
+   "options": [
+    "192.168.5.10",
+    "8.8.8.8",
+    "172.32.10.1",
+    "203.0.113.25",
+    "127.0.0.1",
+    "193.231.20.5"
+   ],
+   "answers": [
+    0,
+    3,
+    4
+   ],
+   "explanation": "Un pachet venit din Internet nu poate avea legitim ca sursă o adresă din propriul prefix, o adresă privată RFC 1918 sau una de loopback. Adresa 172.32.10.1 pare privată, dar blocul privat este 172.16.0.0/12, adică numai până la 172.31.255.255."
+  },
+  {
+   "id": "m4-wireless-001",
+   "type": "single",
+   "topic": "m4-wireless",
+   "difficulty": 1,
+   "question": "Un atacator instalează într-o cafenea un access point cu același SSID ca al rețelei legitime, pentru ca victimele să se conecteze la el. Cum se numește atacul?",
+   "options": [
+    "WEP cracking",
+    "Bluejacking",
+    "VLAN hopping",
+    "MAC flooding",
+    "Evil twin"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Evil twin este un access point fals care imită SSID-ul rețelei legitime și permite interceptarea traficului. MAC flooding și VLAN hopping vizează switch-uri, nu clienți wireless."
+  },
+  {
+   "id": "m4-wireless-002",
+   "type": "match",
+   "topic": "m4-wireless",
+   "difficulty": 1,
+   "question": "Asociați fiecare metodă de securitate WLAN cu mecanismul ei caracteristic.",
+   "left": [
+    "WEP",
+    "WPA",
+    "WPA2",
+    "WPA3-Personal"
+   ],
+   "right": [
+    "AES cu CCMP",
+    "RC4 cu vector de inițializare de 24 de biți",
+    "TKIP",
+    "Autentificare SAE"
+   ],
+   "answers": [
+    1,
+    2,
+    0,
+    3
+   ],
+   "explanation": "WEP și WPA folosesc RC4, dar WPA schimbă cheia pentru fiecare pachet prin TKIP. WPA2 trece la AES-CCMP, iar WPA3-Personal înlocuiește autentificarea PSK clasică cu SAE."
+  },
+  {
+   "id": "m4-wireless-003",
+   "type": "single",
+   "topic": "m4-wireless",
+   "difficulty": 2,
+   "question": "Un atacator a capturat handshake-ul unei rețele Wi-Fi Personal și vrea să testeze offline milioane de parole. De ce nu reușește dacă rețeaua folosește doar WPA3?",
+   "options": [
+    "SAE cere o interacțiune cu rețeaua pentru fiecare parolă încercată.",
+    "WPA3 folosește numai parole generate de un server RADIUS.",
+    "SAE trimite parola criptată cu TKIP, care nu poate fi spart.",
+    "WPA3 ascunde automat SSID-ul, deci handshake-ul nu poate fi capturat.",
+    "WPA3 filtrează adresele MAC care nu aparțin clienților înregistrați."
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "SAE (Simultaneous Authentication of Equals) nu expune date din care parola să poată fi verificată offline, deci atacatorul poate încerca doar online, câte o parolă. La WPA2-Personal, handshake-ul capturat este suficient pentru un atac de dicționar offline."
+  },
+  {
+   "id": "m4-wireless-004",
+   "type": "single",
+   "topic": "m4-wireless",
+   "difficulty": 2,
+   "question": "Ce trebuie configurat pe un wireless LAN controller pentru ca un WLAN să folosească WPA2-Enterprise?",
+   "options": [
+    "O singură parolă PSK, comunicată tuturor angajaților",
+    "Adresa serverului RADIUS și secretul partajat cu acesta",
+    "Lista adreselor MAC ale tuturor clienților",
+    "Criptarea TKIP, singura compatibilă cu 802.1X",
+    "Adresa unui server TACACS+ care distribuie cheile WEP"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "WPA2-Enterprise autentifică fiecare utilizator prin 802.1X/EAP, iar controllerul transmite cererile către RADIUS, cu care are un secret comun. Parola PSK unică aparține variantei Personal. 802.1X funcționează cu AES-CCMP."
+  },
+  {
+   "id": "m4-wireless-005",
+   "type": "multi",
+   "topic": "m4-wireless",
+   "difficulty": 2,
+   "question": "De ce ascunderea SSID-ului și filtrarea adreselor MAC nu sunt suficiente pentru protejarea unui WLAN? (alegeți 2 variante)",
+   "options": [
+    "Ascunderea SSID-ului împiedică folosirea WPA2 sau WPA3.",
+    "Adresele MAC permise pot fi văzute în cadrele capturate și apoi falsificate.",
+    "Cele două metode pot fi folosite numai în banda de 5 GHz.",
+    "Filtrarea MAC blochează toți clienții după expirarea adresei IP.",
+    "Filtrarea MAC obligă rețeaua să folosească WEP.",
+    "SSID-ul apare în clar în cadrele schimbate când un client legitim se conectează."
+   ],
+   "answers": [
+    1,
+    5
+   ],
+   "explanation": "Antetele cadrelor 802.11 nu sunt criptate, deci adresele MAC pot fi citite și copiate, iar SSID-ul ascuns reapare în probe și association request. Ambele metode pot fi combinate cu WPA2 sau WPA3, dar nu le înlocuiesc."
+  },
+  {
+   "id": "m4-wireless-006",
+   "type": "single",
+   "topic": "m4-wireless",
+   "difficulty": 2,
+   "question": "O cafenea vrea ca traficul clienților din rețeaua fără parolă să fie totuși criptat individual. Ce tehnologie oferă acest lucru?",
+   "options": [
+    "Wi-Fi Protected Setup (WPS)",
+    "Shared Key Authentication cu WEP",
+    "Opportunistic Wireless Encryption (OWE)",
+    "Open System Authentication, fără altă tehnologie",
+    "Simultaneous Authentication of Equals (SAE)"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "OWE, folosit de Wi-Fi Enhanced Open, negociază chei de criptare individuale fără parolă, dar nu autentifică rețeaua. SAE presupune existența unei parole, iar open authentication simplă lasă traficul necriptat."
+  },
+  {
+   "id": "m4-wireless-007",
+   "type": "single",
+   "topic": "m4-wireless",
+   "difficulty": 3,
+   "question": "Un atacator deconectează repetat clienții unui WLAN WPA2 trimițând cadre de deautentificare falsificate, deși nu cunoaște parola. Ce măsură împiedică direct acest atac?",
+   "options": [
+    "Trecerea de la WPA2-Personal la WPA2-Enterprise, fără alte setări",
+    "Activarea filtrării adreselor MAC",
+    "Ascunderea SSID-ului",
+    "Protejarea cadrelor de management (IEEE 802.11w, PMF)",
+    "Schimbarea parolei WPA2 cu una mai lungă"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Fără PMF, cadrele de management, inclusiv cele de deautentificare, nu sunt autentificate, deci pot fi falsificate fără parolă. 802.11w adaugă protecție criptografică acestor cadre și este obligatoriu în WPA3. Parola și tipul de autentificare nu schimbă această slăbiciune."
+  },
+  {
+   "id": "m4-wireless-008",
+   "type": "order",
+   "topic": "m4-wireless",
+   "difficulty": 3,
+   "question": "Ordonați mesajele din 4-way handshake-ul WPA2.",
+   "options": [
+    "Clientul confirmă, iar cheile sunt instalate",
+    "Access point-ul trimite cheia de grup GTK, protejată",
+    "Clientul trimite SNonce și un cod MIC",
+    "Access point-ul trimite ANonce clientului"
+   ],
+   "answers": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "explanation": "După primul mesaj clientul are ambele nonce-uri și calculează PTK; access point-ul o calculează după al doilea. Al treilea mesaj aduce cheia de grup GTK, iar ultimul confirmă. PSK-ul în sine nu este transmis niciodată."
+  },
+  {
+   "id": "m4-infrastructura-001",
+   "type": "match",
+   "topic": "m4-infrastructura",
+   "difficulty": 1,
+   "question": "Asociați fiecare tip de atacator cu motivația sau comportamentul tipic.",
+   "left": [
+    "Script kiddie",
+    "Hacktivist",
+    "Infractor cibernetic",
+    "Atacator sponsorizat de stat"
+   ],
+   "right": [
+    "Rulează instrumente create de alții, fără cunoștințe avansate",
+    "Urmărește câștigul financiar",
+    "Spionează sau sabotează în interesul unui guvern",
+    "Protestează în sprijinul unei cauze politice sau sociale"
+   ],
+   "answers": [
+    0,
+    3,
+    1,
+    2
+   ],
+   "explanation": "Clasificarea se face după motivație și pricepere: script kiddies au puține cunoștințe, hactiviștii au motive ideologice, infractorii cibernetici urmăresc banii, iar grupurile sponsorizate de stat au resurse mari și ținte strategice."
+  },
+  {
+   "id": "m4-infrastructura-002",
+   "type": "multi",
+   "topic": "m4-infrastructura",
+   "difficulty": 1,
+   "question": "Care variante sunt potrivite pentru administrarea securizată, cu autentificare și criptare, a echipamentelor de rețea? (alegeți 3 variante)",
+   "options": [
+    "Telnet",
+    "SSHv2",
+    "SNMPv3 cu nivelul authPriv",
+    "HTTPS",
+    "SNMPv2c",
+    "TFTP"
+   ],
+   "answers": [
+    1,
+    2,
+    3
+   ],
+   "explanation": "SSH, HTTPS și SNMPv3 authPriv autentifică și criptează comunicația. Telnet trimite totul în clar, SNMPv2c folosește community strings necriptate, iar TFTP nu are nici autentificare, nici criptare."
+  },
+  {
+   "id": "m4-infrastructura-003",
+   "type": "match",
+   "topic": "m4-infrastructura",
+   "difficulty": 2,
+   "question": "Un server web rulează o versiune veche, cu o problemă cunoscută de securitate. Asociați termenii cu exemplele potrivite.",
+   "left": [
+    "Vulnerabilitate",
+    "Amenințare",
+    "Exploit",
+    "Risc"
+   ],
+   "right": [
+    "Codul care profită efectiv de eroare",
+    "Eroarea din programul serverului care permite executarea de cod",
+    "Probabilitatea ca atacul să aibă loc, combinată cu paguba produsă",
+    "Instalarea versiunii corectate a programului",
+    "Un grup care ar putea ataca serverul"
+   ],
+   "answers": [
+    1,
+    4,
+    0,
+    2
+   ],
+   "explanation": "Vulnerabilitatea este slăbiciunea, amenințarea este pericolul potențial, exploitul este mijlocul prin care slăbiciunea e folosită, iar riscul combină probabilitatea cu impactul. Instalarea corecției este o măsură de atenuare (mitigation)."
+  },
+  {
+   "id": "m4-infrastructura-004",
+   "type": "single",
+   "topic": "m4-infrastructura",
+   "difficulty": 2,
+   "question": "O firmă încheie o asigurare care acoperă pierderile produse de atacuri cibernetice. Ce strategie de gestionare a riscului folosește?",
+   "options": [
+    "Reducerea riscului",
+    "Evitarea riscului",
+    "Acceptarea riscului",
+    "Ignorarea riscului",
+    "Transferul riscului"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Prin asigurare, consecințele financiare sunt preluate parțial de un terț, deci riscul este transferat. Reducerea ar însemna controale care scad probabilitatea sau impactul, iar evitarea ar însemna renunțarea la activitatea riscantă."
+  },
+  {
+   "id": "m4-infrastructura-005",
+   "type": "single",
+   "topic": "m4-infrastructura",
+   "difficulty": 2,
+   "question": "Ce echipament Cisco este specializat în filtrarea paginilor web accesate de utilizatori: blocarea URL-urilor, scanarea pentru malware și controlul aplicațiilor web?",
+   "options": [
+    "Web Security Appliance (WSA)",
+    "Secure Access Control Server (ACS)",
+    "Email Security Appliance (ESA)",
+    "Identity Services Engine (ISE)",
+    "Wireless LAN Controller (WLC)"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "WSA examinează traficul web al utilizatorilor. ESA face același tip de lucru pentru e-mail (spam, phishing, atașamente), iar ISE și ACS se ocupă de autentificare și de controlul accesului."
+  },
+  {
+   "id": "m4-infrastructura-006",
+   "type": "text",
+   "topic": "m4-infrastructura",
+   "difficulty": 2,
+   "question": "Ce comandă, introdusă în modul global de configurare al unui router Cisco, trimite mesajele syslog către serverul 10.0.0.50?",
+   "accept": [
+    "logging host 10.0.0.50",
+    "logging 10.0.0.50"
+   ],
+   "explanation": "`logging host <adresă>` definește serverul syslog; forma mai veche este `logging <adresă>`. Nivelul de severitate trimis se alege separat, cu `logging trap`.",
+   "cli": true
+  },
+  {
+   "id": "m4-infrastructura-007",
+   "type": "single",
+   "topic": "m4-infrastructura",
+   "difficulty": 3,
+   "question": "O firmă are un server web accesibil din Internet și o bază de date folosită numai de acesta. Care amplasare respectă cel mai bine segmentarea și principiul privilegiului minim?",
+   "options": [
+    "Serverul web și baza de date în DMZ, ambele accesibile din Internet",
+    "Serverul web în DMZ, baza de date în rețeaua internă, cu acces doar de la serverul web, pe portul bazei de date",
+    "Serverul web și baza de date în VLAN-ul stațiilor de lucru, protejate de antivirus",
+    "Serverul web în DMZ, baza de date în rețeaua internă, cu acces permis din DMZ pe toate porturile",
+    "Serverul web în rețeaua internă, cu port forwarding, iar baza de date în DMZ"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Serviciul public stă în DMZ, pentru ca un compromis să nu ofere acces direct la rețeaua internă. Baza de date nu trebuie expusă public și primește doar traficul strict necesar; permiterea tuturor porturilor din DMZ încalcă privilegiul minim."
+  },
+  {
+   "id": "m4-infrastructura-008",
+   "type": "single",
+   "topic": "m4-infrastructura",
+   "difficulty": 3,
+   "question": "Un analist are nevoie de o copie completă a traficului de pe o legătură foarte încărcată, inclusiv cadrele cu erori de nivel fizic. De ce preferă un network TAP în locul unui port SPAN?",
+   "options": [
+    "TAP-ul trimite numai metadate despre fluxuri, deci încarcă mai puțin analizorul.",
+    "TAP-ul se configurează din switch, fără niciun dispozitiv suplimentar pe legătură.",
+    "TAP-ul copiază tot ce trece pe legătură, iar switch-ul poate pierde cadre SPAN și nu copiază cadrele cu erori.",
+    "TAP-ul blochează automat traficul malițios, iar portul SPAN doar îl înregistrează.",
+    "TAP-ul decriptează traficul TLS înainte de a-l copia, iar portul SPAN nu poate."
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "TAP-ul este un dispozitiv pus pe legătură, care transmite analizorului tot traficul, inclusiv erorile fizice. La SPAN, cadrele eronate sunt eliminate de switch, iar un port destinație suprasolicitat pierde cadre. Niciunul nu blochează și nu decriptează trafic."
+  },
+  {
+   "id": "m4-windows-001",
+   "type": "match",
+   "topic": "m4-windows",
+   "difficulty": 1,
+   "question": "Asociați fiecare ramură principală a registrului Windows cu conținutul ei.",
+   "left": [
+    "HKEY_LOCAL_MACHINE",
+    "HKEY_CURRENT_USER",
+    "HKEY_USERS",
+    "HKEY_CLASSES_ROOT"
+   ],
+   "right": [
+    "Asocierile dintre extensiile de fișiere și programe",
+    "Setările utilizatorului autentificat în acest moment",
+    "Profilurile tuturor utilizatorilor încărcate pe calculator",
+    "Setările sistemului, valabile pentru întregul calculator"
+   ],
+   "answers": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "explanation": "HKLM păstrează configurația hardware și software a calculatorului, HKCU pe cea a utilizatorului curent (de fapt o legătură spre subcheia lui din HKU), iar HKCR asocierile de fișiere și înregistrările obiectelor."
+  },
+  {
+   "id": "m4-windows-002",
+   "type": "single",
+   "topic": "m4-windows",
+   "difficulty": 1,
+   "question": "În ce jurnal din Event Viewer sunt înregistrate încercările eșuate de autentificare, dacă auditarea lor este activă?",
+   "options": [
+    "Forwarded Events",
+    "Setup",
+    "Application",
+    "Security",
+    "System"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Evenimentele de audit, precum autentificările reușite și eșuate, ajung în jurnalul Security. System conține evenimente ale serviciilor și driverelor, iar Application pe cele ale programelor."
+  },
+  {
+   "id": "m4-windows-003",
+   "type": "multi",
+   "topic": "m4-windows",
+   "difficulty": 2,
+   "question": "Care facilități sunt oferite de NTFS, dar nu de FAT32? (alegeți 3 variante)",
+   "options": [
+    "Nume de fișiere mai lungi de 8 caractere",
+    "Jurnalizarea modificărilor sistemului de fișiere",
+    "Permisiuni pe fișiere și foldere prin liste de control al accesului",
+    "Fișiere mai mari de 4 GB",
+    "Folosirea pe discuri cu partiționare MBR",
+    "Organizarea fișierelor în foldere"
+   ],
+   "answers": [
+    1,
+    2,
+    3
+   ],
+   "explanation": "NTFS adaugă permisiuni, jurnalizare și suport pentru fișiere foarte mari; la FAT32 un fișier nu poate atinge 4 GB. Folderele, numele lungi și partiționarea MBR sunt disponibile pentru ambele."
+  },
+  {
+   "id": "m4-windows-004",
+   "type": "single",
+   "topic": "m4-windows",
+   "difficulty": 2,
+   "question": "Un program malițios pornește automat la fiecare autentificare, pentru orice utilizator. În ce cheie din registru este cel mai probabil să se fi înscris?",
+   "options": [
+    "`HKLM\\Hardware\\Description\\System`",
+    "`HKCU\\Software\\Microsoft\\Notepad`",
+    "`HKLM\\System\\CurrentControlSet\\Control\\TimeZoneInformation`",
+    "`HKCU\\Control Panel\\Desktop`",
+    "`HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run`"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Programele din cheia Run sunt lansate la autentificare. În HKLM efectul este pentru toți utilizatorii, iar în cheia Run din HKCU numai pentru utilizatorul respectiv. Celelalte chei păstrează setări și nu pornesc programe."
+  },
+  {
+   "id": "m4-windows-005",
+   "type": "text",
+   "topic": "m4-windows",
+   "difficulty": 2,
+   "question": "Ce comandă `netstat`, cu toate opțiunile necesare, afișează în Windows toate conexiunile și porturile în ascultare, cu adresele în format numeric și cu PID-ul procesului? (fără drepturi de administrator)",
+   "accept": [
+    "netstat -ano",
+    "netstat -aon",
+    "netstat -nao",
+    "netstat -noa",
+    "netstat -oan",
+    "netstat -ona",
+    "netstat -a -n -o",
+    "netstat -a -o -n",
+    "netstat -n -a -o",
+    "netstat -n -o -a",
+    "netstat -o -a -n",
+    "netstat -o -n -a",
+    "netstat /ano"
+   ],
+   "explanation": "`-a` afișează toate conexiunile și porturile în ascultare, `-n` păstrează adresele și porturile în format numeric, iar `-o` adaugă PID-ul. Opțiunea `-b`, care arată numele executabilului, cere drepturi de administrator."
+  },
+  {
+   "id": "m4-windows-006",
+   "type": "single",
+   "topic": "m4-windows",
+   "difficulty": 2,
+   "question": "Ce face următoarea comandă PowerShell?",
+   "code": "Get-Service | Where-Object Status -eq 'Running' | Select-Object Name",
+   "options": [
+    "Afișează numele serviciilor care rulează în acest moment.",
+    "Salvează lista serviciilor într-un fișier numit Running.",
+    "Afișează numele tuturor serviciilor, indiferent de stare.",
+    "Pornește toate serviciile care sunt oprite.",
+    "Afișează procesele cu cel mai mare consum de procesor."
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "`Get-Service` trimite prin pipeline obiecte de tip serviciu, `Where-Object` le păstrează pe cele cu starea Running, iar `Select-Object Name` afișează doar numele. Un cmdlet care începe cu `Get` citește informații și nu modifică starea."
+  },
+  {
+   "id": "m4-windows-007",
+   "type": "order",
+   "topic": "m4-windows",
+   "difficulty": 3,
+   "question": "Ordonați etapele pornirii Windows pe un calculator cu firmware UEFI.",
+   "options": [
+    "Firmware-ul UEFI inițializează hardware-ul",
+    "Pornește Session Manager (`smss.exe`)",
+    "Se încarcă `bootmgfw.efi` din partiția de sistem EFI",
+    "Rulează `winload.efi`",
+    "Este încărcat kernelul `ntoskrnl.exe`",
+    "Este citită baza de configurare a pornirii (BCD)"
+   ],
+   "answers": [
+    0,
+    2,
+    5,
+    3,
+    4,
+    1
+   ],
+   "explanation": "UEFI lansează Windows Boot Manager (`bootmgfw.efi`), care citește BCD și pornește `winload.efi`. Acesta încarcă `ntoskrnl.exe`, iar kernelul pornește `smss.exe`, primul proces în mod utilizator, care pregătește sesiunile."
+  },
+  {
+   "id": "m4-windows-008",
+   "type": "single",
+   "topic": "m4-windows",
+   "difficulty": 3,
+   "question": "Ce reprezintă linia care conține textul `ascuns.exe` în rezultatul comenzii?",
+   "code": "C:\\Lab> dir /r\n12.10.2026  10:15                20 raport.txt\n                             45.056 raport.txt:ascuns.exe:$DATA",
+   "options": [
+    "O versiune criptată EFS a fișierului `raport.txt`",
+    "Un Alternate Data Stream atașat fișierului `raport.txt`",
+    "O copie de siguranță a fișierului `raport.txt`",
+    "Un fișier șters, aflat încă în Recycle Bin",
+    "O scurtătură către programul `ascuns.exe`"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "NTFS permite fluxuri alternative de date (ADS), notate `fișier:flux:$DATA`. Ele nu apar într-un `dir` obișnuit și nici nu modifică dimensiunea afișată a fișierului, de aceea pot ascunde malware. Opțiunea `/r` le afișează."
+  },
+  {
+   "id": "m4-linux-001",
+   "type": "numeric",
+   "topic": "m4-linux",
+   "difficulty": 1,
+   "question": "Un fișier are permisiunile `rwxr-x---`. Care este valoarea lor în notație octală, cu trei cifre?",
+   "accept": [
+    "750",
+    "0750"
+   ],
+   "explanation": "r = 4, w = 2, x = 1. Proprietarul are 4+2+1 = 7, grupul 4+0+1 = 5, iar ceilalți 0, deci 750."
+  },
+  {
+   "id": "m4-linux-002",
+   "type": "single",
+   "topic": "m4-linux",
+   "difficulty": 1,
+   "question": "Utilizatorul `radu` face parte din grupul `profesori` și nu este proprietarul fișierului. Ce poate face cu el?",
+   "code": "-rw-r----- 1 ana profesori 1204 Dec 10 09:12 note.txt",
+   "options": [
+    "Îl poate modifica, dar nu îl poate citi.",
+    "Nu are niciun drept asupra lui.",
+    "Îl poate citi, dar nu îl poate modifica.",
+    "Îl poate citi și executa.",
+    "Îl poate citi și modifica."
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Pentru `radu` se aplică al doilea grup de permisiuni, `r--`: doar citire. `rw-` aparține proprietarului `ana`, iar `---` tuturor celorlalți utilizatori."
+  },
+  {
+   "id": "m4-linux-003",
+   "type": "match",
+   "topic": "m4-linux",
+   "difficulty": 2,
+   "question": "Asociați fiecare fișier jurnal Linux cu informațiile pe care le conține, conform cursurilor Cisco.",
+   "left": [
+    "`/var/log/auth.log`",
+    "`/var/log/dmesg`",
+    "`/var/log/boot.log`",
+    "`/var/log/cron`"
+   ],
+   "right": [
+    "Informații legate de pornirea sistemului",
+    "Evenimente de autentificare, pe Debian și Ubuntu",
+    "Parolele utilizatorilor, în formă hash",
+    "Evenimente ale sarcinilor programate",
+    "Mesaje din kernel ring buffer: hardware și drivere"
+   ],
+   "answers": [
+    1,
+    4,
+    0,
+    3
+   ],
+   "explanation": "Autentificările ajung în `auth.log` pe Debian și Ubuntu, respectiv în `/var/log/secure` pe Red Hat și CentOS. Parolele în formă hash se află în `/etc/shadow`, care nu este un jurnal."
+  },
+  {
+   "id": "m4-linux-004",
+   "type": "text",
+   "topic": "m4-linux",
+   "difficulty": 2,
+   "question": "Scrieți comanda `iptables` care adaugă la finalul lanțului INPUT o regulă ce acceptă conexiunile TCP către portul 22. (fără `sudo`, fără alte condiții)",
+   "accept": [
+    "iptables -A INPUT -p tcp --dport 22 -j ACCEPT",
+    "iptables --append INPUT -p tcp --dport 22 -j ACCEPT",
+    "iptables -A INPUT -p tcp --destination-port 22 -j ACCEPT",
+    "iptables -A INPUT -p tcp -m tcp --dport 22 -j ACCEPT",
+    "iptables -A INPUT --protocol tcp --dport 22 -j ACCEPT",
+    "iptables -A INPUT -p tcp --dport 22 --jump ACCEPT",
+    "iptables -A INPUT -p tcp --dport ssh -j ACCEPT",
+    "iptables -A INPUT -j ACCEPT -p tcp --dport 22",
+    "iptables -t filter -A INPUT -p tcp --dport 22 -j ACCEPT"
+   ],
+   "explanation": "`-A` adaugă regula la finalul lanțului, `-p tcp` alege protocolul, `--dport 22` portul destinație, iar `-j ACCEPT` acțiunea. `--dport` poate fi folosit numai după ce protocolul este precizat."
+  },
+  {
+   "id": "m4-linux-005",
+   "type": "single",
+   "topic": "m4-linux",
+   "difficulty": 2,
+   "question": "Ce efect are litera `s` din permisiunile fișierului de mai jos?",
+   "code": "-rwsr-xr-x 1 root root 59976 Feb  6  2026 /usr/bin/passwd",
+   "options": [
+    "Fișierul este o legătură simbolică spre alt program.",
+    "Programul poate fi rulat numai de utilizatorul root.",
+    "Programul este executat automat la pornirea sistemului.",
+    "Programul rulează cu drepturile proprietarului (root), indiferent cine îl lansează.",
+    "Fișierul poate fi șters numai de proprietarul său."
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "`s` în locul lui `x` la proprietar este bitul SUID: un utilizator obișnuit își poate schimba parola fiindcă `passwd` rulează ca root. Din același motiv, executabilele SUID nejustificate sunt un risc. Ștergerea limitată la proprietar este rolul sticky bit, aplicat pe foldere."
+  },
+  {
+   "id": "m4-linux-006",
+   "type": "single",
+   "topic": "m4-linux",
+   "difficulty": 2,
+   "question": "Pentru fișierul `date.txt` există un hard link numit `h.txt` și un symbolic link numit `s.txt`, toate în același folder. Ce se întâmplă după `rm date.txt`?",
+   "options": [
+    "Ambele oferă în continuare conținutul.",
+    "Niciunul nu mai oferă conținutul.",
+    "Comanda eșuează cât timp există legături către fișier.",
+    "`s.txt` oferă în continuare conținutul, iar `h.txt` indică spre un fișier inexistent.",
+    "`h.txt` oferă în continuare conținutul, iar `s.txt` indică spre un fișier inexistent."
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Hard link-ul este un alt nume pentru același inode, iar datele rămân pe disc cât timp există cel puțin un nume. Symbolic link-ul păstrează doar calea, deci devine nefuncțional după ștergerea numelui original."
+  },
+  {
+   "id": "m4-linux-007",
+   "type": "numeric",
+   "topic": "m4-linux",
+   "difficulty": 3,
+   "question": "Un utilizator are `umask 027` și creează un fișier nou cu `touch raport.txt`. Ce permisiuni are fișierul, în notație octală cu trei cifre?",
+   "accept": [
+    "640",
+    "0640"
+   ],
+   "explanation": "Un fișier nou pornește de la 666, nu de la 777, deoarece nu primește automat drept de execuție. Masca 027 elimină w pentru grup și toate drepturile pentru ceilalți: 666 devine 640. Un folder nou ar avea 750."
+  },
+  {
+   "id": "m4-linux-008",
+   "type": "multi",
+   "topic": "m4-linux",
+   "difficulty": 3,
+   "question": "Se dau regulile de mai jos. Ce trafic nou, destinat acestui server, este acceptat? (alegeți 2 variante)",
+   "code": "Chain INPUT (policy DROP)\nnum  target  prot  source        destination\n1    ACCEPT  tcp   10.0.0.0/8    0.0.0.0/0    tcp dpt:22\n2    DROP    tcp   0.0.0.0/0     0.0.0.0/0    tcp dpt:22\n3    ACCEPT  tcp   0.0.0.0/0     0.0.0.0/0    tcp dpt:80",
+   "options": [
+    "SSH (port 22) de la 192.168.1.5",
+    "SSH (port 22) de la 10.20.30.40",
+    "HTTP (port 80) de la 172.16.5.9",
+    "Interogări DNS prin UDP de la 10.0.0.53",
+    "Ping (ICMP) de la 10.20.30.40",
+    "HTTPS (port 443) de la 172.16.5.9"
+   ],
+   "answers": [
+    1,
+    2
+   ],
+   "explanation": "Regulile se verifică în ordine și se aplică prima potrivire: SSH din 10.0.0.0/8 este acceptat de prima regulă, iar HTTP de a treia, pentru orice sursă. Restul traficului fie este aruncat de regula a doua, fie nu se potrivește nicăieri și se aplică politica DROP."
+  },
+  {
+   "id": "m4-principii-001",
+   "type": "match",
+   "topic": "m4-principii",
+   "difficulty": 1,
+   "question": "Asociați fiecare incident cu principiul de securitate pe care îl încalcă în primul rând.",
+   "left": [
+    "Un atacator citește e-mailuri interceptate",
+    "Un elev modifică pe ascuns notele din catalogul electronic",
+    "Un atac DDoS face site-ul inaccesibil"
+   ],
+   "right": [
+    "Integritatea",
+    "Confidențialitatea",
+    "Disponibilitatea",
+    "Non-repudierea"
+   ],
+   "answers": [
+    1,
+    0,
+    2
+   ],
+   "explanation": "Confidențialitatea înseamnă că datele sunt văzute doar de cei autorizați, integritatea că nu sunt modificate fără drept, iar disponibilitatea că pot fi folosite atunci când este nevoie."
+  },
+  {
+   "id": "m4-principii-002",
+   "type": "single",
+   "topic": "m4-principii",
+   "difficulty": 1,
+   "question": "Un disc extern folosit pentru backup este păstrat, deconectat, într-un seif. În ce stare se află datele de pe el?",
+   "options": [
+    "Date în repaus (at rest)",
+    "Date volatile",
+    "Date în procesare (in process)",
+    "Date în tranzit (in transit)",
+    "Date efemere"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Datele stocate, pe care nu le folosește niciun proces și care nu se deplasează prin rețea, sunt în repaus. Datele în tranzit circulă între sisteme, iar cele în procesare sunt introduse, calculate sau modificate."
+  },
+  {
+   "id": "m4-principii-003",
+   "type": "order",
+   "topic": "m4-principii",
+   "difficulty": 2,
+   "question": "Ordonați fazele ciclului de răspuns la incidente din NIST SP 800-61, revizia 2.",
+   "options": [
+    "Containment, Eradication, and Recovery",
+    "Post-Incident Activity",
+    "Detection and Analysis",
+    "Preparation"
+   ],
+   "answers": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "explanation": "Echipa se pregătește înainte de incident, apoi detectează și analizează, limitează și elimină problema și restaurează sistemele, iar la final trage concluzii (lessons learned), care îmbunătățesc pregătirea."
+  },
+  {
+   "id": "m4-principii-004",
+   "type": "multi",
+   "topic": "m4-principii",
+   "difficulty": 2,
+   "question": "Care sunt cele trei grupuri de metrici din CVSS versiunea 3.1? (alegeți 3 variante)",
+   "options": [
+    "Temporal",
+    "Operational",
+    "Statistical",
+    "Residual",
+    "Base",
+    "Environmental"
+   ],
+   "answers": [
+    0,
+    4,
+    5
+   ],
+   "explanation": "Base descrie caracteristicile constante ale vulnerabilității, Temporal pe cele care se schimbă în timp (de exemplu, apariția unei corecții), iar Environmental adaptează scorul la organizația concretă."
+  },
+  {
+   "id": "m4-principii-005",
+   "type": "single",
+   "topic": "m4-principii",
+   "difficulty": 2,
+   "question": "O firmă acceptă să piardă, în cazul unei defecțiuni, cel mult datele introduse în ultimele 4 ore, deci face backup la fiecare 4 ore. Ce parametru a stabilit?",
+   "options": [
+    "Mean Time Between Failures (MTBF)",
+    "Recovery Point Objective (RPO)",
+    "Service Level Agreement (SLA)",
+    "Mean Time To Repair (MTTR)",
+    "Recovery Time Objective (RTO)"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "RPO arată câte date, măsurate în timp, se pot pierde și determină frecvența backupului. RTO arată în cât timp trebuie repornit serviciul."
+  },
+  {
+   "id": "m4-principii-006",
+   "type": "single",
+   "topic": "m4-principii",
+   "difficulty": 2,
+   "question": "O vulnerabilitate are scorul de bază 9,8 în CVSS 3.1. Firma vrea să ajusteze scorul fiindcă serverul afectat este esențial pentru activitatea ei, deci cerințele de disponibilitate sunt mai mari. Ce grup de metrici folosește?",
+   "options": [
+    "Niciun grup, deoarece scorul CVSS nu poate fi ajustat",
+    "Temporal",
+    "Environmental",
+    "Un grup nou, definit de producătorul serverului",
+    "Base"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Grupul Environmental conține cerințele de confidențialitate, integritate și disponibilitate specifice organizației. Scorul Base rămâne același pentru toată lumea, iar Temporal urmărește evoluția exploitului și a corecțiilor."
+  },
+  {
+   "id": "m4-principii-007",
+   "type": "numeric",
+   "topic": "m4-principii",
+   "difficulty": 3,
+   "question": "Un echipament valorează 200.000 lei. O inundație i-ar distruge 25% din valoare și se estimează că are loc o dată la 5 ani. Care este pierderea anuală estimată (ALE), în lei? (scrieți numai cifrele)",
+   "accept": [
+    "10000",
+    "10.000",
+    "10 000"
+   ],
+   "explanation": "SLE = valoarea activului × factorul de expunere = 200.000 × 0,25 = 50.000 lei. ARO = 1/5 = 0,2. ALE = SLE × ARO = 10.000 lei pe an. O protecție care costă anual mai mult decât reduce din ALE nu este justificată economic."
+  },
+  {
+   "id": "m4-principii-008",
+   "type": "order",
+   "topic": "m4-principii",
+   "difficulty": 3,
+   "question": "Ordonați etapele din Cyber Kill Chain.",
+   "options": [
+    "Reconnaissance",
+    "Weaponization",
+    "Command and Control",
+    "Installation",
+    "Exploitation",
+    "Delivery",
+    "Actions on Objectives"
+   ],
+   "answers": [
+    0,
+    1,
+    5,
+    4,
+    3,
+    2,
+    6
+   ],
+   "explanation": "Atacatorul adună informații, pregătește instrumentul malițios, îl livrează, exploatează vulnerabilitatea, instalează o cale de acces persistentă, deschide canalul de comandă și control și abia apoi își atinge scopul. Cu cât atacul este oprit mai devreme, cu atât paguba este mai mică."
+  }
+ ]
+}

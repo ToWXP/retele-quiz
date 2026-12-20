@@ -1,0 +1,998 @@
+{
+ "id": "2024-locala",
+ "title": "Etapa locală 2024",
+ "stage": "locala",
+ "year": 2024,
+ "grade": "11-12",
+ "durationMin": 60,
+ "pointsPerQuestion": 2,
+ "questions": [
+  {
+   "id": "2024-locala-01",
+   "type": "single",
+   "topic": "m3-wlan",
+   "difficulty": 1,
+   "question": "Care din următoarele NU reprezintă o limitare a mediilor de comunicare wireless?",
+   "options": [
+    "Zona de acoperire",
+    "Mobilitatea",
+    "Mediul partajat",
+    "Niciuna din variantele de mai sus",
+    "Interferența",
+    "Securitatea"
+   ],
+   "answers": [
+    1
+   ],
+   "fixedOrder": true,
+   "explanation": "Mobilitatea este principalul avantaj al rețelelor wireless, nu o limitare: utilizatorul se poate deplasa păstrând conexiunea. Zona de acoperire, interferența, mediul partajat (half-duplex) și securitatea sunt exact limitările clasice ale mediului radio."
+  },
+  {
+   "id": "2024-locala-02",
+   "type": "single",
+   "topic": "m1-legatura",
+   "difficulty": 3,
+   "question": "Care din următoarele NU este o informație prezentă în antetul unui cadru (header, data, trailer) la nivelul legătură de date?",
+   "options": [
+    "informații despre QoS",
+    "elemente de detecție a erorilor de transmisie",
+    "începutul cadrului",
+    "identificator pentru protocolul de nivel 3 prezent în fieldul \"data\"",
+    "niciuna din variantele de mai sus",
+    "noduri de adresare pentru sursă și destinație"
+   ],
+   "answers": [
+    4
+   ],
+   "fixedOrder": true,
+   "explanation": "Un cadru generic conține indicatori de început și sfârșit, adresele sursă și destinație, tipul protocolului de nivel 3, câmpul de control (QoS), datele și detecția erorilor (FCS). Informația de QoS apare concret în câmpul PCP al etichetei 802.1Q și în câmpul QoS Control din 802.11, deci toate elementele enumerate pot fi prezente într-un cadru.",
+   "officialAnswers": [
+    0
+   ],
+   "keyNote": "Baremul oficial indică „informații despre QoS”, gândindu-se la un cadru Ethernet II neetichetat, care într-adevăr nu are un astfel de câmp. La nivelul legătură de date în general însă, câmpul de control poartă informații de QoS (de exemplu PCP din 802.1Q), deci niciunul dintre elementele din listă nu lipsește."
+  },
+  {
+   "id": "2024-locala-03",
+   "type": "single",
+   "topic": "m2-securitate-lan",
+   "difficulty": 1,
+   "question": "Care din următoarele atacuri se realizează asupra VLAN-urilor?",
+   "options": [
+    "STP manipulation",
+    "ARP poisoning",
+    "VLAN hopping",
+    "DHCP starvation",
+    "MAC Address Flooding",
+    "ARP spoofing"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "VLAN hopping (prin switch spoofing sau double-tagging) urmărește trimiterea de trafic într-un alt VLAN decât cel al atacatorului. ARP poisoning și DHCP starvation acționează în interiorul aceluiași VLAN, iar MAC Address Flooding vizează tabela CAM."
+  },
+  {
+   "id": "2024-locala-04",
+   "type": "single",
+   "topic": "m2-switching",
+   "difficulty": 2,
+   "question": "Câte domenii de broadcast sunt în topologia dată?",
+   "image": "img/papers/2024-locala-04.png",
+   "imageAlt": "Topologie cu 3 routere în linie: Router0 – Router1 – Router2 (legături directe între routere). La Router0 sunt conectate Switch4 (cu Laptop0) și Switch3 (cu PC1 și PC0). La Router1 este conectat Switch2 (cu PC2). La Router2 sunt conectate Switch0 (cu Laptop2 și PC5) și Switch1 (cu PC4, PC3 și Laptop1). Fiecare switch este legat la o interfață separată a routerului său; nu există VLAN-uri.",
+   "options": [
+    "3",
+    "9",
+    "7",
+    "11",
+    "5",
+    "6"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Fiecare interfață de router folosită delimitează un domeniu de broadcast, iar switch-urile nu le separă. Avem 2 LAN-uri la Router0, 1 la Router1, 2 la Router2 și cele 2 legături dintre routere, deci 7. Greșeala frecventă este să numeri doar cele 5 LAN-uri și să uiți legăturile router-router."
+  },
+  {
+   "id": "2024-locala-05",
+   "type": "single",
+   "topic": "m2-stp",
+   "difficulty": 1,
+   "question": "Care din următoarele stări nu face parte din tranziția porturilor care realizează STP?",
+   "options": [
+    "Blocking",
+    "Forwarding",
+    "Learning",
+    "UP",
+    "Disabled",
+    "Listening"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Stările porturilor în STP (802.1D) sunt Blocking, Listening, Learning, Forwarding și Disabled. „UP” descrie starea fizică sau de linie a unei interfețe, nu o stare STP."
+  },
+  {
+   "id": "2024-locala-06",
+   "type": "single",
+   "topic": "m1-config-baza",
+   "difficulty": 1,
+   "question": "Cum putem schimba numele unui router Cisco?",
+   "options": [
+    "changename <name>",
+    "nname <name>",
+    "hostname <name>",
+    "updatename <name>",
+    "newhostname <name>",
+    "newname <name>"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Comanda `hostname <name>`, dată în modul de configurare globală, schimbă numele dispozitivului, iar promptul se modifică imediat. Celelalte comenzi nu există în Cisco IOS."
+  },
+  {
+   "id": "2024-locala-07",
+   "type": "single",
+   "topic": "m1-transport",
+   "difficulty": 1,
+   "question": "Care dintre următoarele câmpuri NU sunt parte din antetul TCP?",
+   "options": [
+    "Destination port",
+    "Checksum",
+    "Control bits",
+    "Source IP",
+    "Acknowledgment Number",
+    "Niciuna din cele de mai sus"
+   ],
+   "answers": [
+    3
+   ],
+   "fixedOrder": true,
+   "explanation": "Adresele IP se află în antetul IP (nivelul rețea), nu în cel TCP. Antetul TCP conține porturile sursă și destinație, numerele de secvență și de confirmare, biții de control, dimensiunea ferestrei și suma de control."
+  },
+  {
+   "id": "2024-locala-08",
+   "type": "single",
+   "topic": "m3-qos",
+   "difficulty": 1,
+   "question": "Într-o rețea convergentă, în care se găsește trafic de voce, video și date, de ce este QoS important?",
+   "options": [
+    "echipamentele vechi nu sunt capabile să transmită trafic de voce/video fără QoS",
+    "Traficul de voce și video este mai sensibil la latență",
+    "Toate răspunsurile sunt corecte",
+    "Pachetele de date sunt sensibile la jitter",
+    "traficul de date trebuie să aibă prioritate",
+    "Ca traficul de browsing și email să aibă aceeași prioritate ca traficul de voce, date și video"
+   ],
+   "answers": [
+    1
+   ],
+   "fixedOrder": true,
+   "explanation": "Vocea și video-ul sunt trafic în timp real, sensibil la latență, jitter și pierderi, așa că au nevoie de prioritate la congestie. Traficul de date (browsing, email) tolerează întârzierile, fiindcă TCP retransmite ce se pierde."
+  },
+  {
+   "id": "2024-locala-09",
+   "type": "single",
+   "topic": "m2-switching",
+   "difficulty": 2,
+   "question": "Câte domenii de coliziune avem în următoarea topologie?",
+   "image": "img/papers/2024-locala-09.png",
+   "imageAlt": "Topologie cu 3 PC-uri, 5 switch-uri, 3 routere și 2 huburi. Legături: PC1–switch S1; S1–router R1; S1–router R2; R1–switch S2; R2–switch S2; S2–PC2; S1–hub H1; H1–switch S3; H1–switch S4; S4–router R3; R3–PC3; S3–switch S5; S5–hub H2; H2–switch S2. În total 14 legături, dintre care 3 ajung în hubul H1 și 2 în hubul H2.",
+   "options": [
+    "7",
+    "14",
+    "11",
+    "12",
+    "10",
+    "9"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Fiecare port de switch sau de router delimitează un domeniu de coliziune, iar un hub le unește pe toate legăturile sale într-unul singur. Cele 14 legături se reduc la 11 domenii: 9 legături fără hub, plus câte un domeniu pentru fiecare dintre cele 2 huburi (unul cu 3 legături, celălalt cu 2). Dacă numeri pur și simplu toate legăturile obții 14, ignorând huburile."
+  },
+  {
+   "id": "2024-locala-10",
+   "type": "single",
+   "topic": "m2-securitate-switch",
+   "difficulty": 2,
+   "question": "Care din afirmațiile următoarele este falsă?",
+   "options": [
+    "O parolă lungă, complexă și unică pentru fiecare cont contribuie semnificativ la securitatea datelor",
+    "Aflarea MAC-ului unui device poate să fie realizată prin trimiterea unui ARP Request",
+    "Prevenirea atacurilor de vlan se poate face prin activarea manuală a porturilor trunk",
+    "Criptarea datelor pe dispozitivele mobile asigură confidențialitatea informațiilor în cazul pierderii sau furtului dispozitivului",
+    "Prevenirea atacurilor de vlan nu se poate face prin dezactivarea DTP-ului",
+    "Prevenirea atacurilor de vlan se poate face prin dezactivarea porturilor nefolosite"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Dezactivarea DTP (`switchport nonegotiate`) este chiar una dintre măsurile recomandate împotriva VLAN hopping, deoarece atacatorul nu mai poate negocia un trunk; afirmația care neagă acest lucru este falsă. Configurarea manuală a trunk-urilor și închiderea porturilor nefolosite sunt tot măsuri corecte."
+  },
+  {
+   "id": "2024-locala-11",
+   "type": "multi",
+   "topic": "m2-ospf",
+   "difficulty": 2,
+   "question": "Pentru ca o adiacență să se formeze între două routere ce rulează OSPF, care sunt parametrii ce trebuie să fie identici pentru ambele routere? (alegeți 3 variante de răspuns)",
+   "options": [
+    "MTU",
+    "Modul Duplex și Viteza pe Interfață",
+    "Nicio variantă",
+    "Toate variantele",
+    "Area ID",
+    "Timers"
+   ],
+   "answers": [
+    0,
+    4,
+    5
+   ],
+   "fixedOrder": true,
+   "explanation": "Pentru o adiacență OSPF completă trebuie să coincidă Area ID-ul, timerele Hello și Dead (alături de subrețea, autentificare și tipul de zonă) și MTU-ul: un MTU diferit blochează vecinii în ExStart/Exchange. Duplexul și viteza nu sunt verificate de OSPF, deci „Toate variantele” este greșit.",
+   "officialAnswers": [
+    2
+   ],
+   "keyNote": "La concurs întrebarea a fost cu un singur răspuns, iar baremul indică „Nicio variantă”, probabil pentru că niciuna, luată singură, nu este completă. Tehnic, MTU, Area ID și Timers trebuie toate să coincidă, așa că aici întrebarea cere cei 3 parametri corecți."
+  },
+  {
+   "id": "2024-locala-12",
+   "type": "single",
+   "topic": "m2-rutare",
+   "difficulty": 1,
+   "question": "Cum decide un router pe ce cale să trimită un pachet către destinație în cadrul unei rețele?",
+   "options": [
+    "Prin consultarea tabelei de rutare și alegerea rutei cea mai specifică.",
+    "Prin selectarea primei interfețe disponibile pe router.",
+    "Prin analiza adresei IP sursă a pachetului.",
+    "Prin utilizarea protocolului ARP (Address Resolution Protocol) pentru a afla adresa MAC a destinației.",
+    "Prin folosirea algoritmului de comutare bazat pe adresele MAC ale dispozitivelor conectate la router.",
+    "Prin verificarea măștii de subrețea a adresei IP sursă."
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Routerul compară adresa IP destinație cu tabela de rutare și alege ruta cu cea mai lungă potrivire de prefix (longest prefix match). ARP intervine abia după aceea, pentru a afla adresa MAC a următorului hop, iar adresa sursă nu contează în rutarea obișnuită."
+  },
+  {
+   "id": "2024-locala-13",
+   "type": "single",
+   "topic": "m1-aplicatie",
+   "difficulty": 1,
+   "question": "De la ce vine prescurtarea HTTPS?",
+   "options": [
+    "HiperTextual Encrypted Secure Protocol",
+    "Hypersonic Encrypted Traffic Security Protocol",
+    "Highly Encrypted Transfer Protocol System",
+    "Hijacking Encrypted Transmission Security Protocol",
+    "HyperTextual Encryption and Security Protocol",
+    "Hypertext Transfer Protocol Secure"
+   ],
+   "answers": [
+    5
+   ],
+   "explanation": "HTTPS înseamnă Hypertext Transfer Protocol Secure: HTTP transportat printr-o sesiune criptată TLS, implicit pe portul 443. Celelalte denumiri sunt inventate."
+  },
+  {
+   "id": "2024-locala-14",
+   "type": "multi",
+   "topic": "m2-securitate-lan",
+   "difficulty": 2,
+   "question": "Care dintre următoarele răspunsuri sunt posibile atacuri într-o rețea locală explicit la nivelul switch-ului? (alegeți 3 variante de răspuns)",
+   "options": [
+    "ARP Poisoning",
+    "DHCP Spoofing",
+    "MAC Address Flooding",
+    "ARP Spoofing",
+    "STP manipulation",
+    "VLAN Double-tagging"
+   ],
+   "answers": [
+    2,
+    4,
+    5
+   ],
+   "explanation": "MAC Address Flooding umple tabela CAM, STP manipulation schimbă Root Bridge-ul, iar VLAN double-tagging exploatează etichetarea 802.1Q: toate trei vizează funcționarea switch-ului. ARP spoofing/poisoning și DHCP spoofing păcălesc stațiile din rețea, nu mecanismele switch-ului."
+  },
+  {
+   "id": "2024-locala-15",
+   "type": "single",
+   "topic": "m2-vlan",
+   "difficulty": 1,
+   "question": "Care din următoarele NU este un tip de VLAN?",
+   "options": [
+    "Data",
+    "Intruder",
+    "Default",
+    "Nativ",
+    "Management",
+    "Toate variantele"
+   ],
+   "answers": [
+    1
+   ],
+   "fixedOrder": true,
+   "explanation": "Tipurile uzuale de VLAN sunt data, default, nativ, management și voce. „Intruder” nu există ca tip de VLAN."
+  },
+  {
+   "id": "2024-locala-16",
+   "type": "single",
+   "topic": "m3-acl",
+   "difficulty": 2,
+   "question": "Care dintre următoarele protocoale nu poate fi setat ca parametru într-un ACL extins?",
+   "options": [
+    "ip",
+    "icmp",
+    "eigrp",
+    "udp",
+    "ipsec",
+    "tcp"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Un ACL extins acceptă ca protocol cuvinte-cheie precum `ip`, `tcp`, `udp`, `icmp`, `eigrp`, `ospf`, `esp` sau `ahp`. Nu există cuvântul-cheie `ipsec`: traficul IPsec se filtrează prin `esp`, `ahp` și UDP 500/4500."
+  },
+  {
+   "id": "2024-locala-17",
+   "type": "single",
+   "topic": "m2-fhrp",
+   "difficulty": 1,
+   "question": "Care este prioritatea default a unui router configurat cu HSRP?",
+   "options": [
+    "0",
+    "32768",
+    "256",
+    "255",
+    "100",
+    "1"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Prioritatea HSRP implicită este 100; devine activ routerul cu prioritatea cea mai mare, iar la egalitate cel cu adresa IP mai mare. 255 este doar valoarea maximă, iar 32768 este prioritatea implicită a unui switch în STP."
+  },
+  {
+   "id": "2024-locala-18",
+   "type": "single",
+   "topic": "m2-ospf",
+   "difficulty": 2,
+   "question": "Care este parametrul luat în considerare în momentul alegerii DR-ului și a BDR-ului, în momentul în care nu este configurat Router-ID sau vreo interfață LoopBack, pe niciun router?",
+   "options": [
+    "Cea mai mică Adresă MAC",
+    "Cea mai mare Adresă IPv4 configurată pe vreo interfață activă",
+    "BridgeID-ul echipamentului",
+    "Cea mai mare valoare a ID-ului unei interfețe active",
+    "Cea mai mare Adresă MAC",
+    "Cel mai mare ID al procesului de OSPF care rulează pe echipamente"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "La priorități OSPF egale, DR devine routerul cu Router ID-ul cel mai mare. Fără `router-id` și fără interfețe loopback, Router ID-ul este cea mai mare adresă IPv4 de pe o interfață activă. Process ID-ul are doar semnificație locală, iar Bridge ID-ul ține de STP."
+  },
+  {
+   "id": "2024-locala-19",
+   "type": "single",
+   "topic": "m2-fhrp",
+   "difficulty": 2,
+   "question": "Care sunt rolurile unui AVF (active virtual forwarder) în cadrul unui grup GLBP?",
+   "options": [
+    "forwardare de pachete și backup pentru AVG",
+    "backup pentru AVG (active virtual gateway)",
+    "forwardare de pachete",
+    "asignare de adrese virtuale, forwardare de pachete și backup pentru AVG",
+    "asignarea de adrese virtuale",
+    "asignarea de adrese virtuale și forwardare de pachete"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Un AVF forwardează pachetele trimise la adresa MAC virtuală primită de la AVG, iar membrii grupului care nu sunt AVG îi asigură și backup-ul. Asignarea adreselor MAC virtuale și răspunsurile ARP sunt treaba AVG-ului, nu a AVF-ului."
+  },
+  {
+   "id": "2024-locala-20",
+   "type": "single",
+   "topic": "m2-securitate-switch",
+   "difficulty": 2,
+   "question": "Alegeți afirmația adevărată:",
+   "options": [
+    "Pe interfața unui switch, configurarea adreselor MAC ca static nu crește predictibilitatea rețelei.",
+    "Pe interfața unui switch, configurarea adreselor MAC ca sticky crește riscul de acces neautorizat.",
+    "Pe interfața unui switch, configurarea adreselor MAC ca static nu le împiedică să fie șterse din tabela CAM prin CAM aging.",
+    "Pe interfața unui switch, configurarea adreselor MAC ca static crește riscul de spoofing.",
+    "Pe interfața unui switch, configurarea adreselor MAC ca dinamic aduce overhead administrativ.",
+    "Pe interfața unui switch, configurarea adreselor MAC ca sticky crește securitatea rețelei."
+   ],
+   "answers": [
+    5
+   ],
+   "explanation": "Cu `switchport port-security mac-address sticky`, switch-ul învață adresele MAC legitime și le salvează în running-config, limitând accesul neautorizat. Adresele statice nu expiră prin aging și cresc predictibilitatea, iar cele dinamice nu presupun efort administrativ."
+  },
+  {
+   "id": "2024-locala-21",
+   "type": "single",
+   "topic": "m2-stp",
+   "difficulty": 2,
+   "question": "Fie topologia din imaginea de mai jos. Considerăm:\nPrioritatea SwA = Prioritatea SwB\nMAC SwA > MAC SwB\nBID SwA < BID SwC < BID SwD < BID SwE < BID SwF\nCare switch va fi ales Root Bridge?",
+   "image": "img/papers/2024-locala-21.png",
+   "imageAlt": "Topologie: routerul R1 este legat la SwA și SwB; SwA și SwB sunt legate la SwC; SwC este legat la SwE și SwD; SwE și SwD sunt legate la SwF. Stațiile A, B și C sunt conectate la SwE, SwD și, respectiv, SwF. Toate switch-urile SwA–SwF fac parte din aceeași topologie STP.",
+   "options": [
+    "SwD",
+    "SwE",
+    "SwC",
+    "SwF",
+    "SwA",
+    "SwB"
+   ],
+   "answers": [
+    5
+   ],
+   "explanation": "Root Bridge devine switch-ul cu cel mai mic Bridge ID: întâi prioritatea, apoi adresa MAC. SwA și SwB au aceeași prioritate, dar SwB are MAC-ul mai mic, deci BID SwB < BID SwA < toate celelalte. SwA este tentant pentru că apare primul în șirul de inegalități, dar SwB lipsește intenționat din el."
+  },
+  {
+   "id": "2024-locala-22",
+   "type": "single",
+   "topic": "m3-acl",
+   "difficulty": 2,
+   "question": "Dacă un router are 2 interfețe și rutează și IPv4, și IPv6, cât de multe ACL-uri pot fi configurate?",
+   "options": [
+    "4",
+    "16",
+    "6",
+    "oricâte",
+    "2",
+    "8"
+   ],
+   "answers": [
+    5
+   ],
+   "explanation": "Se poate aplica un singur ACL per interfață, per protocol și per direcție: 2 interfețe × 2 protocoale (IPv4, IPv6) × 2 direcții (in, out) = 8. Răspunsul 4 apare dacă uiți fie direcția, fie al doilea protocol."
+  },
+  {
+   "id": "2024-locala-23",
+   "type": "single",
+   "topic": "m1-ipv6",
+   "difficulty": 1,
+   "question": "Având în vedere un prefix de rutare global /48 și un prefix /64, care este porțiunea de subrețea a următoarei adrese: 2024:DB8:CAFE:1A1A:2B2B:3C3C:4D4D:5E5E",
+   "options": [
+    "CAFE",
+    "3C3C",
+    "2B2B",
+    "4D4D",
+    "5D5D",
+    "1A1A"
+   ],
+   "answers": [
+    5
+   ],
+   "explanation": "Prefixul global de rutare /48 ocupă primele 3 grupuri (2024:DB8:CAFE), iar diferența până la /64 sunt 16 biți, adică al patrulea grup: 1A1A. Restul de 64 de biți formează Interface ID-ul, iar CAFE aparține prefixului global."
+  },
+  {
+   "id": "2024-locala-24",
+   "type": "single",
+   "topic": "m4-atacuri",
+   "difficulty": 1,
+   "question": "Care din următoarele răspunsuri descrie atacul Man-in-the-middle în contextul securității cibernetice?",
+   "options": [
+    "Implementarea unei rețele fără fir",
+    "Sistem de autentificare avansat",
+    "Atac în care un atacator interceptează și manipulează comunicarea între două părți",
+    "Oprirea unui switch",
+    "Serviciu VPN",
+    "Metodă de decriptare a datelor"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Într-un atac Man-in-the-Middle, atacatorul se plasează între două părți și poate citi sau modifica mesajele fără ca ele să-și dea seama. Simpla decriptare a datelor nu presupune interpunerea în comunicare."
+  },
+  {
+   "id": "2024-locala-25",
+   "type": "single",
+   "topic": "m2-intervlan",
+   "difficulty": 2,
+   "question": "Pentru a configura Router-on-a-Stick, în topologia de mai jos, ce configurație este cea corectă?",
+   "image": "img/papers/2024-locala-25.png",
+   "imageAlt": "Routerul R2 (interfața Gig0/0/0) este conectat la portul Fa0/4 al switch-ului Sw5. La Sw5 sunt conectate PC1 pe Fa0/1 (VLAN 10, rețeaua 10.0.0.0/8), PC2 pe Fa0/2 (VLAN 20, rețeaua 20.0.0.0/8) și PC3 pe Fa0/3 (VLAN 30, rețeaua 30.0.0.0/8).",
+   "options": [
+    "R2(config)#subinterface gigabitEthernet 0/0/0.10\nR2(config-subif)#ip address 10.0.0.1 255.0.0.0\nR2(config)#subinterface gigabitEthernet 0/0/0.20\nR2(config-subif)#ip address 20.0.0.1 255.0.0.0\nR2(config)#subinterface gigabitEthernet 0/0/0.30\nR2(config-subif)#ip address 30.0.0.1 255.0.0.0",
+    "R2(config)#interface gigabitEthernet 0/0/0-10\nR2(config-subif)#ip address 10.0.0.1 255.0.0.0\nR2(config)#interface gigabitEthernet 0/0/0-20\nR2(config-subif)#ip address 20.0.0.1 255.0.0.0\nR2(config)#interface gigabitEthernet 0/0/0-30\nR2(config-subif)#ip address 30.0.0.1 255.0.0.0",
+    "Toate variantele de mai sus",
+    "Nicio variantă de mai sus",
+    "R2(config)#interface gigabitEthernet 0/0/0.10\nR2(config-subif)#encapsulation dot1Q 10\nR2(config-subif)#ip address 10.0.0.1 255.0.0.0\nR2(config)#interface gigabitEthernet 0/0/0.20\nR2(config-subif)#encapsulation dot1Q 20\nR2(config-subif)#ip address 20.0.0.1 255.0.0.0\nR2(config)#interface gigabitEthernet 0/0/0.30\nR2(config-subif)#encapsulation dot1Q 30\nR2(config-subif)#ip address 30.0.0.1 255.0.0.0",
+    "R2(config)#interface gigabitEthernet 0/0/0.10\nR2(config-subif)#encapsulation dot1Q 10\nR2(config-subif)#ip address 10.0.0.1 255.0.0.0\nR2(config)#interface gigabitEthernet 0/0/0.20\nR2(config-subif)#encapsulation dot2Q 20\nR2(config-subif)#ip address 20.0.0.1 255.0.0.0\nR2(config)#interface gigabitEthernet 0/0/0.30\nR2(config-subif)#encapsulation dot3Q 30\nR2(config-subif)#ip address 30.0.0.1 255.0.0.0"
+   ],
+   "answers": [
+    4
+   ],
+   "fixedOrder": true,
+   "explanation": "Router-on-a-Stick cere câte o subinterfață pentru fiecare VLAN (`interface g0/0/0.10`), comanda `encapsulation dot1Q <vlan>` și apoi adresa IP. Comenzile `subinterface`, `dot2Q` și `dot3Q` nu există: cifra 1 face parte din numele standardului 802.1Q, iar numărul de VLAN vine după el."
+  },
+  {
+   "id": "2024-locala-26",
+   "type": "single",
+   "topic": "m1-ethernet",
+   "difficulty": 2,
+   "question": "În cadrul unui switch, care este protocolul care ajută pentru popularea tabelei CAM (Content Addressable Memory)?",
+   "options": [
+    "ARP (Address Resolution Protocol)",
+    "STP (Spanning Tree Protocol)",
+    "DHCP (Dynamic Host Configuration Protocol)",
+    "Broadcast flooding",
+    "RARP (Reverse Address Resolution Protocol)",
+    "ICMP (Internet Control Message Protocol)"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Switch-ul completează tabela CAM din adresa MAC sursă a fiecărui cadru primit. Dintre protocoalele listate, ARP ajută cel mai direct: cererea ARP este broadcast și ajunge la toate switch-urile, iar răspunsul dezvăluie și poziția destinației. Broadcast flooding este un comportament de forwardare, nu un protocol."
+  },
+  {
+   "id": "2024-locala-27",
+   "type": "single",
+   "topic": "m2-vlan",
+   "difficulty": 1,
+   "question": "Care dintre următoarele nu este un tip de VLAN:",
+   "options": [
+    "data VLAN",
+    "VLAN de voce",
+    "VLAN de management",
+    "default VLAN",
+    "VLAN nativ",
+    "VLAN de text"
+   ],
+   "answers": [
+    5
+   ],
+   "explanation": "VLAN-urile se clasifică în data, default, nativ, management și voce. Nu există un „VLAN de text”; traficul text este trafic obișnuit de date."
+  },
+  {
+   "id": "2024-locala-28",
+   "type": "single",
+   "topic": "m1-ipv6",
+   "difficulty": 1,
+   "question": "Din ce bloc/spațiu de adrese se asignează adresele de tip Link-Local în cazul IPv6:",
+   "options": [
+    "ef80::/10",
+    "ef90::/16",
+    "ff90::/16",
+    "fe80::/10",
+    "ff60::/8",
+    "fe60::/8"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Adresele link-local IPv6 provin din fe80::/10 (în practică fe80::/64) și nu sunt rutate în afara legăturii. Prefixele care încep cu ff sunt adrese multicast."
+  },
+  {
+   "id": "2024-locala-29",
+   "type": "single",
+   "topic": "m1-ipv4",
+   "difficulty": 1,
+   "question": "Un administrator de rețea adaugă o nouă rețea LAN la o sucursală. Noul LAN trebuie să accepte 63 dispozitive conectate. Care este cea mai mică mască de rețea pe care o poate folosi administratorul de rețea pentru noua rețea?",
+   "options": [
+    "255.255.252.0",
+    "255.255.255.192",
+    "255.255.255.128",
+    "255.255.255.224",
+    "255.255.248.0",
+    "255.255.255.0"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Un /26 (255.255.255.192) oferă doar 2^6 − 2 = 62 de adrese, insuficient pentru 63 de dispozitive. Următoarea mască, /25 (255.255.255.128), oferă 126 de adrese asignabile."
+  },
+  {
+   "id": "2024-locala-30",
+   "type": "single",
+   "topic": "m2-rutare",
+   "difficulty": 2,
+   "question": "Care din următorii parametri se pot folosi pentru a calcula metrica unei rute?",
+   "options": [
+    "MTU, Delay, Hop Count, Bandwidth",
+    "Bandwidth, BTU, Hop Count, Delay",
+    "Drop Count, Bandwidth, Freelay, MTU",
+    "BTU, Hop Count, Freelay, Bandwidth",
+    "Delay, Drop Count, Bandwidth, MTU",
+    "MTU, Bandwidth, Drop Count, Freelay"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Protocoalele de rutare folosesc parametri precum hop count (RIP), bandwidth (OSPF), bandwidth și delay (EIGRP); MTU este transmis în actualizările EIGRP alături de acestea. „BTU”, „Freelay” și „Drop Count” nu sunt parametri de metrică."
+  },
+  {
+   "id": "2024-locala-31",
+   "type": "single",
+   "topic": "m4-atacuri",
+   "difficulty": 1,
+   "question": "Care din următoarele afirmații este corectă despre DoS?",
+   "options": [
+    "DoS reprezintă prescurtarea pentru Data-on-Service",
+    "DoS reprezintă trimiterea a mai multor pachete către un sistem sau serviciu care conțin trafic fals sau cereri, blocând accesul legitim",
+    "DoS reprezintă o modalitate prin care putem îmbunătăți performanța unui server",
+    "DoS reprezintă interceptarea și decodificarea comunicărilor wireless",
+    "DoS reprezintă deblocarea site-urilor prin distribuirea de pachete către mai multe servere",
+    "DoS reprezintă prescurtarea pentru Distributed Denial of Service"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Un atac DoS (Denial of Service) copleșește un sistem cu trafic sau cereri false, astfel încât utilizatorii legitimi nu mai sunt serviți. Distributed Denial of Service este DDoS, adică forma lansată simultan din mai multe surse."
+  },
+  {
+   "id": "2024-locala-32",
+   "type": "single",
+   "topic": "m2-etherchannel",
+   "difficulty": 2,
+   "question": "Care dintre următoarele combinații de moduri de agregare a porturilor este proprietară Cisco?",
+   "options": [
+    "Auto/Active",
+    "Desirable/Auto",
+    "Desirable/Pagp",
+    "Active/Passive",
+    "Active/Desirable",
+    "Passive/Auto"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Desirable și Auto sunt modurile PAgP, protocolul proprietar Cisco; împreună formează un canal. Active și Passive aparțin LACP, standardul IEEE, iar modurile celor două protocoale nu se pot combina."
+  },
+  {
+   "id": "2024-locala-33",
+   "type": "single",
+   "topic": "m1-modele",
+   "difficulty": 1,
+   "question": "Care este ordinea în stiva OSI a nivelurilor corespunzătoare nivelului Aplicație din stiva TCP/IP (de la nivel mic la nivel mare)?",
+   "options": [
+    "Sesiune, Prezentare, Aplicație",
+    "Aplicație, Prezentare, Sesiune",
+    "Prezentare, Aplicație, Sesiune",
+    "Sesiune, Aplicație, Prezentare",
+    "Aplicație, Sesiune, Prezentare",
+    "Prezentare, Sesiune, Aplicație"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Nivelul Aplicație din TCP/IP corespunde nivelurilor OSI 5 (Sesiune), 6 (Prezentare) și 7 (Aplicație), în această ordine de jos în sus. Ordinea inversă este cea de sus în jos."
+  },
+  {
+   "id": "2024-locala-34",
+   "type": "single",
+   "topic": "m3-nat",
+   "difficulty": 1,
+   "question": "Presupunem că avem o rețea privată cu 50 de dispozitive care necesită acces la internet. Fiecare dispozitiv poate iniția mai multe conexiuni simultane. Care este numărul minim de adrese IP publice pe care le putem folosi pentru ca dispozitivele să aibă conectivitate în internet?",
+   "options": [
+    "100",
+    "25",
+    "1",
+    "1024",
+    "50",
+    "10"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "PAT (NAT overload) deosebește conexiunile prin numărul de port, deci o singură adresă IP publică ajunge pentru toate cele 50 de dispozitive. Câte o adresă pentru fiecare dispozitiv ar fi necesară doar la NAT static sau la NAT dinamic fără overload."
+  },
+  {
+   "id": "2024-locala-35",
+   "type": "single",
+   "topic": "m2-etherchannel",
+   "difficulty": 2,
+   "question": "Ce afirmație este adevărată în privința EtherChannel-ului?",
+   "options": [
+    "EtherChannel are costuri mari (necesită porturi suplimentare).",
+    "EtherChannel închide anumite porturi pentru a preveni buclele.",
+    "EtherChannel permite configurarea individuală pentru fiecare interfață fizică.",
+    "EtherChannel permite configurarea individuală pentru o singură interfață logică.",
+    "Numărul de interfețe logice EtherChannel depinde de platformă.",
+    "EtherChannel permite configurarea individuală pentru fiecare interfață logică și pentru fiecare interfață fizică."
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Numărul maxim de grupuri EtherChannel depinde de modelul de switch (de exemplu 6 pe un Catalyst 2960). EtherChannel folosește porturile existente, iar configurarea se face pe interfața port-channel și se aplică tuturor membrilor; porturile redundante sunt blocate de STP, nu de EtherChannel."
+  },
+  {
+   "id": "2024-locala-36",
+   "type": "multi",
+   "topic": "m3-acl",
+   "difficulty": 2,
+   "question": "Care dintre următoarele adrese IPv4 vor fi filtrate de un ACL care are următorul criteriu de matching: 172.16.34.5 0.0.0.254? (alegeți 2 variante de răspuns)",
+   "options": [
+    "80.84.105.14",
+    "192.168.0.1",
+    "172.16.34.2",
+    "172.16.34.1",
+    "172.16.34.253",
+    "172.16.34.128"
+   ],
+   "answers": [
+    3,
+    4
+   ],
+   "explanation": "În wildcard-ul 0.0.0.254 doar ultimul bit este verificat, iar 5 are ultimul bit 1, deci se potrivesc toate adresele 172.16.34.x cu ultimul octet impar: 172.16.34.1 și 172.16.34.253. Adresele pare 172.16.34.2 și 172.16.34.128 nu se potrivesc, iar celelalte sunt din alte rețele.",
+   "officialAnswers": [
+    3
+   ],
+   "keyNote": "La concurs întrebarea a fost cu un singur răspuns, iar baremul indică doar 172.16.34.1. Și 253 este impar (11111101 în binar), deci 172.16.34.253 se potrivește la fel de bine; aici întrebarea cere ambele adrese."
+  },
+  {
+   "id": "2024-locala-37",
+   "type": "single",
+   "topic": "m2-stp",
+   "difficulty": 3,
+   "question": "Un system administrator trebuie să determine root bridge-ul din această topologie. Se cunosc costurile conexiunilor și câteva dintre root port-urile din topologie (care sunt indicate în imagine). Determinați root bridge-ul, având doar informațiile cunoscute din topologie.",
+   "image": "img/papers/2024-locala-37.png",
+   "imageAlt": "Topologie STP în care root port-urile cunoscute sunt marcate cu un pătrat albastru (etichetele SwD și SwE apar de câte două ori). Legături de 100 Mbps: SwA–SwB, SwA–SwD (de jos), SwB–SwC, SwB–SwE (de sus), SwC–SwD (de jos), SwD (de jos)–SwE (de jos), SwE (de sus)–SwF, SwE (de sus)–SwD (din mijloc), SwD (din mijloc)–SwE (de jos), SwD (din mijloc)–SwG. Legătură de 1 Gbps: SwC–SwD (din mijloc). Root port-uri marcate: pe SwD (din mijloc) spre SwC; pe SwD (de jos) spre SwC; pe SwE (de sus) spre SwD (din mijloc); pe SwE (de jos) spre SwD (din mijloc); pe SwG spre SwD (din mijloc). SwF este legat la un router, dincolo de care se află alt switch cu un PC.",
+   "options": [
+    "SwD",
+    "SwG",
+    "SwB",
+    "SwC",
+    "SwA",
+    "SwE"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Un root port arată mereu spre Root Bridge. SwE de sus, SwE de jos și SwG au root port-ul spre SwD din mijloc, iar root port-ul acestuia arată spre SwC; și SwD de jos are root port-ul spre SwC. Dacă root ar fi SwA sau SwB, switch-urile legate direct de acestea ar avea root port-ul spre ele, deci Root Bridge este SwC."
+  },
+  {
+   "id": "2024-locala-38",
+   "type": "single",
+   "topic": "m2-securitate-lan",
+   "difficulty": 1,
+   "question": "Care din următoarele atacuri afectează în mod explicit tabela CAM?",
+   "options": [
+    "DHCP starvation",
+    "MAC Address Flooding",
+    "Vlan double-tagging",
+    "ARP spoofing",
+    "ARP poisoning",
+    "VLAN hopping"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "MAC Address Flooding trimite mii de cadre cu adrese MAC sursă false până umple tabela CAM; apoi switch-ul trimite cadrele unicast necunoscute pe toate porturile, ca un hub. ARP spoofing/poisoning alterează tabela ARP a stațiilor, nu tabela CAM."
+  },
+  {
+   "id": "2024-locala-39",
+   "type": "single",
+   "topic": "m1-ipv6",
+   "difficulty": 2,
+   "question": "Având prefixul de 64 de biți din RA (2024:DB8:ACAD:1), cum va arăta adresa IPv6 după generarea Interface ID-ului (64 biți) pentru adresa MAC dată mai jos?",
+   "code": "52.D0.58.76.A9.2E",
+   "options": [
+    "2024:DB8:ACAD:1:54D0:58FE:FF76:A92E",
+    "52D0:58FE:FF76:A92E:2024:DB8:ACAD:1",
+    "2024:DB8:ACAD:1:50D0:58FF:FE76:A92E",
+    "2024:DB8:ACAD:1:52D0:58FE:FF76:A92E",
+    "2024:DB8:ACAD:1:52D0:58FF:FE76:A92E",
+    "2024:DB8:ACAD:1:48D0:58FF:FE76:A92E"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "La EUI-64 se inserează FFFE în mijlocul adresei MAC și se inversează bitul U/L (al șaptelea) din primul octet: 52 = 01010010 devine 01010000 = 50. Rezultă 50D0:58FF:FE76:A92E. Dacă uiți inversarea bitului rămâi cu 52D0, cea mai frecventă greșeală."
+  },
+  {
+   "id": "2024-locala-40",
+   "type": "single",
+   "topic": "m1-securitate",
+   "difficulty": 1,
+   "question": "Pe ce port rulează protocolul SSH (Secure Shell) în mod implicit?",
+   "options": [
+    "80",
+    "20",
+    "443",
+    "8080",
+    "22",
+    "23"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "SSH folosește implicit portul TCP 22. Portul 23 este al protocolului Telnet, alternativa necriptată, iar 443 este al HTTPS."
+  },
+  {
+   "id": "2024-locala-41",
+   "type": "single",
+   "topic": "m2-statica",
+   "difficulty": 1,
+   "question": "Care din următoarele comenzi este greșită?",
+   "options": [
+    "ip route 192.11.1.1 255.255.255.255 gig0/0",
+    "ip route 192.11.1.1 255.255.255.255 172.11.1.1",
+    "ip route 192.11.1.0 255.255.255.0 172.11.1.1",
+    "ip route 192.11.1.0 255.255.256.0 192.11.1.1",
+    "ip route 0.0.0.0 0.0.0.0 gig0/0",
+    "ip route 0.0.0.0 0.0.0.0 172.11.1.1"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "255.255.256.0 nu este o mască validă: un octet poate avea cel mult valoarea 255. Celelalte comenzi sunt rute de host, de rețea sau implicite, scrise corect fie cu interfață de ieșire, fie cu next-hop."
+  },
+  {
+   "id": "2024-locala-42",
+   "type": "single",
+   "topic": "m3-acl",
+   "difficulty": 2,
+   "question": "Un ACL standard poate avea un ID între 1 și 99. Un ACL extins va avea un ID între 1300 și 1999. ACL-urile cu nume pot fi doar extinse. Care este valoarea de adevăr a celor trei afirmații?",
+   "options": [
+    "Toate 3 sunt adevărate",
+    "Adevărat, fals, adevărat",
+    "adevărat, fals, fals",
+    "Toate 3 sunt false",
+    "Fals, adevărat, fals",
+    "Fals, adevărat, adevărat"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "ACL-urile standard folosesc 1–99 (și 1300–1999), cele extinse 100–199 (și 2000–2699), deci doar prima afirmație este adevărată. Intervalul 1300–1999 este extensia celor standard, iar ACL-urile cu nume pot fi atât `standard`, cât și `extended`."
+  },
+  {
+   "id": "2024-locala-43",
+   "type": "single",
+   "topic": "m1-icmp",
+   "difficulty": 1,
+   "question": "Care dintre următoarele NU este mesaj ICMPv6?",
+   "options": [
+    "Niciuna din cele de mai sus",
+    "Neighbor Advertisement",
+    "Router Announcement",
+    "Router Solicitation",
+    "Router Advertisement",
+    "Neighbor Solicitation"
+   ],
+   "answers": [
+    2
+   ],
+   "fixedOrder": true,
+   "explanation": "Mesajele ICMPv6 de Neighbor Discovery sunt Router Solicitation, Router Advertisement, Neighbor Solicitation și Neighbor Advertisement (plus Redirect). „Router Announcement” nu există; denumirea corectă este Router Advertisement."
+  },
+  {
+   "id": "2024-locala-44",
+   "type": "single",
+   "topic": "m2-vlan",
+   "difficulty": 1,
+   "question": "Care este ordinea corectă a comenzilor pe un switch Cisco pentru a crea și a denumi un VLAN?",
+   "options": [
+    "Switch(config)#name vlan VLAN10",
+    "Switch(config)#interface fa0/2\nSwitch(config-if)#name VLAN10",
+    "Switch#vlan 10\nSwitch#host VLAN10",
+    "Un VLAN nu are nume, ci doar ID",
+    "Switch(config)#vlan 10\nSwitch(config-vlan)#name VLAN10",
+    "Switch(config)#vlan 10\nSwitch(config vlan)#hostname VLAN 10"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "VLAN-ul se creează cu `vlan 10` din configurarea globală, apoi se denumește cu `name VLAN10` în modul config-vlan. Comanda `hostname` schimbă numele switch-ului, nu al VLAN-ului, iar `name` nu se dă pe o interfață."
+  },
+  {
+   "id": "2024-locala-45",
+   "type": "multi",
+   "topic": "m2-dhcpv4",
+   "difficulty": 1,
+   "question": "Ce nu poate aloca dinamic un server DHCP? (alegeți 2 variante de răspuns)",
+   "options": [
+    "Masca de rețea",
+    "MAC-ul device-ului",
+    "Adresa IP",
+    "Numărul de switch-uri din rețea",
+    "Adresa serverului de DNS",
+    "Default Gateway"
+   ],
+   "answers": [
+    1,
+    3
+   ],
+   "explanation": "DHCP oferă adresa IP, masca, default gateway-ul și serverul DNS. Adresa MAC este a plăcii de rețea și este trimisă de client către server, iar numărul de switch-uri nu este un parametru de configurare a stației."
+  },
+  {
+   "id": "2024-locala-46",
+   "type": "single",
+   "topic": "m3-nat",
+   "difficulty": 1,
+   "question": "În care mod de configurare NAT se folosesc cele mai puține adrese IP publice?",
+   "options": [
+    "Dynamic NAT",
+    "Port Address Translation",
+    "Static NAT",
+    "SPX",
+    "PPPoE",
+    "NTP"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Port Address Translation (NAT overload) mapează multe adrese private la o singură adresă publică, diferențiind sesiunile prin porturi. NAT static și dinamic consumă câte o adresă publică pentru fiecare gazdă activă."
+  },
+  {
+   "id": "2024-locala-47",
+   "type": "single",
+   "topic": "m2-ospf",
+   "difficulty": 1,
+   "question": "De ce algoritm se folosește protocolul OSPF pentru calcularea rutelor către diferitele destinații?",
+   "options": [
+    "Algoritmul Bellman-Ford",
+    "Algoritmul Floyd Warshall",
+    "Algoritmul Breadth First Traversal",
+    "Algoritmul Depth First Traversal",
+    "Algoritmul Dijkstra",
+    "Algoritmul Dial"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "OSPF rulează algoritmul SPF al lui Dijkstra peste baza de date link-state pentru a calcula drumurile cu cost minim. Bellman-Ford este specific protocoalelor distance-vector, precum RIP."
+  },
+  {
+   "id": "2024-locala-48",
+   "type": "single",
+   "topic": "m2-dhcpv4",
+   "difficulty": 1,
+   "question": "Mesajele trimise în cazul în care se face o asignare de adrese IP prin DHCP au următoarea ordine (tipul mesajului (ce dispozitiv trimite)):",
+   "options": [
+    "DHCP Request (Host) -> DHCP Inform (Server) -> DHCP Acknowledgement (Host)",
+    "DHCP Discover (Server) -> DHCP Request (Host) -> DHCP Offer (Server) -> DHCP Acknowledgement (Host)",
+    "DHCP Discover (Host) -> DHCP Inform (Server) -> DHCP Request (Host) -> DHCP Acknowledgement (Server)",
+    "DHCP Discover (Host) -> DHCP Inform (Server) -> DHCP Request (Host) -> DHCP Offer (Server) -> DHCP Acknowledgement (Host)",
+    "DHCP Discover (Host) -> DHCP Offer (Server) -> DHCP Request (Host) -> DHCP Acknowledgement (Server)",
+    "DHCP Request (Host) -> DHCP Offer (Server) -> DHCP Acknowledgement (Host)"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Ordinea este DORA: Discover (client), Offer (server), Request (client), Acknowledgement (server). Mesajul final de confirmare vine de la server, nu de la host, iar DHCP Inform nu face parte din acest schimb."
+  },
+  {
+   "id": "2024-locala-49",
+   "type": "single",
+   "topic": "m1-numeratie",
+   "difficulty": 1,
+   "question": "Care este reprezentarea în baza 10 a adresei 01101010.11100101.00010101.10011001?",
+   "options": [
+    "114.227.21.145",
+    "106.229.21.153",
+    "106.167.168.153",
+    "114.229.169.145",
+    "106.197.21.153"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "01101010 = 64+32+8+2 = 106, 11100101 = 128+64+32+4+1 = 229, 00010101 = 21, 10011001 = 128+16+8+1 = 153. Rezultă 106.229.21.153. Valorile care încep cu 114 provin din citirea greșită a primului octet."
+  },
+  {
+   "id": "2024-locala-50",
+   "type": "single",
+   "topic": "m1-ipv6",
+   "difficulty": 1,
+   "question": "Care este porțiunea subrețelei în următoarea adresă 2023:cafe:babe:1234:5678:1230:5670 (se consideră prefixul /64 și prefixul global de rutare /48)?",
+   "options": [
+    "5678",
+    "1234",
+    "cafe",
+    "2023",
+    "babe",
+    "Niciuna din variantele de mai sus"
+   ],
+   "answers": [
+    1
+   ],
+   "fixedOrder": true,
+   "explanation": "Primii 48 de biți (2023:cafe:babe) sunt prefixul global de rutare, iar următorii 16, până la /64, sunt Subnet ID-ul: 1234. Grupul 5678 aparține deja Interface ID-ului. Adresa din enunț are doar 7 grupuri în loc de 8, dar asta nu schimbă poziția subrețelei."
+  }
+ ]
+}

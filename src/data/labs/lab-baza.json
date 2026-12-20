@@ -1,0 +1,654 @@
+{
+ "id": "lab-baza",
+ "title": "Configurarea de bază a echipamentelor",
+ "source": "original",
+ "difficulty": 1,
+ "durationMin": 25,
+ "topics": [
+  "m1-config-baza",
+  "m1-router-baza",
+  "m1-securitate"
+ ],
+ "intro": "Ai primit un router și două switch-uri scoase din cutie, pentru sediul din București. Le pregătești pentru a fi administrate de la distanță.\n\nPlan de adresare (masca `255.255.255.0` peste tot):\n- Rețeaua A, `192.168.10.0/24`: R1 `Gi0/0/0` = `192.168.10.1`, SW1 `Vlan1` = `192.168.10.2`, PC1 = `192.168.10.10`\n- Rețeaua B, `192.168.20.0/24`: R1 `Gi0/0/1` = `192.168.20.1`, SW2 `Vlan1` = `192.168.20.2`, PC2 = `192.168.20.10`\n\nParolele și textele se scriu exact ca în enunț, cu litere mari și mici.",
+ "topology": {
+  "devices": [
+   {
+    "id": "R1",
+    "kind": "router",
+    "x": 500,
+    "y": 120,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "GigabitEthernet0/0/1"
+    ],
+    "startup": []
+   },
+   {
+    "id": "SW1",
+    "kind": "switch",
+    "x": 300,
+    "y": 260,
+    "startup": []
+   },
+   {
+    "id": "SW2",
+    "kind": "switch",
+    "x": 700,
+    "y": 260,
+    "startup": []
+   },
+   {
+    "id": "PC1",
+    "kind": "pc",
+    "x": 300,
+    "y": 440,
+    "config": {}
+   },
+   {
+    "id": "PC2",
+    "kind": "pc",
+    "x": 700,
+    "y": 440,
+    "config": {}
+   }
+  ],
+  "links": [
+   {
+    "a": "R1:GigabitEthernet0/0/0",
+    "b": "SW1:GigabitEthernet0/1"
+   },
+   {
+    "a": "R1:GigabitEthernet0/0/1",
+    "b": "SW2:GigabitEthernet0/1"
+   },
+   {
+    "a": "SW1:FastEthernet0/1",
+    "b": "PC1:FastEthernet0"
+   },
+   {
+    "a": "SW2:FastEthernet0/1",
+    "b": "PC2:FastEthernet0"
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "Hostname și căutare DNS",
+   "points": 15,
+   "text": "Setează numele echipamentelor: R1 devine `BUC-R1`, SW1 devine `BUC-SW1`, iar SW2 devine `BUC-SW2`. Pe toate trei dezactivează căutarea DNS pentru comenzile scrise greșit.",
+   "hints": [
+    "Numele se schimbă din modul de configurare globală, cu `hostname`.",
+    "Căutarea DNS se oprește cu forma `no` a comenzii `ip domain-lookup`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "has": "hostname BUC-R1"
+    },
+    {
+     "type": "config",
+     "device": "R1",
+     "has": "no ip domain-lookup"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "has": "hostname BUC-SW1"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "has": "no ip domain-lookup"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "has": "hostname BUC-SW2"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "has": "no ip domain-lookup"
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "hostname BUC-R1",
+     "no ip domain-lookup",
+     "end"
+    ],
+    "SW1": [
+     "enable",
+     "configure terminal",
+     "hostname BUC-SW1",
+     "no ip domain-lookup",
+     "end"
+    ],
+    "SW2": [
+     "enable",
+     "configure terminal",
+     "hostname BUC-SW2",
+     "no ip domain-lookup",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t2",
+   "title": "Banner MOTD",
+   "points": 15,
+   "text": "Pe R1, SW1 și SW2 configurează un banner de tip MOTD cu mesajul: `Acces permis doar persoanelor autorizate!`",
+   "hints": [
+    "Mesajul se încadrează între două caractere identice care nu apar în text, de exemplu `#`.",
+    "Comanda este `banner motd #mesaj#`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "matches": "^banner motd .*Acces permis doar persoanelor autorizate!",
+     "desc": "R1: bannerul MOTD trebuie să conțină mesajul cerut"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "matches": "^banner motd .*Acces permis doar persoanelor autorizate!",
+     "desc": "SW1: bannerul MOTD trebuie să conțină mesajul cerut"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "matches": "^banner motd .*Acces permis doar persoanelor autorizate!",
+     "desc": "SW2: bannerul MOTD trebuie să conțină mesajul cerut"
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "banner motd #Acces permis doar persoanelor autorizate!#",
+     "end"
+    ],
+    "SW1": [
+     "enable",
+     "configure terminal",
+     "banner motd #Acces permis doar persoanelor autorizate!#",
+     "end"
+    ],
+    "SW2": [
+     "enable",
+     "configure terminal",
+     "banner motd #Acces permis doar persoanelor autorizate!#",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t3",
+   "title": "Adresare IP",
+   "points": 20,
+   "text": "Configurează adresele din planul de adresare pe R1, pe interfața `Vlan1` a fiecărui switch și pe PC-uri. Switch-urile trebuie să poată fi accesate și din cealaltă rețea. La final, orice echipament răspunde la ping de la ambele PC-uri.",
+   "hints": [
+    "Interfețele routerului și `Vlan1` sunt oprite implicit.",
+    "Un switch de nivel 2 are nevoie de `ip default-gateway` ca să răspundă în altă rețea.",
+    "Pe PC: `ip ADRESĂ MASCĂ GATEWAY`."
+   ],
+   "checks": [
+    {
+     "type": "pcip",
+     "device": "PC1",
+     "inSubnet": "192.168.10.0/24",
+     "gateway": "192.168.10.1"
+    },
+    {
+     "type": "pcip",
+     "device": "PC2",
+     "inSubnet": "192.168.20.0/24",
+     "gateway": "192.168.20.1"
+    },
+    {
+     "type": "ping",
+     "from": "PC1",
+     "to": "192.168.10.1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC2",
+     "to": "192.168.20.1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC1",
+     "to": "192.168.20.10",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC2",
+     "to": "192.168.10.10",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC1",
+     "to": "192.168.10.2",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC1",
+     "to": "192.168.20.2",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC2",
+     "to": "192.168.10.2",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0/0",
+     "ip address 192.168.10.1 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/0/1",
+     "ip address 192.168.20.1 255.255.255.0",
+     "no shutdown",
+     "end"
+    ],
+    "SW1": [
+     "enable",
+     "configure terminal",
+     "interface Vlan1",
+     "ip address 192.168.10.2 255.255.255.0",
+     "no shutdown",
+     "exit",
+     "ip default-gateway 192.168.10.1",
+     "end"
+    ],
+    "SW2": [
+     "enable",
+     "configure terminal",
+     "interface Vlan1",
+     "ip address 192.168.20.2 255.255.255.0",
+     "no shutdown",
+     "exit",
+     "ip default-gateway 192.168.20.1",
+     "end"
+    ],
+    "PC1": [
+     "ip 192.168.10.10 255.255.255.0 192.168.10.1"
+    ],
+    "PC2": [
+     "ip 192.168.20.10 255.255.255.0 192.168.20.1"
+    ]
+   }
+  },
+  {
+   "id": "t4",
+   "title": "Parole",
+   "points": 20,
+   "text": "Pe R1, SW1 și SW2:\n- parola pentru modul privilegiat este `Retele2027`, stocată ca hash (nu ca text simplu)\n- parola liniei de consolă este `Consola27` și este cerută la conectare\n- sesiunea de consolă se închide după 5 minute de inactivitate\n- toate parolele stocate ca text simplu sunt criptate în fișierul de configurare",
+   "hints": [
+    "`enable secret` stochează un hash, `enable password` nu.",
+    "Pe `line console 0`, parola are efect doar împreună cu `login`.",
+    "Criptarea parolelor simple se activează global, cu un serviciu."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "matches": "^enable secret 5 \\$1\\$mERr\\$Ec4N5bhZ\\.Cc\\.bsEaqRk0u0$",
+     "desc": "R1: parola pentru modul privilegiat (secret) nu este cea cerută"
+    },
+    {
+     "type": "config",
+     "device": "R1",
+     "has": "service password-encryption"
+    },
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "line con 0",
+     "matches": "^password 7 080243401A160916405C$",
+     "desc": "R1: parola de consolă lipsește, este greșită sau nu este criptată"
+    },
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "line con 0",
+     "matches": "^login$",
+     "desc": "R1: consola nu cere parola la conectare"
+    },
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "line con 0",
+     "matches": "^exec-timeout 5( 0)?$",
+     "desc": "R1: timpul de inactivitate al consolei trebuie să fie de 5 minute"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "matches": "^enable secret 5 \\$1\\$mERr\\$Ec4N5bhZ\\.Cc\\.bsEaqRk0u0$",
+     "desc": "SW1: parola pentru modul privilegiat (secret) nu este cea cerută"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "has": "service password-encryption"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "line con 0",
+     "matches": "^password 7 080243401A160916405C$",
+     "desc": "SW1: parola de consolă lipsește, este greșită sau nu este criptată"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "line con 0",
+     "matches": "^login$",
+     "desc": "SW1: consola nu cere parola la conectare"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "line con 0",
+     "matches": "^exec-timeout 5( 0)?$",
+     "desc": "SW1: timpul de inactivitate al consolei trebuie să fie de 5 minute"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "matches": "^enable secret 5 \\$1\\$mERr\\$Ec4N5bhZ\\.Cc\\.bsEaqRk0u0$",
+     "desc": "SW2: parola pentru modul privilegiat (secret) nu este cea cerută"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "has": "service password-encryption"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "section": "line con 0",
+     "matches": "^password 7 080243401A160916405C$",
+     "desc": "SW2: parola de consolă lipsește, este greșită sau nu este criptată"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "section": "line con 0",
+     "matches": "^login$",
+     "desc": "SW2: consola nu cere parola la conectare"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "section": "line con 0",
+     "matches": "^exec-timeout 5( 0)?$",
+     "desc": "SW2: timpul de inactivitate al consolei trebuie să fie de 5 minute"
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "enable secret Retele2027",
+     "service password-encryption",
+     "line console 0",
+     "password Consola27",
+     "login",
+     "exec-timeout 5 0",
+     "end"
+    ],
+    "SW1": [
+     "enable",
+     "configure terminal",
+     "enable secret Retele2027",
+     "service password-encryption",
+     "line console 0",
+     "password Consola27",
+     "login",
+     "exec-timeout 5 0",
+     "end"
+    ],
+    "SW2": [
+     "enable",
+     "configure terminal",
+     "enable secret Retele2027",
+     "service password-encryption",
+     "line console 0",
+     "password Consola27",
+     "login",
+     "exec-timeout 5 0",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t5",
+   "title": "Acces prin SSH",
+   "points": 20,
+   "text": "Pe R1, SW1 și SW2 permite administrarea de la distanță doar prin SSH versiunea 2:\n- domeniul `acadnet.ro`\n- chei RSA de cel puțin 1024 de biți\n- utilizatorul local `admin` cu parola secretă `Ssh2027!`\n- liniile VTY 0-4 folosesc baza locală de utilizatori și refuză Telnet",
+   "hints": [
+    "Cheile RSA se pot genera doar după ce ai setat hostname-ul și domeniul.",
+    "Pe liniile VTY ai nevoie de `login local` și de `transport input ssh`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "has": "ip domain-name acadnet.ro"
+    },
+    {
+     "type": "config",
+     "device": "R1",
+     "has": "ip ssh version 2"
+    },
+    {
+     "type": "config",
+     "device": "R1",
+     "matches": "^username admin .*secret 5 \\$1\\$mERr\\$LmZ0wjWaYjHfuR6xUgojB0$",
+     "desc": "R1: utilizatorul admin lipsește sau are altă parolă secretă"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "has": "ip domain-name acadnet.ro"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "has": "ip ssh version 2"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "matches": "^username admin .*secret 5 \\$1\\$mERr\\$LmZ0wjWaYjHfuR6xUgojB0$",
+     "desc": "SW1: utilizatorul admin lipsește sau are altă parolă secretă"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "has": "ip domain-name acadnet.ro"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "has": "ip ssh version 2"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "matches": "^username admin .*secret 5 \\$1\\$mERr\\$LmZ0wjWaYjHfuR6xUgojB0$",
+     "desc": "SW2: utilizatorul admin lipsește sau are altă parolă secretă"
+    },
+    {
+     "type": "connect",
+     "from": "PC2",
+     "to": "192.168.10.1",
+     "proto": "tcp",
+     "port": 22,
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC2",
+     "to": "192.168.10.1",
+     "proto": "tcp",
+     "port": 23,
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC1",
+     "to": "192.168.10.2",
+     "proto": "tcp",
+     "port": 22,
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC1",
+     "to": "192.168.10.2",
+     "proto": "tcp",
+     "port": 23,
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC1",
+     "to": "192.168.20.2",
+     "proto": "tcp",
+     "port": 22,
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC1",
+     "to": "192.168.20.2",
+     "proto": "tcp",
+     "port": 23,
+     "expect": false
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "ip domain-name acadnet.ro",
+     "username admin secret Ssh2027!",
+     "crypto key generate rsa general-keys modulus 1024",
+     "ip ssh version 2",
+     "line vty 0 4",
+     "login local",
+     "transport input ssh",
+     "end"
+    ],
+    "SW1": [
+     "enable",
+     "configure terminal",
+     "ip domain-name acadnet.ro",
+     "username admin secret Ssh2027!",
+     "crypto key generate rsa general-keys modulus 1024",
+     "ip ssh version 2",
+     "line vty 0 4",
+     "login local",
+     "transport input ssh",
+     "end"
+    ],
+    "SW2": [
+     "enable",
+     "configure terminal",
+     "ip domain-name acadnet.ro",
+     "username admin secret Ssh2027!",
+     "crypto key generate rsa general-keys modulus 1024",
+     "ip ssh version 2",
+     "line vty 0 4",
+     "login local",
+     "transport input ssh",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t6",
+   "title": "Salvarea configurației",
+   "points": 10,
+   "text": "Salvează configurația finală pe R1, SW1 și SW2, astfel încât numele, parolele și accesul SSH să rămână după o repornire.",
+   "hints": [
+    "Configurația curentă (running) se copiază în cea de pornire (startup)."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "has": "hostname BUC-R1"
+    },
+    {
+     "type": "config",
+     "device": "R1",
+     "has": "ip ssh version 2"
+    },
+    {
+     "type": "saved",
+     "device": "R1"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "has": "hostname BUC-SW1"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "has": "ip ssh version 2"
+    },
+    {
+     "type": "saved",
+     "device": "SW1"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "has": "hostname BUC-SW2"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "has": "ip ssh version 2"
+    },
+    {
+     "type": "saved",
+     "device": "SW2"
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "write memory"
+    ],
+    "SW1": [
+     "enable",
+     "write memory"
+    ],
+    "SW2": [
+     "enable",
+     "write memory"
+    ]
+   }
+  }
+ ]
+}

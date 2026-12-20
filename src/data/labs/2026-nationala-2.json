@@ -1,0 +1,974 @@
+{
+ "id": "2026-nationala-2",
+ "title": "Națională 2026 · Subiectul 2: Rutare dinamică OSPF și EIGRP",
+ "source": "acadnet",
+ "stage": "nationala",
+ "year": 2026,
+ "difficulty": 2,
+ "durationMin": 24,
+ "topics": [
+  "m2-ospf",
+  "m3-eigrp",
+  "m2-rutare"
+ ],
+ "intro": "Patru routere centrale (`R1` - `R4`), legate în inel prin cabluri seriale, conectează două clustere OSPF și două clustere EIGRP. Adresele IP sunt deja configurate; folosiți `show ip interface brief` pentru a le vedea.\n\nEnunțul este cel original; topologia și adresarea sunt reconstruite din barem, pentru că fișierul Packet Tracer nu a putut fi citit.\n\nRețelele din inel (seriale):\n- `R1`-`R2` 1.1.1.0/30, `R2`-`R3` 1.1.1.4/30, `R3`-`R4` 1.1.1.8/30, `R4`-`R1` 1.1.1.12/30\n\nCluster OSPF 1 (`R5`, `R6`):\n- 196.250.0.0/15; legături: `R1`-`R5` 1.1.1.16/30, `R4`-`R6` 1.1.1.20/30\n\nCluster OSPF 2 (`R9`, `R10`):\n- 136.56.186.0/24 (`R9`), 182.184.0.0/13 (`R10`); legături: `R2`-`R9` 1.1.1.32/30, `R3`-`R10` 1.1.1.36/30\n\nCluster EIGRP 1 (`R7`, `R8`):\n- 191.195.224.0/21; legături: `R1`-`R7` 1.1.1.24/30, `R2`-`R8` 1.1.1.28/30\n\nCluster EIGRP 2 (`R11`, `R12`):\n- 74.0.0.0/11 (`R11`), 58.200.0.0/14 (`R12`); legătura comună `R3`-`R4`-`R11`-`R12` 1.1.1.40/29\n\nRețelele locale ale routerelor `R9` - `R12` sunt reprezentate prin interfața `Loopback0`.",
+ "topology": {
+  "devices": [
+   {
+    "id": "R1",
+    "kind": "router",
+    "x": 400,
+    "y": 190,
+    "interfaces": [
+     "Serial0/0/0",
+     "Serial0/0/1",
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1"
+    ],
+    "startup": [
+     "hostname R1",
+     "interface Serial0/0/0",
+     "ip address 1.1.1.1 255.255.255.252",
+     "no shutdown",
+     "interface Serial0/0/1",
+     "ip address 1.1.1.13 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/0",
+     "ip address 1.1.1.17 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/1",
+     "ip address 1.1.1.25 255.255.255.252",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "R2",
+    "kind": "router",
+    "x": 600,
+    "y": 190,
+    "interfaces": [
+     "Serial0/0/0",
+     "Serial0/0/1",
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1"
+    ],
+    "startup": [
+     "hostname R2",
+     "interface Serial0/0/0",
+     "ip address 1.1.1.2 255.255.255.252",
+     "no shutdown",
+     "interface Serial0/0/1",
+     "ip address 1.1.1.5 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/0",
+     "ip address 1.1.1.33 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/1",
+     "ip address 1.1.1.29 255.255.255.252",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "R3",
+    "kind": "router",
+    "x": 600,
+    "y": 340,
+    "interfaces": [
+     "Serial0/0/0",
+     "Serial0/0/1",
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1"
+    ],
+    "startup": [
+     "hostname R3",
+     "interface Serial0/0/0",
+     "ip address 1.1.1.9 255.255.255.252",
+     "no shutdown",
+     "interface Serial0/0/1",
+     "ip address 1.1.1.6 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/0",
+     "ip address 1.1.1.37 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/1",
+     "ip address 1.1.1.41 255.255.255.248",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "R4",
+    "kind": "router",
+    "x": 400,
+    "y": 340,
+    "interfaces": [
+     "Serial0/0/0",
+     "Serial0/0/1",
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1"
+    ],
+    "startup": [
+     "hostname R4",
+     "interface Serial0/0/0",
+     "ip address 1.1.1.10 255.255.255.252",
+     "no shutdown",
+     "interface Serial0/0/1",
+     "ip address 1.1.1.14 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/0",
+     "ip address 1.1.1.21 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/1",
+     "ip address 1.1.1.42 255.255.255.248",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "R5",
+    "kind": "router",
+    "x": 200,
+    "y": 190,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1"
+    ],
+    "startup": [
+     "hostname R5",
+     "interface GigabitEthernet0/0",
+     "ip address 1.1.1.18 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/1",
+     "ip address 196.250.0.1 255.254.0.0",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "R6",
+    "kind": "router",
+    "x": 200,
+    "y": 340,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1"
+    ],
+    "startup": [
+     "hostname R6",
+     "interface GigabitEthernet0/0",
+     "ip address 1.1.1.22 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/1",
+     "ip address 196.250.0.2 255.254.0.0",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "R7",
+    "kind": "router",
+    "x": 400,
+    "y": 50,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1"
+    ],
+    "startup": [
+     "hostname R7",
+     "interface GigabitEthernet0/0",
+     "ip address 1.1.1.26 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/1",
+     "ip address 191.195.224.1 255.255.248.0",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "R8",
+    "kind": "router",
+    "x": 600,
+    "y": 50,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1"
+    ],
+    "startup": [
+     "hostname R8",
+     "interface GigabitEthernet0/0",
+     "ip address 1.1.1.30 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/1",
+     "ip address 191.195.224.2 255.255.248.0",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "R9",
+    "kind": "router",
+    "x": 800,
+    "y": 190,
+    "interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "startup": [
+     "hostname R9",
+     "interface GigabitEthernet0/0",
+     "ip address 1.1.1.34 255.255.255.252",
+     "no shutdown",
+     "interface Loopback0",
+     "ip address 136.56.186.1 255.255.255.0",
+     "ip ospf network point-to-point"
+    ]
+   },
+   {
+    "id": "R10",
+    "kind": "router",
+    "x": 800,
+    "y": 340,
+    "interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "startup": [
+     "hostname R10",
+     "interface GigabitEthernet0/0",
+     "ip address 1.1.1.38 255.255.255.252",
+     "no shutdown",
+     "interface Loopback0",
+     "ip address 182.184.0.1 255.248.0.0",
+     "ip ospf network point-to-point"
+    ]
+   },
+   {
+    "id": "R11",
+    "kind": "router",
+    "x": 400,
+    "y": 560,
+    "interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "startup": [
+     "hostname R11",
+     "interface GigabitEthernet0/0",
+     "ip address 1.1.1.43 255.255.255.248",
+     "no shutdown",
+     "interface Loopback0",
+     "ip address 74.0.0.1 255.224.0.0"
+    ]
+   },
+   {
+    "id": "R12",
+    "kind": "router",
+    "x": 600,
+    "y": 560,
+    "interfaces": [
+     "GigabitEthernet0/0"
+    ],
+    "startup": [
+     "hostname R12",
+     "interface GigabitEthernet0/0",
+     "ip address 1.1.1.44 255.255.255.248",
+     "no shutdown",
+     "interface Loopback0",
+     "ip address 58.200.0.1 255.252.0.0"
+    ]
+   },
+   {
+    "id": "SW1",
+    "kind": "switch",
+    "x": 500,
+    "y": 450,
+    "startup": [
+     "hostname SW1"
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "R1:Serial0/0/0",
+    "b": "R2:Serial0/0/0"
+   },
+   {
+    "a": "R2:Serial0/0/1",
+    "b": "R3:Serial0/0/1"
+   },
+   {
+    "a": "R3:Serial0/0/0",
+    "b": "R4:Serial0/0/0"
+   },
+   {
+    "a": "R4:Serial0/0/1",
+    "b": "R1:Serial0/0/1"
+   },
+   {
+    "a": "R1:GigabitEthernet0/0",
+    "b": "R5:GigabitEthernet0/0"
+   },
+   {
+    "a": "R4:GigabitEthernet0/0",
+    "b": "R6:GigabitEthernet0/0"
+   },
+   {
+    "a": "R5:GigabitEthernet0/1",
+    "b": "R6:GigabitEthernet0/1"
+   },
+   {
+    "a": "R1:GigabitEthernet0/1",
+    "b": "R7:GigabitEthernet0/0"
+   },
+   {
+    "a": "R2:GigabitEthernet0/1",
+    "b": "R8:GigabitEthernet0/0"
+   },
+   {
+    "a": "R7:GigabitEthernet0/1",
+    "b": "R8:GigabitEthernet0/1"
+   },
+   {
+    "a": "R2:GigabitEthernet0/0",
+    "b": "R9:GigabitEthernet0/0"
+   },
+   {
+    "a": "R3:GigabitEthernet0/0",
+    "b": "R10:GigabitEthernet0/0"
+   },
+   {
+    "a": "R3:GigabitEthernet0/1",
+    "b": "SW1:FastEthernet0/3"
+   },
+   {
+    "a": "R4:GigabitEthernet0/1",
+    "b": "SW1:FastEthernet0/4"
+   },
+   {
+    "a": "R11:GigabitEthernet0/0",
+    "b": "SW1:FastEthernet0/11"
+   },
+   {
+    "a": "R12:GigabitEthernet0/0",
+    "b": "SW1:FastEthernet0/12"
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "Prioritate OSPF",
+   "points": 25,
+   "text": "Configurați prioritatea (router ID-ul) pentru fiecare router pentru procesul OSPF.\n\nUrmătoarele routere vor folosi procesul OSPF 1, având ID-ul:\n- `R1` - 250.250.250.250\n- `R2` - 225.225.225.225\n- `R3` - 200.200.200.200\n- `R4` - 175.175.175.175\n- `R5` - 150.150.150.150\n- `R6` - 125.125.125.125\n- `R9` - 100.100.100.100\n- `R10` - 75.75.75.75",
+   "hints": [
+    "În acest subiect „prioritate” înseamnă router ID, nu `ip ospf priority`.",
+    "`router ospf 1`, apoi `router-id <id>`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "router ospf 1",
+     "has": "router-id 250.250.250.250",
+     "desc": "R1: router ID-ul OSPF trebuie să fie 250.250.250.250"
+    },
+    {
+     "type": "config",
+     "device": "R2",
+     "section": "router ospf 1",
+     "has": "router-id 225.225.225.225",
+     "desc": "R2: router ID-ul OSPF trebuie să fie 225.225.225.225"
+    },
+    {
+     "type": "config",
+     "device": "R3",
+     "section": "router ospf 1",
+     "has": "router-id 200.200.200.200",
+     "desc": "R3: router ID-ul OSPF trebuie să fie 200.200.200.200"
+    },
+    {
+     "type": "config",
+     "device": "R4",
+     "section": "router ospf 1",
+     "has": "router-id 175.175.175.175",
+     "desc": "R4: router ID-ul OSPF trebuie să fie 175.175.175.175"
+    },
+    {
+     "type": "config",
+     "device": "R5",
+     "section": "router ospf 1",
+     "has": "router-id 150.150.150.150",
+     "desc": "R5: router ID-ul OSPF trebuie să fie 150.150.150.150"
+    },
+    {
+     "type": "config",
+     "device": "R6",
+     "section": "router ospf 1",
+     "has": "router-id 125.125.125.125",
+     "desc": "R6: router ID-ul OSPF trebuie să fie 125.125.125.125"
+    },
+    {
+     "type": "config",
+     "device": "R9",
+     "section": "router ospf 1",
+     "has": "router-id 100.100.100.100",
+     "desc": "R9: router ID-ul OSPF trebuie să fie 100.100.100.100"
+    },
+    {
+     "type": "config",
+     "device": "R10",
+     "section": "router ospf 1",
+     "has": "router-id 75.75.75.75",
+     "desc": "R10: router ID-ul OSPF trebuie să fie 75.75.75.75"
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "router-id 250.250.250.250",
+     "end",
+     "write memory"
+    ],
+    "R2": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "router-id 225.225.225.225",
+     "end",
+     "write memory"
+    ],
+    "R3": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "router-id 200.200.200.200",
+     "end",
+     "write memory"
+    ],
+    "R4": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "router-id 175.175.175.175",
+     "end",
+     "write memory"
+    ],
+    "R5": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "router-id 150.150.150.150",
+     "end",
+     "write memory"
+    ],
+    "R6": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "router-id 125.125.125.125",
+     "end",
+     "write memory"
+    ],
+    "R9": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "router-id 100.100.100.100",
+     "end",
+     "write memory"
+    ],
+    "R10": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "router-id 75.75.75.75",
+     "end",
+     "write memory"
+    ]
+   }
+  },
+  {
+   "id": "t2",
+   "title": "Prioritate EIGRP",
+   "points": 25,
+   "text": "Configurați prioritatea (router ID-ul) pentru fiecare router pentru procesul EIGRP.\n\nUrmătoarele routere vor folosi procesul EIGRP 10, având prioritatea:\n- `R1` - 140.140.140.140\n- `R2` - 120.120.120.120\n- `R3` - 160.160.160.160\n- `R4` - 80.80.80.80\n- `R7` - 60.60.60.60\n- `R8` - 40.40.40.40\n- `R11` - 20.20.20.20\n- `R12` - 10.10.10.10\n\nNotă: în enunțul original `R12` are ID-ul 0.0.0.0, valoare pe care IOS nu o acceptă ca router ID; aici folosim 10.10.10.10.",
+   "hints": [
+    "Numărul de după `router eigrp` este sistemul autonom și trebuie să fie 10 peste tot.",
+    "În EIGRP comanda este `eigrp router-id <id>`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "router eigrp 10",
+     "has": "eigrp router-id 140.140.140.140",
+     "desc": "R1: router ID-ul EIGRP trebuie să fie 140.140.140.140"
+    },
+    {
+     "type": "config",
+     "device": "R2",
+     "section": "router eigrp 10",
+     "has": "eigrp router-id 120.120.120.120",
+     "desc": "R2: router ID-ul EIGRP trebuie să fie 120.120.120.120"
+    },
+    {
+     "type": "config",
+     "device": "R3",
+     "section": "router eigrp 10",
+     "has": "eigrp router-id 160.160.160.160",
+     "desc": "R3: router ID-ul EIGRP trebuie să fie 160.160.160.160"
+    },
+    {
+     "type": "config",
+     "device": "R4",
+     "section": "router eigrp 10",
+     "has": "eigrp router-id 80.80.80.80",
+     "desc": "R4: router ID-ul EIGRP trebuie să fie 80.80.80.80"
+    },
+    {
+     "type": "config",
+     "device": "R7",
+     "section": "router eigrp 10",
+     "has": "eigrp router-id 60.60.60.60",
+     "desc": "R7: router ID-ul EIGRP trebuie să fie 60.60.60.60"
+    },
+    {
+     "type": "config",
+     "device": "R8",
+     "section": "router eigrp 10",
+     "has": "eigrp router-id 40.40.40.40",
+     "desc": "R8: router ID-ul EIGRP trebuie să fie 40.40.40.40"
+    },
+    {
+     "type": "config",
+     "device": "R11",
+     "section": "router eigrp 10",
+     "has": "eigrp router-id 20.20.20.20",
+     "desc": "R11: router ID-ul EIGRP trebuie să fie 20.20.20.20"
+    },
+    {
+     "type": "config",
+     "device": "R12",
+     "section": "router eigrp 10",
+     "has": "eigrp router-id 10.10.10.10",
+     "desc": "R12: router ID-ul EIGRP trebuie să fie 10.10.10.10"
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "router eigrp 10",
+     "eigrp router-id 140.140.140.140",
+     "end",
+     "write memory"
+    ],
+    "R2": [
+     "enable",
+     "configure terminal",
+     "router eigrp 10",
+     "eigrp router-id 120.120.120.120",
+     "end",
+     "write memory"
+    ],
+    "R3": [
+     "enable",
+     "configure terminal",
+     "router eigrp 10",
+     "eigrp router-id 160.160.160.160",
+     "end",
+     "write memory"
+    ],
+    "R4": [
+     "enable",
+     "configure terminal",
+     "router eigrp 10",
+     "eigrp router-id 80.80.80.80",
+     "end",
+     "write memory"
+    ],
+    "R7": [
+     "enable",
+     "configure terminal",
+     "router eigrp 10",
+     "eigrp router-id 60.60.60.60",
+     "end",
+     "write memory"
+    ],
+    "R8": [
+     "enable",
+     "configure terminal",
+     "router eigrp 10",
+     "eigrp router-id 40.40.40.40",
+     "end",
+     "write memory"
+    ],
+    "R11": [
+     "enable",
+     "configure terminal",
+     "router eigrp 10",
+     "eigrp router-id 20.20.20.20",
+     "end",
+     "write memory"
+    ],
+    "R12": [
+     "enable",
+     "configure terminal",
+     "router eigrp 10",
+     "eigrp router-id 10.10.10.10",
+     "end",
+     "write memory"
+    ]
+   }
+  },
+  {
+   "id": "t3",
+   "title": "Configurare OSPF",
+   "points": 25,
+   "text": "Pentru procesul OSPF 1, Area 0, se vor configura următoarele rețele:\n- Rețelele din cluster-ul OSPF 1, cât și cele conectate la acel cluster.\n- Rețelele din cluster-ul OSPF 2, cât și cele conectate la acel cluster.\n- Toate rețelele conectate prin cablu serial.",
+   "hints": [
+    "Fiecare router anunță doar rețelele la care este conectat direct.",
+    "Comanda `network` cere wildcard mask: /30 → 0.0.0.3, /15 → 0.1.255.255, /13 → 0.7.255.255.",
+    "Verificați vecinii cu `show ip ospf neighbor`."
+   ],
+   "checks": [
+    {
+     "type": "neighbor",
+     "device": "R1",
+     "proto": "ospf",
+     "with": "R2"
+    },
+    {
+     "type": "neighbor",
+     "device": "R2",
+     "proto": "ospf",
+     "with": "R3"
+    },
+    {
+     "type": "neighbor",
+     "device": "R3",
+     "proto": "ospf",
+     "with": "R4"
+    },
+    {
+     "type": "neighbor",
+     "device": "R4",
+     "proto": "ospf",
+     "with": "R1"
+    },
+    {
+     "type": "neighbor",
+     "device": "R1",
+     "proto": "ospf",
+     "with": "R5"
+    },
+    {
+     "type": "neighbor",
+     "device": "R4",
+     "proto": "ospf",
+     "with": "R6"
+    },
+    {
+     "type": "neighbor",
+     "device": "R5",
+     "proto": "ospf",
+     "with": "R6"
+    },
+    {
+     "type": "neighbor",
+     "device": "R2",
+     "proto": "ospf",
+     "with": "R9"
+    },
+    {
+     "type": "neighbor",
+     "device": "R3",
+     "proto": "ospf",
+     "with": "R10"
+    },
+    {
+     "type": "route",
+     "device": "R5",
+     "prefix": "136.56.186.0/24",
+     "source": "O"
+    },
+    {
+     "type": "route",
+     "device": "R6",
+     "prefix": "182.184.0.0/13",
+     "source": "O"
+    },
+    {
+     "type": "route",
+     "device": "R9",
+     "prefix": "196.250.0.0/15",
+     "source": "O"
+    },
+    {
+     "type": "ping",
+     "from": "R5",
+     "to": "136.56.186.1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "R9",
+     "to": "182.184.0.1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "network 1.1.1.0 0.0.0.3 area 0",
+     "network 1.1.1.12 0.0.0.3 area 0",
+     "network 1.1.1.16 0.0.0.3 area 0",
+     "end",
+     "write memory"
+    ],
+    "R2": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "network 1.1.1.0 0.0.0.3 area 0",
+     "network 1.1.1.4 0.0.0.3 area 0",
+     "network 1.1.1.32 0.0.0.3 area 0",
+     "end",
+     "write memory"
+    ],
+    "R3": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "network 1.1.1.4 0.0.0.3 area 0",
+     "network 1.1.1.8 0.0.0.3 area 0",
+     "network 1.1.1.36 0.0.0.3 area 0",
+     "end",
+     "write memory"
+    ],
+    "R4": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "network 1.1.1.8 0.0.0.3 area 0",
+     "network 1.1.1.12 0.0.0.3 area 0",
+     "network 1.1.1.20 0.0.0.3 area 0",
+     "end",
+     "write memory"
+    ],
+    "R5": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "network 1.1.1.16 0.0.0.3 area 0",
+     "network 196.250.0.0 0.1.255.255 area 0",
+     "end",
+     "write memory"
+    ],
+    "R6": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "network 1.1.1.20 0.0.0.3 area 0",
+     "network 196.250.0.0 0.1.255.255 area 0",
+     "end",
+     "write memory"
+    ],
+    "R9": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "network 1.1.1.32 0.0.0.3 area 0",
+     "network 136.56.186.0 0.0.0.255 area 0",
+     "end",
+     "write memory"
+    ],
+    "R10": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "network 1.1.1.36 0.0.0.3 area 0",
+     "network 182.184.0.0 0.7.255.255 area 0",
+     "end",
+     "write memory"
+    ]
+   }
+  },
+  {
+   "id": "t4",
+   "title": "Configurare EIGRP",
+   "points": 25,
+   "text": "Pentru procesul EIGRP 10 se vor configura următoarele rețele:\n- Rețelele din cluster-ul EIGRP 1, cât și cele conectate la acel cluster.\n- Rețelele din cluster-ul EIGRP 2, cât și cele conectate la acel cluster.\n- Toate rețelele conectate prin cablu serial.",
+   "hints": [
+    "Folosiți wildcard mask și la EIGRP, ca să nu activați protocolul pe toate interfețele din 1.0.0.0/8.",
+    "Wildcard-uri: /29 → 0.0.0.7, /21 → 0.0.7.255, /11 → 0.31.255.255, /14 → 0.3.255.255.",
+    "Verificați vecinii cu `show ip eigrp neighbors`."
+   ],
+   "checks": [
+    {
+     "type": "neighbor",
+     "device": "R1",
+     "proto": "eigrp",
+     "with": "R2"
+    },
+    {
+     "type": "neighbor",
+     "device": "R2",
+     "proto": "eigrp",
+     "with": "R3"
+    },
+    {
+     "type": "neighbor",
+     "device": "R3",
+     "proto": "eigrp",
+     "with": "R4"
+    },
+    {
+     "type": "neighbor",
+     "device": "R4",
+     "proto": "eigrp",
+     "with": "R1"
+    },
+    {
+     "type": "neighbor",
+     "device": "R1",
+     "proto": "eigrp",
+     "with": "R7"
+    },
+    {
+     "type": "neighbor",
+     "device": "R2",
+     "proto": "eigrp",
+     "with": "R8"
+    },
+    {
+     "type": "neighbor",
+     "device": "R7",
+     "proto": "eigrp",
+     "with": "R8"
+    },
+    {
+     "type": "neighbor",
+     "device": "R3",
+     "proto": "eigrp",
+     "with": "R11"
+    },
+    {
+     "type": "neighbor",
+     "device": "R4",
+     "proto": "eigrp",
+     "with": "R12"
+    },
+    {
+     "type": "neighbor",
+     "device": "R11",
+     "proto": "eigrp",
+     "with": "R12"
+    },
+    {
+     "type": "route",
+     "device": "R7",
+     "prefix": "58.200.0.0/14",
+     "source": "D"
+    },
+    {
+     "type": "route",
+     "device": "R8",
+     "prefix": "74.0.0.0/11",
+     "source": "D"
+    },
+    {
+     "type": "route",
+     "device": "R11",
+     "prefix": "191.195.224.0/21",
+     "source": "D"
+    },
+    {
+     "type": "ping",
+     "from": "R7",
+     "to": "58.200.0.1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "R12",
+     "to": "191.195.224.1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "router eigrp 10",
+     "network 1.1.1.0 0.0.0.3",
+     "network 1.1.1.12 0.0.0.3",
+     "network 1.1.1.24 0.0.0.3",
+     "end",
+     "write memory"
+    ],
+    "R2": [
+     "enable",
+     "configure terminal",
+     "router eigrp 10",
+     "network 1.1.1.0 0.0.0.3",
+     "network 1.1.1.4 0.0.0.3",
+     "network 1.1.1.28 0.0.0.3",
+     "end",
+     "write memory"
+    ],
+    "R3": [
+     "enable",
+     "configure terminal",
+     "router eigrp 10",
+     "network 1.1.1.4 0.0.0.3",
+     "network 1.1.1.8 0.0.0.3",
+     "network 1.1.1.40 0.0.0.7",
+     "end",
+     "write memory"
+    ],
+    "R4": [
+     "enable",
+     "configure terminal",
+     "router eigrp 10",
+     "network 1.1.1.8 0.0.0.3",
+     "network 1.1.1.12 0.0.0.3",
+     "network 1.1.1.40 0.0.0.7",
+     "end",
+     "write memory"
+    ],
+    "R7": [
+     "enable",
+     "configure terminal",
+     "router eigrp 10",
+     "network 1.1.1.24 0.0.0.3",
+     "network 191.195.224.0 0.0.7.255",
+     "end",
+     "write memory"
+    ],
+    "R8": [
+     "enable",
+     "configure terminal",
+     "router eigrp 10",
+     "network 1.1.1.28 0.0.0.3",
+     "network 191.195.224.0 0.0.7.255",
+     "end",
+     "write memory"
+    ],
+    "R11": [
+     "enable",
+     "configure terminal",
+     "router eigrp 10",
+     "network 1.1.1.40 0.0.0.7",
+     "network 74.0.0.0 0.31.255.255",
+     "end",
+     "write memory"
+    ],
+    "R12": [
+     "enable",
+     "configure terminal",
+     "router eigrp 10",
+     "network 1.1.1.40 0.0.0.7",
+     "network 58.200.0.0 0.3.255.255",
+     "end",
+     "write memory"
+    ]
+   }
+  }
+ ]
+}

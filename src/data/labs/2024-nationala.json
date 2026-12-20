@@ -1,0 +1,2231 @@
+{
+ "id": "2024-nationala",
+ "title": "Practic · Etapa națională 2024",
+ "source": "acadnet",
+ "stage": "nationala",
+ "year": 2024,
+ "difficulty": 3,
+ "durationMin": 120,
+ "topics": [
+  "m2-vlan",
+  "m2-intervlan",
+  "m2-dhcpv4",
+  "m2-securitate-switch",
+  "m2-etherchannel",
+  "m2-ospf",
+  "m2-statica",
+  "m3-nat",
+  "m2-dhcpv6",
+  "m1-ipv6"
+ ],
+ "intro": "Enunțul este reconstituit din baremul oficial al etapei naționale 2024. Topologia originală este mult mai mare: au rămas echipamente reprezentative, iar părțile de wireless, resetare a parolei și acces la distanță nu sunt incluse. Adresele legăturilor dintre routere nu apar în barem și au fost alese pentru acest laborator.\n\nRețeaua are trei zone:\n- Research Cluj: `Switch_C`, `Split_Layer1_Research` (switch de nivel 3) și `Cluj-Gateway`\n- nucleul: `HubEdge1` și `HubEdge2`, legate prin `CoreSW1` și `CoreSW2`, plus `Harry-Potter`, care joacă rolul internetului\n- zona IPv6, separată fizic: `Core_Split_Router`, `Split_Router_Layer1` și `Split_Router_Layer2`\n\nSunt deja configurate:\n- numele tuturor echipamentelor\n- adresele IPv4 de pe `Cluj-Gateway`, `HubEdge1`, `HubEdge2` și `Harry-Potter`\n- pe `Cluj-Gateway`: ruta statică spre `10.121.0.0/24` (Research), prin `10.120.0.2`\n- pe `Split_Layer1_Research`: ruta implicită prin `10.120.0.1`\n- adresele IPv6 de pe legăturile dintre cele trei routere IPv6\n\nAdrese utile:\n- Cluj-Gateway: G0/0/0 `10.120.0.1/24`, G0/0/1 `10.120.4.1/23` (Datacenter1, neconectat aici), Se0/1/0 `172.16.0.2/30`, Se0/1/1 `172.16.0.6/30`\n- HubEdge1: Se0/1/0 `172.16.0.1/30`, G0/0/0 `10.100.200.1/24`\n- HubEdge2: Se0/1/1 `172.16.0.5/30`, G0/0/0 `10.100.200.2/24`, G0/0/1 `10.100.100.1/30`\n- Harry-Potter: G0/0/0 `10.100.100.2/30`\n\nSarcinile se bazează una pe alta: rezolvați-le în ordine.",
+ "topology": {
+  "devices": [
+   {
+    "id": "PC_Corp_C",
+    "kind": "pc",
+    "x": 60,
+    "y": 220
+   },
+   {
+    "id": "PC_Corp_D",
+    "kind": "pc",
+    "x": 60,
+    "y": 440
+   },
+   {
+    "id": "Switch_C",
+    "kind": "switch",
+    "x": 180,
+    "y": 330,
+    "startup": [
+     "hostname Switch_C"
+    ]
+   },
+   {
+    "id": "Split_Layer1_Research",
+    "kind": "l3switch",
+    "x": 340,
+    "y": 330,
+    "startup": [
+     "hostname Split_Layer1_Research",
+     "ip route 0.0.0.0 0.0.0.0 10.120.0.1"
+    ]
+   },
+   {
+    "id": "Cluj-Gateway",
+    "kind": "router",
+    "x": 500,
+    "y": 330,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "GigabitEthernet0/0/1",
+     "Serial0/1/0",
+     "Serial0/1/1"
+    ],
+    "startup": [
+     "hostname Cluj-Gateway",
+     "no ip domain-lookup",
+     "interface GigabitEthernet0/0/0",
+     "ip address 10.120.0.1 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/0/1",
+     "ip address 10.120.4.1 255.255.254.0",
+     "no shutdown",
+     "interface Serial0/1/0",
+     "ip address 172.16.0.2 255.255.255.252",
+     "no shutdown",
+     "interface Serial0/1/1",
+     "ip address 172.16.0.6 255.255.255.252",
+     "no shutdown",
+     "exit",
+     "ip route 10.121.0.0 255.255.255.0 10.120.0.2"
+    ]
+   },
+   {
+    "id": "HubEdge1",
+    "kind": "router",
+    "x": 650,
+    "y": 210,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "GigabitEthernet0/0/1",
+     "Serial0/1/0",
+     "Serial0/1/1"
+    ],
+    "startup": [
+     "hostname HubEdge1",
+     "no ip domain-lookup",
+     "interface GigabitEthernet0/0/0",
+     "ip address 10.100.200.1 255.255.255.0",
+     "no shutdown",
+     "interface Serial0/1/0",
+     "ip address 172.16.0.1 255.255.255.252",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "HubEdge2",
+    "kind": "router",
+    "x": 650,
+    "y": 450,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "GigabitEthernet0/0/1",
+     "Serial0/1/0",
+     "Serial0/1/1"
+    ],
+    "startup": [
+     "hostname HubEdge2",
+     "no ip domain-lookup",
+     "interface GigabitEthernet0/0/0",
+     "ip address 10.100.200.2 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/0/1",
+     "ip address 10.100.100.1 255.255.255.252",
+     "no shutdown",
+     "interface Serial0/1/1",
+     "ip address 172.16.0.5 255.255.255.252",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "CoreSW1",
+    "kind": "l3switch",
+    "x": 840,
+    "y": 210,
+    "startup": [
+     "hostname CoreSW1",
+     "interface range gigabitEthernet 1/0/2 - 3",
+     "speed 1000"
+    ]
+   },
+   {
+    "id": "CoreSW2",
+    "kind": "l3switch",
+    "x": 840,
+    "y": 450,
+    "startup": [
+     "hostname CoreSW2",
+     "interface range gigabitEthernet 1/0/2 - 3",
+     "speed 100",
+     "interface range gigabitEthernet 1/0/5 - 6",
+     "shutdown"
+    ]
+   },
+   {
+    "id": "Harry-Potter",
+    "kind": "router",
+    "x": 650,
+    "y": 560,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "GigabitEthernet0/0/1",
+     "Serial0/1/0",
+     "Serial0/1/1"
+    ],
+    "startup": [
+     "hostname Harry-Potter",
+     "no ip domain-lookup",
+     "interface GigabitEthernet0/0/0",
+     "ip address 10.100.100.2 255.255.255.252",
+     "no shutdown",
+     "interface Loopback1",
+     "description Nothing-to-see-here",
+     "ip address 203.0.113.1 255.255.255.255",
+     "shutdown",
+     "interface Loopback2",
+     "description Try-another-one",
+     "ip address 203.0.113.2 255.255.255.255",
+     "shutdown",
+     "interface Loopback3",
+     "description This-is-What-you-are-Looking-For!",
+     "ip address 203.0.113.3 255.255.255.255",
+     "shutdown",
+     "interface Loopback4",
+     "description Almost-there",
+     "ip address 203.0.113.4 255.255.255.255",
+     "shutdown",
+     "exit",
+     "ip route 172.16.0.0 255.255.255.248 10.100.100.1",
+     "ip route 10.100.200.0 255.255.255.0 10.100.100.1"
+    ]
+   },
+   {
+    "id": "PC_Layer1",
+    "kind": "pc",
+    "x": 100,
+    "y": 60
+   },
+   {
+    "id": "Split_Router_Layer1",
+    "kind": "router",
+    "x": 300,
+    "y": 60,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "GigabitEthernet0/0/1",
+     "Serial0/1/0",
+     "Serial0/1/1"
+    ],
+    "startup": [
+     "hostname Split_Router_Layer1",
+     "no ip domain-lookup",
+     "interface GigabitEthernet0/0/0",
+     "ipv6 address 2001:db8:acad:64::2/64",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "Core_Split_Router",
+    "kind": "router",
+    "x": 500,
+    "y": 60,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "GigabitEthernet0/0/1",
+     "Serial0/1/0",
+     "Serial0/1/1"
+    ],
+    "startup": [
+     "hostname Core_Split_Router",
+     "no ip domain-lookup",
+     "interface GigabitEthernet0/0/0",
+     "ipv6 address 2001:db8:acad:64::1/64",
+     "no shutdown",
+     "interface GigabitEthernet0/0/1",
+     "ipv6 address 2001:db8:acad:65::1/64",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "Split_Router_Layer2",
+    "kind": "router",
+    "x": 700,
+    "y": 60,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "GigabitEthernet0/0/1",
+     "Serial0/1/0",
+     "Serial0/1/1"
+    ],
+    "startup": [
+     "hostname Split_Router_Layer2",
+     "no ip domain-lookup",
+     "interface GigabitEthernet0/0/0",
+     "ipv6 address 2001:db8:acad:65::2/64",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "PC_Layer2",
+    "kind": "pc",
+    "x": 900,
+    "y": 60
+   }
+  ],
+  "links": [
+   {
+    "a": "Switch_C:FastEthernet0/4",
+    "b": "PC_Corp_C:FastEthernet0"
+   },
+   {
+    "a": "Switch_C:FastEthernet0/11",
+    "b": "PC_Corp_D:FastEthernet0"
+   },
+   {
+    "a": "Switch_C:FastEthernet0/1",
+    "b": "Split_Layer1_Research:GigabitEthernet1/0/2"
+   },
+   {
+    "a": "Split_Layer1_Research:GigabitEthernet1/0/1",
+    "b": "Cluj-Gateway:GigabitEthernet0/0/0"
+   },
+   {
+    "a": "Cluj-Gateway:Serial0/1/0",
+    "b": "HubEdge1:Serial0/1/0"
+   },
+   {
+    "a": "Cluj-Gateway:Serial0/1/1",
+    "b": "HubEdge2:Serial0/1/1"
+   },
+   {
+    "a": "HubEdge1:GigabitEthernet0/0/0",
+    "b": "CoreSW1:GigabitEthernet1/0/1"
+   },
+   {
+    "a": "HubEdge2:GigabitEthernet0/0/0",
+    "b": "CoreSW2:GigabitEthernet1/0/1"
+   },
+   {
+    "a": "CoreSW1:GigabitEthernet1/0/2",
+    "b": "CoreSW2:GigabitEthernet1/0/2"
+   },
+   {
+    "a": "CoreSW1:GigabitEthernet1/0/3",
+    "b": "CoreSW2:GigabitEthernet1/0/3"
+   },
+   {
+    "a": "CoreSW1:GigabitEthernet1/0/5",
+    "b": "CoreSW2:GigabitEthernet1/0/5"
+   },
+   {
+    "a": "CoreSW1:GigabitEthernet1/0/6",
+    "b": "CoreSW2:GigabitEthernet1/0/6"
+   },
+   {
+    "a": "HubEdge2:GigabitEthernet0/0/1",
+    "b": "Harry-Potter:GigabitEthernet0/0/0"
+   },
+   {
+    "a": "PC_Layer1:FastEthernet0",
+    "b": "Split_Router_Layer1:GigabitEthernet0/0/1"
+   },
+   {
+    "a": "Split_Router_Layer1:GigabitEthernet0/0/0",
+    "b": "Core_Split_Router:GigabitEthernet0/0/0"
+   },
+   {
+    "a": "Core_Split_Router:GigabitEthernet0/0/1",
+    "b": "Split_Router_Layer2:GigabitEthernet0/0/0"
+   },
+   {
+    "a": "Split_Router_Layer2:GigabitEthernet0/0/1",
+    "b": "PC_Layer2:FastEthernet0"
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "Research: crearea VLAN-urilor",
+   "points": 6,
+   "text": "Pe `Switch_C` și pe `Split_Layer1_Research` creați VLAN-urile:\n- 15, cu numele `Corp_D`\n- 30, cu numele `Corp_C`\n- 45, cu numele `Corp_B`\n- 60, cu numele `Corp_A`\n\nCreați și VLAN-urile 99 (nativ) și 101 (porturi nefolosite); numele lor este la alegere.",
+   "hints": [
+    "`vlan 15`, apoi `name Corp_D`.",
+    "Verificați cu `show vlan brief`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "vlan 15",
+     "has": "name Corp_D"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "vlan 30",
+     "has": "name Corp_C"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "vlan 45",
+     "has": "name Corp_B"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "vlan 60",
+     "has": "name Corp_A"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "matches": "^vlan 99$",
+     "desc": "VLAN 99 lipsește de pe Switch_C."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "matches": "^vlan 101$",
+     "desc": "VLAN 101 lipsește de pe Switch_C."
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "vlan 15",
+     "has": "name Corp_D"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "vlan 30",
+     "has": "name Corp_C"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "vlan 45",
+     "has": "name Corp_B"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "vlan 60",
+     "has": "name Corp_A"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "matches": "^vlan 99$",
+     "desc": "VLAN 99 lipsește de pe Split_Layer1_Research."
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "matches": "^vlan 101$",
+     "desc": "VLAN 101 lipsește de pe Split_Layer1_Research."
+    }
+   ],
+   "solution": {
+    "Switch_C": [
+     "enable",
+     "configure terminal",
+     "vlan 15",
+     "name Corp_D",
+     "vlan 30",
+     "name Corp_C",
+     "vlan 45",
+     "name Corp_B",
+     "vlan 60",
+     "name Corp_A",
+     "vlan 99",
+     "vlan 101",
+     "exit",
+     "end"
+    ],
+    "Split_Layer1_Research": [
+     "enable",
+     "configure terminal",
+     "vlan 15",
+     "name Corp_D",
+     "vlan 30",
+     "name Corp_C",
+     "vlan 45",
+     "name Corp_B",
+     "vlan 60",
+     "name Corp_A",
+     "vlan 99",
+     "vlan 101",
+     "exit",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t2",
+   "title": "Research: trunk, porturi de acces și porturi nefolosite",
+   "points": 12,
+   "text": "Configurați trunk-ul dintre `Switch_C` (Fa0/1) și `Split_Layer1_Research` (Gi1/0/2): mod trunk explicit, VLAN nativ 99, permise numai VLAN-urile 15, 30, 45 și 60.\n\nPe `Switch_C` configurați porturile în mod acces:\n- Fa0/4 - Fa0/10 în VLAN 30\n- Fa0/11 - Fa0/17 în VLAN 15\n- toate celelalte (Fa0/2 - Fa0/3, Fa0/18 - Fa0/24, Gi0/1 - Gi0/2) în VLAN 101 și închise administrativ",
+   "hints": [
+    "`interface range fa0/4 - 10` configurează mai multe porturi deodată.",
+    "Trunk: `switchport trunk allowed vlan 15,30,45,60` și `switchport trunk native vlan 99`, la ambele capete."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/1",
+     "has": "switchport mode trunk"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/1",
+     "has": "switchport trunk allowed vlan 15,30,45,60"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/1",
+     "has": "switchport trunk native vlan 99"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "interface GigabitEthernet1/0/2",
+     "has": "switchport mode trunk"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "interface GigabitEthernet1/0/2",
+     "has": "switchport trunk allowed vlan 15,30,45,60"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "interface GigabitEthernet1/0/2",
+     "has": "switchport trunk native vlan 99"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport access vlan 30"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport access vlan 30"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/6",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/6",
+     "has": "switchport access vlan 30"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/7",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/7",
+     "has": "switchport access vlan 30"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/8",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/8",
+     "has": "switchport access vlan 30"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/9",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/9",
+     "has": "switchport access vlan 30"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/10",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/10",
+     "has": "switchport access vlan 30"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/11",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/11",
+     "has": "switchport access vlan 15"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/12",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/12",
+     "has": "switchport access vlan 15"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/13",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/13",
+     "has": "switchport access vlan 15"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/14",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/14",
+     "has": "switchport access vlan 15"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/15",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/15",
+     "has": "switchport access vlan 15"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/16",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/16",
+     "has": "switchport access vlan 15"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/17",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/17",
+     "has": "switchport access vlan 15"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport access vlan 101"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport access vlan 101"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/18",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/18",
+     "has": "switchport access vlan 101"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/19",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/19",
+     "has": "switchport access vlan 101"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/20",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/20",
+     "has": "switchport access vlan 101"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/21",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/21",
+     "has": "switchport access vlan 101"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/22",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/22",
+     "has": "switchport access vlan 101"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/23",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/23",
+     "has": "switchport access vlan 101"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/24",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/24",
+     "has": "switchport access vlan 101"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface GigabitEthernet0/1",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface GigabitEthernet0/1",
+     "has": "switchport access vlan 101"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface GigabitEthernet0/2",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface GigabitEthernet0/2",
+     "has": "switchport access vlan 101"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/2",
+     "has": "shutdown",
+     "desc": "Portul nefolosit FastEthernet0/2 de pe Switch_C nu este închis."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/3",
+     "has": "shutdown",
+     "desc": "Portul nefolosit FastEthernet0/3 de pe Switch_C nu este închis."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/18",
+     "has": "shutdown",
+     "desc": "Portul nefolosit FastEthernet0/18 de pe Switch_C nu este închis."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/19",
+     "has": "shutdown",
+     "desc": "Portul nefolosit FastEthernet0/19 de pe Switch_C nu este închis."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/20",
+     "has": "shutdown",
+     "desc": "Portul nefolosit FastEthernet0/20 de pe Switch_C nu este închis."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/21",
+     "has": "shutdown",
+     "desc": "Portul nefolosit FastEthernet0/21 de pe Switch_C nu este închis."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/22",
+     "has": "shutdown",
+     "desc": "Portul nefolosit FastEthernet0/22 de pe Switch_C nu este închis."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/23",
+     "has": "shutdown",
+     "desc": "Portul nefolosit FastEthernet0/23 de pe Switch_C nu este închis."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/24",
+     "has": "shutdown",
+     "desc": "Portul nefolosit FastEthernet0/24 de pe Switch_C nu este închis."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface GigabitEthernet0/1",
+     "has": "shutdown",
+     "desc": "Portul nefolosit GigabitEthernet0/1 de pe Switch_C nu este închis."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface GigabitEthernet0/2",
+     "has": "shutdown",
+     "desc": "Portul nefolosit GigabitEthernet0/2 de pe Switch_C nu este închis."
+    }
+   ],
+   "solution": {
+    "Switch_C": [
+     "enable",
+     "configure terminal",
+     "interface fa0/1",
+     "switchport mode trunk",
+     "switchport trunk allowed vlan 15,30,45,60",
+     "switchport trunk native vlan 99",
+     "interface range fa0/4 - 10",
+     "switchport mode access",
+     "switchport access vlan 30",
+     "interface range fa0/11 - 17",
+     "switchport mode access",
+     "switchport access vlan 15",
+     "interface range fa0/2 - 3",
+     "switchport mode access",
+     "switchport access vlan 101",
+     "shutdown",
+     "interface range fa0/18 - 24",
+     "switchport mode access",
+     "switchport access vlan 101",
+     "shutdown",
+     "interface range gi0/1 - 2",
+     "switchport mode access",
+     "switchport access vlan 101",
+     "shutdown",
+     "end"
+    ],
+    "Split_Layer1_Research": [
+     "enable",
+     "configure terminal",
+     "interface gi1/0/2",
+     "switchport mode trunk",
+     "switchport trunk allowed vlan 15,30,45,60",
+     "switchport trunk native vlan 99",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t3",
+   "title": "Research: rutare inter-VLAN și DHCP",
+   "points": 14,
+   "text": "Pe `Split_Layer1_Research`:\n- activați rutarea IPv4\n- transformați Gi1/0/1 în port rutat, cu adresa `10.120.0.2/24`\n- creați câte o interfață VLAN pentru fiecare departament, cu ultima adresă utilizabilă din subrețea\n- configurați câte un pool DHCP pentru fiecare departament, cu numele departamentului, gateway-ul potrivit și domeniul `ResearchCluj`; excludeți adresele gateway-urilor\n\nSubrețele:\n- Corp_D (VLAN 15): `10.121.0.0/25`\n- Corp_C (VLAN 30): `10.121.0.128/26`\n- Corp_B (VLAN 45): `10.121.0.192/28`\n- Corp_A (VLAN 60): `10.121.0.208/28`\n\nSetați `PC_Corp_C` și `PC_Corp_D` să își ia adresa prin DHCP.",
+   "hints": [
+    "Un switch de nivel 3 rutează abia după `ip routing`; un port devine rutat cu `no switchport`.",
+    "Ultimele adrese utilizabile: `.126`, `.190`, `.206` și `.222`.",
+    "În pool: `network`, `default-router` și `domain-name ResearchCluj`. Pe PC: `ip dhcp`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "has": "ip routing"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "interface GigabitEthernet1/0/1",
+     "has": "no switchport"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "interface GigabitEthernet1/0/1",
+     "has": "ip address 10.120.0.2 255.255.255.0"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "interface Vlan15",
+     "has": "ip address 10.121.0.126 255.255.255.128"
+    },
+    {
+     "type": "route",
+     "device": "Split_Layer1_Research",
+     "prefix": "10.121.0.0/25",
+     "source": "C"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "ip dhcp pool Corp_D",
+     "has": "network 10.121.0.0 255.255.255.128"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "ip dhcp pool Corp_D",
+     "has": "default-router 10.121.0.126"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "ip dhcp pool Corp_D",
+     "has": "domain-name ResearchCluj"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "matches": "^ip dhcp excluded-address 10\\.121\\.0\\.126( |$)",
+     "desc": "Adresa 10.121.0.126 nu este exclusă din alocarea DHCP."
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "interface Vlan30",
+     "has": "ip address 10.121.0.190 255.255.255.192"
+    },
+    {
+     "type": "route",
+     "device": "Split_Layer1_Research",
+     "prefix": "10.121.0.128/26",
+     "source": "C"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "ip dhcp pool Corp_C",
+     "has": "network 10.121.0.128 255.255.255.192"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "ip dhcp pool Corp_C",
+     "has": "default-router 10.121.0.190"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "ip dhcp pool Corp_C",
+     "has": "domain-name ResearchCluj"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "matches": "^ip dhcp excluded-address 10\\.121\\.0\\.190( |$)",
+     "desc": "Adresa 10.121.0.190 nu este exclusă din alocarea DHCP."
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "interface Vlan45",
+     "has": "ip address 10.121.0.206 255.255.255.240"
+    },
+    {
+     "type": "route",
+     "device": "Split_Layer1_Research",
+     "prefix": "10.121.0.192/28",
+     "source": "C"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "ip dhcp pool Corp_B",
+     "has": "network 10.121.0.192 255.255.255.240"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "ip dhcp pool Corp_B",
+     "has": "default-router 10.121.0.206"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "ip dhcp pool Corp_B",
+     "has": "domain-name ResearchCluj"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "matches": "^ip dhcp excluded-address 10\\.121\\.0\\.206( |$)",
+     "desc": "Adresa 10.121.0.206 nu este exclusă din alocarea DHCP."
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "interface Vlan60",
+     "has": "ip address 10.121.0.222 255.255.255.240"
+    },
+    {
+     "type": "route",
+     "device": "Split_Layer1_Research",
+     "prefix": "10.121.0.208/28",
+     "source": "C"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "ip dhcp pool Corp_A",
+     "has": "network 10.121.0.208 255.255.255.240"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "ip dhcp pool Corp_A",
+     "has": "default-router 10.121.0.222"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "section": "ip dhcp pool Corp_A",
+     "has": "domain-name ResearchCluj"
+    },
+    {
+     "type": "config",
+     "device": "Split_Layer1_Research",
+     "matches": "^ip dhcp excluded-address 10\\.121\\.0\\.222( |$)",
+     "desc": "Adresa 10.121.0.222 nu este exclusă din alocarea DHCP."
+    },
+    {
+     "type": "config",
+     "device": "PC_Corp_C",
+     "has": "ip dhcp",
+     "desc": "PC_Corp_C nu este setat pe DHCP."
+    },
+    {
+     "type": "config",
+     "device": "PC_Corp_D",
+     "has": "ip dhcp",
+     "desc": "PC_Corp_D nu este setat pe DHCP."
+    },
+    {
+     "type": "pcip",
+     "device": "PC_Corp_C",
+     "inSubnet": "10.121.0.128/26",
+     "gateway": "10.121.0.190"
+    },
+    {
+     "type": "pcip",
+     "device": "PC_Corp_D",
+     "inSubnet": "10.121.0.0/25",
+     "gateway": "10.121.0.126"
+    },
+    {
+     "type": "ping",
+     "from": "PC_Corp_C",
+     "to": "PC_Corp_D",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Corp_D",
+     "to": "10.120.0.1",
+     "expect": true,
+     "desc": "PC_Corp_D nu ajunge la Cluj-Gateway."
+    }
+   ],
+   "solution": {
+    "Split_Layer1_Research": [
+     "enable",
+     "configure terminal",
+     "ip routing",
+     "interface gi1/0/1",
+     "no switchport",
+     "ip address 10.120.0.2 255.255.255.0",
+     "no shutdown",
+     "interface vlan 15",
+     "ip address 10.121.0.126 255.255.255.128",
+     "no shutdown",
+     "interface vlan 30",
+     "ip address 10.121.0.190 255.255.255.192",
+     "no shutdown",
+     "interface vlan 45",
+     "ip address 10.121.0.206 255.255.255.240",
+     "no shutdown",
+     "interface vlan 60",
+     "ip address 10.121.0.222 255.255.255.240",
+     "no shutdown",
+     "exit",
+     "ip dhcp excluded-address 10.121.0.126",
+     "ip dhcp excluded-address 10.121.0.190",
+     "ip dhcp excluded-address 10.121.0.206",
+     "ip dhcp excluded-address 10.121.0.222",
+     "ip dhcp pool Corp_D",
+     "network 10.121.0.0 255.255.255.128",
+     "default-router 10.121.0.126",
+     "domain-name ResearchCluj",
+     "ip dhcp pool Corp_C",
+     "network 10.121.0.128 255.255.255.192",
+     "default-router 10.121.0.190",
+     "domain-name ResearchCluj",
+     "ip dhcp pool Corp_B",
+     "network 10.121.0.192 255.255.255.240",
+     "default-router 10.121.0.206",
+     "domain-name ResearchCluj",
+     "ip dhcp pool Corp_A",
+     "network 10.121.0.208 255.255.255.240",
+     "default-router 10.121.0.222",
+     "domain-name ResearchCluj",
+     "end"
+    ],
+    "PC_Corp_C": [
+     "ip dhcp"
+    ],
+    "PC_Corp_D": [
+     "ip dhcp"
+    ]
+   }
+  },
+  {
+   "id": "t4",
+   "title": "Research: DHCP snooping",
+   "points": 8,
+   "text": "Pe `Switch_C` activați DHCP snooping, global și pentru VLAN-urile 15, 30, 45 și 60. Singurul port de încredere este trunk-ul Fa0/1, pe care limitați rata la 40 de pachete DHCP pe secundă. Calculatoarele trebuie să primească în continuare adrese.",
+   "hints": [
+    "Sunt necesare două comenzi globale: `ip dhcp snooping` și `ip dhcp snooping vlan 15,30,45,60`.",
+    "Pe trunk: `ip dhcp snooping trust` și `ip dhcp snooping limit rate 40`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "has": "ip dhcp snooping"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "has": "ip dhcp snooping vlan 15,30,45,60"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/1",
+     "has": "ip dhcp snooping trust"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/1",
+     "has": "ip dhcp snooping limit rate 40"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/2",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/2 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/3",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/3 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/4",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/4 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/5",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/5 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/6",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/6 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/7",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/7 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/8",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/8 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/9",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/9 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/10",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/10 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/11",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/11 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/12",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/12 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/13",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/13 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/14",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/14 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/15",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/15 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/16",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/16 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/17",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/17 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/18",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/18 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/19",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/19 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/20",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/20 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/21",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/21 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/22",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/22 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/23",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/23 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/24",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul FastEthernet0/24 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface GigabitEthernet0/1",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul GigabitEthernet0/1 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface GigabitEthernet0/2",
+     "lacks": "ip dhcp snooping trust",
+     "desc": "Portul GigabitEthernet0/2 nu trebuie să fie de încredere."
+    },
+    {
+     "type": "pcip",
+     "device": "PC_Corp_C",
+     "inSubnet": "10.121.0.128/26",
+     "gateway": "10.121.0.190"
+    },
+    {
+     "type": "pcip",
+     "device": "PC_Corp_D",
+     "inSubnet": "10.121.0.0/25",
+     "gateway": "10.121.0.126"
+    }
+   ],
+   "solution": {
+    "Switch_C": [
+     "enable",
+     "configure terminal",
+     "ip dhcp snooping",
+     "ip dhcp snooping vlan 15,30,45,60",
+     "interface fa0/1",
+     "ip dhcp snooping trust",
+     "ip dhcp snooping limit rate 40",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t5",
+   "title": "Port security",
+   "points": 8,
+   "text": "Pe `Switch_C` activați port security, cu adrese MAC învățate automat și păstrate în configurație (sticky):\n- Fa0/4 și Fa0/5: cel mult 2 adrese MAC; la încălcare, cadrele sunt aruncate și incidentul este contorizat, dar portul rămâne activ\n- Fa0/11: cel mult 3 adrese MAC; la încălcare, cadrele sunt aruncate fără nicio notificare",
+   "hints": [
+    "Modurile de încălcare sunt `shutdown`, `restrict` și `protect`: doar unul contorizează fără să închidă portul.",
+    "Nu uitați comanda simplă `switchport port-security`: fără ea, celelalte setări nu au efect."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport port-security"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport port-security maximum 2"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport port-security violation restrict"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport port-security mac-address sticky"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport port-security"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport port-security maximum 2"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport port-security violation restrict"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport port-security mac-address sticky"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/11",
+     "has": "switchport port-security"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/11",
+     "has": "switchport port-security maximum 3"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/11",
+     "has": "switchport port-security violation protect"
+    },
+    {
+     "type": "config",
+     "device": "Switch_C",
+     "section": "interface FastEthernet0/11",
+     "has": "switchport port-security mac-address sticky"
+    },
+    {
+     "type": "ping",
+     "from": "PC_Corp_C",
+     "to": "PC_Corp_D",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Switch_C": [
+     "enable",
+     "configure terminal",
+     "interface range fa0/4 - 5",
+     "switchport port-security",
+     "switchport port-security maximum 2",
+     "switchport port-security violation restrict",
+     "switchport port-security mac-address sticky",
+     "interface fa0/11",
+     "switchport port-security",
+     "switchport port-security maximum 3",
+     "switchport port-security violation protect",
+     "switchport port-security mac-address sticky",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t6",
+   "title": "Nucleu: EtherChannel",
+   "points": 10,
+   "text": "Legăturile dintre `CoreSW1` și `CoreSW2` nu funcționează corect. Remediați-le și grupați-le:\n- Gi1/0/2 - Gi1/0/3: canalul 1, PAgP; `CoreSW1` inițiază negocierea, `CoreSW2` doar răspunde\n- Gi1/0/5 - Gi1/0/6: canalul 3, LACP; `CoreSW2` inițiază negocierea, `CoreSW1` doar răspunde\n\nToate aceste porturi trebuie setate la viteza de 1000 Mbps, pe ambele switch-uri, și trebuie să fie active.",
+   "hints": [
+    "Căutați viteze diferite la capete și porturi închise: `show interfaces status`, `show running-config`.",
+    "PAgP: `desirable` inițiază, `auto` răspunde. LACP: `active` inițiază, `passive` răspunde.",
+    "Verificați cu `show etherchannel summary`: porturile din canal au litera P."
+   ],
+   "checks": [
+    {
+     "type": "etherchannel",
+     "device": "CoreSW1",
+     "group": 1,
+     "ports": [
+      "GigabitEthernet1/0/2",
+      "GigabitEthernet1/0/3"
+     ]
+    },
+    {
+     "type": "etherchannel",
+     "device": "CoreSW1",
+     "group": 3,
+     "ports": [
+      "GigabitEthernet1/0/5",
+      "GigabitEthernet1/0/6"
+     ]
+    },
+    {
+     "type": "config",
+     "device": "CoreSW1",
+     "section": "interface GigabitEthernet1/0/2",
+     "has": "channel-group 1 mode desirable"
+    },
+    {
+     "type": "config",
+     "device": "CoreSW1",
+     "section": "interface GigabitEthernet1/0/2",
+     "has": "speed 1000"
+    },
+    {
+     "type": "config",
+     "device": "CoreSW1",
+     "section": "interface GigabitEthernet1/0/3",
+     "has": "channel-group 1 mode desirable"
+    },
+    {
+     "type": "config",
+     "device": "CoreSW1",
+     "section": "interface GigabitEthernet1/0/3",
+     "has": "speed 1000"
+    },
+    {
+     "type": "config",
+     "device": "CoreSW1",
+     "section": "interface GigabitEthernet1/0/5",
+     "has": "channel-group 3 mode passive"
+    },
+    {
+     "type": "config",
+     "device": "CoreSW1",
+     "section": "interface GigabitEthernet1/0/5",
+     "has": "speed 1000"
+    },
+    {
+     "type": "config",
+     "device": "CoreSW1",
+     "section": "interface GigabitEthernet1/0/6",
+     "has": "channel-group 3 mode passive"
+    },
+    {
+     "type": "config",
+     "device": "CoreSW1",
+     "section": "interface GigabitEthernet1/0/6",
+     "has": "speed 1000"
+    },
+    {
+     "type": "config",
+     "device": "CoreSW2",
+     "section": "interface GigabitEthernet1/0/2",
+     "has": "channel-group 1 mode auto"
+    },
+    {
+     "type": "config",
+     "device": "CoreSW2",
+     "section": "interface GigabitEthernet1/0/2",
+     "has": "speed 1000"
+    },
+    {
+     "type": "config",
+     "device": "CoreSW2",
+     "section": "interface GigabitEthernet1/0/3",
+     "has": "channel-group 1 mode auto"
+    },
+    {
+     "type": "config",
+     "device": "CoreSW2",
+     "section": "interface GigabitEthernet1/0/3",
+     "has": "speed 1000"
+    },
+    {
+     "type": "config",
+     "device": "CoreSW2",
+     "section": "interface GigabitEthernet1/0/5",
+     "has": "channel-group 3 mode active"
+    },
+    {
+     "type": "config",
+     "device": "CoreSW2",
+     "section": "interface GigabitEthernet1/0/5",
+     "has": "speed 1000"
+    },
+    {
+     "type": "config",
+     "device": "CoreSW2",
+     "section": "interface GigabitEthernet1/0/6",
+     "has": "channel-group 3 mode active"
+    },
+    {
+     "type": "config",
+     "device": "CoreSW2",
+     "section": "interface GigabitEthernet1/0/6",
+     "has": "speed 1000"
+    },
+    {
+     "type": "ping",
+     "from": "HubEdge1",
+     "to": "10.100.200.2",
+     "expect": true,
+     "desc": "HubEdge1 nu ajunge la HubEdge2 prin nucleu."
+    }
+   ],
+   "solution": {
+    "CoreSW1": [
+     "enable",
+     "configure terminal",
+     "interface range gi1/0/2 - 3",
+     "speed 1000",
+     "channel-group 1 mode desirable",
+     "interface range gi1/0/5 - 6",
+     "speed 1000",
+     "channel-group 3 mode passive",
+     "end"
+    ],
+    "CoreSW2": [
+     "enable",
+     "configure terminal",
+     "interface range gi1/0/2 - 3",
+     "speed 1000",
+     "channel-group 1 mode auto",
+     "interface range gi1/0/5 - 6",
+     "speed 1000",
+     "no shutdown",
+     "channel-group 3 mode active",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t7",
+   "title": "OSPF și ruta implicită",
+   "points": 14,
+   "text": "Configurați OSPF cu procesul 100, aria 0:\n- `Cluj-Gateway`: pe G0/0/0, G0/0/1, Se0/1/0 și Se0/1/1\n- `HubEdge1`: pe G0/0/0 și Se0/1/0, cu router ID 1.1.1.1\n- `HubEdge2`: pe G0/0/0 și Se0/1/1, cu router ID 2.2.2.2\n\nÎn rețeaua dintre `HubEdge1` și `HubEdge2` (interfețele G0/0/0):\n- intervalul hello este de 20 de secunde, iar dead de 60 de secunde\n- `HubEdge1` are prioritatea OSPF maximă posibilă, ca să fie ales DR\n\nPe `HubEdge2` configurați ruta statică implicită prin `10.100.100.2` și propagați-o în OSPF.",
+   "hints": [
+    "Activarea pe interfață se face cu `ip ospf 100 area 0`; varianta cu `network` este la fel de bună.",
+    "Prioritatea OSPF este pe 8 biți, deci maximul este 255.",
+    "Ruta implicită se propagă cu `default-information originate`, din `router ospf 100`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "HubEdge1",
+     "section": "router ospf 100",
+     "has": "router-id 1.1.1.1"
+    },
+    {
+     "type": "config",
+     "device": "HubEdge2",
+     "section": "router ospf 100",
+     "has": "router-id 2.2.2.2"
+    },
+    {
+     "type": "config",
+     "device": "HubEdge1",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "ip ospf hello-interval 20"
+    },
+    {
+     "type": "config",
+     "device": "HubEdge1",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "ip ospf dead-interval 60"
+    },
+    {
+     "type": "config",
+     "device": "HubEdge2",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "ip ospf hello-interval 20"
+    },
+    {
+     "type": "config",
+     "device": "HubEdge2",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "ip ospf dead-interval 60"
+    },
+    {
+     "type": "config",
+     "device": "HubEdge1",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "ip ospf priority 255"
+    },
+    {
+     "type": "neighbor",
+     "device": "Cluj-Gateway",
+     "proto": "ospf",
+     "with": "HubEdge1"
+    },
+    {
+     "type": "neighbor",
+     "device": "Cluj-Gateway",
+     "proto": "ospf",
+     "with": "HubEdge2"
+    },
+    {
+     "type": "neighbor",
+     "device": "HubEdge1",
+     "proto": "ospf",
+     "with": "HubEdge2"
+    },
+    {
+     "type": "route",
+     "device": "HubEdge1",
+     "prefix": "10.120.0.0/24",
+     "source": "O"
+    },
+    {
+     "type": "route",
+     "device": "Cluj-Gateway",
+     "prefix": "10.100.200.0/24",
+     "source": "O"
+    },
+    {
+     "type": "route",
+     "device": "Cluj-Gateway",
+     "prefix": "0.0.0.0/0",
+     "source": "O*E2",
+     "desc": "Cluj-Gateway nu a primit ruta implicită prin OSPF."
+    },
+    {
+     "type": "ping",
+     "from": "Cluj-Gateway",
+     "to": "10.100.100.2",
+     "expect": true,
+     "desc": "Cluj-Gateway nu ajunge la Harry-Potter."
+    }
+   ],
+   "solution": {
+    "Cluj-Gateway": [
+     "enable",
+     "configure terminal",
+     "router ospf 100",
+     "interface GigabitEthernet0/0/0",
+     "ip ospf 100 area 0",
+     "interface GigabitEthernet0/0/1",
+     "ip ospf 100 area 0",
+     "interface Serial0/1/0",
+     "ip ospf 100 area 0",
+     "interface Serial0/1/1",
+     "ip ospf 100 area 0",
+     "end"
+    ],
+    "HubEdge1": [
+     "enable",
+     "configure terminal",
+     "router ospf 100",
+     "router-id 1.1.1.1",
+     "interface Serial0/1/0",
+     "ip ospf 100 area 0",
+     "interface GigabitEthernet0/0/0",
+     "ip ospf 100 area 0",
+     "ip ospf hello-interval 20",
+     "ip ospf dead-interval 60",
+     "ip ospf priority 255",
+     "end"
+    ],
+    "HubEdge2": [
+     "enable",
+     "configure terminal",
+     "ip route 0.0.0.0 0.0.0.0 10.100.100.2",
+     "router ospf 100",
+     "router-id 2.2.2.2",
+     "default-information originate",
+     "interface Serial0/1/1",
+     "ip ospf 100 area 0",
+     "interface GigabitEthernet0/0/0",
+     "ip ospf 100 area 0",
+     "ip ospf hello-interval 20",
+     "ip ospf dead-interval 60",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t8",
+   "title": "Găsiți interfața ascunsă",
+   "points": 4,
+   "text": "Pe `Harry-Potter` există mai multe interfețe loopback închise. Găsiți-o pe cea a cărei descriere spune că este cea căutată și activați-o. Celelalte trebuie să rămână închise.",
+   "hints": [
+    "Descrierile apar în `show interfaces` și în `show running-config`.",
+    "Descrierea căutată este `This-is-What-you-are-Looking-For!`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Harry-Potter",
+     "section": "interface Loopback3",
+     "lacks": "shutdown",
+     "desc": "Interfața căutată este încă închisă."
+    },
+    {
+     "type": "config",
+     "device": "Harry-Potter",
+     "section": "interface Loopback1",
+     "has": "shutdown",
+     "desc": "Loopback1 trebuia să rămână închisă."
+    },
+    {
+     "type": "config",
+     "device": "Harry-Potter",
+     "section": "interface Loopback2",
+     "has": "shutdown",
+     "desc": "Loopback2 trebuia să rămână închisă."
+    },
+    {
+     "type": "config",
+     "device": "Harry-Potter",
+     "section": "interface Loopback4",
+     "has": "shutdown",
+     "desc": "Loopback4 trebuia să rămână închisă."
+    },
+    {
+     "type": "ping",
+     "from": "HubEdge2",
+     "to": "203.0.113.3",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Harry-Potter": [
+     "enable",
+     "configure terminal",
+     "interface loopback 3",
+     "no shutdown",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t9",
+   "title": "NAT pe Cluj-Gateway",
+   "points": 8,
+   "text": "Pe `Cluj-Gateway` ambele interfețe seriale sunt NAT outside, iar G0/0/0 și G0/0/1 sunt NAT inside.\n- Research: stațiile din `10.121.0.0/24` ies în internet cu PAT (overload) pe adresa interfeței Se0/1/0. Folosiți ACL-ul standard 1.\n- Datacenter1: rețeaua `10.120.4.0/23` se translatează dinamic, fără overload, în pool-ul `Datacenter1-IP-Pool`, cu adresele `141.197.26.1` - `141.197.26.254` și masca `255.255.255.0`. Folosiți ACL-ul standard 10.\n\nLa final, `PC_Corp_C` și `PC_Corp_D` trebuie să ajungă la `Harry-Potter`.",
+   "hints": [
+    "Wildcard: /24 devine `0.0.0.255`, iar /23 devine `0.0.1.255`.",
+    "PAT pe interfață: `ip nat inside source list 1 interface se0/1/0 overload`.",
+    "Pool: `ip nat pool <nume> <prima> <ultima> netmask <mască>`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Cluj-Gateway",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "ip nat inside"
+    },
+    {
+     "type": "config",
+     "device": "Cluj-Gateway",
+     "section": "interface GigabitEthernet0/0/1",
+     "has": "ip nat inside"
+    },
+    {
+     "type": "config",
+     "device": "Cluj-Gateway",
+     "section": "interface Serial0/1/0",
+     "has": "ip nat outside"
+    },
+    {
+     "type": "config",
+     "device": "Cluj-Gateway",
+     "section": "interface Serial0/1/1",
+     "has": "ip nat outside"
+    },
+    {
+     "type": "config",
+     "device": "Cluj-Gateway",
+     "has": "access-list 1 permit 10.121.0.0 0.0.0.255"
+    },
+    {
+     "type": "config",
+     "device": "Cluj-Gateway",
+     "has": "access-list 10 permit 10.120.4.0 0.0.1.255"
+    },
+    {
+     "type": "config",
+     "device": "Cluj-Gateway",
+     "has": "ip nat inside source list 1 interface Serial0/1/0 overload"
+    },
+    {
+     "type": "config",
+     "device": "Cluj-Gateway",
+     "has": "ip nat pool Datacenter1-IP-Pool 141.197.26.1 141.197.26.254 netmask 255.255.255.0"
+    },
+    {
+     "type": "config",
+     "device": "Cluj-Gateway",
+     "has": "ip nat inside source list 10 pool Datacenter1-IP-Pool"
+    },
+    {
+     "type": "ping",
+     "from": "PC_Corp_C",
+     "to": "10.100.100.2",
+     "expect": true,
+     "desc": "PC_Corp_C nu ajunge la Harry-Potter."
+    },
+    {
+     "type": "ping",
+     "from": "PC_Corp_D",
+     "to": "10.100.100.2",
+     "expect": true,
+     "desc": "PC_Corp_D nu ajunge la Harry-Potter."
+    }
+   ],
+   "solution": {
+    "Cluj-Gateway": [
+     "enable",
+     "configure terminal",
+     "access-list 1 permit 10.121.0.0 0.0.0.255",
+     "access-list 10 permit 10.120.4.0 0.0.1.255",
+     "ip nat pool Datacenter1-IP-Pool 141.197.26.1 141.197.26.254 netmask 255.255.255.0",
+     "ip nat inside source list 1 interface se0/1/0 overload",
+     "ip nat inside source list 10 pool Datacenter1-IP-Pool",
+     "interface range gi0/0/0 - 1",
+     "ip nat inside",
+     "interface range se0/1/0 - 1",
+     "ip nat outside",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t10",
+   "title": "IPv6: DHCPv6 stateless",
+   "points": 6,
+   "text": "Pe `Split_Router_Layer1` activați rutarea IPv6 și configurați G0/0/1 cu adresele `2001:db8:acad:66::1/64` și `fe80::1` (link-local).\n\nCreați pool-ul DHCPv6 `Split_Layer1`, cu serverul DNS `2001:db8:acad:66::254` și domeniul `acadnet2024.com`. Stațiile își formează singure adresa prin SLAAC și iau prin DHCPv6 doar restul informațiilor.\n\nSetați `PC_Layer1` pe configurare IPv6 automată.",
+   "hints": [
+    "Rutarea IPv6 se activează cu `ipv6 unicast-routing`.",
+    "Pentru stateless, pe interfață se setează O flag: `ipv6 nd other-config-flag`, plus `ipv6 dhcp server Split_Layer1`.",
+    "Pe PC: `ipv6 auto`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Split_Router_Layer1",
+     "has": "ipv6 unicast-routing"
+    },
+    {
+     "type": "config",
+     "device": "Split_Router_Layer1",
+     "section": "interface GigabitEthernet0/0/1",
+     "has": "ipv6 address FE80::1 link-local"
+    },
+    {
+     "type": "config",
+     "device": "Split_Router_Layer1",
+     "section": "interface GigabitEthernet0/0/1",
+     "has": "ipv6 address 2001:DB8:ACAD:66::1/64"
+    },
+    {
+     "type": "config",
+     "device": "Split_Router_Layer1",
+     "section": "interface GigabitEthernet0/0/1",
+     "has": "ipv6 nd other-config-flag"
+    },
+    {
+     "type": "config",
+     "device": "Split_Router_Layer1",
+     "section": "interface GigabitEthernet0/0/1",
+     "lacks": "ipv6 nd managed-config-flag"
+    },
+    {
+     "type": "config",
+     "device": "Split_Router_Layer1",
+     "section": "interface GigabitEthernet0/0/1",
+     "has": "ipv6 dhcp server Split_Layer1"
+    },
+    {
+     "type": "config",
+     "device": "Split_Router_Layer1",
+     "section": "ipv6 dhcp pool Split_Layer1",
+     "has": "dns-server 2001:DB8:ACAD:66::254"
+    },
+    {
+     "type": "config",
+     "device": "Split_Router_Layer1",
+     "section": "ipv6 dhcp pool Split_Layer1",
+     "has": "domain-name acadnet2024.com"
+    },
+    {
+     "type": "config",
+     "device": "PC_Layer1",
+     "has": "ipv6 auto",
+     "desc": "PC_Layer1 nu este setat pe configurare IPv6 automată."
+    },
+    {
+     "type": "ping",
+     "from": "PC_Layer1",
+     "to": "2001:db8:acad:66::1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Split_Router_Layer1": [
+     "enable",
+     "configure terminal",
+     "ipv6 unicast-routing",
+     "ipv6 dhcp pool Split_Layer1",
+     "dns-server 2001:db8:acad:66::254",
+     "domain-name acadnet2024.com",
+     "exit",
+     "interface GigabitEthernet0/0/1",
+     "ipv6 address fe80::1 link-local",
+     "ipv6 address 2001:db8:acad:66::1/64",
+     "ipv6 nd other-config-flag",
+     "ipv6 dhcp server Split_Layer1",
+     "no shutdown",
+     "end"
+    ],
+    "PC_Layer1": [
+     "ipv6 auto"
+    ]
+   }
+  },
+  {
+   "id": "t11",
+   "title": "IPv6: DHCPv6 stateful",
+   "points": 6,
+   "text": "Pe `Split_Router_Layer2` activați rutarea IPv6 și configurați G0/0/1 cu adresele `2001:db8:acad:67::1/64` și `fe80::1` (link-local).\n\nCreați pool-ul DHCPv6 `Split_Layer2`, care alocă adrese din `2001:db8:acad:67::/64`, cu serverul DNS `2001:db8:acad:67::255` și domeniul `acadnet2024.com`. Anunțați stațiile că trebuie să ia adresa de la serverul DHCPv6.\n\nSetați `PC_Layer2` să își ia adresa prin DHCPv6.",
+   "hints": [
+    "Un pool stateful are în plus `address prefix <prefix>`.",
+    "Pentru stateful se setează M flag: `ipv6 nd managed-config-flag`.",
+    "Pe PC: `ipv6 dhcp`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Split_Router_Layer2",
+     "has": "ipv6 unicast-routing"
+    },
+    {
+     "type": "config",
+     "device": "Split_Router_Layer2",
+     "section": "interface GigabitEthernet0/0/1",
+     "has": "ipv6 address FE80::1 link-local"
+    },
+    {
+     "type": "config",
+     "device": "Split_Router_Layer2",
+     "section": "interface GigabitEthernet0/0/1",
+     "has": "ipv6 address 2001:DB8:ACAD:67::1/64"
+    },
+    {
+     "type": "config",
+     "device": "Split_Router_Layer2",
+     "section": "interface GigabitEthernet0/0/1",
+     "has": "ipv6 nd managed-config-flag"
+    },
+    {
+     "type": "config",
+     "device": "Split_Router_Layer2",
+     "section": "interface GigabitEthernet0/0/1",
+     "has": "ipv6 dhcp server Split_Layer2"
+    },
+    {
+     "type": "config",
+     "device": "Split_Router_Layer2",
+     "section": "ipv6 dhcp pool Split_Layer2",
+     "matches": "^address prefix 2001:DB8:ACAD:67::/64",
+     "desc": "Pool-ul Split_Layer2 nu alocă adrese din 2001:db8:acad:67::/64."
+    },
+    {
+     "type": "config",
+     "device": "Split_Router_Layer2",
+     "section": "ipv6 dhcp pool Split_Layer2",
+     "has": "dns-server 2001:DB8:ACAD:67::255"
+    },
+    {
+     "type": "config",
+     "device": "Split_Router_Layer2",
+     "section": "ipv6 dhcp pool Split_Layer2",
+     "has": "domain-name acadnet2024.com"
+    },
+    {
+     "type": "config",
+     "device": "PC_Layer2",
+     "has": "ipv6 dhcp",
+     "desc": "PC_Layer2 nu este setat pe DHCPv6."
+    },
+    {
+     "type": "ping",
+     "from": "PC_Layer2",
+     "to": "2001:db8:acad:67::1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Split_Router_Layer2": [
+     "enable",
+     "configure terminal",
+     "ipv6 unicast-routing",
+     "ipv6 dhcp pool Split_Layer2",
+     "address prefix 2001:db8:acad:67::/64",
+     "dns-server 2001:db8:acad:67::255",
+     "domain-name acadnet2024.com",
+     "exit",
+     "interface GigabitEthernet0/0/1",
+     "ipv6 address fe80::1 link-local",
+     "ipv6 address 2001:db8:acad:67::1/64",
+     "ipv6 nd managed-config-flag",
+     "ipv6 dhcp server Split_Layer2",
+     "no shutdown",
+     "end"
+    ],
+    "PC_Layer2": [
+     "ipv6 dhcp"
+    ]
+   }
+  },
+  {
+   "id": "t12",
+   "title": "IPv6: rute statice",
+   "points": 4,
+   "text": "Faceți posibilă comunicarea dintre rețelele `2001:db8:acad:66::/64` și `2001:db8:acad:67::/64`, folosind rute statice către aceste rețele pe toate cele trei routere IPv6. `Core_Split_Router` trebuie să ruteze și el IPv6.\n\nLegăturile dintre routere:\n- Core_Split_Router `2001:db8:acad:64::1` - Split_Router_Layer1 `2001:db8:acad:64::2`\n- Core_Split_Router `2001:db8:acad:65::1` - Split_Router_Layer2 `2001:db8:acad:65::2`",
+   "hints": [
+    "Pe `Core_Split_Router` sunt necesare două rute, iar pe celelalte câte una.",
+    "`ipv6 route 2001:db8:acad:66::/64 <adresa routerului următor>`."
+   ],
+   "checks": [
+    {
+     "type": "route",
+     "device": "Core_Split_Router",
+     "prefix": "2001:db8:acad:66::/64",
+     "source": "S"
+    },
+    {
+     "type": "route",
+     "device": "Core_Split_Router",
+     "prefix": "2001:db8:acad:67::/64",
+     "source": "S"
+    },
+    {
+     "type": "route",
+     "device": "Split_Router_Layer1",
+     "prefix": "2001:db8:acad:67::/64",
+     "source": "S"
+    },
+    {
+     "type": "route",
+     "device": "Split_Router_Layer2",
+     "prefix": "2001:db8:acad:66::/64",
+     "source": "S"
+    },
+    {
+     "type": "ping",
+     "from": "PC_Layer1",
+     "to": "2001:db8:acad:67::1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Layer2",
+     "to": "2001:db8:acad:66::1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Core_Split_Router": [
+     "enable",
+     "configure terminal",
+     "ipv6 unicast-routing",
+     "ipv6 route 2001:db8:acad:66::/64 2001:db8:acad:64::2",
+     "ipv6 route 2001:db8:acad:67::/64 2001:db8:acad:65::2",
+     "end"
+    ],
+    "Split_Router_Layer1": [
+     "enable",
+     "configure terminal",
+     "ipv6 route 2001:db8:acad:67::/64 2001:db8:acad:64::1",
+     "end"
+    ],
+    "Split_Router_Layer2": [
+     "enable",
+     "configure terminal",
+     "ipv6 route 2001:db8:acad:66::/64 2001:db8:acad:65::1",
+     "end"
+    ]
+   }
+  }
+ ]
+}

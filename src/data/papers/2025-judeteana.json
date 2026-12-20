@@ -1,0 +1,1076 @@
+{
+ "id": "2025-judeteana",
+ "title": "Etapa județeană 2025",
+ "stage": "judeteana",
+ "year": 2025,
+ "grade": "11-12",
+ "durationMin": 60,
+ "pointsPerQuestion": 2,
+ "questions": [
+  {
+   "id": "2025-judeteana-01",
+   "type": "order",
+   "topic": "m4-zpf",
+   "difficulty": 3,
+   "question": "Care sunt pașii pentru a configura un Cisco Zone-Based Policy Firewall?",
+   "options": [
+    "Definirea unei acțiuni folosind un policy-map",
+    "Crearea zonelor",
+    "Identificarea traficului folosind un class-map",
+    "Identificarea unei perechi de zone și asignarea unui policy-map",
+    "Asignarea zonelor interfețelor potrivite"
+   ],
+   "answers": [
+    1,
+    2,
+    0,
+    3,
+    4
+   ],
+   "explanation": "Ordinea urmează dependențele: zonele (`zone security`), apoi class-map-ul care identifică traficul, policy-map-ul care îi atribuie o acțiune (inspect, drop, pass), perechea de zone cu `service-policy` și, la final, atribuirea zonelor pe interfețe (`zone-member security`). Interfețele se lasă la urmă pentru că, odată puse în zone, traficul dintre zone fără politică este blocat implicit."
+  },
+  {
+   "id": "2025-judeteana-02",
+   "type": "multi",
+   "topic": "m1-ethernet",
+   "difficulty": 1,
+   "question": "Care dintre următoarele echipamente separă domeniile de coliziune? (Alegeți 2 variante)",
+   "options": [
+    "ruterul",
+    "cablul coaxial",
+    "repeter-ul",
+    "hub-ul",
+    "cablu UTP",
+    "switchul"
+   ],
+   "answers": [
+    0,
+    5
+   ],
+   "explanation": "Fiecare port de switch și fiecare interfață de router este un domeniu de coliziune separat. Hub-ul și repeater-ul lucrează la nivelul fizic și doar regenerează semnalul, deci extind domeniul de coliziune; cablurile nu separă nimic."
+  },
+  {
+   "id": "2025-judeteana-03",
+   "type": "single",
+   "topic": "m2-vlan",
+   "difficulty": 2,
+   "question": "Care este valoarea (în format hexazecimal) setată în câmpul \"Type\", din interiorul VLAN Tag-ului, pentru un cadru Ethernet?",
+   "options": [
+    "0x8100",
+    "0x86DD",
+    "0x8006",
+    "0x8000",
+    "0x0800",
+    "0x8809"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Câmpul Type din eticheta 802.1Q, numit TPID (Tag Protocol ID), are valoarea 0x8100 pentru Ethernet. Celelalte valori sunt EtherType-uri pentru alte protocoale: 0x0800 este IPv4, iar 0x86DD este IPv6."
+  },
+  {
+   "id": "2025-judeteana-04",
+   "type": "single",
+   "topic": "m1-ipv4",
+   "difficulty": 2,
+   "question": "Observăm prezența a 4 zone (Database, Management, IT, R0-R1).\nÎn fiecare zonă avem nevoie de următorul număr de host-uri:\n- IT - 20 host-uri;\n- Management - 10 host-uri;\n- Database - 30 host-uri;\n- R0 - R1 - 2 host-uri.\nSpațiul de adrese care trebuie subnetat este: 142.138.102.22/23.\nSubnetați în mod optim și determinați spațiul de adresare corespunzător pentru zona IT.",
+   "image": "img/papers/2025-judeteana-04.png",
+   "imageAlt": "Topologie cu spațiul de adrese 142.138.102.22/23. Zona DATABASE: PC4, PC5 și PC6 conectate la Switch1, legat la Router0. Router0 este conectat la Router1. Zona MANAGEMENT: PC7 conectat la Switch0, legat la Router1. Zona IT: PC8 și PC9 conectate la Switch2, legat la Router1.",
+   "options": [
+    "142.138.102.16/28 - 142.138.102.37/28",
+    "142.138.102.0/27 - 142.138.102.21/27",
+    "142.138.102.0/27 - 142.138.102.31/27",
+    "142.138.102.32/27 - 142.138.102.63/27",
+    "142.138.102.64/28 - 142.138.102.79/28"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Adresa 142.138.102.22/23 face parte din rețeaua 142.138.102.0/23. La VLSM se începe cu cea mai mare zonă: Database (30 host-uri) ocupă 142.138.102.0/27, apoi IT (20 host-uri) are nevoie tot de un /27, adică 142.138.102.32 - 142.138.102.63. Intervalul 142.138.102.0/27 - 142.138.102.31/27 este tentant, dar îi revine zonei Database, iar un /28 are doar 14 adrese utilizabile, insuficiente pentru IT."
+  },
+  {
+   "id": "2025-judeteana-05",
+   "type": "match",
+   "topic": "m1-transport",
+   "difficulty": 2,
+   "question": "Asociați fiecărui scenariu cel mai potrivit protocol de transport.",
+   "left": [
+    "Maria vrea să configureze un serviciu de internet banking. Ce protocol de transport ar trebui să utilizeze?",
+    "Ana vrea să configureze un serviciu de video-conferință. Ce protocol de transport ar trebui să utilizeze?",
+    "Alex vrea să configureze un server de media-streaming, în cadrul căruia conținutul este deja stocat pe server. Ce protocol de transport ar trebui să utilizeze?",
+    "George vrea să dezvolte un joc online multiplayer. Ce protocol de transport ar trebui să utilizeze?",
+    "Marius vrea să creeze un serviciu de streaming live. Ce protocol de transport ar trebui să utilizeze?"
+   ],
+   "right": [
+    "TCP",
+    "UDP"
+   ],
+   "answers": [
+    0,
+    1,
+    0,
+    1,
+    1
+   ],
+   "explanation": "TCP se alege când toate datele trebuie să ajungă corect și în ordine: tranzacții bancare și conținut deja stocat, care poate fi încărcat în buffer. UDP se alege când contează întârzierea mică, iar un pachet pierdut nu mai merită retransmis: video-conferință, jocuri online și streaming live. Capcana este streaming-ul de conținut stocat, unde nu există constrângere de timp real, deci se folosește TCP."
+  },
+  {
+   "id": "2025-judeteana-06",
+   "type": "single",
+   "topic": "m1-rezolutie",
+   "difficulty": 1,
+   "question": "Care dintre protocoalele de mai jos ajută la identificarea adresei MAC, dacă se cunoaște adresa IPv4 destinație?",
+   "options": [
+    "ARP",
+    "FTP",
+    "MACP",
+    "ND",
+    "IP",
+    "SMTP"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "ARP trimite un broadcast cu adresa IPv4 căutată, iar dispozitivul care o deține răspunde cu adresa sa MAC. ND (Neighbor Discovery) are același rol, dar pentru adrese IPv6."
+  },
+  {
+   "id": "2025-judeteana-07",
+   "type": "single",
+   "topic": "m2-fhrp",
+   "difficulty": 1,
+   "question": "Care este funcția protocolului Hot Standby Router Protocol (HSRP)?",
+   "options": [
+    "Acesta este folosit pentru a modifica starea router-ului din \"active\" în \"standby\".",
+    "Acesta este folosit pentru a bloca porturile router-ului în cazul unui atac de securitate.",
+    "Acesta este utilizat pentru a alege un router activ și unul în starea de standby dintre două routere.",
+    "Acesta este folosit pentru a determina adresa default gateway-ului dintr-o subrețea în care sunt configurate cel puțin două routere.",
+    "Acesta este folosit pentru a face asocierea dintre o adresa MAC și o adresă IP într-o subrețea.",
+    "Acesta este folosit pentru a asigna automat adrese IPv6 host-urilor din rețea."
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "HSRP alege într-un grup de routere unul activ, care trimite traficul adresat gateway-ului virtual, și unul standby, care îi preia rolul dacă acesta cade. Varianta cu determinarea adresei gateway-ului este tentantă, dar adresa IP virtuală este configurată de administrator, nu descoperită de protocol."
+  },
+  {
+   "id": "2025-judeteana-08",
+   "type": "multi",
+   "topic": "m3-securitate",
+   "difficulty": 2,
+   "question": "Care dintre metodele de mai jos sunt folosite pentru a iniția un password attack? (Selectați 3 răspunsuri)",
+   "options": [
+    "Port Redirection attack",
+    "Packet Sniffer",
+    "Distributed Denial of Service (DDoS) attack",
+    "Trojan horse attack",
+    "Brute-force attack",
+    "Denial of Service (DoS) attack"
+   ],
+   "answers": [
+    1,
+    3,
+    4
+   ],
+   "explanation": "Parolele pot fi obținute prin brute-force (încercarea tuturor combinațiilor), prin programe Trojan care le înregistrează sau prin capturarea traficului necriptat cu un packet sniffer. DoS și DDoS atacă disponibilitatea serviciilor, iar port redirection folosește un host deja compromis pentru a trece de firewall; niciunul nu urmărește aflarea parolei."
+  },
+  {
+   "id": "2025-judeteana-09",
+   "type": "single",
+   "topic": "m2-rutare",
+   "difficulty": 1,
+   "question": "Stabiliți dacă următoarea propoziție este adevărată sau falsă:\nÎn tabela de rutare, rutele de tipul \"direct conectate\" sunt notate cu D.",
+   "options": [
+    "Adevărat",
+    "Fals"
+   ],
+   "answers": [
+    1
+   ],
+   "fixedOrder": true,
+   "explanation": "Rutele direct conectate sunt notate cu `C` (Connected), iar adresa proprie a interfeței cu `L` (Local). Litera `D` este codul rutelor EIGRP, de la algoritmul DUAL; E era deja folosit de EGP."
+  },
+  {
+   "id": "2025-judeteana-10",
+   "type": "match",
+   "topic": "m2-dhcpv6",
+   "difficulty": 3,
+   "question": "Ordonați în ordinea corectă pașii pe care îi urmează un host pentru a-și obține adresa IPv6 prin DHCPv6.\nATENȚIE! Completați de sus în jos.",
+   "left": [
+    "Pasul 1",
+    "Pasul 2",
+    "Pasul 3",
+    "Pasul 4",
+    "Pasul 5",
+    "Pasul 6"
+   ],
+   "right": [
+    "Hostul trimite un mesaj NA",
+    "Host-ul trimite un mesaj de solicitare DHCP",
+    "Ruterul răspunde cu un mesaj RA",
+    "Host-ul răspunde serverului DHCPv6",
+    "Calculatorul (hostul) trimite mesaj RS",
+    "Serverul trimite hostului adresa IPv6 negociată",
+    "Serverul DHCPv6 răspunde cu un mesaj de acceptare a cererii DHCP."
+   ],
+   "answers": [
+    4,
+    2,
+    1,
+    6,
+    3,
+    5
+   ],
+   "explanation": "Host-ul află întâi din RA, cerut printr-un RS, că trebuie să folosească DHCPv6. Urmează schimbul DHCPv6: SOLICIT (host), ADVERTISE (server), REQUEST (host) și REPLY (server, cu adresa). Mesajul NA (Neighbor Advertisement) nu face parte din acest schimb, ci răspunde la un Neighbor Solicitation."
+  },
+  {
+   "id": "2025-judeteana-11",
+   "type": "single",
+   "topic": "m2-stp",
+   "difficulty": 1,
+   "question": "Ce switch din tabelul de mai jos va fi ales Root Bridge în cadrul protocolului STP?",
+   "image": "img/papers/2025-judeteana-11.png",
+   "imageAlt": "Tabel cu coloanele Nume, Prioritate, MAC. A: 32768, 00F3.C8A9.10F1. B: 8192, 06F5.F381.CAB1. C: 16384, 0015.B4F5.C253. D: 8192, 0D59.AB5E.42C8. E: 16384, 0013.591F.A5C2. F: 16384, 0005.284F.C5AB.",
+   "options": [
+    "B",
+    "D",
+    "A",
+    "E",
+    "C",
+    "F"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Se alege switch-ul cu cea mai mică prioritate; B și D au ambele 8192, deci decide adresa MAC mai mică: 06F5.F381.CAB1 (B) < 0D59.AB5E.42C8 (D). F are cea mai mică adresă MAC din tabel, dar prioritatea sa, 16384, îl elimină înainte de compararea adreselor MAC."
+  },
+  {
+   "id": "2025-judeteana-12",
+   "type": "single",
+   "topic": "m3-nat",
+   "difficulty": 1,
+   "question": "Care este comanda pentru a verifica translațiile făcute cu ajutorul metodei Port Address Translation (PAT) pe un router Cisco?",
+   "options": [
+    "show switch port translations",
+    "show nat pat translations",
+    "show port translations",
+    "show pat translations",
+    "show ip nat translations",
+    "show ip pat translations"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "`show ip nat translations` afișează tabela de translații pentru toate tipurile de NAT, inclusiv PAT, unde apar și porturile. `show ip pat translations` pare logică, dar IOS nu are comenzi separate pentru PAT: acesta se configurează tot prin `ip nat ... overload`."
+  },
+  {
+   "id": "2025-judeteana-13",
+   "type": "single",
+   "topic": "m1-transport",
+   "difficulty": 1,
+   "question": "Ce reprezintă un socket?",
+   "options": [
+    "O combinație doar între adresa IP sursă și portul sursă.",
+    "Un număr pe 16 biți ce identifică doar portul sursă.",
+    "Un număr pe 32 de biți ce identifică adresa IP a unui host în rețea.",
+    "O combinație între adresa IP sursă și portul sursă sau între adresa IP destinație și portul destinație.",
+    "O combinație doar între adresa IP destinație și portul destinație.",
+    "Un număr pe 16 biți ce identifică un port destinație sau un port sursă."
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Un socket este combinația dintre o adresă IP și un port, fie ale sursei, fie ale destinației, de exemplu 192.168.1.5:1099. Numărul pe 16 biți este doar portul, iar numărul pe 32 de biți doar adresa IPv4; două socket-uri (sursă și destinație) formează o pereche care identifică unic conversația."
+  },
+  {
+   "id": "2025-judeteana-14",
+   "type": "single",
+   "topic": "m1-rezolutie",
+   "difficulty": 2,
+   "question": "Care ar putea fi potențialele probleme ale ARP-ului într-o rețea:",
+   "options": [
+    "Îngreunează trimiterea PDU-urilor din cauza căutării secvențiale în tabelă.",
+    "Niciun răspuns nu este corect",
+    "Posibilitatea pierderii unui pachet din cauza mărimii lor",
+    "Broadcast-urile care pot încărca rețeaua",
+    "Permite circulația pachetelor compromise",
+    "Complexitatea mapării între adresele MAC și IP consumă resurse ale dispozitivelor"
+   ],
+   "answers": [
+    3
+   ],
+   "fixedOrder": true,
+   "explanation": "Cererile ARP sunt trimise ca broadcast, deci sunt primite și procesate de toate dispozitivele din rețeaua locală; când multe pornesc simultan, pot încărca rețeaua. Cealaltă problemă cunoscută este ARP spoofing, dar varianta despre pachete compromise nu descrie acest atac. Asocierea IP-MAC în sine este simplă și consumă foarte puține resurse."
+  },
+  {
+   "id": "2025-judeteana-15",
+   "type": "single",
+   "topic": "m1-ipv6",
+   "difficulty": 2,
+   "question": "Un host cu adresa MAC B6:2A:F5:01:20:25 dorește să își genereze o adresă IPv6, în urma primirii prefixului 2053:601B:0001:C6ED::/64 printr-un Router Advertisement (RA). Care va fi adresa IPv6 finală, dacă acesta folosește metoda EUI-64?",
+   "options": [
+    "2053:601B:0001:C6ED:B42A:F5FF:FE01:2025",
+    "2053:601B:0001:C6ED:B42A:F5FF:FF01:2025",
+    "B62A:F5FF:FF01:2025:2053:601B:0001:C6ED",
+    "2053:601B:0001:C6ED:B62A:F5FF:FE01:2025",
+    "2053:601B:0001:C6ED:B62A:F5FE:FE01:2025",
+    "2053:601B:0001:C6ED:B42A:F501:FFFE:2025"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "EUI-64 inserează FFFE la mijlocul adresei MAC și inversează al șaptelea bit al primului octet: B6 = 10110110 devine 10110100 = B4. Identificatorul este deci B42A:F5FF:FE01:2025. Varianta cu B62A este capcana clasică: FFFE este inserat corect, dar bitul U/L nu a fost inversat."
+  },
+  {
+   "id": "2025-judeteana-16",
+   "type": "order",
+   "topic": "m2-ospf",
+   "difficulty": 2,
+   "question": "Așezați în ordine etapele atingerii convergenței a DR-ului în cadrul protocolului OSPF. (Ordinea etapelor trebuie să fie de sus în jos.)",
+   "options": [
+    "Init State",
+    "Full State",
+    "Two-way State",
+    "Exchange State",
+    "Down state",
+    "Loading State",
+    "ExStart State"
+   ],
+   "answers": [
+    4,
+    0,
+    2,
+    6,
+    3,
+    5,
+    1
+   ],
+   "explanation": "Down (niciun Hello primit), Init (s-a primit un Hello), Two-Way (comunicare bidirecțională, aici se aleg DR și BDR), ExStart (se stabilește cine începe schimbul de DBD-uri), Exchange (schimb de DBD-uri), Loading (LSR și LSU) și Full (bazele de date sunt sincronizate). ExStart este înainte de Exchange, fiindcă întâi se stabilesc master-ul și slave-ul."
+  },
+  {
+   "id": "2025-judeteana-17",
+   "type": "match",
+   "topic": "m3-acl",
+   "difficulty": 2,
+   "question": "Selectați masca wildcard/forma prescurtată corespunzătoare.",
+   "left": [
+    "/19",
+    "0.0.1.255",
+    "/29",
+    "0.7.255.255",
+    "/31"
+   ],
+   "right": [
+    "/21",
+    "0.0.31.255",
+    "/20",
+    "/13",
+    "/14",
+    "/23",
+    "0.0.255.255",
+    "0.0.0.1",
+    "0.0.0.7",
+    "1.127.255.255"
+   ],
+   "answers": [
+    1,
+    5,
+    8,
+    3,
+    7
+   ],
+   "explanation": "Wildcard-ul este 255.255.255.255 minus masca: /19 = 255.255.224.0, deci 0.0.31.255; /29 = 255.255.255.248, deci 0.0.0.7; /31 = 255.255.255.254, deci 0.0.0.1. Invers, 0.0.1.255 are 9 biți de 1, deci 32 - 9 = /23, iar 0.7.255.255 are 19 biți de 1, deci 32 - 19 = /13."
+  },
+  {
+   "id": "2025-judeteana-18",
+   "type": "single",
+   "topic": "m4-cripto",
+   "difficulty": 2,
+   "question": "Ce conține un certificat Public Key Infrastructure (PKI)?",
+   "options": [
+    "Algoritmul utilizat pentru a crea semnătura",
+    "Cheia publică a unei entități sau a unei persoane",
+    "Autoritatea de certificare (CA) care a validat și eliberat certificatul",
+    "Niciuna nu e corectă",
+    "Scopul certificatului",
+    "Toate răspunsurile sunt corecte"
+   ],
+   "answers": [
+    5
+   ],
+   "fixedOrder": true,
+   "explanation": "Un certificat digital X.509 conține cheia publică a entității, CA-ul care l-a emis și semnat, algoritmul de semnare și scopul în care poate fi folosit (key usage), plus perioada de valabilitate. Ce nu conține niciodată este cheia privată."
+  },
+  {
+   "id": "2025-judeteana-19",
+   "type": "single",
+   "topic": "m3-acl",
+   "difficulty": 1,
+   "question": "După ce intervale de numere este identificat un ACL standard?",
+   "options": [
+    "200-299 și 3000-3999",
+    "100-199 și 2000-2999",
+    "300-399 și 1000-1999",
+    "1-99 și 1300-1999",
+    "400-499 și 1500-1999",
+    "600-699 și 2500-2999"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "ACL-urile standard IPv4 numerotate folosesc intervalele 1-99 și 1300-1999 și filtrează doar după adresa sursă. Intervalele 100-199 și 2000-2699 sunt pentru ACL-uri extinse; varianta cu 2000-2999 nu este corectă nici pentru acestea."
+  },
+  {
+   "id": "2025-judeteana-20",
+   "type": "single",
+   "topic": "m2-dhcpv6",
+   "difficulty": 2,
+   "question": "Stabiliți dacă afirmația următoare este adevărată sau falsă:\nUn server stateful DHCPv6 oferă atât o adresă IPv6 pentru host, cât și adresa default gateway-ului, în mod automat.",
+   "options": [
+    "Adevărat",
+    "Fals"
+   ],
+   "answers": [
+    1
+   ],
+   "fixedOrder": true,
+   "explanation": "Serverul DHCPv6 stateful oferă adresa IPv6 și informații precum serverul DNS, dar nu și default gateway-ul. Acesta este aflat numai din mesajele Router Advertisement, fiind adresa link-local a routerului care le-a trimis. Confuzia vine de la DHCPv4, unde serverul trimite și gateway-ul."
+  },
+  {
+   "id": "2025-judeteana-21",
+   "type": "multi",
+   "topic": "m1-config-baza",
+   "difficulty": 1,
+   "question": "Care este comanda corectă pentru a configura banner-ul \"ACADNET-2025\" pe un router Cisco? (Alegeți 2 răspunsuri)",
+   "options": [
+    "banner set \"ACADNET-2025\"",
+    "set banner ACADNET-2025",
+    "banner motd *ACADNET-2025",
+    "banner display ACADNET-2025",
+    "banner motd $ACADNET-2025$",
+    "banner motd #ACADNET-2025#"
+   ],
+   "answers": [
+    4,
+    5
+   ],
+   "explanation": "Textul banner-ului trebuie încadrat de același caracter delimitator la început și la sfârșit, care poate fi orice caracter ce nu apare în mesaj: `#`, `$` etc. În varianta cu `*` lipsește delimitatorul de final, deci IOS ar continua să aștepte text."
+  },
+  {
+   "id": "2025-judeteana-22",
+   "type": "numeric",
+   "topic": "m2-rutare",
+   "difficulty": 3,
+   "question": "Ce distanță administrativă are protocolul de rutare internal BGP? (Atenție! Scrieți doar valoarea numerică.)",
+   "accept": [
+    "200"
+   ],
+   "explanation": "Rutele învățate prin iBGP au distanța administrativă 200, pentru a fi preferate ultimele față de protocoalele interne. Capcana este eBGP, care are valoarea 20."
+  },
+  {
+   "id": "2025-judeteana-23",
+   "type": "multi",
+   "topic": "m2-dhcpv6",
+   "difficulty": 2,
+   "question": "Folosind SLAAC, care sunt metodele prin care un host poate genera restul identificatorului de interfață pe 64 de biți (ID)? (Alegeți 2 variante)",
+   "options": [
+    "Utilizând un server DHCP pentru a obține ID-ul interfeței",
+    "Generare aleatoare",
+    "Folosind adresa IP a routerului",
+    "Prin configurare manuală",
+    "EUI-64",
+    "Utilizând adresa IP a unui alt dispozitiv din rețea"
+   ],
+   "answers": [
+    1,
+    4
+   ],
+   "explanation": "La SLAAC, prefixul /64 vine din RA, iar cei 64 de biți ai identificatorului de interfață sunt generați de host fie aleator (implicit în Windows, pentru confidențialitate), fie prin EUI-64, din adresa MAC. Configurarea manuală și serverul DHCP sunt tocmai metodele pe care SLAAC le evită."
+  },
+  {
+   "id": "2025-judeteana-24",
+   "type": "multi",
+   "topic": "m2-etherchannel",
+   "difficulty": 2,
+   "question": "Care dintre comenzile menționate mai jos ajută la verificarea configurării unui EtherChannel? (Alegeți două variante)",
+   "options": [
+    "show interfaces portchannel",
+    "show interface brief",
+    "show configuration etherchannel",
+    "show etherchannel port-channel",
+    "show summary etherchannel",
+    "show etherchannel summary"
+   ],
+   "answers": [
+    3,
+    5
+   ],
+   "explanation": "`show etherchannel summary` afișează pe scurt grupurile, protocolul și starea porturilor, iar `show etherchannel port-channel` detalii despre interfața port-channel. `show interfaces portchannel` pare corectă, dar în IOS interfața se scrie `port-channel` urmat de număr, iar `show summary etherchannel` are cuvintele inversate."
+  },
+  {
+   "id": "2025-judeteana-25",
+   "type": "multi",
+   "topic": "m3-proiectare",
+   "difficulty": 2,
+   "question": "Pe ce principii de funcționare este bazat modelul Cisco Borderless Network? (Selectați trei opțiuni corecte)",
+   "options": [
+    "Modularitate",
+    "Gestionarea dinamică a lățimii de bandă",
+    "Structură ierarhică",
+    "Gestionarea costului pachetelor",
+    "Segmentare a rețelei",
+    "Reziliență"
+   ],
+   "answers": [
+    0,
+    2,
+    5
+   ],
+   "explanation": "Arhitectura Cisco Borderless Switched Network se bazează pe structură ierarhică, modularitate, reziliență și flexibilitate. Segmentarea rețelei este o practică utilă de proiectare și securitate, dar nu face parte dintre aceste principii."
+  },
+  {
+   "id": "2025-judeteana-26",
+   "type": "single",
+   "topic": "m1-transport",
+   "difficulty": 1,
+   "question": "Ce câmp din cadrul header-ului Transmission Control Protocol (TCP) indică faptul că datele au fost primite și specifică, totodată, următorul octet așteptat de la sursă?",
+   "options": [
+    "Acknowledgment Number",
+    "Header Length",
+    "Window size",
+    "Control bits",
+    "Checksum",
+    "Sequence Number"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Acknowledgment Number confirmă datele primite și indică următorul octet pe care receptorul îl așteaptă de la sursă. Sequence Number este tentant, dar el numerotează octeții trimiși în segmentul curent, pentru a putea fi reasamblați în ordine."
+  },
+  {
+   "id": "2025-judeteana-27",
+   "type": "single",
+   "topic": "m2-ospf",
+   "difficulty": 2,
+   "question": "Care este denumirea mesajului OSPF de tip 3?",
+   "options": [
+    "Hello",
+    "Link-Static Update",
+    "Link-State Acknowledgment",
+    "Database Description",
+    "Link-State Update",
+    "Link-State Request"
+   ],
+   "answers": [
+    5
+   ],
+   "explanation": "Tipurile de pachete OSPF sunt: 1 Hello, 2 Database Description (DBD), 3 Link-State Request (LSR), 4 Link-State Update (LSU) și 5 Link-State Acknowledgment (LSAck). LSR și LSU se confundă ușor: întâi se cere informația (3), apoi este trimisă (4)."
+  },
+  {
+   "id": "2025-judeteana-28",
+   "type": "single",
+   "topic": "m3-acl",
+   "difficulty": 1,
+   "question": "Care este metoda corectă de calcul al unei măști wildcard?",
+   "options": [
+    "Se calculează media octeților măștii de subrețea.",
+    "Toți biții care sunt setați pe 1 devin pe 0, iar cei setați pe 0 devin pe 1.",
+    "Se scad octeții adresei IP de la 255.",
+    "Se adună adresa IP și masca de subrețea.",
+    "Se multiplică fiecare octet al adresei IP cu masca de subrețea.",
+    "Se adună octeții măștii de subrețea la 255."
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Masca wildcard este inversul măștii de subrețea: 1 devine 0 și 0 devine 1, echivalent cu a scădea fiecare octet al măștii din 255. Varianta cu scăderea octeților de la 255 este o capcană, pentru că vorbește despre adresa IP, nu despre mască."
+  },
+  {
+   "id": "2025-judeteana-29",
+   "type": "order",
+   "topic": "m2-switching",
+   "difficulty": 2,
+   "question": "Selectați ordinea secvențelor de boot ale unui switch.",
+   "options": [
+    "Inițializarea flash file system-ului",
+    "Încărcarea bootloader-ului",
+    "Încărcarea IOS-ului",
+    "Power On Self Test",
+    "Inițializarea low-level a CPU-ului"
+   ],
+   "answers": [
+    3,
+    1,
+    4,
+    0,
+    2
+   ],
+   "explanation": "Switch-ul rulează întâi POST din ROM, apoi încarcă bootloader-ul, care inițializează CPU-ul la nivel scăzut, inițializează sistemul de fișiere flash și, la final, găsește și încarcă imaginea IOS. Flash-ul trebuie inițializat înainte de IOS, deoarece imaginea IOS se află în flash."
+  },
+  {
+   "id": "2025-judeteana-30",
+   "type": "multi",
+   "topic": "m1-fizic",
+   "difficulty": 1,
+   "question": "În ce situații este adecvat să se utilizeze cablul de tip straight-through? (Selectați două opțiuni)",
+   "options": [
+    "Host <-> Host",
+    "Host <-> Switch",
+    "Switch <-> Switch",
+    "Switch <-> Router",
+    "Router <-> Router",
+    "Host <-> Router"
+   ],
+   "answers": [
+    1,
+    3
+   ],
+   "explanation": "Cablul straight-through leagă echipamente de tipuri diferite: host cu switch și switch cu router. Host cu router pare tot o combinație diferită, dar ambele transmit pe aceiași pini, deci au nevoie de cablu crossover, la fel ca host-host, switch-switch și router-router."
+  },
+  {
+   "id": "2025-judeteana-31",
+   "type": "match",
+   "topic": "m4-protectie",
+   "difficulty": 3,
+   "question": "Potriviți fiecare descriere cu criteriile pe baza cărora se creează regulile de validare.",
+   "left": [
+    "Reprezintă un grup de instrucțiuni SQL precompilate stocate într-o bază de date care execută o sarcină.",
+    "Reprezintă utilizarea software-ului existent pentru a construi software nou, economisind timp și costuri de dezvoltare.",
+    "Înlocuiește datele sensibile cu date fictive realiste.",
+    "Este folosit pentru a organiza date într-o bază de date și pentru a ajuta la menținerea integrității datelor.",
+    "Reprezintă biblioteci third-party și kituri de dezvoltare software ce ajută la o dezvoltare a aplicațiilor mai rapidă și mai ieftină.",
+    "Ajută la ascunderea datelor originale folosind caractere sau date aleatorii."
+   ],
+   "right": [
+    "Camouflage",
+    "Code Reuse",
+    "Normalization",
+    "Obfuscation",
+    "SDKs",
+    "Stored procedure"
+   ],
+   "answers": [
+    5,
+    1,
+    0,
+    2,
+    4,
+    3
+   ],
+   "explanation": "Camouflage și Obfuscation se confundă cel mai ușor: camouflage înlocuiește datele sensibile cu unele fictive, dar credibile, iar obfuscation le ascunde cu caractere sau date aleatorii. Stored procedure este codul SQL precompilat, normalization organizează datele și le păstrează integritatea, code reuse refolosește software existent, iar SDK-urile sunt kituri și biblioteci externe."
+  },
+  {
+   "id": "2025-judeteana-32",
+   "type": "numeric",
+   "topic": "m2-vlan",
+   "difficulty": 1,
+   "question": "Câți octeți (bytes) are câmpul \"VLAN Tag\" adăugat în header-ul IEEE 802.1Q? Scrieți numărul de octeți în caseta de mai jos.",
+   "accept": [
+    "4"
+   ],
+   "explanation": "Eticheta 802.1Q are 4 octeți (32 de biți): Type/TPID pe 16 biți, prioritate pe 3 biți, CFI/DEI pe 1 bit și VLAN ID pe 12 biți. Din această cauză, cadrul maxim crește de la 1518 la 1522 de octeți."
+  },
+  {
+   "id": "2025-judeteana-33",
+   "type": "single",
+   "topic": "m1-ethernet",
+   "difficulty": 2,
+   "question": "Câte tabele CAM există pe router-ul din topologia de mai jos?",
+   "image": "img/papers/2025-judeteana-33.png",
+   "imageAlt": "Topologie: Router0 este conectat direct la trei PC-uri, fără switch-uri: PC0 pe Gig0/0, PC1 pe Gig0/1 și PC2 pe Gig0/2.",
+   "options": [
+    "9",
+    "0",
+    "3",
+    "1",
+    "6",
+    "4"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Tabelele CAM (de adrese MAC) sunt specifice switch-urilor, iar un router nu are niciuna, oricâte interfețe ar avea. Răspunsul 3 este tentant fiindcă sunt trei interfețe conectate, dar routerul păstrează pentru ele o tabelă de rutare și intrări ARP."
+  },
+  {
+   "id": "2025-judeteana-34",
+   "type": "match",
+   "topic": "m1-aplicatie",
+   "difficulty": 1,
+   "question": "Asociați fiecare serviciu de mai jos cu tipul de transport utilizat:",
+   "left": [
+    "DHCP",
+    "HTTPS",
+    "FTP",
+    "SMTP",
+    "HTTP",
+    "Telnet"
+   ],
+   "right": [
+    "TCP",
+    "UDP"
+   ],
+   "answers": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "explanation": "DHCP folosește UDP (porturile 67 și 68), deoarece clientul nu are încă o adresă IP și trimite broadcast-uri, imposibile cu TCP. HTTP, HTTPS, FTP, SMTP și Telnet au nevoie de livrare fiabilă și ordonată, deci folosesc TCP."
+  },
+  {
+   "id": "2025-judeteana-35",
+   "type": "single",
+   "topic": "m2-fhrp",
+   "difficulty": 1,
+   "question": "Care este prioritatea implicită a protocolului HSRP?",
+   "options": [
+    "255",
+    "100",
+    "150",
+    "50",
+    "70",
+    "128"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Prioritatea HSRP implicită este 100, pe o scală de la 0 la 255; devine activ routerul cu prioritatea mai mare, iar la egalitate cel cu adresa IP mai mare. 255 este doar valoarea maximă configurabilă."
+  },
+  {
+   "id": "2025-judeteana-36",
+   "type": "multi",
+   "topic": "m3-qos",
+   "difficulty": 2,
+   "question": "Care din variantele de mai jos sunt algoritmi folosiți pentru QoS? (Alegeți 3 variante)",
+   "options": [
+    "IPsec",
+    "WFQ",
+    "LLQ",
+    "OSPF",
+    "RSA",
+    "FIFO"
+   ],
+   "answers": [
+    1,
+    2,
+    5
+   ],
+   "explanation": "FIFO (First In, First Out), WFQ (Weighted Fair Queuing) și LLQ (Low Latency Queuing) sunt algoritmi de gestionare a cozilor, alături de CBWFQ. IPsec ține de VPN, OSPF de rutare, iar RSA de criptografie."
+  },
+  {
+   "id": "2025-judeteana-37",
+   "type": "single",
+   "topic": "m1-ipv6",
+   "difficulty": 2,
+   "question": "Ce reprezintă IPv6 LLA?",
+   "options": [
+    "Este o adresă multicast care se folosește la nivel global.",
+    "Este o adresă de rutare care se folosește într-o rețea locală.",
+    "Este o adresă unicast care se folosește la nivel global.",
+    "Este o adresă care se folosește pentru a comunica doar cu echipamente IPv6 din același segment de rețea.",
+    "Niciuna dintre variante nu este corectă.",
+    "Este o adresă care se folosește pentru a comunica cu echipamentele IPv6 din toate rețelele."
+   ],
+   "answers": [
+    3
+   ],
+   "fixedOrder": true,
+   "explanation": "LLA (Link-Local Address, FE80::/10) permite comunicarea doar cu dispozitivele IPv6 de pe aceeași legătură, iar routerele nu trimit mai departe pachetele cu astfel de adrese. Adresa unicast folosită la nivel global este GUA (Global Unicast Address)."
+  },
+  {
+   "id": "2025-judeteana-38",
+   "type": "multi",
+   "topic": "m1-ethernet",
+   "difficulty": 1,
+   "question": "Ce tipuri de adrese MAC sunt utilizate pentru trimiterea pachetelor în rețea? (Selectați trei răspunsuri)",
+   "options": [
+    "Logice",
+    "Fizice",
+    "Multicast",
+    "Statice",
+    "Unicast",
+    "Broadcast"
+   ],
+   "answers": [
+    2,
+    4,
+    5
+   ],
+   "explanation": "După destinație, un cadru Ethernet poate avea o adresă MAC unicast (un singur dispozitiv), multicast (un grup) sau broadcast (toate, FF:FF:FF:FF:FF:FF). „Fizică” este doar o altă denumire pentru adresa MAC, nu un tip de adresare, iar „logică” este adresa IP."
+  },
+  {
+   "id": "2025-judeteana-39",
+   "type": "multi",
+   "topic": "m2-stp",
+   "difficulty": 2,
+   "question": "Selectați porturile RSTP corespunzătoare porturilor STP blocate. (Alegeți 2 variante)",
+   "options": [
+    "Designated port",
+    "Backup port",
+    "Assigned port",
+    "Blocked port",
+    "Root port",
+    "Alternate port"
+   ],
+   "answers": [
+    1,
+    5
+   ],
+   "explanation": "În RSTP rolul portului blocat din STP a fost împărțit în două: alternate port (cale de rezervă către root bridge) și backup port (rezervă pentru un designated port, pe același segment). „Blocked port” este denumirea din STP; în RSTP starea corespunzătoare se numește discarding."
+  },
+  {
+   "id": "2025-judeteana-40",
+   "type": "multi",
+   "topic": "m1-ipv4",
+   "difficulty": 1,
+   "question": "Care dintre cele de mai jos sunt blocurile de adrese private? (Alegeți trei variante)",
+   "options": [
+    "172.16.0.0 - 172.40.255.255",
+    "20.0.0.0 - 20.255.255.255",
+    "10.0.0.0 - 10.255.255.255",
+    "172.16.0.0 - 172.31.255.255",
+    "192.170.0.0 - 192.188.255.255",
+    "192.168.0.0 - 192.168.255.255"
+   ],
+   "answers": [
+    2,
+    3,
+    5
+   ],
+   "explanation": "RFC 1918 definește blocurile private 10.0.0.0/8, 172.16.0.0/12 (172.16.0.0 - 172.31.255.255) și 192.168.0.0/16. Intervalul 172.16.0.0 - 172.40.255.255 este capcana: adresele de la 172.32.0.0 în sus sunt publice."
+  },
+  {
+   "id": "2025-judeteana-41",
+   "type": "single",
+   "topic": "m2-statica",
+   "difficulty": 2,
+   "question": "Care este comanda corectă pentru a configura pe Router1 o rută statică de la PC strict către Server?",
+   "image": "img/papers/2025-judeteana-41.png",
+   "imageAlt": "Topologie în linie: PC (156.203.24.3/24) - Router1 - Router2 - Server (183.45.287.2/24). Pe legătura dintre routere, Router1 are adresa 225.101.223.1/24, iar Router2 are adresa 225.101.223.2/24.",
+   "options": [
+    "ip route 183.45.287.2 255.255.255.255 225.101.223.1",
+    "ip route 156.203.24.4 255.255.255.255 225.101.223.1",
+    "ip route 225.101.223.2 255.255.255.0 225.101.223.1",
+    "ip route 183.45.287.2 255.255.255.0 225.101.223.1",
+    "ip route 183.45.287.2 255.255.255.0 225.101.223.2",
+    "ip route 183.45.287.2 255.255.255.255 225.101.223.2"
+   ],
+   "answers": [
+    5
+   ],
+   "explanation": "O rută strict către server este o rută de host, deci are masca 255.255.255.255, iar next hop-ul este adresa lui Router2, 225.101.223.2. Varianta cu 225.101.223.1 folosește drept next hop chiar adresa lui Router1. Adresele din subiect sunt doar ilustrative: 183.45.287.2 nu este o adresă validă (287 > 255), iar 225.x.x.x este spațiu multicast, deci IOS ar respinge comanda reală."
+  },
+  {
+   "id": "2025-judeteana-42",
+   "type": "multi",
+   "topic": "m2-fhrp",
+   "difficulty": 1,
+   "question": "Care dintre următoarele sunt protocoale FHRP dezvoltate de Cisco? (Alegeți două variante)",
+   "options": [
+    "OSPF",
+    "LACP",
+    "VRRP",
+    "HSRP",
+    "NAT",
+    "GLBP"
+   ],
+   "answers": [
+    3,
+    5
+   ],
+   "explanation": "HSRP și GLBP sunt protocoale proprietare Cisco; GLBP oferă în plus load balancing între routere. VRRP este tot un protocol FHRP, dar este standard deschis (IETF), iar OSPF, LACP și NAT nu au legătură cu redundanța gateway-ului."
+  },
+  {
+   "id": "2025-judeteana-43",
+   "type": "single",
+   "topic": "m4-wireless",
+   "difficulty": 2,
+   "question": "Care dintre tehnicile de autentificare cu chei partajate nu modifică niciodată cheia utilizată?",
+   "options": [
+    "Wired Shared Key (WSK)",
+    "Wi-Fi Protected Access 3 (WPA3)",
+    "Wired Equivalent Privacy (WEP)",
+    "Wi-Fi Protected Access (WPA)",
+    "Wired Local Authentication (WLA)",
+    "Wi-Fi Protected Access 2 (WPA2)"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "WEP criptează datele cu RC4 folosind o cheie statică, care nu se schimbă în timpul schimbului de pachete, de aceea este ușor de spart. WPA a introdus TKIP, care schimbă cheia pentru fiecare pachet, iar WPA2 și WPA3 folosesc AES. WSK și WLA nu există."
+  },
+  {
+   "id": "2025-judeteana-44",
+   "type": "match",
+   "topic": "m2-dtp",
+   "difficulty": 2,
+   "question": "Între două switch-uri se configurează următoarele moduri de switch-uri. Ce tip de legătură se va stabili între ele în fiecare caz?",
+   "left": [
+    "Trunk + Dynamic Auto",
+    "Dynamic Auto + Dynamic Auto",
+    "Dynamic Auto + Dynamic Desirable",
+    "Dynamic Desirable + Dynamic Desirable"
+   ],
+   "right": [
+    "Dynamic Desirable",
+    "Trunk",
+    "Dynamic Auto",
+    "Access"
+   ],
+   "answers": [
+    1,
+    3,
+    1,
+    1
+   ],
+   "explanation": "Dynamic Auto doar așteaptă să fie solicitat, iar Trunk și Dynamic Desirable cer activ formarea unui trunk prin DTP. De aceea orice combinație cu cel puțin un capăt activ devine trunk, iar Auto + Auto rămâne access, pentru că nimeni nu inițiază negocierea. Dynamic Desirable și Dynamic Auto sunt moduri de configurare, nu tipuri de legătură rezultată."
+  },
+  {
+   "id": "2025-judeteana-45",
+   "type": "single",
+   "topic": "m1-fizic",
+   "difficulty": 2,
+   "question": "Ce reprezintă conceptul de throughput?",
+   "options": [
+    "Toate variantele sunt corecte",
+    "Viteza maximă teoretică a rețelei",
+    "Numărul de biți fără erori trimiși într-o anumită perioadă de timp",
+    "Nicio variantă nu este corectă",
+    "Numărul efectiv de biți care circulă prin rețea",
+    "Durata totală de timp pentru ca datele să ajungă de la sursă la destinație"
+   ],
+   "answers": [
+    4
+   ],
+   "fixedOrder": true,
+   "explanation": "Throughput-ul este cantitatea de biți transferată efectiv prin mediu într-un interval de timp și este de obicei mai mic decât lățimea de bandă. Viteza maximă teoretică este bandwidth-ul, durata totală până la destinație este latența, iar cantitatea de date utile transferate este goodput-ul."
+  },
+  {
+   "id": "2025-judeteana-46",
+   "type": "single",
+   "topic": "m2-switching",
+   "difficulty": 3,
+   "question": "Ce semnifică culoarea amber (chihlimbar) a LED-ului RPS al switch-ului?",
+   "options": [
+    "RPS standby/fault",
+    "RPS conectat, dar nu este disponibil",
+    "RPS on/ready",
+    "RPS oferă alimentare",
+    "RPS off/nu este conectat",
+    "Temperatura internă a switch-ului este peste limită."
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "La switch-urile Catalyst, LED-ul RPS amber aprins continuu înseamnă că sursa redundantă este în standby sau are o defecțiune. Verde înseamnă conectat și pregătit, verde intermitent înseamnă conectat, dar indisponibil fiindcă alimentează alt echipament, amber intermitent înseamnă că RPS alimentează switch-ul, iar stins înseamnă neconectat sau oprit."
+  },
+  {
+   "id": "2025-judeteana-47",
+   "type": "match",
+   "topic": "m3-qos",
+   "difficulty": 3,
+   "question": "Ordonați, de sus în jos, în funcție de CoS Value (Class of Service Value), tipul de pachete. (\"Reserved\" se folosește de două ori.)",
+   "left": [
+    "CoS 0",
+    "CoS 1",
+    "CoS 2",
+    "CoS 3",
+    "CoS 4",
+    "CoS 5",
+    "CoS 6",
+    "CoS 7"
+   ],
+   "right": [
+    "Videoconferencing",
+    "Best-Effort Data",
+    "Call Signaling",
+    "Reserved",
+    "Medium-Priority Data",
+    "High-Priority Data",
+    "Voice bearer (voice traffic)"
+   ],
+   "answers": [
+    1,
+    4,
+    5,
+    2,
+    0,
+    6,
+    3,
+    3
+   ],
+   "explanation": "Valorile CoS (802.1p, 3 biți) cresc odată cu prioritatea: 0 best-effort, 1 date cu prioritate medie, 2 date cu prioritate mare, 3 semnalizarea apelurilor, 4 videoconferință, 5 voce, 6 și 7 rezervate. Traficul de voce are valoarea 5, nu cea maximă, pentru că 6 și 7 sunt rezervate traficului de control al rețelei."
+  },
+  {
+   "id": "2025-judeteana-48",
+   "type": "single",
+   "topic": "m1-icmp",
+   "difficulty": 2,
+   "question": "Când se returnează un mesaj ICMPv6 de tip Time Exceeded?",
+   "options": [
+    "Când ajunge la destinație",
+    "Când este nevoie de fragmentare",
+    "Nicio variantă nu este corectă",
+    "Când Hop Limit-ul ajunge la 0",
+    "Când Time To Live-ul ajunge la 0",
+    "Toate variantele sunt corecte"
+   ],
+   "answers": [
+    3
+   ],
+   "fixedOrder": true,
+   "explanation": "Când un router decrementează Hop Limit la 0, aruncă pachetul IPv6 și trimite sursei un mesaj ICMPv6 Time Exceeded. Time To Live este câmpul echivalent din IPv4, unde mesajul este ICMPv4. Dacă pachetul este prea mare, IPv6 folosește mesajul Packet Too Big."
+  },
+  {
+   "id": "2025-judeteana-49",
+   "type": "multi",
+   "topic": "m3-nat",
+   "difficulty": 2,
+   "question": "Care din variantele de mai jos reprezintă un tip de adresă NAT (Network Address Translation)? (Selectați 2 răspunsuri)",
+   "options": [
+    "Inside global address",
+    "Outside local address",
+    "Inside-Outside address",
+    "Network Translation address",
+    "Translated address",
+    "Forward global address"
+   ],
+   "answers": [
+    0,
+    1
+   ],
+   "explanation": "NAT folosește patru tipuri de adrese: inside local, inside global, outside local și outside global. „Forward global address” și celelalte denumiri sunt inventate; primul cuvânt arată dacă dispozitivul este în rețeaua internă sau externă, iar al doilea din ce perspectivă este văzută adresa."
+  },
+  {
+   "id": "2025-judeteana-50",
+   "type": "match",
+   "topic": "m2-ospf",
+   "difficulty": 2,
+   "question": "Ordonați pașii necesari protocolului OSPF. (Ordonați de sus în jos)",
+   "left": [
+    "Pasul 1",
+    "Pasul 2",
+    "Pasul 3",
+    "Pasul 4",
+    "Pasul 5"
+   ],
+   "right": [
+    "Construcția bazei de date Link State",
+    "Blocarea porturilor",
+    "Stabilirea adiacenței cu vecinii",
+    "Aplicarea algoritmului SPF",
+    "Alegerea celor mai bune rute",
+    "Schimbul de LSA-uri"
+   ],
+   "answers": [
+    2,
+    5,
+    0,
+    3,
+    4
+   ],
+   "explanation": "Routerele devin întâi vecine, apoi își trimit LSA-uri, din care fiecare construiește LSDB-ul; algoritmul SPF (Dijkstra) calculează pe baza lui arborele de drumuri minime, iar cele mai bune rute sunt propuse pentru tabela de rutare. Blocarea porturilor ține de STP, nu de OSPF."
+  }
+ ]
+}

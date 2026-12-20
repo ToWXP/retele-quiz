@@ -1,0 +1,378 @@
+{
+ "id": "lab-nat",
+ "title": "NAT static și PAT",
+ "source": "original",
+ "difficulty": 2,
+ "durationMin": 30,
+ "topics": [
+  "m3-nat",
+  "m2-statica"
+ ],
+ "intro": "R1 leagă o firmă la Internet. Furnizorul a alocat blocul public `203.0.113.0/29`: ISP are `203.0.113.1`, iar celelalte adrese sunt ale firmei. ISP nu cunoaște rețelele private, deci fără NAT nimeni din firmă nu are acces la Internet.\n\nRețele interne (deja configurate):\n- BIROU, `192.168.1.0/24`, R1 `Gi0/0/0`: PC1 și serverul web SRV_INT (`192.168.1.10`)\n- LABORATOR, `192.168.2.0/24`, R1 `Gi0/0/1`: PC2\n\nUtilizarea adreselor publice:\n- `203.0.113.2`: interfața `Gi0/0/2` a lui R1 și rețeaua BIROU\n- `203.0.113.3`: serverul SRV_INT\n- `203.0.113.4` - `203.0.113.5`: rețeaua LABORATOR\n\nSRV_EXT (`198.51.100.10`) este un server din Internet. ISP nu se modifică.",
+ "topology": {
+  "devices": [
+   {
+    "id": "R1",
+    "kind": "router",
+    "x": 450,
+    "y": 200,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "GigabitEthernet0/0/1",
+     "GigabitEthernet0/0/2"
+    ],
+    "startup": [
+     "hostname R1",
+     "interface GigabitEthernet0/0/0",
+     "ip address 192.168.1.1 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/0/1",
+     "ip address 192.168.2.1 255.255.255.0",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "ISP",
+    "kind": "router",
+    "x": 700,
+    "y": 200,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "GigabitEthernet0/0/1"
+    ],
+    "startup": [
+     "hostname ISP",
+     "interface GigabitEthernet0/0/0",
+     "ip address 203.0.113.1 255.255.255.248",
+     "no shutdown",
+     "interface GigabitEthernet0/0/1",
+     "ip address 198.51.100.1 255.255.255.0",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "SRV_EXT",
+    "kind": "server",
+    "x": 880,
+    "y": 360,
+    "config": {
+     "ip": "198.51.100.10",
+     "mask": "255.255.255.0",
+     "gateway": "198.51.100.1",
+     "services": [
+      "http"
+     ]
+    }
+   },
+   {
+    "id": "SW1",
+    "kind": "switch",
+    "x": 230,
+    "y": 200,
+    "startup": [
+     "hostname SW1"
+    ]
+   },
+   {
+    "id": "PC1",
+    "kind": "pc",
+    "x": 130,
+    "y": 380,
+    "config": {
+     "ip": "192.168.1.20",
+     "mask": "255.255.255.0",
+     "gateway": "192.168.1.1"
+    }
+   },
+   {
+    "id": "SRV_INT",
+    "kind": "server",
+    "x": 300,
+    "y": 380,
+    "config": {
+     "ip": "192.168.1.10",
+     "mask": "255.255.255.0",
+     "gateway": "192.168.1.1",
+     "services": [
+      "http"
+     ]
+    }
+   },
+   {
+    "id": "PC2",
+    "kind": "pc",
+    "x": 500,
+    "y": 380,
+    "config": {
+     "ip": "192.168.2.20",
+     "mask": "255.255.255.0",
+     "gateway": "192.168.2.1"
+    }
+   }
+  ],
+  "links": [
+   {
+    "a": "R1:GigabitEthernet0/0/0",
+    "b": "SW1:GigabitEthernet0/1"
+   },
+   {
+    "a": "R1:GigabitEthernet0/0/1",
+    "b": "PC2:FastEthernet0"
+   },
+   {
+    "a": "R1:GigabitEthernet0/0/2",
+    "b": "ISP:GigabitEthernet0/0/0"
+   },
+   {
+    "a": "ISP:GigabitEthernet0/0/1",
+    "b": "SRV_EXT:FastEthernet0"
+   },
+   {
+    "a": "SW1:FastEthernet0/1",
+    "b": "PC1:FastEthernet0"
+   },
+   {
+    "a": "SW1:FastEthernet0/2",
+    "b": "SRV_INT:FastEthernet0"
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "Legătura cu ISP",
+   "points": 15,
+   "text": "Pe R1 configurează interfața `Gi0/0/2` cu adresa `203.0.113.2/29` și o rută implicită statică spre ISP. R1 trebuie să ajungă la SRV_EXT.",
+   "hints": [
+    "Masca `/29` este `255.255.255.248`.",
+    "Ruta implicită are next-hop-ul `203.0.113.1`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "interface GigabitEthernet0/0/2",
+     "has": "ip address 203.0.113.2 255.255.255.248"
+    },
+    {
+     "type": "route",
+     "device": "R1",
+     "prefix": "0.0.0.0/0"
+    },
+    {
+     "type": "ping",
+     "from": "R1",
+     "to": "SRV_EXT",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0/2",
+     "ip address 203.0.113.2 255.255.255.248",
+     "no shutdown",
+     "exit",
+     "ip route 0.0.0.0 0.0.0.0 203.0.113.1",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t2",
+   "title": "Interfețe inside și outside",
+   "points": 10,
+   "text": "Pe R1 marchează pentru NAT ambele interfețe interne ca `inside` și interfața spre ISP ca `outside`.",
+   "hints": [
+    "Rolurile se setează în modul interfață, cu `ip nat`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "ip nat inside"
+    },
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "interface GigabitEthernet0/0/1",
+     "has": "ip nat inside"
+    },
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "interface GigabitEthernet0/0/2",
+     "has": "ip nat outside"
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0/0",
+     "ip nat inside",
+     "interface GigabitEthernet0/0/1",
+     "ip nat inside",
+     "interface GigabitEthernet0/0/2",
+     "ip nat outside",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t3",
+   "title": "NAT static pentru server",
+   "points": 25,
+   "text": "Fă serverul SRV_INT accesibil din Internet la adresa `203.0.113.3`, printr-o translatare statică unu-la-unu. SRV_EXT trebuie să poată deschide pagina web a serverului.",
+   "hints": [
+    "Comanda începe cu `ip nat inside source static`.",
+    "Ordinea adreselor este: întâi cea internă, apoi cea publică."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "has": "ip nat inside source static 192.168.1.10 203.0.113.3",
+     "desc": "R1: translatarea statică pentru SRV_INT lipsește sau este greșită"
+    },
+    {
+     "type": "connect",
+     "from": "SRV_EXT",
+     "to": "203.0.113.3",
+     "proto": "tcp",
+     "port": 80,
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "SRV_EXT",
+     "to": "203.0.113.3",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "SRV_INT",
+     "to": "SRV_EXT",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "ip nat inside source static 192.168.1.10 203.0.113.3",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t4",
+   "title": "PAT pe interfață",
+   "points": 25,
+   "text": "Rețeaua BIROU iese în Internet prin PAT, folosind adresa interfeței `Gi0/0/2`. Selectează sursele cu ACL-ul standard numărul `1`, care permite doar rețeaua `192.168.1.0/24`.",
+   "hints": [
+    "ACL-ul folosit la NAT nu se aplică pe nicio interfață, ci doar selectează sursele.",
+    "Cuvântul care transformă NAT-ul dinamic în PAT este `overload`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "has": "access-list 1 permit 192.168.1.0 0.0.0.255"
+    },
+    {
+     "type": "config",
+     "device": "R1",
+     "has": "ip nat inside source list 1 interface GigabitEthernet0/0/2 overload",
+     "desc": "R1: regula PAT pentru ACL-ul 1 lipsește sau este greșită"
+    },
+    {
+     "type": "ping",
+     "from": "PC1",
+     "to": "SRV_EXT",
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC1",
+     "to": "SRV_EXT",
+     "proto": "tcp",
+     "port": 80,
+     "expect": true
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "access-list 1 permit 192.168.1.0 0.0.0.255",
+     "ip nat inside source list 1 interface GigabitEthernet0/0/2 overload",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t5",
+   "title": "PAT cu pool de adrese",
+   "points": 25,
+   "text": "Rețeaua LABORATOR iese în Internet prin PAT, folosind pool-ul `POOL_LAB` cu adresele `203.0.113.4` - `203.0.113.5` și masca `/29`. Selectează sursele cu ACL-ul standard cu numele `NAT_LAB`, care permite doar rețeaua `192.168.2.0/24`.",
+   "hints": [
+    "Pool-ul se creează cu `ip nat pool NUME PRIMA ULTIMA netmask MASCĂ`.",
+    "Regula NAT leagă ACL-ul de pool; nu uita `overload`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "ip access-list standard NAT_LAB",
+     "has": "permit 192.168.2.0 0.0.0.255"
+    },
+    {
+     "type": "config",
+     "device": "R1",
+     "has": "ip nat pool POOL_LAB 203.0.113.4 203.0.113.5 netmask 255.255.255.248"
+    },
+    {
+     "type": "config",
+     "device": "R1",
+     "has": "ip nat inside source list NAT_LAB pool POOL_LAB overload",
+     "desc": "R1: regula PAT pentru ACL-ul NAT_LAB lipsește sau este greșită"
+    },
+    {
+     "type": "ping",
+     "from": "PC2",
+     "to": "SRV_EXT",
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC2",
+     "to": "SRV_EXT",
+     "proto": "tcp",
+     "port": 80,
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC1",
+     "to": "SRV_EXT",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "ip access-list standard NAT_LAB",
+     "permit 192.168.2.0 0.0.0.255",
+     "exit",
+     "ip nat pool POOL_LAB 203.0.113.4 203.0.113.5 netmask 255.255.255.248",
+     "ip nat inside source list NAT_LAB pool POOL_LAB overload",
+     "end"
+    ]
+   }
+  }
+ ]
+}

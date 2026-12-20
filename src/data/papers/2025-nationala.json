@@ -1,0 +1,626 @@
+{
+ "id": "2025-nationala",
+ "title": "Etapa națională 2025",
+ "stage": "nationala",
+ "year": 2025,
+ "grade": "11-12",
+ "durationMin": 30,
+ "pointsPerQuestion": 1,
+ "questions": [
+  {
+   "id": "2025-nationala-01",
+   "type": "single",
+   "topic": "m3-wan",
+   "difficulty": 2,
+   "question": "Care din variantele de mai jos reprezintă o tehnologie WAN care este utilizată pentru interconectarea rețelelor LAN ale unei firme?",
+   "options": [
+    "ISDN",
+    "Frame Relay",
+    "Wi-Fi",
+    "Bluetooth",
+    "ATD",
+    "PSTN"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Frame Relay este o tehnologie WAN de nivel 2, cu comutare de pachete, creată pentru a interconecta LAN-urile unei companii prin circuite virtuale. ISDN și PSTN sunt tot tehnologii WAN, dar cu comutare de circuite, folosite pentru telefonie și acces dial-up, iar Wi-Fi și Bluetooth sunt tehnologii wireless de rază scurtă."
+  },
+  {
+   "id": "2025-nationala-02",
+   "type": "multi",
+   "topic": "m2-vlan",
+   "difficulty": 2,
+   "question": "Care sunt cele 3 criterii de conectare a unui switch la un domeniu VTP? (Alegeți 3 variante)",
+   "options": [
+    "Parola de pe interfața virtuală",
+    "Hostname-ul",
+    "Versiunea de VTP pe care o are server-ul",
+    "Switch-ul trebuie să fie configurat cu o adresă IP pentru a se conecta la domeniul VTP.",
+    "Numele domeniului",
+    "Parola domeniului"
+   ],
+   "answers": [
+    2,
+    4,
+    5
+   ],
+   "explanation": "Switch-urile schimbă informații VTP doar dacă au același nume de domeniu, aceeași parolă (dacă este configurată) și versiuni VTP compatibile. Nu este nevoie de adresă IP, fiindcă VTP lucrează la nivelul 2, prin legături trunk."
+  },
+  {
+   "id": "2025-nationala-03",
+   "type": "single",
+   "topic": "m4-cripto",
+   "difficulty": 2,
+   "question": "Stabiliți dacă următoarea propoziție este adevărată sau falsă:\nLa SSL autentificarea este doar two-way folosind chei sau certificate digitale.",
+   "options": [
+    "Adevărat",
+    "Fals"
+   ],
+   "answers": [
+    1
+   ],
+   "fixedOrder": true,
+   "explanation": "SSL/TLS permite autentificare one-way sau two-way. Cel mai des este one-way: doar serverul se autentifică prin certificat, ca la un site HTTPS obișnuit; autentificarea mutuală, cu certificat și pentru client, este opțională."
+  },
+  {
+   "id": "2025-nationala-04",
+   "type": "single",
+   "topic": "m4-alerte",
+   "difficulty": 2,
+   "question": "Care dintre cele de mai jos reprezintă definiția corectă pentru conceptul \"Security Onion\"?",
+   "options": [
+    "Security Onion este un serviciu de cloud computing care oferă stocare sigură pentru datele sensibile ale companiilor.",
+    "Security Onion este un sistem de operare special creat pentru programatori în domeniul securității cibernetice.",
+    "Security Onion este o platformă de monitorizare a securității rețelei care oferă context, informații și cunoaștere situațională a rețelei tale.",
+    "Security Onion este un software de protecție antivirus pentru calculatoare personale.",
+    "Security Onion este o aplicație mobilă destinată protecției datelor personale pe dispozitivele mobile.",
+    "Security Onion este o metodă de criptare a datelor bazată pe algoritmi onion routing."
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Security Onion este o platformă open-source, bazată pe Linux, pentru monitorizarea securității rețelei, care include instrumente precum Zeek, Suricata, Wireshark și Kibana. Legătura cu „onion routing” (rețeaua Tor) este doar o asemănare de nume, iar varianta cu sistemul de operare este greșită fiindcă publicul său nu sunt programatorii, ci analiștii de securitate."
+  },
+  {
+   "id": "2025-nationala-05",
+   "type": "multi",
+   "topic": "m4-cripto",
+   "difficulty": 1,
+   "question": "Care din următoarele variante reprezintă un algoritm de criptare simetrică (alegeți 2 variante):",
+   "options": [
+    "AES",
+    "DH",
+    "3DES",
+    "DSA",
+    "DSS",
+    "RSA"
+   ],
+   "answers": [
+    0,
+    2
+   ],
+   "explanation": "AES și 3DES folosesc aceeași cheie pentru criptare și decriptare, deci sunt simetrice. RSA, DSA și Diffie-Hellman (DH) sunt asimetrice, iar DSS este standardul de semnături digitale care folosește DSA."
+  },
+  {
+   "id": "2025-nationala-06",
+   "type": "multi",
+   "topic": "m3-wan",
+   "difficulty": 2,
+   "question": "Care din topologiile din lista de mai jos reprezintă topologii WAN? (Selectați 2 variante)",
+   "options": [
+    "Hub-and-Spoke Topology",
+    "Cell Topology",
+    "Star Topology",
+    "Fully Meshed Topology",
+    "Ring Topology",
+    "Tree Topology"
+   ],
+   "answers": [
+    0,
+    3
+   ],
+   "explanation": "Topologiile WAN uzuale sunt point-to-point, hub-and-spoke, dual-homed, fully meshed și partially meshed. Star, ring și tree sunt prezentate ca topologii LAN; star seamănă cu hub-and-spoke, dar acesta din urmă leagă locații la distanță printr-un router central."
+  },
+  {
+   "id": "2025-nationala-07",
+   "type": "multi",
+   "topic": "m1-fizic",
+   "difficulty": 2,
+   "question": "Care dintre următoarele afirmații este adevărată în ceea ce privește cablarea cu fibră optică în comparație cu cablarea UTP? (Selectați 2 variante corecte)",
+   "options": [
+    "Cablarea UTP suportă o lățime de bandă mai mare decât fibra optică.",
+    "Instalarea cablurilor UTP necesită mai multă experiență decât instalarea fibrei optice.",
+    "Cablarea UTP este mai costisitoare decât fibra optică.",
+    "Fibra optică poate atinge distanțe de până la 100.000 de metri.",
+    "Cablarea UTP oferă cea mai mare protecție împotriva pericolelor electrice.",
+    "Fibra optică este complet imună la interferențe electromagnetice (EMI) și radio (RFI)."
+   ],
+   "answers": [
+    3,
+    5
+   ],
+   "explanation": "Fibra transmite lumină, nu semnal electric, deci este imună la EMI și RFI și poate ajunge la distanțe de până la 100.000 m, față de 100 m la UTP. Celelalte afirmații sunt inversate: fibra are lățime de bandă mai mare, costă mai mult, cere mai multă experiență la instalare și oferă cea mai bună protecție electrică."
+  },
+  {
+   "id": "2025-nationala-08",
+   "type": "match",
+   "topic": "m2-ospf",
+   "difficulty": 2,
+   "question": "Care este ordinea corectă a tipurilor de mesaje OSPF în procesul de schimb de informații și menținere a relațiilor de vecinătate? (Ordonați de sus în jos)",
+   "left": [
+    "Pasul 1",
+    "Pasul 2",
+    "Pasul 3",
+    "Pasul 4",
+    "Pasul 5"
+   ],
+   "right": [
+    "Hello",
+    "LSP",
+    "DBD",
+    "LSU",
+    "LSR",
+    "LSAck"
+   ],
+   "answers": [
+    0,
+    2,
+    4,
+    3,
+    5
+   ],
+   "explanation": "Hello descoperă și menține vecinii, DBD descrie pe scurt baza de date, LSR cere informațiile care lipsesc, LSU le trimite, iar LSAck confirmă primirea; ordinea coincide cu numerele de tip 1-5. LSP (Link-State Packet) este denumirea folosită de IS-IS, nu un tip de pachet OSPF."
+  },
+  {
+   "id": "2025-nationala-09",
+   "type": "single",
+   "topic": "m4-firewall",
+   "difficulty": 1,
+   "question": "Care este denumirea completă a acronimului DMZ?",
+   "options": [
+    "Dynamic Management Zone",
+    "Domain Management Zone",
+    "Distributed Monitoring Zone",
+    "Distributed Zone",
+    "Demilitarized Zone",
+    "Distributed Memory Zone"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "DMZ vine de la Demilitarized Zone: un segment separat, între rețeaua internă și Internet, în care se plasează serverele publice (web, e-mail, DNS). Dacă un astfel de server este compromis, atacatorul nu ajunge direct în rețeaua internă."
+  },
+  {
+   "id": "2025-nationala-10",
+   "type": "single",
+   "topic": "m3-acl",
+   "difficulty": 2,
+   "question": "Ce rol îndeplinește următorul ACL aplicat pe portul Gig0/0/1?",
+   "code": "Router(config-if)#access-list 100 deny tcp 192.168.1.0 0.0.0.255 any eq 22\nRouter(config-if)#access-list 100 permit tcp 192.168.1.0 0.0.0.255 any eq 21\nRouter(config-if)#access-list 100 permit tcp 192.168.1.0 0.0.0.255 any eq 20\nRouter(config-if)#access-list 100 permit tcp 192.168.1.0 0.0.0.255 any eq 80\nRouter(config-if)#int gig0/0/1\nRouter(config-if)#ip access-group 100 out",
+   "options": [
+    "Permite primirea traficului de tip FTP și HTTP de la spațiul de adresare 192.168.1.0/24 și blochează orice alt tip de trafic",
+    "Permite trimiterea traficului de tip HTTPS și Telnet de la spațiul de adresare 192.168.1.0/24 și blochează orice alt tip de trafic.",
+    "Permite trimiterea traficului de tip FTP și HTTP de la spațiul de adresare 192.168.1.0/24 și blochează orice alt tip de trafic.",
+    "Permite primirea traficului de tip HTTPS și Telnet de la spațiul de adresare 192.168.1.0/24 și blochează orice alt tip de trafic.",
+    "Blochează primirea de tip SSH de la spațiul de adresare 192.168.1.0/24 și permite orice alt tip de trafic al spațiului de adresare 192.168.1.0/24.",
+    "Blochează traficul de tip SSH de la spațiul de adresare 192.168.1.0/24 și permite orice alt tip de trafic al spațiului de adresare 192.168.1.0/24."
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Porturile 20 și 21 sunt FTP, iar 80 este HTTP, permise de la 192.168.1.0/24 către orice destinație; tot restul este blocat de `deny any` implicit. Direcția `out` filtrează traficul care iese prin Gig0/0/1, deci este vorba de trimitere, nu de primire. Varianta care spune că se blochează doar SSH este greșită, pentru că uită de regula implicită de la final."
+  },
+  {
+   "id": "2025-nationala-11",
+   "type": "multi",
+   "topic": "m4-acces",
+   "difficulty": 2,
+   "question": "Care din următoarele variante reprezintă un model de acces (alegeți 3 variante):",
+   "options": [
+    "RABC",
+    "DAC",
+    "CAT",
+    "ABAC",
+    "RBAC",
+    "SAC"
+   ],
+   "answers": [
+    1,
+    3,
+    4
+   ],
+   "explanation": "DAC (Discretionary), RBAC (Role-Based) și ABAC (Attribute-Based Access Control) sunt modele de control al accesului, alături de MAC (Mandatory). RABC este doar RBAC cu literele inversate, iar CAT și SAC nu sunt modele de acces."
+  },
+  {
+   "id": "2025-nationala-12",
+   "type": "multi",
+   "topic": "m3-nat",
+   "difficulty": 2,
+   "question": "Selectați caracteristicile specifice protocolului PAT. (Alegeți 3 variante)",
+   "options": [
+    "Folosește adrese IPv4 și porturi sursă TCP sau UDP în procesul de traducere",
+    "Mapare one-to-one între Inside Local și Inside Global",
+    "Este necesară o adresă Inside Global unică pentru fiecare stație ce accesează rețeaua externă",
+    "O adresă Inside Global poate fi mapată la mai multe adrese Inside Local",
+    "Folosește doar adrese IPv4 în procesul de translație",
+    "O singură adresă Inside Global poate să fie împărțită de mai multe stații ce trebuie să acceseze rețeaua externă"
+   ],
+   "answers": [
+    0,
+    3,
+    5
+   ],
+   "explanation": "PAT (NAT overload) traduce adresa împreună cu portul sursă TCP sau UDP, astfel încât o singură adresă Inside Global este folosită de multe adrese Inside Local în același timp. Maparea one-to-one și necesitatea unei adrese globale unice pentru fiecare stație sunt caracteristici ale NAT-ului static și dinamic, nu ale PAT."
+  },
+  {
+   "id": "2025-nationala-13",
+   "type": "single",
+   "topic": "m2-etherchannel",
+   "difficulty": 1,
+   "question": "Stabiliți dacă următoarea propoziție este adevărată sau falsă:\nFie următorul EtherChannel configurat cu LACP. Dacă un port este setat în modul \"passive\" iar celălalt port este setat în modul \"on\", atunci conexiunea va fi stabilă.",
+   "image": "img/papers/2025-nationala-13.png",
+   "imageAlt": "Topologie: Switch0 și Switch1 sunt legate între ele prin mai multe legături fizice paralele, care formează EtherChannel-ul.",
+   "options": [
+    "Adevărat",
+    "Fals"
+   ],
+   "answers": [
+    1
+   ],
+   "fixedOrder": true,
+   "explanation": "Modul `on` nu trimite și nu acceptă pachete LACP, iar `passive` doar așteaptă să fie contactat, deci canalul nu se formează. La LACP trebuie ca măcar un capăt să fie `active`, iar celălalt `active` sau `passive`; `on` funcționează numai cu `on`."
+  },
+  {
+   "id": "2025-nationala-14",
+   "type": "single",
+   "topic": "m4-infrastructura",
+   "difficulty": 2,
+   "question": "Care din variantele de mai jos este un instrument de linie de comandă care afișează capturi de pachete în timp real?",
+   "options": [
+    "NetFlow",
+    "AVC",
+    "TCPDUMP",
+    "WSA",
+    "ESA",
+    "DLP"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "`tcpdump` este un analizor de pachete din linia de comandă, care afișează în timp real traficul capturat. NetFlow este tentant, dar colectează statistici despre fluxuri, nu conținutul pachetelor; WSA și ESA sunt echipamente pentru securitate web, respectiv e-mail."
+  },
+  {
+   "id": "2025-nationala-15",
+   "type": "order",
+   "topic": "m4-acces",
+   "difficulty": 1,
+   "question": "Ordonați de sus în jos etapele unui sistem de citire a unei cartele de acces:",
+   "options": [
+    "O cartelă de acces este glisată",
+    "Sistemul înregistrează detaliile acestei tranzacții pentru recuperarea ulterioară",
+    "Computerul ia decizii de control al accesului pe baza acreditării furnizate",
+    "Cititorul de carduri citește un număr de pe cartela de acces",
+    "Sistemul trimite numărul către un computer"
+   ],
+   "answers": [
+    0,
+    3,
+    4,
+    2,
+    1
+   ],
+   "explanation": "Procesul urmează drumul informației: cartela este glisată, cititorul îi ia numărul, numărul ajunge la computer, acesta decide dacă permite accesul, iar rezultatul este înregistrat. Jurnalizarea este ultima, deoarece trebuie să consemneze și decizia luată (componenta de accounting)."
+  },
+  {
+   "id": "2025-nationala-16",
+   "type": "multi",
+   "topic": "m3-qos",
+   "difficulty": 1,
+   "question": "Care sunt cele trei modele ale QoS? (Alegeți 3 variante)",
+   "options": [
+    "Modelul Resource Management",
+    "Modelul Integrated Services",
+    "Modelul Policy-Based Services",
+    "Modelul Differentiated Services",
+    "Modelul Best-Effort",
+    "Modelul Flow Prioritization"
+   ],
+   "answers": [
+    1,
+    3,
+    4
+   ],
+   "explanation": "Cele trei modele QoS sunt Best-Effort (fără nicio garanție), IntServ (Integrated Services, rezervă resurse de la un capăt la altul prin RSVP) și DiffServ (Differentiated Services, marchează și tratează traficul pe clase). Celelalte denumiri nu sunt modele QoS."
+  },
+  {
+   "id": "2025-nationala-17",
+   "type": "single",
+   "topic": "m1-retea",
+   "difficulty": 3,
+   "question": "Un pachet IPv4 este capturat în rețea cu următoarele detalii. Ce se întâmplă cu acest pachet atunci când ajunge la un router?",
+   "code": "Version = 0100\nTTL = 2\nProtocol = 1\nHeader Checksum este invalid\nAdresa destinație = 255.255.255.255",
+   "options": [
+    "Routerul resetează checksum-ul și transmite pachetul către adresa broadcast.",
+    "Pachetul este aruncat de router din cauza checksum-ului invalid, fără a trimite răspuns ICMP.",
+    "Routerul ignoră câmpul checksum și transmite pachetul mai departe.",
+    "Pachetul este aruncat din cauza valorii TTL și routerul trimite un mesaj ICMP Time Exceeded către adresa sursă.",
+    "Pachetul este redirecționat către toate interfețele, deoarece este broadcast și TTL este suficient.",
+    "Pachetul este respins imediat deoarece adresa de destinație este o adresă unicast invalidă."
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Routerul verifică întâi checksum-ul antetului IPv4; dacă este invalid, aruncă pachetul fără să anunțe sursa, deoarece nici adresa sursă nu mai este de încredere. Time Exceeded este tentant, dar TTL = 2 ar deveni 1, deci pachetul nu ar expira aici. În plus, broadcast-ul 255.255.255.255 oricum nu este trimis mai departe de routere."
+  },
+  {
+   "id": "2025-nationala-18",
+   "type": "single",
+   "topic": "m1-ethernet",
+   "difficulty": 3,
+   "question": "Presupunând că tabelele CAM ale tuturor switch-urilor sunt inițial goale, cum va arăta tabela CAM a switch-ului „Sw5” după transmiterea a două cadre Ethernet – unul de la hostul A către hostul E, urmat de unul de la hostul F către hostul A – în această ordine?\nAtenție: Nu există răspunsuri din partea destinațiilor.",
+   "image": "img/papers/2025-nationala-18.png",
+   "imageAlt": "Topologie cu șase switch-uri și porturile folosite. Sw0: Fa0/2 la host A, Fa0/3 la host B, Fa0/1 la Sw1 (Fa0/1). Sw1: Fa0/1 la Sw0, Fa0/2 la Sw2 (Fa0/1), Fa0/3 la Sw3 (Fa0/1). Sw2: Fa0/2 la host C, Fa0/3 la host D. Sw3: Fa0/1 la Sw1, Fa0/2 la Sw4 (Fa0/1), Fa0/3 la Sw5 (Fa0/1). Sw4: Fa0/2 la host F. Sw5: Fa0/1 la Sw3, Fa0/2 la host E.",
+   "options": [
+    "MacA - Fa0/3",
+    "MacA - Fa0/1",
+    "MacE - Fa0/2, MacA - Fa0/1",
+    "MacF - Fa0/1",
+    "MacA - Fa0/1, MacF - Fa0/1",
+    "MacA - Fa0/3, MacF - Fa0/3"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Cadrul A către E are destinație necunoscută, deci este trimis prin flooding de toate switch-urile: Sw5 îl primește pe Fa0/1 și învață MacA - Fa0/1. La cadrul F către A, toate switch-urile știu deja unde este A, așa că Sw3 îl trimite doar spre Sw1, iar Sw5 nu îl mai vede și nu învață adresa lui F. MacE nu este învățată, fiindcă switch-ul învață doar adrese sursă, iar E nu a trimis nimic."
+  },
+  {
+   "id": "2025-nationala-19",
+   "type": "multi",
+   "topic": "m3-management",
+   "difficulty": 3,
+   "question": "Care din variantele de mai jos reprezintă un câmp găsit în formatul complet al unui mesaj Syslog? (Selectați 3 răspunsuri)",
+   "options": [
+    "Length",
+    "FCS (frame check sequence)",
+    "Flags",
+    "PRI (priority)",
+    "MSG (message text)",
+    "Header"
+   ],
+   "answers": [
+    3,
+    4,
+    5
+   ],
+   "explanation": "Un mesaj Syslog complet are trei părți: PRI (facility și severity combinate), HEADER (timestamp și hostname sau IP) și MSG (textul mesajului). FCS ține de cadrul Ethernet, iar Length și Flags sunt câmpuri din antetele altor protocoale."
+  },
+  {
+   "id": "2025-nationala-20",
+   "type": "single",
+   "topic": "m3-management",
+   "difficulty": 1,
+   "question": "Pe ce port UDP (User Datagram Protocol) funcționează protocolul Network Time Protocol (NTP)?",
+   "options": [
+    "23",
+    "454",
+    "123",
+    "156",
+    "144",
+    "205"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "NTP folosește portul UDP 123 pentru sincronizarea ceasurilor. Dintre celelalte variante, doar 23 este un port cunoscut în rețelistică: Telnet, peste TCP."
+  },
+  {
+   "id": "2025-nationala-21",
+   "type": "text",
+   "topic": "m2-statica",
+   "difficulty": 2,
+   "question": "Care va fi adresa de destinație a unei rute statice care își propune să trimită pachetele către un LAN al cărui gateway implicit este 125.23.12.29/25? (Atenție! Trebuie scrisă adresa de rețea urmată de masca de rețea – adresa de rețea se scrie prima.)\nExemplu de input: 130.30.20.0 255.255.255.0",
+   "accept": [
+    "125.23.12.0 255.255.255.128"
+   ],
+   "explanation": "/25 înseamnă masca 255.255.255.128, deci subrețelele încep la .0 și .128. Adresa 125.23.12.29 este în prima, deci destinația rutei este 125.23.12.0 255.255.255.128. O rută statică se scrie cu adresa rețelei, nu cu adresa gateway-ului din acel LAN."
+  },
+  {
+   "id": "2025-nationala-22",
+   "type": "single",
+   "topic": "m3-proiectare",
+   "difficulty": 2,
+   "question": "Stabiliți valoarea de adevăr a următoarei afirmații:\nPrincipalul scop al Core Layer-ului este de a oferi conexiune la viteze mari, cât și izolarea impedimentelor (erorilor).",
+   "options": [
+    "Adevărat",
+    "Fals"
+   ],
+   "answers": [
+    0
+   ],
+   "fixedOrder": true,
+   "explanation": "Core layer-ul este coloana vertebrală a rețelei: asigură conectivitate rapidă între blocurile de distribuție și izolarea defecțiunilor (fault isolation). Politicile, ACL-urile și rutarea între VLAN-uri aparțin nivelului Distribution, iar conectarea utilizatorilor nivelului Access."
+  },
+  {
+   "id": "2025-nationala-23",
+   "type": "single",
+   "topic": "m1-transport",
+   "difficulty": 2,
+   "question": "Câți biți conține câmpul folosit pentru verificarea erorilor într-un segment TCP?",
+   "options": [
+    "2",
+    "32",
+    "64",
+    "8",
+    "16",
+    "4"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Câmpul Checksum din antetul TCP are 16 biți și verifică antetul și datele. Varianta 32 este tentantă deoarece Sequence Number și Acknowledgment Number au 32 de biți, iar 2 ar fi dimensiunea în octeți, nu în biți."
+  },
+  {
+   "id": "2025-nationala-24",
+   "type": "text",
+   "topic": "m1-ipv4",
+   "difficulty": 2,
+   "question": "Care este spațiul de adrese IPv4 APIPA? (Atenție! Trebuie scris în felul următor: adresa de rețea și masca, EX: 192.168.0.0 255.255.255.0)",
+   "accept": [
+    "169.254.0.0 255.255.0.0"
+   ],
+   "explanation": "APIPA (Automatic Private IP Addressing) folosește blocul link-local 169.254.0.0/16, adică masca 255.255.0.0. Un host Windows își atribuie singur o astfel de adresă când nu primește răspuns de la serverul DHCP."
+  },
+  {
+   "id": "2025-nationala-25",
+   "type": "match",
+   "topic": "m2-securitate-switch",
+   "difficulty": 2,
+   "question": "Plasați fiecare tip de alertă în căsuța corespunzătoare pentru scenariile în care politica de securitate a unui port de switch a fost încălcată!",
+   "left": [
+    "Protect",
+    "Restrict",
+    "Shutdown"
+   ],
+   "right": [
+    "Ignoră complet politica de securitate aplicată portului.",
+    "Respinge PDU-ul trimis de la o adresă MAC neștiută",
+    "Respinge PDU-ul trimis de la o adresă MAC neștiută, după generează loguri de eroare",
+    "Aplică o acțiune care nu este definită în politica de securitate.",
+    "Dezactivează interfața pe care s-a produs încălcarea de politică"
+   ],
+   "answers": [
+    1,
+    2,
+    4
+   ],
+   "explanation": "Protect aruncă în tăcere cadrele de la adrese MAC necunoscute, Restrict le aruncă, dar trimite și mesaje syslog și incrementează contorul de încălcări, iar Shutdown (modul implicit) trece portul în err-disabled. Diferența dintre Protect și Restrict este tocmai notificarea."
+  },
+  {
+   "id": "2025-nationala-26",
+   "type": "single",
+   "topic": "m3-vpn",
+   "difficulty": 1,
+   "question": "Ce componentă a protocolului IPsec asigură confidențialitatea datelor transmise între două dispozitive?",
+   "options": [
+    "Authentication Header (AH)",
+    "Encapsulation Security Payload (ESP)",
+    "Simple Network Management Protocol (SNMP)",
+    "Internet Control Message Protocol (ICMP)",
+    "Datagram Transport Layer Security (DTLS)",
+    "Secure Shell (SSH)"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "ESP criptează datele, deci asigură confidențialitate, pe lângă integritate și autentificare. AH este capcana: asigură doar integritatea și autentificarea, iar datele rămân necriptate."
+  },
+  {
+   "id": "2025-nationala-27",
+   "type": "multi",
+   "topic": "m2-stp",
+   "difficulty": 3,
+   "question": "Ce interfețe vor fi în modul blocking după ce se finalizează STP (Spanning Tree Protocol)?\nAlegeți 2 răspunsuri!",
+   "image": "img/papers/2025-nationala-27.png",
+   "imageAlt": "Topologie în inel cu patru switch-uri 2960, toate cu prioritatea 32769. MAC-uri: Switch0 0090.2B61.9658, Switch1 0009.7CE0.5EB8, Switch2 0060.2F40.34C3, Switch3 000C.8586.74CE. Legături: Switch0 Gig0/1 - Switch2 Gig0/1; Switch0 Fa0/1 - Switch1 Fa0/1; Switch1 Fa0/2 - Switch3 Fa0/1; Switch2 Fa0/1 - Switch3 Fa0/2.",
+   "options": [
+    "Switch1 : Fa0/1",
+    "Switch0 : Fa0/1",
+    "Switch2 : Fa0/1",
+    "Switch3 : Fa0/2",
+    "Switch2 : Fa0/2",
+    "Switch0 : Gig0/2"
+   ],
+   "answers": [
+    2
+   ],
+   "officialAnswers": [
+    2,
+    3
+   ],
+   "explanation": "Prioritățile sunt egale, deci root bridge devine Switch1, cu cea mai mică adresă MAC (0009.7CE0.5EB8). Costul până la root este 19 pentru Switch0 și Switch3 și 23 pentru Switch2 (4 + 19, prin Gig0/1, față de 38 prin Switch3). Pe segmentul Switch2 - Switch3, Switch3 are costul mai mic, deci portul său Fa0/2 este designated, iar Switch2 Fa0/1 este blocat.",
+   "keyNote": "Baremul dă două porturi: Switch2 Fa0/1 și Switch3 Fa0/2, adică ambele capete ale aceleiași legături. Tehnic, STP blochează un singur capăt al segmentului redundant, Switch2 Fa0/1; Switch3 Fa0/2 este designated port și rămâne în forwarding. Sunt acceptate ambele răspunsuri."
+  },
+  {
+   "id": "2025-nationala-28",
+   "type": "multi",
+   "topic": "m2-dhcpv6",
+   "difficulty": 3,
+   "question": "Ce valori pot avea flag-urile dintr-un Router Advertisement (RA) pentru Stateful DHCPv6? (Selectați 2 răspunsuri)",
+   "options": [
+    "A flag=0, O flag=0, M flag=1",
+    "A flag=0, O flag=0, M flag=0",
+    "A flag=0, O flag=1, M flag=1",
+    "A flag=1, O flag=1, M flag=0",
+    "A flag=1, O flag=1, M flag=1",
+    "A flag=1, O flag=0, M flag=0"
+   ],
+   "answers": [
+    0,
+    2
+   ],
+   "explanation": "Pentru stateful DHCPv6, flag-ul M (Managed) trebuie să fie 1, iar A (Autonomous) 0, ca host-ul să nu își genereze singur o adresă prin SLAAC. Când M = 1, flag-ul O nu mai contează, deoarece serverul oferă oricum și celelalte informații. Cu A = 1, O = 1 și M = 0 se obține stateless DHCPv6."
+  },
+  {
+   "id": "2025-nationala-29",
+   "type": "match",
+   "topic": "m2-ospf",
+   "difficulty": 2,
+   "question": "Asociați următoarele definiții cu termenii corespunzători:",
+   "left": [
+    "Nu primește pachete de tip Hello.",
+    "Comunicarea dintre două routere este bidirecțională. Routerele aleg DR sau BDR.",
+    "S-au primit pachete Hello de la vecini cu ID-ul routerelor.",
+    "Se trimit mesaje DBD.",
+    "Se decide cine trimite primul DBD-ul."
+   ],
+   "right": [
+    "Down State",
+    "Exchange State",
+    "ExStart State",
+    "Init State",
+    "Two-Way State"
+   ],
+   "answers": [
+    0,
+    4,
+    3,
+    1,
+    2
+   ],
+   "explanation": "În Down nu s-a primit niciun Hello, în Init s-a primit un Hello de la vecin, iar în Two-Way fiecare router își vede propriul ID în Hello-ul celuilalt și se aleg DR și BDR. ExStart și Exchange se confundă des: în ExStart se decide doar cine începe, iar schimbul propriu-zis de DBD-uri are loc în Exchange."
+  },
+  {
+   "id": "2025-nationala-30",
+   "type": "match",
+   "topic": "m2-fhrp",
+   "difficulty": 3,
+   "question": "Potriviți fiecare descriere cu starea HSRP (Hot Standby Router Protocol) corespunzătoare.",
+   "left": [
+    "Această stare apare atunci când router-ul cunoaște adresa IP virtuală, dar acesta nu este nici router activ și nici router standby.",
+    "Această stare apare atunci când router-ul transmite pachetele trimise către grupul HSRP în afara rețelei și, totodată, trimite mesaje de tip \"hello\" periodic.",
+    "Această stare apare atunci când router-ul nu a determinat încă adresa IP virtuală și nu a primit un mesaj de tip \"hello\" de la router-ul activ.",
+    "Această stare apare atunci când router-ul monitorizează mesajele de tip \"hello\" trimise de router-ul activ și este gata să devină activ în momentul în care router-ul activ eșuează sau se defectează.",
+    "Această stare apare atunci când router-ul trimite mesaje de tip \"hello\" periodic și participă în alegerea router-ului activ sau standby.",
+    "Această stare apare atunci când se modifică o configurație sau când o interfață este pornită pentru prima dată."
+   ],
+   "right": [
+    "Active",
+    "Initial",
+    "Learn",
+    "Listen",
+    "Speak",
+    "Standby"
+   ],
+   "answers": [
+    3,
+    0,
+    2,
+    5,
+    4,
+    1
+   ],
+   "explanation": "Ordinea stărilor este Initial, Learn, Listen, Speak, Standby, Active. În Learn routerul nu știe încă IP-ul virtual, în Listen îl știe, dar doar ascultă, iar în Speak începe să trimită hello-uri și participă la alegere. Standby este rezerva pregătită, iar Active trimite efectiv traficul."
+  }
+ ]
+}

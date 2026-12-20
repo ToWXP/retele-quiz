@@ -1,0 +1,2763 @@
+{
+ "module": 1,
+ "questions": [
+  {
+   "id": "m1-config-baza-001",
+   "type": "single",
+   "topic": "m1-config-baza",
+   "difficulty": 1,
+   "question": "Sunteți conectat la un switch Cisco și vedeți promptul `S1>`. Ce comandă vă duce în modul privileged EXEC?",
+   "options": [
+    "`enable`",
+    "`configure terminal`",
+    "`exec privileged`",
+    "`interface vlan 1`",
+    "`login`",
+    "`line console 0`"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Promptul `>` indică user EXEC, iar `enable` trece în privileged EXEC (`S1#`). `configure terminal` se poate da abia din privileged EXEC și duce în configurarea globală."
+  },
+  {
+   "id": "m1-config-baza-002",
+   "type": "match",
+   "topic": "m1-config-baza",
+   "difficulty": 1,
+   "question": "Asociați fiecare prompt cu modul de lucru IOS corespunzător.",
+   "left": [
+    "`R1>`",
+    "`R1#`",
+    "`R1(config)#`",
+    "`R1(config-if)#`",
+    "`R1(config-line)#`"
+   ],
+   "right": [
+    "Configurare de interfață",
+    "Configurare globală",
+    "User EXEC",
+    "Privileged EXEC",
+    "Configurare de linie (consolă, VTY)",
+    "Configurarea unui protocol de rutare"
+   ],
+   "answers": [
+    2,
+    3,
+    1,
+    0,
+    4
+   ],
+   "explanation": "Semnul `>` apare în user EXEC, `#` în privileged EXEC, iar textul din paranteză arată submodul de configurare. Pentru un protocol de rutare promptul ar fi `R1(config-router)#`."
+  },
+  {
+   "id": "m1-config-baza-003",
+   "type": "single",
+   "topic": "m1-config-baza",
+   "difficulty": 2,
+   "question": "Pe un router nou se introduce configurația de mai jos și nimic altceva. Ce se întâmplă când un tehnician se conectează prin consolă?",
+   "code": "R1(config)# line console 0\nR1(config-line)# password cisco\nR1(config-line)# end",
+   "options": [
+    "Conexiunea este refuzată cu mesajul „Password required, but none set”",
+    "Intră direct în user EXEC, fără să i se ceară o parolă",
+    "Intră direct în privileged EXEC, fără nicio parolă",
+    "I se cere parola `cisco` înainte de user EXEC",
+    "I se cer un nume de utilizator și o parolă din baza locală"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Comanda `password` doar definește parola; verificarea ei la conectare este activată de `login`, care lipsește. Mesajul „Password required, but none set” apare pe liniile VTY, când există `login`, dar nu există parolă."
+  },
+  {
+   "id": "m1-config-baza-004",
+   "type": "multi",
+   "topic": "m1-config-baza",
+   "difficulty": 2,
+   "question": "Un switch Layer 2 trebuie administrat prin SSH de pe un PC aflat în altă rețea. SSH este deja configurat. Ce setări IP trebuie făcute pe switch? (alegeți 2 variante)",
+   "options": [
+    "Un pool DHCP pentru VLAN-ul de management",
+    "O adresă IP pe fiecare port de acces folosit de utilizatori",
+    "Adresa PC-ului de administrare configurată ca adresă secundară pe SVI",
+    "Comanda `ip default-gateway` cu adresa routerului din VLAN-ul de management",
+    "O adresă IP pe portul fizic prin care switch-ul este legat la router",
+    "O adresă IP și o mască pe interfața VLAN de management (SVI), care trebuie să fie activă"
+   ],
+   "answers": [
+    3,
+    5
+   ],
+   "explanation": "Un switch Layer 2 primește adresa de management pe un SVI, nu pe porturile fizice. Pentru a răspunde unui PC din altă rețea are nevoie și de un gateway implicit, ca orice gazdă."
+  },
+  {
+   "id": "m1-config-baza-005",
+   "type": "order",
+   "topic": "m1-config-baza",
+   "difficulty": 2,
+   "question": "Promptul curent este `S1>`, iar interfața VLAN 1 este deja activată administrativ. Ordonați comenzile prin care îi puneți o adresă IP și salvați configurația.",
+   "options": [
+    "`interface vlan 1`",
+    "`enable`",
+    "`configure terminal`",
+    "`ip address 192.168.1.2 255.255.255.0`",
+    "`end`",
+    "`copy running-config startup-config`"
+   ],
+   "answers": [
+    1,
+    2,
+    0,
+    3,
+    4,
+    5
+   ],
+   "explanation": "Se trece pe rând prin user EXEC, privileged EXEC, configurare globală și configurare de interfață. `copy running-config startup-config` este o comandă de privileged EXEC, deci vine după `end`."
+  },
+  {
+   "id": "m1-config-baza-006",
+   "type": "text",
+   "topic": "m1-config-baza",
+   "difficulty": 2,
+   "question": "Scrieți comanda din modul de configurare globală care face ca parolele definite cu `password` să nu mai apară în clar în `show running-config`.",
+   "accept": [
+    "service password-encryption",
+    "service password-encrypt",
+    "service password-enc"
+   ],
+   "explanation": "`service password-encryption` aplică o criptare slabă (tip 7) tuturor parolelor în clar, existente și viitoare. Ea împiedică citirea parolelor peste umăr, dar este reversibilă.",
+   "cli": true
+  },
+  {
+   "id": "m1-config-baza-007",
+   "type": "single",
+   "topic": "m1-config-baza",
+   "difficulty": 3,
+   "question": "Pe un router există configurația de mai jos. Ce parolă trebuie introdusă după comanda `enable`?",
+   "code": "enable password Cisco1\nenable secret Clasa2\nservice password-encryption\nline console 0\n password Consola3\n login",
+   "options": [
+    "`Cisco1`",
+    "Oricare dintre `Cisco1` și `Clasa2`",
+    "`Clasa2`",
+    "Mai întâi `Cisco1`, apoi `Clasa2`",
+    "`Consola3`",
+    "Textul criptat afișat în `show running-config`"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Dacă există atât `enable password`, cât și `enable secret`, se folosește numai `enable secret`. `service password-encryption` schimbă doar modul de afișare a parolelor, nu și parola care trebuie tastată."
+  },
+  {
+   "id": "m1-config-baza-008",
+   "type": "multi",
+   "topic": "m1-config-baza",
+   "difficulty": 3,
+   "question": "Care afirmații despre fișierele de configurare ale unui switch Cisco Catalyst 2960 sunt adevărate? (alegeți 3 variante)",
+   "options": [
+    "`erase startup-config` readuce imediat switch-ul la setările din fabrică, fără repornire",
+    "Modificările nesalvate din running-config se pierd la `reload`",
+    "Comenzile introduse în modul de configurare globală au efect abia după salvarea în startup-config",
+    "Running-config este păstrată în NVRAM",
+    "După `erase startup-config` și `reload`, VLAN-urile create anterior pot rămâne, fiindcă sunt salvate în `vlan.dat`",
+    "`copy startup-config running-config` îmbină startup-config cu configurația curentă, fără s-o șteargă întâi"
+   ],
+   "answers": [
+    1,
+    4,
+    5
+   ],
+   "explanation": "Running-config stă în RAM, orice comandă are efect imediat, iar startup-config (NVRAM) se citește la pornire. Copierea în running-config este o îmbinare: ce nu apare în sursă rămâne neschimbat. VLAN-urile se șterg separat, cu `delete vlan.dat`."
+  },
+  {
+   "id": "m1-modele-001",
+   "type": "order",
+   "topic": "m1-modele",
+   "difficulty": 1,
+   "question": "Ordonați unitățile de date (PDU) așa cum apar la încapsulare, pornind de la aplicație spre mediul fizic.",
+   "options": [
+    "Biți",
+    "Date",
+    "Segment",
+    "Cadru",
+    "Pachet"
+   ],
+   "answers": [
+    1,
+    2,
+    4,
+    3,
+    0
+   ],
+   "explanation": "Nivelul transport împarte datele în segmente, nivelul rețea le pune în pachete, nivelul legătură de date în cadre, iar nivelul fizic transmite biți."
+  },
+  {
+   "id": "m1-modele-002",
+   "type": "single",
+   "topic": "m1-modele",
+   "difficulty": 1,
+   "question": "Care nivel al modelului TCP/IP corespunde împreună nivelurilor OSI Sesiune, Prezentare și Aplicație?",
+   "options": [
+    "Internet",
+    "Acces la rețea",
+    "Prezentare",
+    "Aplicație",
+    "Transport"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Modelul TCP/IP are patru niveluri, iar nivelul Aplicație acoperă nivelurile OSI 5, 6 și 7. Prezentare nu există ca nivel separat în TCP/IP."
+  },
+  {
+   "id": "m1-modele-003",
+   "type": "match",
+   "topic": "m1-modele",
+   "difficulty": 2,
+   "question": "Asociați fiecare funcție cu nivelul OSI care o îndeplinește.",
+   "left": [
+    "Adresare logică și alegerea căii între rețele",
+    "Segmentare și identificarea aplicațiilor prin porturi",
+    "Formatarea, comprimarea și criptarea datelor",
+    "Adresare în interiorul legăturii locale și detectarea erorilor din cadru",
+    "Codarea biților în semnale"
+   ],
+   "right": [
+    "Sesiune",
+    "Fizic",
+    "Legătură de date",
+    "Aplicație",
+    "Prezentare",
+    "Transport",
+    "Rețea"
+   ],
+   "answers": [
+    6,
+    5,
+    4,
+    2,
+    1
+   ],
+   "explanation": "Rețea înseamnă adrese IP și rutare, Transport înseamnă porturi și segmente, iar Legătură de date înseamnă adrese MAC și FCS. Nivelul Sesiune doar stabilește, menține și închide dialogurile."
+  },
+  {
+   "id": "m1-modele-004",
+   "type": "single",
+   "topic": "m1-modele",
+   "difficulty": 2,
+   "question": "Un PC primește răspuns la `ping` de la un server web, dar pagina nu se deschide nici măcar folosind adresa IP a serverului. La ce niveluri OSI este cel mai probabil problema?",
+   "options": [
+    "La nivelul 1",
+    "La nivelul 2",
+    "La nivelurile 1-3",
+    "La nivelul 3",
+    "La nivelurile 4-7"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Un `ping` reușit dovedește că nivelurile 1, 2 și 3 funcționează pe tot traseul. Rămân posibile un port blocat (nivelul 4) sau un serviciu web oprit ori configurat greșit (nivelurile superioare)."
+  },
+  {
+   "id": "m1-modele-005",
+   "type": "multi",
+   "topic": "m1-modele",
+   "difficulty": 2,
+   "question": "Care niveluri ale modelului TCP/IP acoperă împreună nivelurile OSI 1, 2 și 3? (alegeți 2 variante)",
+   "options": [
+    "Aplicație",
+    "Internet",
+    "Transport",
+    "Legătură de date",
+    "Acces la rețea",
+    "Sesiune"
+   ],
+   "answers": [
+    1,
+    4
+   ],
+   "explanation": "Nivelul Internet corespunde nivelului OSI 3, iar Acces la rețea nivelurilor OSI 1 și 2. Sesiune și Legătură de date sunt denumiri din modelul OSI, nu din TCP/IP."
+  },
+  {
+   "id": "m1-modele-006",
+   "type": "match",
+   "topic": "m1-modele",
+   "difficulty": 2,
+   "question": "Asociați fiecare domeniu cu organizația de standardizare responsabilă.",
+   "left": [
+    "Standardele 802.3 (Ethernet) și 802.11 (WLAN)",
+    "Documentele RFC pentru protocoalele TCP/IP",
+    "Alocarea adreselor IP și administrarea domeniilor DNS de nivel superior",
+    "Standardele de cablare UTP și schemele de pini T568A/T568B"
+   ],
+   "right": [
+    "W3C",
+    "TIA/EIA",
+    "ISO",
+    "IEEE",
+    "IETF",
+    "ICANN/IANA"
+   ],
+   "answers": [
+    3,
+    4,
+    5,
+    1
+   ],
+   "explanation": "IEEE dezvoltă familia 802, IETF publică RFC-urile, iar IANA, coordonată de ICANN, administrează spațiul de adrese și rădăcina DNS. ISO este autoarea modelului OSI, iar W3C se ocupă de standardele web."
+  },
+  {
+   "id": "m1-modele-007",
+   "type": "numeric",
+   "topic": "m1-modele",
+   "difficulty": 3,
+   "question": "O aplicație trimite 100 de octeți de date prin UDP, peste IPv4 fără opțiuni și Ethernet fără tag 802.1Q. Câți octeți are cadrul, de la adresa MAC destinație până la FCS inclusiv?",
+   "accept": [
+    "146"
+   ],
+   "explanation": "Se adună antetul UDP (8), antetul IPv4 (20), antetul Ethernet (14) și FCS (4): 100 + 8 + 20 + 14 + 4 = 146. Preambulul și SFD (8 octeți) nu intră în dimensiunea cadrului."
+  },
+  {
+   "id": "m1-modele-008",
+   "type": "multi",
+   "topic": "m1-modele",
+   "difficulty": 3,
+   "question": "Un router fără NAT și fără ACL transmite un pachet IPv4 de pe o interfață Ethernet pe alta. Ce operații face? (alegeți 3 variante)",
+   "options": [
+    "Elimină antetul și trailerul cadrului primit",
+    "Păstrează în cadrul nou adresa MAC sursă a expeditorului inițial",
+    "Construiește un cadru nou, cu adresa MAC a interfeței sale de ieșire ca sursă",
+    "Înlocuiește adresa IP destinație cu adresa IP a next-hop-ului",
+    "Reasamblează segmentele TCP înainte de a alege ruta",
+    "Scade cu 1 valoarea TTL din antetul IPv4"
+   ],
+   "answers": [
+    0,
+    2,
+    5
+   ],
+   "explanation": "Cadrul este valabil numai pe o legătură, deci routerul îl desface și construiește altul, cu adrese MAC noi. Adresele IP rămân aceleași cap la cap, iar segmentul de transport nu este prelucrat."
+  },
+  {
+   "id": "m1-fizic-001",
+   "type": "single",
+   "topic": "m1-fizic",
+   "difficulty": 1,
+   "question": "Două switch-uri vechi, fără Auto-MDIX, se leagă direct prin porturi FastEthernet. Ce cablu UTP trebuie folosit?",
+   "options": [
+    "Crossover",
+    "Coaxial",
+    "Rollover",
+    "Serial DCE/DTE",
+    "Straight-through"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Dispozitivele de același tip transmit pe aceiași pini, deci perechile TX și RX trebuie inversate printr-un cablu crossover. Straight-through leagă dispozitive diferite (PC-switch, switch-router), iar rollover este pentru consolă."
+  },
+  {
+   "id": "m1-fizic-002",
+   "type": "single",
+   "topic": "m1-fizic",
+   "difficulty": 1,
+   "question": "Ce tip de mediu folosește un miez de aproximativ 9 µm și laser, pentru legături de zeci de kilometri?",
+   "options": [
+    "Fibră optică multimode",
+    "Fibră optică single-mode",
+    "Cablu coaxial",
+    "Cablu STP",
+    "Cablu UTP Cat 6a"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Fibra single-mode are miezul foarte subțire, pe unde trece o singură rază laser, deci dispersia este mică și distanța mare. Fibra multimode (50 sau 62,5 µm) este folosită pe distanțe de ordinul sutelor de metri."
+  },
+  {
+   "id": "m1-fizic-003",
+   "type": "match",
+   "topic": "m1-fizic",
+   "difficulty": 2,
+   "question": "Asociați fiecare categorie de cablu UTP cu utilizarea ei tipică.",
+   "left": [
+    "Cat 3",
+    "Cat 5e",
+    "Cat 6",
+    "Cat 6a"
+   ],
+   "right": [
+    "10GBASE-T pe distanțe reduse (până la aproximativ 55 m)",
+    "1000BASE-T pe 100 m",
+    "40GBASE-T pe 100 m",
+    "Telefonie și 10BASE-T",
+    "10GBASE-T pe 100 m"
+   ],
+   "answers": [
+    3,
+    1,
+    0,
+    4
+   ],
+   "explanation": "Cat 5e este minimul recomandat pentru 1 Gbps pe 100 m. Cat 6 suportă 10 Gbps, dar nu pe toată lungimea de 100 m; pentru asta este nevoie de Cat 6a."
+  },
+  {
+   "id": "m1-fizic-004",
+   "type": "multi",
+   "topic": "m1-fizic",
+   "difficulty": 2,
+   "question": "Ce avantaje are fibra optică față de cablul UTP? (alegeți 2 variante)",
+   "options": [
+    "Elimină nevoia de adrese MAC",
+    "Conectorii se montează mai ușor și mai ieftin",
+    "Permite mai multor gazde să împartă mediul prin CSMA/CD",
+    "Nu este afectată de interferențe electromagnetice (EMI/RFI)",
+    "Permite legături mult mai lungi fără regenerarea semnalului",
+    "Poate alimenta dispozitivele prin PoE"
+   ],
+   "answers": [
+    3,
+    4
+   ],
+   "explanation": "Lumina nu este influențată de câmpuri electromagnetice și se atenuează puțin. În schimb, fibra este mai scumpă, mai greu de terminat și nu poate transporta alimentarea PoE."
+  },
+  {
+   "id": "m1-fizic-005",
+   "type": "match",
+   "topic": "m1-fizic",
+   "difficulty": 2,
+   "question": "Pe o legătură FastEthernet se măsoară traficul. Asociați fiecare valoare cu termenul potrivit.",
+   "left": [
+    "100 Mbps: capacitatea nominală a legăturii",
+    "82 Mbps: rata reală la care trec biții, inclusiv antete și retransmisii",
+    "74 Mbps: rata la care ajung datele utile ale aplicației"
+   ],
+   "right": [
+    "Jitter",
+    "Throughput",
+    "Latență",
+    "Goodput",
+    "Bandwidth"
+   ],
+   "answers": [
+    4,
+    1,
+    3
+   ],
+   "explanation": "Bandwidth este capacitatea, throughput este ce se obține efectiv, iar goodput este throughput minus overhead (antete, confirmări, retransmisii). De aceea goodput ≤ throughput ≤ bandwidth. Latența este o întârziere, nu o rată."
+  },
+  {
+   "id": "m1-fizic-006",
+   "type": "single",
+   "topic": "m1-fizic",
+   "difficulty": 2,
+   "question": "Cum limitează un cablu UTP diafonia (crosstalk) dintre perechi, deși nu are ecranare?",
+   "options": [
+    "Prin împământarea conectorilor RJ-45",
+    "Printr-o folie metalică în jurul fiecărei perechi",
+    "Prin torsadarea firelor, cu un pas de răsucire diferit la fiecare pereche",
+    "Prin creșterea tensiunii de transmisie odată cu lungimea cablului",
+    "Prin folosirea unei singure perechi pentru ambele sensuri"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Firele răsucite ale unei perechi au câmpuri magnetice opuse care se anulează, iar pașii diferiți reduc cuplajul dintre perechi. Folia metalică și împământarea sunt caracteristice cablului STP."
+  },
+  {
+   "id": "m1-fizic-007",
+   "type": "numeric",
+   "topic": "m1-fizic",
+   "difficulty": 3,
+   "question": "Un fișier de 750 MB (1 MB = 10^6 octeți) se descarcă la un goodput constant de 60 Mbps. Câte secunde durează descărcarea?",
+   "accept": [
+    "100"
+   ],
+   "explanation": "750 MB înseamnă 750 × 8 = 6000 Mb, iar 6000 / 60 = 100 de secunde. Greșeala tipică este să nu transformi octeții în biți."
+  },
+  {
+   "id": "m1-fizic-008",
+   "type": "single",
+   "topic": "m1-fizic",
+   "difficulty": 3,
+   "question": "În codarea Manchester, convenția IEEE 802.3 reprezintă 1 prin tranziția jos→sus la mijlocul bitului și 0 prin tranziția sus→jos. Un semnal are, pe rând, tranzițiile: jos→sus, sus→jos, sus→jos, jos→sus, jos→sus, sus→jos, jos→sus, sus→jos. Ce octet s-a transmis?",
+   "options": [
+    "`10010110`",
+    "`01100101`",
+    "`10011010`",
+    "`10101010`",
+    "`10011001`",
+    "`01011001`"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Fiecare tranziție de la mijlocul perioadei dă un bit: 1, 0, 0, 1, 1, 0, 1, 0. Valoarea complementară `01100101` s-ar obține cu convenția opusă (G. E. Thomas)."
+  },
+  {
+   "id": "m1-numeratie-001",
+   "type": "numeric",
+   "topic": "m1-numeratie",
+   "difficulty": 1,
+   "question": "Care este valoarea zecimală a numărului binar `11010110`?",
+   "accept": [
+    "214"
+   ],
+   "explanation": "128 + 64 + 16 + 4 + 2 = 214."
+  },
+  {
+   "id": "m1-numeratie-002",
+   "type": "single",
+   "topic": "m1-numeratie",
+   "difficulty": 1,
+   "question": "Care este reprezentarea hexazecimală a numărului zecimal 172?",
+   "options": [
+    "`0xA8`",
+    "`0x9C`",
+    "`0xAB`",
+    "`0xAC`",
+    "`0xBC`",
+    "`0xCA`"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "172 = 10 × 16 + 12, adică A și C. `0xCA` are cifrele inversate și înseamnă 202."
+  },
+  {
+   "id": "m1-numeratie-003",
+   "type": "single",
+   "topic": "m1-numeratie",
+   "difficulty": 2,
+   "question": "Care este reprezentarea binară a numărului `0x3F7`?",
+   "options": [
+    "`0011 1111 0111`",
+    "`0011 1111 0110`",
+    "`0010 1111 0111`",
+    "`0011 0111 1111`",
+    "`0011 1110 0111`"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Fiecare cifră hexazecimală devine un grup de 4 biți: 3 = `0011`, F = `1111`, 7 = `0111`."
+  },
+  {
+   "id": "m1-numeratie-004",
+   "type": "match",
+   "topic": "m1-numeratie",
+   "difficulty": 2,
+   "question": "Asociați valorile zecimale cu echivalentul lor hexazecimal.",
+   "left": [
+    "192",
+    "224",
+    "168",
+    "127"
+   ],
+   "right": [
+    "`0xA8`",
+    "`0x7F`",
+    "`0xE0`",
+    "`0xB8`",
+    "`0xC0`",
+    "`0xF0`"
+   ],
+   "answers": [
+    4,
+    2,
+    0,
+    1
+   ],
+   "explanation": "192 = 12 × 16, 224 = 14 × 16, 168 = 10 × 16 + 8 și 127 = 7 × 16 + 15. `0xB8` înseamnă 184, iar `0xF0` înseamnă 240."
+  },
+  {
+   "id": "m1-numeratie-005",
+   "type": "numeric",
+   "topic": "m1-numeratie",
+   "difficulty": 2,
+   "question": "Care este valoarea zecimală a numărului `0x2F1`?",
+   "accept": [
+    "753"
+   ],
+   "explanation": "2 × 256 + 15 × 16 + 1 = 512 + 240 + 1 = 753."
+  },
+  {
+   "id": "m1-numeratie-006",
+   "type": "multi",
+   "topic": "m1-numeratie",
+   "difficulty": 2,
+   "question": "Care dintre următoarele reprezintă valoarea zecimală 200? (alegeți 2 variante)",
+   "options": [
+    "Binar `11001000`",
+    "`0xC4`",
+    "`0xC8`",
+    "Binar `11000100`",
+    "Binar `11010000`",
+    "`0x200`"
+   ],
+   "answers": [
+    0,
+    2
+   ],
+   "explanation": "200 = 128 + 64 + 8, adică `11001000` în binar și `0xC8` în hexazecimal. `0x200` înseamnă 512, `11010000` este 208, iar `11000100` (`0xC4`) este 196."
+  },
+  {
+   "id": "m1-numeratie-007",
+   "type": "order",
+   "topic": "m1-numeratie",
+   "difficulty": 3,
+   "question": "Ordonați crescător valorile următoare.",
+   "options": [
+    "Hexazecimal `0x9F`",
+    "Hexazecimal `0xA1`",
+    "Zecimal 157",
+    "Binar `10010111`",
+    "Binar `10100010`"
+   ],
+   "answers": [
+    3,
+    2,
+    0,
+    1,
+    4
+   ],
+   "explanation": "În zecimal, valorile sunt 151, 157, 159, 161 și 162. Trebuie aduse toate în aceeași bază înainte de comparare."
+  },
+  {
+   "id": "m1-numeratie-008",
+   "type": "single",
+   "topic": "m1-numeratie",
+   "difficulty": 3,
+   "question": "Într-o captură de trafic, adresa IPv4 sursă apare ca `C0 A8 0A FE`. Care este adresa în notație zecimală?",
+   "options": [
+    "192.138.10.254",
+    "192.168.10.239",
+    "176.168.10.254",
+    "192.168.16.254",
+    "192.168.160.254",
+    "192.168.10.254"
+   ],
+   "answers": [
+    5
+   ],
+   "explanation": "C0 = 192, A8 = 168, 0A = 10, FE = 254. Valoarea 239 ar corespunde lui EF, iar 160 lui A0."
+  },
+  {
+   "id": "m1-legatura-001",
+   "type": "single",
+   "topic": "m1-legatura",
+   "difficulty": 1,
+   "question": "În arhitectura IEEE 802, care subnivel al nivelului legătură de date identifică protocolul de nivel rețea transportat în cadru?",
+   "options": [
+    "MAC",
+    "PHY",
+    "LLC",
+    "SNMP",
+    "PCS"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "LLC (802.2) face legătura cu nivelul rețea și permite mai multor protocoale de nivel 3 să folosească aceeași interfață. MAC se ocupă de încapsularea cadrului, adresarea fizică și accesul la mediu."
+  },
+  {
+   "id": "m1-legatura-002",
+   "type": "single",
+   "topic": "m1-legatura",
+   "difficulty": 1,
+   "question": "Ce metodă de acces la mediu folosesc rețelele WLAN (802.11)?",
+   "options": [
+    "CSMA/CD",
+    "Token passing",
+    "Nicio metodă, deoarece legătura este full-duplex",
+    "CSMA/CA",
+    "TDMA cu intervale fixe alocate de switch"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "O stație radio nu poate detecta coliziunile în timp ce transmite, așa că încearcă să le evite (Collision Avoidance). CSMA/CD este metoda folosită de Ethernet half-duplex."
+  },
+  {
+   "id": "m1-legatura-003",
+   "type": "match",
+   "topic": "m1-legatura",
+   "difficulty": 2,
+   "question": "Asociați fiecare scenariu cu modul de acces la mediu.",
+   "left": [
+    "PC-uri legate la un hub Ethernet",
+    "Laptopuri asociate la un access point",
+    "Rețea Token Ring",
+    "PC legat la un port de switch full-duplex"
+   ],
+   "right": [
+    "Acces controlat (token)",
+    "Fără competiție pentru mediu",
+    "CSMA/CA",
+    "CSMA/CD",
+    "ALOHA"
+   ],
+   "answers": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "explanation": "Hub-ul impune half-duplex și CSMA/CD, iar mediul radio folosește CSMA/CA. Pe o legătură full-duplex punct-la-punct nu pot apărea coliziuni, deci CSMA/CD nu este necesar."
+  },
+  {
+   "id": "m1-legatura-004",
+   "type": "single",
+   "topic": "m1-legatura",
+   "difficulty": 2,
+   "question": "Valoarea CRC calculată de receptor diferă de cea din câmpul FCS al cadrului Ethernet primit. Ce face receptorul?",
+   "options": [
+    "Acceptă cadrul și lasă nivelul rețea să corecteze eroarea",
+    "Cere expeditorului retransmisia cadrului printr-un cadru NAK",
+    "Corectează biții greșiți cu ajutorul FCS",
+    "Trimite expeditorului un mesaj ICMP de eroare",
+    "Aruncă cadrul, fără să ceară retransmisia lui la nivelul 2"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "FCS permite doar detectarea erorilor, nu și corectarea lor. Ethernet aruncă în tăcere cadrele corupte; eventuala retransmisie este treaba TCP sau a aplicației."
+  },
+  {
+   "id": "m1-legatura-005",
+   "type": "multi",
+   "topic": "m1-legatura",
+   "difficulty": 2,
+   "question": "Patru PC-uri sunt conectate la un hub Ethernet. Ce topologii descriu corect rețeaua? (alegeți 2 variante)",
+   "options": [
+    "Topologie logică de tip inel",
+    "Topologie logică de tip magistrală (bus)",
+    "Topologie fizică de tip stea",
+    "Topologie logică punct-la-punct",
+    "Topologie fizică de tip magistrală (bus)",
+    "Topologie fizică full mesh"
+   ],
+   "answers": [
+    1,
+    2
+   ],
+   "explanation": "Cablurile pleacă din hub ca razele unei stele, dar hub-ul repetă semnalul pe toate porturile, deci toate stațiile împart același mediu, ca pe o magistrală."
+  },
+  {
+   "id": "m1-legatura-006",
+   "type": "order",
+   "topic": "m1-legatura",
+   "difficulty": 2,
+   "question": "Ordonați pașii CSMA/CD pentru o stație a cărei transmisie suferă o coliziune.",
+   "options": [
+    "Încearcă din nou transmisia",
+    "Trimite semnalul de bruiaj (jam)",
+    "Începe transmisia cadrului",
+    "Ascultă mediul și așteaptă să fie liber",
+    "Așteaptă un interval aleatoriu (backoff)",
+    "Detectează coliziunea"
+   ],
+   "answers": [
+    3,
+    2,
+    5,
+    1,
+    4,
+    0
+   ],
+   "explanation": "Semnalul jam asigură că toate stațiile află de coliziune. Intervalul aleatoriu face puțin probabil ca aceleași stații să retransmită simultan."
+  },
+  {
+   "id": "m1-legatura-007",
+   "type": "numeric",
+   "topic": "m1-legatura",
+   "difficulty": 3,
+   "question": "O companie are 9 sedii legate în topologie hub-and-spoke, unul dintre ele fiind hub. Câte legături punct-la-punct suplimentare sunt necesare pentru a trece la full mesh?",
+   "accept": [
+    "28"
+   ],
+   "explanation": "Full mesh cere n(n-1)/2 = 9 × 8 / 2 = 36 de legături, iar hub-and-spoke are n-1 = 8. Diferența este 36 - 8 = 28."
+  },
+  {
+   "id": "m1-legatura-008",
+   "type": "single",
+   "topic": "m1-legatura",
+   "difficulty": 3,
+   "question": "PC1 trimite un pachet către un server prin R1 și R2. Între R1 și R2 este o legătură serială cu încapsulare PPP. Ce adresă destinație de nivel 2 are cadrul pe legătura serială?",
+   "options": [
+    "Valoarea fixă `0xFF` din antetul PPP",
+    "Adresa IP a interfeței seriale a lui R2",
+    "Adresa MAC a serverului",
+    "Adresa MAC a interfeței LAN a lui R2",
+    "Adresa MAC a interfeței seriale a lui R2"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "PPP este un protocol punct-la-punct și nu folosește adrese MAC; câmpul de adresă are mereu valoarea `0xFF`. Adresele MAC apar numai pe segmentele Ethernet de la capete."
+  },
+  {
+   "id": "m1-ethernet-001",
+   "type": "numeric",
+   "topic": "m1-ethernet",
+   "difficulty": 1,
+   "question": "Câți biți dintr-o adresă MAC formează identificatorul producătorului (OUI)?",
+   "accept": [
+    "24"
+   ],
+   "explanation": "Adresa MAC are 48 de biți: primii 24 (3 octeți) sunt OUI, alocat de IEEE, iar ultimii 24 sunt aleși de producător."
+  },
+  {
+   "id": "m1-ethernet-002",
+   "type": "single",
+   "topic": "m1-ethernet",
+   "difficulty": 1,
+   "question": "Un switch primește un cadru unicast a cărui adresă MAC destinație nu se află în tabela MAC. Ce face cu el?",
+   "options": [
+    "Îl trimite numai către default gateway",
+    "Îl trimite pe toate porturile din același VLAN, inclusiv pe cel de intrare",
+    "Trimite un ARP Request pentru a afla portul",
+    "Îl păstrează în buffer până învață adresa",
+    "Îl trimite pe toate porturile din același VLAN, cu excepția celui de intrare",
+    "Îl aruncă"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Comportamentul se numește unknown unicast flooding. Switch-ul nu folosește ARP pentru a afla porturi; învață adresele MAC din câmpul sursă al cadrelor primite."
+  },
+  {
+   "id": "m1-ethernet-003",
+   "type": "multi",
+   "topic": "m1-ethernet",
+   "difficulty": 2,
+   "question": "Un switch abia pornit, cu tabela MAC goală, are PC-A pe Fa0/1, PC-B pe Fa0/2 și PC-C pe Fa0/3, toate în VLAN 1. PC-A trimite un cadru unicast lui PC-B, iar PC-B îi răspunde tot unicast. Nu există alt trafic. Ce este adevărat? (alegeți 2 variante)",
+   "options": [
+    "Răspunsul lui PC-B este trimis numai pe Fa0/1",
+    "Răspunsul lui PC-B ajunge și la PC-C",
+    "La primirea primului cadru, switch-ul învață adresa lui PC-B pe Fa0/2",
+    "După răspuns, tabela conține și adresa lui PC-C",
+    "Primul cadru este trimis pe Fa0/2 și pe Fa0/3"
+   ],
+   "answers": [
+    0,
+    4
+   ],
+   "explanation": "Switch-ul învață din adresa sursă și decide după adresa destinație. La primul cadru învață numai PC-A, iar destinația este necunoscută, deci face flooding; la răspuns, PC-A este deja în tabelă."
+  },
+  {
+   "id": "m1-ethernet-004",
+   "type": "single",
+   "topic": "m1-ethernet",
+   "difficulty": 2,
+   "question": "O placă de rețea primește un cadru Ethernet de 60 de octeți, măsurat de la adresa MAC destinație până la FCS inclusiv. Ce se întâmplă cu el?",
+   "options": [
+    "Este tratat ca jumbo frame",
+    "Este acceptat, deoarece este sub limita de 1518 octeți",
+    "Este considerat fragment de coliziune (runt) și este aruncat",
+    "Este retrimis expeditorului pentru completare",
+    "Este completat de receptor cu padding până la 64 de octeți"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Dimensiunea minimă a unui cadru Ethernet este de 64 de octeți, iar ce este sub această limită se aruncă. Padding-ul este adăugat de expeditor, nu de receptor."
+  },
+  {
+   "id": "m1-ethernet-005",
+   "type": "match",
+   "topic": "m1-ethernet",
+   "difficulty": 2,
+   "question": "Asociați fiecare metodă de comutare cu momentul în care switch-ul începe să trimită cadrul mai departe.",
+   "left": [
+    "Store-and-forward",
+    "Fast-forward",
+    "Fragment-free"
+   ],
+   "right": [
+    "După primirea întregului cadru și verificarea FCS",
+    "După citirea adresei IP destinație",
+    "Imediat după citirea adresei MAC destinație",
+    "După primirea confirmării de la destinație",
+    "După primirea primilor 64 de octeți"
+   ],
+   "answers": [
+    0,
+    2,
+    4
+   ],
+   "explanation": "Store-and-forward este singura metodă care oprește cadrele cu erori CRC. Fast-forward și fragment-free sunt variante de cut-through; a doua așteaptă 64 de octeți deoarece majoritatea coliziunilor apar în această porțiune."
+  },
+  {
+   "id": "m1-ethernet-006",
+   "type": "match",
+   "topic": "m1-ethernet",
+   "difficulty": 2,
+   "question": "Asociați valorile câmpului EtherType cu protocolul indicat.",
+   "left": [
+    "`0x0800`",
+    "`0x86DD`",
+    "`0x0806`",
+    "`0x8100`"
+   ],
+   "right": [
+    "IPv4",
+    "Tag VLAN 802.1Q",
+    "IPv6",
+    "TCP",
+    "ARP",
+    "ICMP"
+   ],
+   "answers": [
+    0,
+    2,
+    4,
+    1
+   ],
+   "explanation": "EtherType indică protocolul încapsulat direct în cadru. ICMP și TCP sunt transportate în IP, deci sunt indicate de câmpul Protocol din antetul IPv4, nu de EtherType."
+  },
+  {
+   "id": "m1-ethernet-007",
+   "type": "single",
+   "topic": "m1-ethernet",
+   "difficulty": 3,
+   "question": "Ce adresă MAC destinație are un cadru Ethernet care transportă un pachet către grupul multicast IPv4 239.255.10.5?",
+   "options": [
+    "`01-00-5E-7F-0A-05`",
+    "`01-00-5E-7F-10-05`",
+    "`01-00-5E-FF-0A-05`",
+    "`FF-FF-FF-FF-FF-FF`",
+    "`33-33-EF-FF-0A-05`",
+    "`01-00-5E-EF-FF-0A`"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Prefixul este `01-00-5E`, iar ultimii 23 de biți vin din adresa IP. Bitul cel mai semnificativ al octetului al doilea se pierde, deci 255 devine `7F`; apoi 10 = `0A` și 5 = `05`. Prefixul `33-33` este pentru IPv6."
+  },
+  {
+   "id": "m1-ethernet-008",
+   "type": "numeric",
+   "topic": "m1-ethernet",
+   "difficulty": 3,
+   "question": "Un mesaj ARP pentru IPv4 are 28 de octeți. Câți octeți de padding adaugă expeditorul pentru a obține un cadru Ethernet valid, fără tag 802.1Q?",
+   "accept": [
+    "18"
+   ],
+   "explanation": "Câmpul de date Ethernet are minimum 46 de octeți (64 - 14 antet - 4 FCS). 46 - 28 = 18 octeți de umplutură."
+  },
+  {
+   "id": "m1-retea-001",
+   "type": "single",
+   "topic": "m1-retea",
+   "difficulty": 1,
+   "question": "Ce câmp al antetului IPv4 împiedică un pachet să circule la infinit într-o buclă de rutare?",
+   "options": [
+    "Protocol",
+    "Time to Live",
+    "Flags",
+    "Header Checksum",
+    "Differentiated Services",
+    "Identification"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Fiecare router scade TTL cu 1, iar când ajunge la 0 pachetul este aruncat și expeditorul primește un mesaj ICMP Time Exceeded. Header Checksum verifică doar integritatea antetului."
+  },
+  {
+   "id": "m1-retea-002",
+   "type": "text",
+   "topic": "m1-retea",
+   "difficulty": 1,
+   "question": "Scrieți comanda completă de privileged EXEC care afișează tabela de rutare IPv6 a unui router Cisco.",
+   "accept": [
+    "show ipv6 route",
+    "sh ipv6 route"
+   ],
+   "explanation": "`show ipv6 route` este echivalentul IPv6 al comenzii `show ip route`, care afișează numai rutele IPv4.",
+   "cli": true
+  },
+  {
+   "id": "m1-retea-003",
+   "type": "multi",
+   "topic": "m1-retea",
+   "difficulty": 2,
+   "question": "Care sunt caracteristicile de bază ale protocolului IP? (alegeți 3 variante)",
+   "options": [
+    "Retransmite pachetele pierdute",
+    "Este neorientat pe conexiune (connectionless)",
+    "Nu depinde de mediul fizic de transmisie",
+    "Garantează sosirea pachetelor în ordine",
+    "Stabilește o sesiune înainte de trimiterea datelor",
+    "Livrează pachetele după principiul best effort"
+   ],
+   "answers": [
+    1,
+    2,
+    5
+   ],
+   "explanation": "IP trimite pachetele fără sesiune prealabilă și fără garanții, peste orice mediu. Ordonarea, confirmarea și retransmisia sunt asigurate, la nevoie, de TCP."
+  },
+  {
+   "id": "m1-retea-004",
+   "type": "match",
+   "topic": "m1-retea",
+   "difficulty": 2,
+   "question": "Asociați fiecare câmp din antetul IPv4 cu câmpul care are rol similar în antetul IPv6.",
+   "left": [
+    "Time to Live",
+    "Protocol",
+    "Differentiated Services",
+    "Total Length"
+   ],
+   "right": [
+    "Traffic Class",
+    "Payload Length",
+    "Flow Label",
+    "Hop Limit",
+    "Next Header",
+    "Destination Address"
+   ],
+   "answers": [
+    3,
+    4,
+    0,
+    1
+   ],
+   "explanation": "Câmpurile au fost redenumite, păstrând un rol asemănător; Payload Length numără însă doar ce urmează după antetul de 40 de octeți. Flow Label este un câmp nou, fără echivalent în IPv4."
+  },
+  {
+   "id": "m1-retea-005",
+   "type": "single",
+   "topic": "m1-retea",
+   "difficulty": 2,
+   "question": "Un PC are adresa 192.168.5.70/27 și default gateway 192.168.5.65. Cum trimite un pachet către 192.168.5.97?",
+   "options": [
+    "Îl încapsulează în cadru cu adresa MAC a gateway-ului, fiindcă destinația este în altă rețea",
+    "Îl încapsulează în cadru cu adresa MAC a destinației, aflată prin ARP",
+    "Schimbă adresa IP destinație cu 192.168.5.65 și îl trimite gateway-ului",
+    "Îl trimite direct la destinație, fiindcă primii trei octeți sunt identici",
+    "Îl trimite ca broadcast în rețeaua locală"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Rețeaua PC-ului este 192.168.5.64/27, cu adresele 64-95, deci 192.168.5.97 este la distanță. Pachetul păstrează adresa IP destinație finală; numai cadrul este adresat gateway-ului."
+  },
+  {
+   "id": "m1-retea-006",
+   "type": "single",
+   "topic": "m1-retea",
+   "difficulty": 2,
+   "question": "Pe baza tabelei de rutare de mai jos, către ce next-hop este trimis un pachet cu destinația 10.1.3.9?",
+   "code": "S    10.0.0.0/8 [1/0] via 172.16.0.1\nS    10.1.0.0/16 [1/0] via 172.16.0.2\nS    10.1.2.0/24 [1/0] via 172.16.0.3\nS*   0.0.0.0/0 [1/0] via 172.16.0.4",
+   "options": [
+    "Pachetul este aruncat",
+    "172.16.0.2",
+    "172.16.0.3",
+    "172.16.0.1",
+    "172.16.0.4"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Adresa 10.1.3.9 se potrivește cu 10.0.0.0/8, 10.1.0.0/16 și ruta implicită; câștigă prefixul cel mai lung, /16. Ruta 10.1.2.0/24 conține numai adresele 10.1.2.0-10.1.2.255."
+  },
+  {
+   "id": "m1-retea-007",
+   "type": "numeric",
+   "topic": "m1-retea",
+   "difficulty": 3,
+   "question": "Un pachet IPv4 are câmpul IHL egal cu 7 și câmpul Total Length egal cu 1200. Câți octeți de date transportă după antetul IPv4?",
+   "accept": [
+    "1172"
+   ],
+   "explanation": "IHL se exprimă în cuvinte de 4 octeți, deci antetul are 7 × 4 = 28 de octeți. 1200 - 28 = 1172."
+  },
+  {
+   "id": "m1-retea-008",
+   "type": "single",
+   "topic": "m1-retea",
+   "difficulty": 3,
+   "question": "Un router trebuie să trimită un pachet IPv6 de 1500 de octeți pe o legătură cu MTU de 1400. Ce face?",
+   "options": [
+    "Fragmentează pachetul și lasă destinația să-l reasambleze",
+    "Aruncă pachetul fără să anunțe sursa",
+    "Aruncă pachetul și trimite sursei un mesaj ICMPv6 Packet Too Big",
+    "Fragmentează pachetul, iar următorul router îl reasamblează",
+    "Trimite pachetul întreg, deoarece IPv6 nu ține cont de MTU"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "În IPv6 numai sursa poate fragmenta pachete. Mesajul Packet Too Big îi comunică MTU-ul legăturii, pe care sursa îl folosește la Path MTU Discovery. Fragmentarea pe router este posibilă doar în IPv4."
+  },
+  {
+   "id": "m1-rezolutie-001",
+   "type": "single",
+   "topic": "m1-rezolutie",
+   "difficulty": 1,
+   "question": "Ce adresă MAC destinație are cadrul Ethernet care transportă un mesaj ARP Request obișnuit, trimis de o gazdă care nu cunoaște adresa MAC căutată?",
+   "options": [
+    "`01-00-5E-00-00-01`",
+    "`00-00-00-00-00-00`",
+    "Adresa MAC a switch-ului",
+    "`33-33-00-00-00-01`",
+    "Adresa MAC a default gateway-ului",
+    "`FF-FF-FF-FF-FF-FF`"
+   ],
+   "answers": [
+    5
+   ],
+   "explanation": "Expeditorul nu știe cine deține adresa IP, deci întreabă prin broadcast de nivel 2. Valoarea formată numai din zerouri apare în interiorul mesajului ARP, în câmpul cu adresa MAC căutată, nu în antetul Ethernet."
+  },
+  {
+   "id": "m1-rezolutie-002",
+   "type": "multi",
+   "topic": "m1-rezolutie",
+   "difficulty": 1,
+   "question": "Ce mesaje ICMPv6 înlocuiesc în IPv6 rolul mesajelor ARP Request și ARP Reply? (alegeți 2 variante)",
+   "options": [
+    "Router Advertisement",
+    "Neighbor Advertisement",
+    "Router Solicitation",
+    "Echo Request",
+    "Redirect",
+    "Neighbor Solicitation"
+   ],
+   "answers": [
+    1,
+    5
+   ],
+   "explanation": "Neighbor Solicitation întreabă care este adresa MAC a unei adrese IPv6, iar Neighbor Advertisement răspunde. RS și RA se schimbă între gazde și routere, pentru prefix și gateway."
+  },
+  {
+   "id": "m1-rezolutie-003",
+   "type": "single",
+   "topic": "m1-rezolutie",
+   "difficulty": 2,
+   "question": "Un PC cu adresa 192.168.1.10/24 și gateway 192.168.1.1 are tabela ARP goală și execută `ping 8.8.8.8`. Pentru ce adresă IP trimite PC-ul un ARP Request?",
+   "options": [
+    "192.168.1.1",
+    "255.255.255.255",
+    "Pentru niciuna, deoarece destinația este în altă rețea",
+    "192.168.1.255",
+    "8.8.8.8",
+    "192.168.1.10"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Destinația este în altă rețea, deci cadrul trebuie trimis routerului, iar PC-ul are nevoie de adresa MAC a gateway-ului. Un ARP Request pentru 8.8.8.8 nu ar avea sens, fiindcă broadcast-ul nu trece de router."
+  },
+  {
+   "id": "m1-rezolutie-004",
+   "type": "match",
+   "topic": "m1-rezolutie",
+   "difficulty": 2,
+   "question": "PC-A trimite un pachet lui PC-B, aflat în altă rețea, prin routerul R1, fără NAT. Ce conțin câmpurile cadrului observat pe segmentul dintre R1 și PC-B?",
+   "left": [
+    "Adresa MAC sursă",
+    "Adresa MAC destinație",
+    "Adresa IP sursă",
+    "Adresa IP destinație"
+   ],
+   "right": [
+    "Adresa MAC a interfeței lui R1 dinspre PC-B",
+    "Adresa IP a lui PC-B",
+    "Adresa MAC a lui PC-B",
+    "Adresa IP a lui PC-A",
+    "Adresa IP a interfeței lui R1 dinspre PC-B",
+    "Adresa MAC a lui PC-A"
+   ],
+   "answers": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "explanation": "La fiecare router se schimbă adresele MAC, fiindcă sunt valabile numai pe segmentul curent. Adresele IP rămân cele ale expeditorului și destinatarului final."
+  },
+  {
+   "id": "m1-rezolutie-005",
+   "type": "single",
+   "topic": "m1-rezolutie",
+   "difficulty": 2,
+   "question": "O gazdă vrea să afle adresa MAC a vecinului cu adresa 2001:db8:acad:1::aabb:ccdd. La ce adresă IPv6 destinație trimite mesajul Neighbor Solicitation?",
+   "options": [
+    "`ff02::aabb:ccdd`",
+    "`ff02::1:ffbb:ccdd`",
+    "`ff02::1`",
+    "`ff02::1:ffaa:bbcc`",
+    "`ff02::2`",
+    "`fe80::aabb:ccdd`"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Se folosește adresa solicited-node multicast: prefixul `ff02::1:ff00:0/104` plus ultimii 24 de biți ai adresei căutate, adică `bb:ccdd`. Astfel mesajul deranjează doar gazdele cu aceeași terminație, spre deosebire de `ff02::1`."
+  },
+  {
+   "id": "m1-rezolutie-006",
+   "type": "order",
+   "topic": "m1-rezolutie",
+   "difficulty": 2,
+   "question": "PC-A vrea să comunice cu PC-B din aceeași rețea, dar tabela lui ARP este goală. Ordonați evenimentele.",
+   "options": [
+    "PC-B recunoaște propria adresă IP în cerere",
+    "PC-A trimite un ARP Request prin broadcast",
+    "PC-B trimite un ARP Reply prin unicast",
+    "PC-A salvează perechea IP-MAC în tabela ARP",
+    "PC-A încapsulează pachetul în cadru și îl trimite lui PC-B",
+    "PC-A caută adresa IP a lui PC-B în tabela ARP și nu o găsește"
+   ],
+   "answers": [
+    5,
+    1,
+    0,
+    2,
+    3,
+    4
+   ],
+   "explanation": "Pachetul inițial așteaptă până când PC-A află adresa MAC. Cererea este broadcast, însă răspunsul este unicast, deoarece PC-B cunoaște deja adresa MAC a celui care întreabă."
+  },
+  {
+   "id": "m1-rezolutie-007",
+   "type": "multi",
+   "topic": "m1-rezolutie",
+   "difficulty": 3,
+   "question": "PC-A (LAN 1) și PC-B (LAN 2) sunt legate prin routerul R1, cu toate tabelele ARP inițial goale și proxy ARP dezactivat. După un `ping` reușit de la PC-A la PC-B, ce conțin tabelele ARP? (alegeți 2 variante)",
+   "options": [
+    "Tabela lui R1 conține numai intrarea pentru PC-B",
+    "Tabela lui PC-A conține adresa IP a lui PC-B, asociată cu adresa MAC a lui R1",
+    "Tabela lui PC-B conține adresa IP a lui PC-A, asociată cu adresa MAC a lui PC-A",
+    "Tabela lui PC-A conține adresa IP a gateway-ului, asociată cu adresa MAC a lui R1",
+    "Tabela lui R1 conține intrări atât pentru PC-A, cât și pentru PC-B",
+    "Tabela lui PC-A conține adresa IP a lui PC-B, asociată cu adresa MAC a lui PC-B"
+   ],
+   "answers": [
+    3,
+    4
+   ],
+   "explanation": "ARP funcționează numai în interiorul unei rețele locale, deci fiecare PC știe doar adresa MAC a propriului gateway. R1 este prezent în ambele rețele și a trebuit să livreze cadre în fiecare dintre ele."
+  },
+  {
+   "id": "m1-rezolutie-008",
+   "type": "single",
+   "topic": "m1-rezolutie",
+   "difficulty": 3,
+   "question": "PC-A are adresa 172.16.10.5, dar i s-a configurat din greșeală masca 255.255.0.0 în loc de 255.255.255.0. Serverul este la 172.16.20.5/24, în altă rețea, iar pe routerul dintre ele proxy ARP este dezactivat. Ce se întâmplă când PC-A dă `ping` serverului?",
+   "options": [
+    "Routerul corectează masca prin ICMP Redirect și `ping`-ul reușește",
+    "PC-A trimite ARP Request direct pentru 172.16.20.5 și nu primește răspuns",
+    "Serverul primește ARP Request-ul, dar răspunsul lui este blocat de router",
+    "PC-A trimite pachetul gateway-ului, iar `ping`-ul reușește",
+    "PC-A trimite ARP Request pentru gateway, dar routerul refuză să răspundă"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Cu masca /16, PC-A crede că 172.16.20.5 este în rețeaua lui locală și nu mai folosește gateway-ul. Cererea ARP este broadcast și nu trece de router, deci serverul nu o primește niciodată."
+  },
+  {
+   "id": "m1-router-baza-001",
+   "type": "text",
+   "topic": "m1-router-baza",
+   "difficulty": 1,
+   "question": "Scrieți comanda din modul de configurare a interfeței care activează administrativ o interfață de router.",
+   "accept": [
+    "no shutdown",
+    "no shut",
+    "no sh",
+    "no shutd",
+    "no shu"
+   ],
+   "explanation": "Interfețele routerelor Cisco sunt implicit oprite (`shutdown`), spre deosebire de porturile de switch. `no shutdown` le activează administrativ.",
+   "cli": true
+  },
+  {
+   "id": "m1-router-baza-002",
+   "type": "single",
+   "topic": "m1-router-baza",
+   "difficulty": 1,
+   "question": "Ce comandă afișează pe scurt, câte un rând pentru fiecare interfață, adresa IPv4, starea fizică și starea protocolului?",
+   "options": [
+    "`show ip protocols`",
+    "`show interfaces`",
+    "`show version`",
+    "`show ip interface brief`",
+    "`show ip route`",
+    "`show arp`"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "`show ip interface brief` este rezumatul folosit la prima verificare. `show interfaces` oferă detalii pe multe rânduri (erori, MTU, duplex), iar `show ip route` afișează rutele."
+  },
+  {
+   "id": "m1-router-baza-003",
+   "type": "match",
+   "topic": "m1-router-baza",
+   "difficulty": 2,
+   "question": "Asociați starea unei interfețe de router (linie / protocol) cu explicația cea mai probabilă.",
+   "left": [
+    "administratively down / down",
+    "down / down",
+    "up / down",
+    "up / up"
+   ],
+   "right": [
+    "Lipsește comanda `no shutdown`",
+    "Problemă de nivel 2: încapsulare diferită sau keepalive-uri lipsă",
+    "Problemă fizică: cablu deconectat sau capătul opus oprit",
+    "Interfața este funcțională la nivelurile 1 și 2",
+    "Lipsește adresa IP de pe interfață"
+   ],
+   "answers": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "explanation": "Prima valoare descrie nivelul fizic, a doua nivelul legătură de date. Lipsa adresei IP nu schimbă starea interfeței: ea poate fi up/up și fără adresă."
+  },
+  {
+   "id": "m1-router-baza-004",
+   "type": "order",
+   "topic": "m1-router-baza",
+   "difficulty": 2,
+   "question": "Ordonați etapele pornirii unui router Cisco.",
+   "options": [
+    "Rularea testului hardware POST",
+    "Încărcarea fișierului startup-config din NVRAM în running-config",
+    "Încărcarea programului bootstrap din ROM",
+    "Găsirea și încărcarea sistemului de operare IOS în RAM"
+   ],
+   "answers": [
+    0,
+    2,
+    3,
+    1
+   ],
+   "explanation": "POST verifică întâi hardware-ul, apoi bootstrap localizează IOS-ul (de obicei în flash). Configurația poate fi interpretată abia după ce IOS rulează; dacă lipsește, routerul propune setup mode."
+  },
+  {
+   "id": "m1-router-baza-005",
+   "type": "single",
+   "topic": "m1-router-baza",
+   "difficulty": 2,
+   "question": "Interfața G0/0/0 a routerului R1 are adresa 192.168.10.1/24 și este activă. Administratorul încearcă să configureze 192.168.10.129 255.255.255.128 pe G0/0/1. Ce se întâmplă?",
+   "options": [
+    "IOS schimbă automat masca lui G0/0/0 în /25",
+    "Configurația funcționează numai dacă se activează proxy ARP",
+    "Configurația funcționează, deoarece măștile sunt diferite",
+    "IOS semnalează suprapunerea, iar interfețele nu pot fi active simultan cu aceste adrese",
+    "Configurația funcționează, iar R1 face load balancing între interfețe"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Rețeaua 192.168.10.128/25 este inclusă în 192.168.10.0/24, iar fiecare interfață de router trebuie să fie într-o rețea IP distinctă. IOS afișează un mesaj de tipul „overlaps with GigabitEthernet0/0/0”."
+  },
+  {
+   "id": "m1-router-baza-006",
+   "type": "multi",
+   "topic": "m1-router-baza",
+   "difficulty": 2,
+   "question": "După ce interfața G0/0/0 primește adresa 192.168.10.1/24 și devine up/up, ce intrări noi apar în tabela de rutare IPv4? (alegeți 2 variante)",
+   "options": [
+    "O rută S către 192.168.10.0/24",
+    "O rută S* către 0.0.0.0/0",
+    "O rută C către 192.168.10.0/24",
+    "O rută C către 192.168.10.1/32",
+    "O rută L către 192.168.10.0/24",
+    "O rută L către 192.168.10.1/32"
+   ],
+   "answers": [
+    2,
+    5
+   ],
+   "explanation": "Rețeaua interfeței apare ca direct conectată (C), iar adresa proprie ca rută locală de gazdă (L), cu masca /32. Rutele statice (S) apar numai dacă sunt configurate explicit."
+  },
+  {
+   "id": "m1-router-baza-007",
+   "type": "single",
+   "topic": "m1-router-baza",
+   "difficulty": 3,
+   "question": "Pe R1 există configurația de mai jos, iar interfața este up/up. PC-urile din LAN, setate pe autoconfigurare IPv6, nu primesc niciun prefix. Care este cauza?",
+   "code": "interface GigabitEthernet0/0/0\n ipv6 address 2001:DB8:ACAD:1::1/64\n no shutdown",
+   "options": [
+    "Adresa trebuie configurată cu opțiunea `eui-64`",
+    "Lipsește comanda `ipv6 enable` de pe interfață",
+    "Prefixul trebuie să fie /48 pentru SLAAC",
+    "Lipsește comanda globală `ip routing`",
+    "Lipsește o adresă link-local configurată manual",
+    "Lipsește comanda globală `ipv6 unicast-routing`"
+   ],
+   "answers": [
+    5
+   ],
+   "explanation": "Fără `ipv6 unicast-routing`, routerul se comportă ca o gazdă și nu trimite Router Advertisement. `ipv6 enable` nu este necesară, deoarece adresa GUA activează deja IPv6 și generează automat o adresă link-local."
+  },
+  {
+   "id": "m1-router-baza-008",
+   "type": "multi",
+   "topic": "m1-router-baza",
+   "difficulty": 3,
+   "question": "Pe baza rezultatului de mai jos, ce concluzii sunt corecte? (alegeți 2 variante)",
+   "code": "Interface              IP-Address      OK? Method Status                Protocol\nGigabitEthernet0/0/0   192.168.1.1     YES manual up                    up\nGigabitEthernet0/0/1   10.0.0.1        YES manual administratively down down\nSerial0/1/0            172.16.0.1      YES manual up                    down",
+   "options": [
+    "Pe Serial0/1/0 semnalul fizic este prezent, iar problema este la nivelul legătură de date",
+    "G0/0/0 a primit adresa IP prin DHCP",
+    "Pentru a folosi G0/0/1 trebuie mai întâi dată comanda `no shutdown` pe ea",
+    "G0/0/1 nu poate fi activată, deoarece are adresă IP privată",
+    "Rețeaua interfeței Serial0/1/0 apare în tabela de rutare ca direct conectată",
+    "Cablul conectat la Serial0/1/0 este întrerupt"
+   ],
+   "answers": [
+    0,
+    2
+   ],
+   "explanation": "Starea „administratively down” înseamnă `shutdown`. Combinația up/down arată nivel fizic bun și nivel 2 nefuncțional, iar o rută direct conectată apare numai când interfața este up/up. Metoda „manual” exclude DHCP."
+  },
+  {
+   "id": "m1-ipv4-001",
+   "type": "single",
+   "topic": "m1-ipv4",
+   "difficulty": 1,
+   "question": "Care dintre următoarele este o adresă IPv4 privată (RFC 1918)?",
+   "options": [
+    "172.31.200.5",
+    "172.32.1.1",
+    "169.254.1.1",
+    "192.169.10.1",
+    "11.0.0.1",
+    "100.64.0.1"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Spațiile private sunt 10.0.0.0/8, 172.16.0.0/12 (172.16-172.31) și 192.168.0.0/16. 169.254.0.0/16 este link-local (APIPA), iar 100.64.0.0/10 este rezervat pentru NAT la nivel de furnizor."
+  },
+  {
+   "id": "m1-ipv4-002",
+   "type": "numeric",
+   "topic": "m1-ipv4",
+   "difficulty": 1,
+   "question": "Câte adrese de gazdă utilizabile are o subrețea IPv4 cu prefixul /27?",
+   "accept": [
+    "30"
+   ],
+   "explanation": "Rămân 32 - 27 = 5 biți de gazdă, adică 2^5 = 32 de adrese. Se scad adresa de rețea și cea de broadcast: 30."
+  },
+  {
+   "id": "m1-ipv4-003",
+   "type": "single",
+   "topic": "m1-ipv4",
+   "difficulty": 1,
+   "question": "Care este masca de subrețea corespunzătoare prefixului /21?",
+   "options": [
+    "255.255.252.0",
+    "255.255.248.0",
+    "255.255.224.0",
+    "255.248.0.0",
+    "255.255.240.0",
+    "255.255.255.248"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "21 = 8 + 8 + 5, iar cinci biți de 1 în al treilea octet înseamnă 248. 255.255.240.0 este /20, iar 255.255.255.248 este /29."
+  },
+  {
+   "id": "m1-ipv4-004",
+   "type": "single",
+   "topic": "m1-ipv4",
+   "difficulty": 2,
+   "question": "Care este adresa de broadcast a rețelei din care face parte gazda 172.20.147.200/20?",
+   "options": [
+    "172.20.143.255",
+    "172.20.147.255",
+    "172.20.159.255",
+    "172.20.255.255",
+    "172.20.160.255",
+    "172.20.151.255"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "La /20 blocurile cresc din 16 în 16 în al treilea octet: 144, 160 și așa mai departe. Gazda este în 172.20.144.0/20, a cărei ultimă adresă este 172.20.159.255."
+  },
+  {
+   "id": "m1-ipv4-005",
+   "type": "match",
+   "topic": "m1-ipv4",
+   "difficulty": 2,
+   "question": "Asociați fiecare mască de subrețea cu masca wildcard corespunzătoare.",
+   "left": [
+    "255.255.255.224",
+    "255.255.192.0",
+    "255.255.252.0",
+    "255.240.0.0"
+   ],
+   "right": [
+    "0.15.255.255",
+    "0.0.0.63",
+    "0.0.31.255",
+    "0.0.0.31",
+    "0.0.3.255",
+    "0.0.63.255"
+   ],
+   "answers": [
+    3,
+    5,
+    4,
+    0
+   ],
+   "explanation": "Masca wildcard se obține scăzând fiecare octet al măștii din 255. De exemplu, 255 - 192 = 63, iar octeții egali cu 0 devin 255."
+  },
+  {
+   "id": "m1-ipv4-006",
+   "type": "multi",
+   "topic": "m1-ipv4",
+   "difficulty": 2,
+   "question": "Care dintre următoarele adrese pot fi atribuite unor gazde din rețeaua 10.10.96.0/19? (alegeți 3 variante)",
+   "options": [
+    "10.10.127.255",
+    "10.10.127.254",
+    "10.10.96.255",
+    "10.10.112.0",
+    "10.10.128.1",
+    "10.10.96.0"
+   ],
+   "answers": [
+    1,
+    2,
+    3
+   ],
+   "explanation": "Rețeaua acoperă 10.10.96.0-10.10.127.255, iar numai prima și ultima adresă sunt rezervate. O adresă terminată în .0 sau .255 este validă dacă se află în interiorul blocului."
+  },
+  {
+   "id": "m1-ipv4-007",
+   "type": "numeric",
+   "topic": "m1-ipv4",
+   "difficulty": 2,
+   "question": "Rețeaua 172.16.0.0/16 trebuie împărțită în cel puțin 100 de subrețele egale, cu cât mai multe gazde fiecare. Câte gazde utilizabile are o subrețea?",
+   "accept": [
+    "510"
+   ],
+   "explanation": "Sunt necesari 7 biți de subrețea (2^7 = 128 ≥ 100), deci prefixul este /23. Rămân 9 biți de gazdă: 2^9 - 2 = 510."
+  },
+  {
+   "id": "m1-ipv4-008",
+   "type": "single",
+   "topic": "m1-ipv4",
+   "difficulty": 2,
+   "question": "Din 192.168.50.0/24 se alocă prin VLSM, de la cea mai mare la cea mai mică și fără spații libere, subrețele pentru 100, 50, 25, 10 și 2 gazde. Ce subrețea primește segmentul cu 10 gazde?",
+   "options": [
+    "192.168.50.224/29",
+    "192.168.50.192/28",
+    "192.168.50.240/28",
+    "192.168.50.224/28",
+    "192.168.50.224/27",
+    "192.168.50.208/28"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Alocarea este: .0/25 (100), .128/26 (50), .192/27 (25), .224/28 (10), .240/30 (2). Un /29 ar avea doar 6 gazde utilizabile."
+  },
+  {
+   "id": "m1-ipv4-009",
+   "type": "single",
+   "topic": "m1-ipv4",
+   "difficulty": 2,
+   "question": "Care este cea mai specifică rută sumarizată care acoperă rețelele 192.168.12.0/24, 192.168.13.0/24, 192.168.14.0/24 și 192.168.15.0/24?",
+   "options": [
+    "192.168.12.0/23",
+    "192.168.0.0/20",
+    "192.168.12.0/24",
+    "192.168.12.0/21",
+    "192.168.12.0/22",
+    "192.168.8.0/21"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Valorile 12-15 (`000011xx`) au primii 6 biți comuni în al treilea octet, deci prefixul este 16 + 6 = 22. 192.168.8.0/21 le acoperă și ea, dar include inutil și rețelele 8-11."
+  },
+  {
+   "id": "m1-ipv4-010",
+   "type": "single",
+   "topic": "m1-ipv4",
+   "difficulty": 3,
+   "question": "Din blocul 172.30.64.0/21 se alocă prin VLSM, în ordine descrescătoare și fără spații libere, subrețele pentru 500, 200, 100, 60, 60 și 12 gazde. Care este ultima adresă utilizabilă din subrețeaua pentru 12 gazde?",
+   "options": [
+    "172.30.68.30",
+    "172.30.66.14",
+    "172.30.68.15",
+    "172.30.67.254",
+    "172.30.67.14",
+    "172.30.68.14"
+   ],
+   "answers": [
+    5
+   ],
+   "explanation": "Se alocă 64.0/23, 66.0/24, 67.0/25, 67.128/26, 67.192/26, apoi 68.0/28 (ultimii doi octeți). Broadcast-ul ultimei subrețele este 172.30.68.15, deci ultima gazdă este .14."
+  },
+  {
+   "id": "m1-ipv4-011",
+   "type": "multi",
+   "topic": "m1-ipv4",
+   "difficulty": 3,
+   "question": "Un PC are adresa 10.4.37.90/20. Cu care dintre gazdele de mai jos comunică direct, fără router? (alegeți 2 variante)",
+   "options": [
+    "10.4.48.1",
+    "10.4.64.90",
+    "10.5.37.91",
+    "10.4.32.1",
+    "10.4.31.254",
+    "10.4.47.254"
+   ],
+   "answers": [
+    3,
+    5
+   ],
+   "explanation": "Rețeaua PC-ului este 10.4.32.0/20, cu gazdele 10.4.32.1-10.4.47.254. Adresele 10.4.31.254 și 10.4.48.1 sunt imediat în afara ei, deci se ajunge la ele prin gateway."
+  },
+  {
+   "id": "m1-ipv4-012",
+   "type": "numeric",
+   "topic": "m1-ipv4",
+   "difficulty": 3,
+   "question": "Ce lungime are prefixul celei mai mici rețele unice care cuprinde toate rețelele de la 10.8.20.0/24 până la 10.8.35.0/24? (Scrieți doar numărul, fără `/`.)",
+   "accept": [
+    "18"
+   ],
+   "explanation": "În binar, 20 = `00010100` și 35 = `00100011`, care au comuni doar primii 2 biți. Prefixul este 16 + 2 = 18, adică 10.8.0.0/18. Deși sunt numai 16 rețele, ele trec peste granița de la 32, deci /20 nu ajunge."
+  },
+  {
+   "id": "m1-ipv6-001",
+   "type": "single",
+   "topic": "m1-ipv6",
+   "difficulty": 1,
+   "question": "Care este forma cea mai scurtă corectă a adresei 2001:0db8:0000:1200:0000:0000:0000:0040?",
+   "options": [
+    "`2001:db8:0:1200::40`",
+    "`2001:db8:0:12::40`",
+    "`2001:db8:0:1200:0:0:0:40`",
+    "`2001:db8:0:1200::4`",
+    "`2001:db8::1200::40`",
+    "`2001:db8::1200:0:0:0:40`"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Se elimină numai zerourile de la începutul grupurilor, iar `::` înlocuiește o singură dată cel mai lung șir de grupuri nule. Două apariții ale lui `::` fac adresa ambiguă, iar `12` în loc de `1200` schimbă valoarea."
+  },
+  {
+   "id": "m1-ipv6-002",
+   "type": "match",
+   "topic": "m1-ipv6",
+   "difficulty": 1,
+   "question": "Asociați fiecare prefix cu tipul de adresă IPv6.",
+   "left": [
+    "`fe80::/10`",
+    "`2000::/3`",
+    "`fc00::/7`",
+    "`ff00::/8`",
+    "`::1/128`"
+   ],
+   "right": [
+    "Link-local",
+    "Multicast",
+    "Unique local (ULA)",
+    "Adresă nespecificată",
+    "Broadcast",
+    "Loopback",
+    "Global unicast (GUA)"
+   ],
+   "answers": [
+    0,
+    6,
+    2,
+    1,
+    5
+   ],
+   "explanation": "Adresa nespecificată este `::`, iar broadcast nu există în IPv6. Adresele GUA alocate în prezent încep cu cifra 2 sau 3."
+  },
+  {
+   "id": "m1-ipv6-003",
+   "type": "single",
+   "topic": "m1-ipv6",
+   "difficulty": 1,
+   "question": "La ce adresă multicast trimite o gazdă IPv6 un mesaj Router Solicitation?",
+   "options": [
+    "`ff02::5`",
+    "`ff02::2`",
+    "`ff02::1`",
+    "`ff02::1:2`",
+    "`fe80::1`",
+    "`255.255.255.255`"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "`ff02::2` este grupul tuturor routerelor de pe legătură. `ff02::1` (toate nodurile) este folosită de router pentru mesajele Router Advertisement, iar `ff02::1:2` este pentru serverele DHCPv6."
+  },
+  {
+   "id": "m1-ipv6-004",
+   "type": "single",
+   "topic": "m1-ipv6",
+   "difficulty": 2,
+   "question": "O interfață cu adresa MAC `00:1B:44:11:3A:B7` primește prin SLAAC prefixul 2001:db8:cafe:10::/64 și folosește EUI-64. Ce adresă GUA obține?",
+   "options": [
+    "`2001:db8:cafe:10:11b:44ff:fe11:3ab7`",
+    "`2001:db8:cafe:10:21b:4411:fffe:3ab7`",
+    "`2001:db8:cafe:10:21b:44ff:fe11:3ab7`",
+    "`2001:db8:cafe:10:21b:44ff:ff11:3ab7`",
+    "`2001:db8:cafe:10:21b:44fe:ff11:3ab7`",
+    "`2001:db8:cafe:10:1b:44ff:fe11:3ab7`"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Se inserează `FFFE` la mijlocul adresei MAC și se inversează al șaptelea bit al primului octet: `00` devine `02`. Fără inversare s-ar obține greșit un identificator care începe cu `1b`."
+  },
+  {
+   "id": "m1-ipv6-005",
+   "type": "numeric",
+   "topic": "m1-ipv6",
+   "difficulty": 2,
+   "question": "O organizație primește prefixul 2001:db8:40::/48. Câte subrețele /64 poate crea?",
+   "accept": [
+    "65536",
+    "65.536",
+    "65 536"
+   ],
+   "explanation": "Între /48 și /64 rămân 16 biți pentru Subnet ID, deci 2^16 = 65536 de subrețele."
+  },
+  {
+   "id": "m1-ipv6-006",
+   "type": "multi",
+   "topic": "m1-ipv6",
+   "difficulty": 2,
+   "question": "Ce afirmații despre adresele IPv6 link-local sunt adevărate? (alegeți 2 variante)",
+   "options": [
+    "Routerele nu trimit mai departe pachetele care au ca sursă sau destinație o astfel de adresă",
+    "Trebuie să fie unice în tot Internetul",
+    "Se obțin numai de la un server DHCPv6",
+    "Orice interfață cu IPv6 activ are o astfel de adresă",
+    "Fac parte din prefixul `fc00::/7`",
+    "Nu pot fi configurate manual"
+   ],
+   "answers": [
+    0,
+    3
+   ],
+   "explanation": "Adresele link-local (`fe80::/10`) se generează automat sau manual și sunt valabile numai pe legătura locală, deci trebuie să fie unice doar acolo. Routerele le folosesc ca next-hop, iar gazdele ca default gateway."
+  },
+  {
+   "id": "m1-ipv6-007",
+   "type": "text",
+   "topic": "m1-ipv6",
+   "difficulty": 2,
+   "question": "Scrieți comanda din modul de configurare a interfeței care setează manual adresa link-local `fe80::1`.",
+   "accept": [
+    "ipv6 address fe80::1 link-local",
+    "ipv6 add fe80::1 link-local",
+    "ipv6 addr fe80::1 link-local",
+    "ipv6 address fe80::1 link"
+   ],
+   "explanation": "Cuvântul cheie `link-local` este obligatoriu și nu se scrie lungimea prefixului. Aceeași adresă link-local poate fi folosită pe mai multe interfețe ale routerului, fiindcă sunt legături diferite.",
+   "cli": true
+  },
+  {
+   "id": "m1-ipv6-008",
+   "type": "single",
+   "topic": "m1-ipv6",
+   "difficulty": 2,
+   "question": "Care este subrețeaua /64 care urmează imediat după 2001:db8:acad:ff::/64?",
+   "options": [
+    "`2001:db8:acad:fff::/64`",
+    "`2001:db8:acad:ff01::/64`",
+    "`2001:db8:acae::/64`",
+    "`2001:db8:acad:100::/64`",
+    "`2001:db8:acad:ff:1::/64`",
+    "`2001:db8:acad:1::/64`"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Subnet ID-ul este `00ff` și se incrementează în hexazecimal: `00ff` + 1 = `0100`. Zerourile din față au fost omise în scriere, de aceea `ff` nu înseamnă `ff00`."
+  },
+  {
+   "id": "m1-ipv6-009",
+   "type": "match",
+   "topic": "m1-ipv6",
+   "difficulty": 2,
+   "question": "Asociați fiecare tehnică de coexistență IPv4-IPv6 cu descrierea ei.",
+   "left": [
+    "Dual stack",
+    "Tunneling",
+    "NAT64"
+   ],
+   "right": [
+    "Antetul IPv6 este tradus în antet IPv4 și invers",
+    "Dispozitivele rulează simultan IPv4 și IPv6",
+    "Mai multe adrese private folosesc o singură adresă publică, pe baza porturilor",
+    "Adresa IPv4 este convertită permanent în adresă MAC",
+    "Pachetul IPv6 este încapsulat într-un pachet IPv4"
+   ],
+   "answers": [
+    1,
+    4,
+    0
+   ],
+   "explanation": "Dual stack este soluția preferată când echipamentele o permit. Tunelarea transportă pachetul IPv6 nemodificat, iar NAT64 îi înlocuiește antetul. Partajarea unei adrese publice pe baza porturilor este PAT."
+  },
+  {
+   "id": "m1-ipv6-010",
+   "type": "single",
+   "topic": "m1-ipv6",
+   "difficulty": 3,
+   "question": "O interfață are adresa link-local `fe80::5e26:aff:fe3c:7d01`, generată prin EUI-64. Care este adresa ei MAC?",
+   "options": [
+    "`26:0A:FF:3C:7D:01`",
+    "`5C:26:AF:3C:7D:01`",
+    "`5A:26:0A:3C:7D:01`",
+    "`5E:26:0A:3C:7D:01`",
+    "`5C:26:0A:3C:7D:01`",
+    "`5C:26:0A:FF:FE:3C`"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Se elimină `FFFE` din mijloc și se inversează din nou al șaptelea bit: `5E` (`01011110`) devine `5C` (`01011100`). Grupul `aff` trebuie citit `0aff`, deci al treilea octet este `0A`."
+  },
+  {
+   "id": "m1-ipv6-011",
+   "type": "single",
+   "topic": "m1-ipv6",
+   "difficulty": 3,
+   "question": "Din ce rețea /60 face parte adresa 2001:db8:1:abcd::5?",
+   "options": [
+    "`2001:db8:1:ab00::/60`",
+    "`2001:db8:1:abe0::/60`",
+    "`2001:db8:1::/60`",
+    "`2001:db8:1:a000::/60`",
+    "`2001:db8:1:abd0::/60`",
+    "`2001:db8:1:abc0::/60`"
+   ],
+   "answers": [
+    5
+   ],
+   "explanation": "Prefixul /60 fixează 48 + 12 biți, adică primele trei cifre hexazecimale ale celui de-al patrulea grup: `abc`. Ultima cifră devine 0, iar rețeaua conține subrețelele /64 de la `abc0` la `abcf`."
+  },
+  {
+   "id": "m1-ipv6-012",
+   "type": "multi",
+   "topic": "m1-ipv6",
+   "difficulty": 3,
+   "question": "Un router are `ipv6 unicast-routing` și o singură interfață IPv6, cu adresele 2001:db8:a:1::1/64 și `fe80::1`. Nu rulează protocoale de rutare și nici DHCPv6. În ce grupuri multicast este înscrisă interfața? (alegeți 3 variante)",
+   "options": [
+    "`ff02::1:ff00:1`",
+    "`ff02::9`",
+    "`ff02::2`",
+    "`ff02::5`",
+    "`ff02::1`",
+    "`ff02::1:2`"
+   ],
+   "answers": [
+    0,
+    2,
+    4
+   ],
+   "explanation": "Orice nod ascultă `ff02::1`, orice router IPv6 și `ff02::2`, iar pentru fiecare adresă unicast se adaugă grupul solicited-node. Ambele adrese se termină în aceiași 24 de biți, deci au același grup. `ff02::5` este pentru OSPFv3, `ff02::9` pentru RIPng, iar `ff02::1:2` pentru DHCPv6."
+  },
+  {
+   "id": "m1-icmp-001",
+   "type": "single",
+   "topic": "m1-icmp",
+   "difficulty": 1,
+   "question": "Comanda `ping 127.0.0.1` reușește pe un PC. Ce dovedește acest rezultat?",
+   "options": [
+    "Serverul DNS este accesibil",
+    "Placa de rețea este conectată corect la switch",
+    "Stiva TCP/IP este instalată și funcționează pe acel PC",
+    "Default gateway-ul răspunde",
+    "Adresa IP a plăcii de rețea este corectă"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Pachetele către loopback nu ies din sistem, deci testul verifică numai stiva TCP/IP locală. Placa, cablul și gateway-ul trebuie testate separat."
+  },
+  {
+   "id": "m1-icmp-002",
+   "type": "single",
+   "topic": "m1-icmp",
+   "difficulty": 1,
+   "question": "Ce mesaj ICMPv4 trimite înapoi o gazdă care primește un Echo Request și îl acceptă?",
+   "options": [
+    "Redirect",
+    "Echo Reply",
+    "Echo Confirm",
+    "Source Quench",
+    "Time Exceeded",
+    "Destination Unreachable"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "`ping` se bazează pe perechea Echo Request (tip 8) și Echo Reply (tip 0). Time Exceeded și Destination Unreachable sunt mesaje de eroare."
+  },
+  {
+   "id": "m1-icmp-003",
+   "type": "match",
+   "topic": "m1-icmp",
+   "difficulty": 2,
+   "question": "Asociați simbolurile afișate de `ping` pe un router Cisco cu semnificația lor.",
+   "left": [
+    "`!`",
+    "`.`",
+    "`U`"
+   ],
+   "right": [
+    "Pachetul a fost retransmis prin TCP",
+    "S-a primit un mesaj de tip destinație inaccesibilă",
+    "Destinația este în aceeași rețea",
+    "A expirat timpul de așteptare fără răspuns",
+    "S-a primit Echo Reply"
+   ],
+   "answers": [
+    4,
+    3,
+    1
+   ],
+   "explanation": "Un punct înseamnă lipsa oricărui răspuns, iar `U` arată că un dispozitiv a anunțat explicit că destinația nu poate fi atinsă. Primul punct dintr-un șir `.!!!!` este adesea cauzat de rezolvarea ARP."
+  },
+  {
+   "id": "m1-icmp-004",
+   "type": "single",
+   "topic": "m1-icmp",
+   "difficulty": 2,
+   "question": "Cum află `traceroute` adresele routerelor de pe traseu?",
+   "options": [
+    "Trimite pachete cu TTL 255 și așteaptă Redirect de la fiecare router",
+    "Cere fiecărui router tabela de rutare prin SNMP",
+    "Trimite ARP Request pentru fiecare router de pe traseu",
+    "Citește lista routerelor din antetul pachetului Echo Reply",
+    "Trimite pachete cu TTL crescător, iar routerul la care TTL ajunge la 0 răspunde cu Time Exceeded"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Primul set de pachete are TTL 1 și expiră la primul router, următorul are TTL 2 și așa mai departe. ARP nu trece de rețeaua locală, deci nu poate descoperi routere îndepărtate."
+  },
+  {
+   "id": "m1-icmp-005",
+   "type": "order",
+   "topic": "m1-icmp",
+   "difficulty": 2,
+   "question": "La verificarea conectivității, testele `ping` se fac de la cel mai apropiat punct spre cel mai îndepărtat. Ordonați-le astfel.",
+   "options": [
+    "Numele DNS al aceluiași server din Internet",
+    "Adresa IP proprie a PC-ului",
+    "Adresa IP a default gateway-ului",
+    "Adresa IP a unui server din Internet",
+    "Adresa de loopback 127.0.0.1"
+   ],
+   "answers": [
+    4,
+    1,
+    2,
+    3,
+    0
+   ],
+   "explanation": "Fiecare test adaugă un element nou: stiva, configurația plăcii, rețeaua locală, rutarea și, la final, rezoluția de nume. Primul test care eșuează arată zona problemei."
+  },
+  {
+   "id": "m1-icmp-006",
+   "type": "single",
+   "topic": "m1-icmp",
+   "difficulty": 2,
+   "question": "O gazdă tocmai și-a generat o adresă IPv6 și verifică dacă este unică în legătură (Duplicate Address Detection). Cum procedează?",
+   "options": [
+    "Trimite un Neighbor Solicitation pentru propria adresă și o consideră unică dacă nu primește răspuns",
+    "Trimite un Echo Request la `ff02::1` și compară adresele care răspund",
+    "Cere serverului DNS să verifice dacă adresa este înregistrată",
+    "Trimite un Router Solicitation și așteaptă confirmarea routerului",
+    "Trimite un ARP Request gratuit pentru propria adresă"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Dacă altcineva folosește deja adresa, răspunde cu Neighbor Advertisement. ARP, inclusiv cel gratuit, există numai în IPv4."
+  },
+  {
+   "id": "m1-icmp-007",
+   "type": "single",
+   "topic": "m1-icmp",
+   "difficulty": 3,
+   "question": "Un router Cisco execută `traceroute` (cu setările implicite, prin UDP) către o gazdă IPv4. Cum își dă seama că a ajuns la destinație?",
+   "options": [
+    "Primește de la destinație un mesaj ICMP Echo Reply",
+    "Primește de la destinație un mesaj ICMP Port Unreachable",
+    "Primește de la destinație un mesaj ICMP Time Exceeded",
+    "Primește un mesaj ICMP Network Unreachable de la ultimul router",
+    "Primește un segment TCP cu flagurile SYN și ACK"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Pachetele UDP sunt trimise către porturi mari, pe care de obicei nu ascultă nimic, deci destinația răspunde cu Port Unreachable (tip 3, cod 3). Echo Reply ar fi răspunsul pentru `tracert` din Windows, care folosește ICMP Echo."
+  },
+  {
+   "id": "m1-icmp-008",
+   "type": "numeric",
+   "topic": "m1-icmp",
+   "difficulty": 3,
+   "question": "Un PC primește de la un server un Echo Reply cu TTL=125. Serverul trimite pachetele cu TTL inițial 128. Câte routere se află pe drumul de la server la PC?",
+   "accept": [
+    "3"
+   ],
+   "explanation": "Fiecare router scade TTL cu 1: 128 - 125 = 3 routere. Gazda destinație nu scade TTL."
+  },
+  {
+   "id": "m1-transport-001",
+   "type": "single",
+   "topic": "m1-transport",
+   "difficulty": 1,
+   "question": "Care este intervalul porturilor înregistrate (registered ports)?",
+   "options": [
+    "0-1023",
+    "0-65535",
+    "49152-65535",
+    "1-1024",
+    "1024-65535",
+    "1024-49151"
+   ],
+   "answers": [
+    5
+   ],
+   "explanation": "Porturile 0-1023 sunt well-known, 1024-49151 sunt înregistrate, iar 49152-65535 sunt dinamice sau private, folosite de regulă ca porturi sursă."
+  },
+  {
+   "id": "m1-transport-002",
+   "type": "multi",
+   "topic": "m1-transport",
+   "difficulty": 1,
+   "question": "Care funcții sunt oferite de TCP, dar nu și de UDP? (alegeți 3 variante)",
+   "options": [
+    "Identificarea aplicațiilor prin porturi",
+    "Adresarea logică a gazdelor",
+    "Confirmarea și retransmisia segmentelor pierdute",
+    "Controlul fluxului prin fereastră",
+    "Reordonarea datelor pe baza numerelor de secvență",
+    "Multiplexarea mai multor conversații pe aceeași gazdă"
+   ],
+   "answers": [
+    2,
+    3,
+    4
+   ],
+   "explanation": "Porturile și multiplexarea există la ambele protocoale. Adresarea logică este asigurată de IP, la nivelul rețea."
+  },
+  {
+   "id": "m1-transport-003",
+   "type": "order",
+   "topic": "m1-transport",
+   "difficulty": 1,
+   "question": "Ordonați evenimentele unei sesiuni TCP, de la deschidere la închiderea inițiată de client.",
+   "options": [
+    "Clientul trimite FIN",
+    "Se transferă datele",
+    "Serverul trimite SYN + ACK",
+    "Clientul trimite ACK",
+    "Clientul trimite SYN"
+   ],
+   "answers": [
+    4,
+    2,
+    3,
+    1,
+    0
+   ],
+   "explanation": "Three-way handshake înseamnă SYN, SYN-ACK, ACK, abia apoi se transferă date. Închiderea normală folosește FIN și ACK în fiecare sens."
+  },
+  {
+   "id": "m1-transport-004",
+   "type": "single",
+   "topic": "m1-transport",
+   "difficulty": 2,
+   "question": "Un client trimite un segment TCP cu Sequence Number 1000 și 500 de octeți de date. Serverul îl primește corect, la fel ca pe toate cele dinainte. Ce valoare are Acknowledgment Number în răspuns?",
+   "options": [
+    "1500",
+    "1501",
+    "1499",
+    "501",
+    "1000",
+    "1001"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Segmentul conține octeții 1000-1499, iar ACK indică următorul octet așteptat: 1500."
+  },
+  {
+   "id": "m1-transport-005",
+   "type": "match",
+   "topic": "m1-transport",
+   "difficulty": 2,
+   "question": "Asociați fiecare serviciu cu protocolul de transport și portul implicit.",
+   "left": [
+    "Server SSH",
+    "Server DHCPv4",
+    "Server TFTP",
+    "SNMP trap",
+    "Server SMTP"
+   ],
+   "right": [
+    "UDP 68",
+    "UDP 67",
+    "TCP 25",
+    "TCP 22",
+    "UDP 162",
+    "TCP 23",
+    "UDP 69"
+   ],
+   "answers": [
+    3,
+    1,
+    6,
+    4,
+    2
+   ],
+   "explanation": "TCP 23 este Telnet, iar UDP 68 este portul clientului DHCP. Agentul SNMP ascultă pe UDP 161, însă notificările trap se trimit la UDP 162."
+  },
+  {
+   "id": "m1-transport-006",
+   "type": "single",
+   "topic": "m1-transport",
+   "difficulty": 2,
+   "question": "Clientul 10.0.0.5 a deschis de pe portul 51000 o sesiune HTTPS cu serverul 203.0.113.10. Ce porturi are segmentul prin care serverul trimite pagina?",
+   "options": [
+    "Sursă 51000, destinație 443",
+    "Sursă 443, destinație 51000",
+    "Sursă 51000, destinație 51000",
+    "Sursă 443, destinație 80",
+    "Sursă 443, destinație 443",
+    "Sursă 80, destinație 51000"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "La răspuns, porturile se inversează: serverul folosește portul lui ca sursă și portul ales de client ca destinație. Portul 80 este pentru HTTP necriptat."
+  },
+  {
+   "id": "m1-transport-007",
+   "type": "numeric",
+   "topic": "m1-transport",
+   "difficulty": 2,
+   "question": "Care este valoarea maximă a MSS (în octeți) pentru TCP peste IPv4, fără opțiuni în antete, pe o legătură cu MTU de 1500 de octeți?",
+   "accept": [
+    "1460"
+   ],
+   "explanation": "MSS numără doar datele TCP: 1500 - 20 (antet IPv4) - 20 (antet TCP) = 1460. Antetul Ethernet nu intră în MTU."
+  },
+  {
+   "id": "m1-transport-008",
+   "type": "multi",
+   "topic": "m1-transport",
+   "difficulty": 2,
+   "question": "Comanda `netstat -an`, rulată pe un server cu servicii pe porturile implicite, afișează rezultatul de mai jos. Ce este adevărat? (alegeți 2 variante)",
+   "code": "Proto  Local Address        Foreign Address      State\nTCP    0.0.0.0:22           0.0.0.0:0            LISTENING\nTCP    192.168.1.20:22      192.168.1.50:50122   ESTABLISHED\nTCP    192.168.1.20:49833   203.0.113.80:443     ESTABLISHED\nTCP    192.168.1.20:49840   203.0.113.25:25      SYN_SENT\nUDP    0.0.0.0:69           *:*",
+   "options": [
+    "192.168.1.50 este conectat la serviciul SSH al acestui server",
+    "Serverul este conectat ca client SSH la 192.168.1.50",
+    "Există o sesiune stabilită pe portul UDP 69",
+    "Serverul încearcă să deschidă o conexiune SMTP, care nu este încă stabilită",
+    "Serverul oferă un serviciu HTTPS, la care este conectat 203.0.113.80"
+   ],
+   "answers": [
+    0,
+    3
+   ],
+   "explanation": "Portul 22 este local, deci SSH este oferit de această mașină; portul 443 este la distanță, deci aici ea este client HTTPS. SYN_SENT înseamnă că s-a trimis SYN și se așteaptă răspunsul, iar UDP nu are stări de sesiune."
+  },
+  {
+   "id": "m1-transport-009",
+   "type": "single",
+   "topic": "m1-transport",
+   "difficulty": 2,
+   "question": "Un client trimite SYN către un port TCP închis al unei gazde active, fără firewall pe traseu. Cum răspunde gazda?",
+   "options": [
+    "Cu un segment TCP care are flagul RST",
+    "Nu răspunde deloc",
+    "Cu un mesaj ICMP Port Unreachable",
+    "Cu un segment SYN-ACK cu fereastra 0",
+    "Cu un segment TCP care are flagul FIN"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "TCP refuză imediat conexiunea cu RST. ICMP Port Unreachable este răspunsul tipic pentru un port UDP închis, iar lipsa răspunsului sugerează un firewall care aruncă pachetele."
+  },
+  {
+   "id": "m1-transport-010",
+   "type": "single",
+   "topic": "m1-transport",
+   "difficulty": 3,
+   "question": "Un server trimite patru segmente TCP a câte 1460 de octeți, primul cu Sequence Number 1. Al doilea se pierde, iar celelalte ajung. Ce Acknowledgment Number conțin confirmările trimise de client după sosirea segmentelor 3 și 4?",
+   "options": [
+    "5841",
+    "2921",
+    "1460",
+    "1461",
+    "4381",
+    "2920"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Confirmarea TCP este cumulativă și indică primul octet lipsă. Primul segment conține octeții 1-1460, deci se repetă 1461 până la retransmisia celui de-al doilea. 5841 se trimite abia după completarea golului."
+  },
+  {
+   "id": "m1-transport-011",
+   "type": "numeric",
+   "topic": "m1-transport",
+   "difficulty": 3,
+   "question": "Un pachet IPv4 are Total Length 1052 și antet fără opțiuni. Segmentul TCP din el are câmpul Header Length (Data Offset) egal cu 8. Câți octeți de date ai aplicației transportă?",
+   "accept": [
+    "1000"
+   ],
+   "explanation": "Data Offset se exprimă în cuvinte de 4 octeți: antetul TCP are 8 × 4 = 32 de octeți. 1052 - 20 - 32 = 1000."
+  },
+  {
+   "id": "m1-transport-012",
+   "type": "numeric",
+   "topic": "m1-transport",
+   "difficulty": 3,
+   "question": "Receptorul trimite Acknowledgment Number 8001 și Window Size 6000 (fără window scaling). Expeditorul a trimis deja toți octeții până la 12000 inclusiv. Câți octeți noi mai poate trimite înainte de o altă confirmare, ținând cont numai de fereastra receptorului?",
+   "accept": [
+    "2000"
+   ],
+   "explanation": "Fereastra acoperă octeții 8001-14000. Octeții 8001-12000 (4000) sunt deja trimiși și neconfirmați, deci mai rămân 6000 - 4000 = 2000."
+  },
+  {
+   "id": "m1-aplicatie-001",
+   "type": "single",
+   "topic": "m1-aplicatie",
+   "difficulty": 1,
+   "question": "Ce tip de înregistrare DNS asociază un nume de domeniu cu o adresă IPv6?",
+   "options": [
+    "A",
+    "CNAME",
+    "PTR",
+    "MX",
+    "AAAA",
+    "NS"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "A este pentru IPv4, iar AAAA pentru IPv6. PTR face operația inversă, de la adresă la nume."
+  },
+  {
+   "id": "m1-aplicatie-002",
+   "type": "single",
+   "topic": "m1-aplicatie",
+   "difficulty": 1,
+   "question": "Un utilizator își citește e-mailul de pe telefon și de pe laptop și vrea ca mesajele și folderele să rămână pe server, sincronizate. Ce protocol de preluare a mesajelor se potrivește cel mai bine?",
+   "options": [
+    "FTP",
+    "SNMP",
+    "SMB",
+    "SMTP",
+    "POP3",
+    "IMAP"
+   ],
+   "answers": [
+    5
+   ],
+   "explanation": "IMAP păstrează mesajele pe server și sincronizează folderele. POP3 le descarcă și, în mod obișnuit, le șterge de pe server, iar SMTP servește la trimitere."
+  },
+  {
+   "id": "m1-aplicatie-003",
+   "type": "match",
+   "topic": "m1-aplicatie",
+   "difficulty": 2,
+   "question": "Asociați fiecare tip de înregistrare DNS cu informația pe care o conține.",
+   "left": [
+    "A",
+    "MX",
+    "NS",
+    "CNAME"
+   ],
+   "right": [
+    "Adresa MAC a unei gazde",
+    "Adresa IPv4 a unei gazde",
+    "Serverul care primește e-mailul unui domeniu",
+    "Numele canonic pentru un alias",
+    "Adresa IPv6 a unei gazde",
+    "Serverul DNS autoritativ al unui domeniu"
+   ],
+   "answers": [
+    1,
+    2,
+    5,
+    3
+   ],
+   "explanation": "Adresa IPv6 este conținută într-o înregistrare AAAA. DNS nu oferă corespondența cu adresele MAC; în rețeaua locală aceasta se află prin ARP sau ND."
+  },
+  {
+   "id": "m1-aplicatie-004",
+   "type": "multi",
+   "topic": "m1-aplicatie",
+   "difficulty": 2,
+   "question": "Ce porturi folosește serverul FTP în modul activ clasic? (alegeți 2 variante)",
+   "options": [
+    "TCP 20, pentru conexiunea de date",
+    "UDP 20, pentru conexiunea de date",
+    "UDP 69, pentru conexiunea de date",
+    "TCP 22, pentru conexiunea de control",
+    "TCP 21, atât pentru control, cât și pentru date",
+    "TCP 21, pentru conexiunea de control"
+   ],
+   "answers": [
+    0,
+    5
+   ],
+   "explanation": "FTP folosește două conexiuni TCP separate: comenzile pe portul 21 și datele pe portul 20. UDP 69 este TFTP, iar TCP 22 este SSH (și SFTP)."
+  },
+  {
+   "id": "m1-aplicatie-005",
+   "type": "match",
+   "topic": "m1-aplicatie",
+   "difficulty": 2,
+   "question": "Asociați fiecare metodă HTTP cu utilizarea ei tipică.",
+   "left": [
+    "GET",
+    "POST",
+    "PUT"
+   ],
+   "right": [
+    "Clientul cere o pagină sau o altă resursă",
+    "Serverul redirecționează clientul spre HTTPS",
+    "Clientul trimite date către server, de exemplu un formular",
+    "Clientul încarcă o resursă la o adresă indicată de el",
+    "Serverul anunță clientul că pagina a expirat"
+   ],
+   "answers": [
+    0,
+    2,
+    3
+   ],
+   "explanation": "GET, POST și PUT sunt cereri trimise de client. Redirecționarea și alte anunțuri ale serverului se fac prin coduri de stare în răspuns, de exemplu 301."
+  },
+  {
+   "id": "m1-aplicatie-006",
+   "type": "order",
+   "topic": "m1-aplicatie",
+   "difficulty": 2,
+   "question": "Ordonați evenimentele prin care un browser deschide prima dată `https://www.exemplu.ro`, dacă se folosește TLS peste TCP, iar cache-ul DNS este gol.",
+   "options": [
+    "Se negociază sesiunea TLS",
+    "Se stabilește sesiunea TCP pe portul 443",
+    "Se trimite cererea HTTP GET",
+    "Se primește adresa IP a serverului",
+    "Se trimite o interogare DNS pentru `www.exemplu.ro`",
+    "Serverul trimite pagina"
+   ],
+   "answers": [
+    4,
+    3,
+    1,
+    0,
+    2,
+    5
+   ],
+   "explanation": "Fără adresa IP nu se poate deschide sesiunea TCP, iar TLS are nevoie de o sesiune TCP. Cererea GET pleacă abia după TLS, deci este criptată."
+  },
+  {
+   "id": "m1-aplicatie-007",
+   "type": "order",
+   "topic": "m1-aplicatie",
+   "difficulty": 3,
+   "question": "Un server DNS local, cu cache-ul gol, trebuie să afle adresa pentru `www.exemplu.ro` în numele unui client. Ordonați pașii.",
+   "options": [
+    "Serverul local întreabă un server pentru domeniul `.ro`",
+    "Serverul local întreabă un server rădăcină (root)",
+    "Clientul întreabă serverul DNS local",
+    "Serverul local întreabă serverul autoritativ pentru `exemplu.ro`",
+    "Serverul local salvează răspunsul în cache și îl trimite clientului"
+   ],
+   "answers": [
+    2,
+    1,
+    0,
+    3,
+    4
+   ],
+   "explanation": "Ierarhia DNS se parcurge de la rădăcină în jos: root, domeniu de nivel superior, domeniul căutat. Serverele root și `.ro` oferă doar trimiteri către nivelul următor, nu adresa finală."
+  },
+  {
+   "id": "m1-aplicatie-008",
+   "type": "match",
+   "topic": "m1-aplicatie",
+   "difficulty": 3,
+   "question": "Asociați fiecare protocol de e-mail cu portul TCP implicit.",
+   "left": [
+    "IMAP prin TLS (IMAPS)",
+    "POP3 prin TLS (POP3S)",
+    "POP3 necriptat",
+    "IMAP necriptat",
+    "Trimiterea mesajelor de la client la server (submission)"
+   ],
+   "right": [
+    "995",
+    "993",
+    "587",
+    "110",
+    "389",
+    "143",
+    "443"
+   ],
+   "answers": [
+    1,
+    0,
+    3,
+    5,
+    2
+   ],
+   "explanation": "Variantele criptate au porturi proprii: 993 pentru IMAPS și 995 pentru POP3S. Portul 25 rămâne pentru transferul SMTP între servere, iar 587 este pentru clienți. 443 este HTTPS, iar 389 este LDAP."
+  },
+  {
+   "id": "m1-securitate-001",
+   "type": "match",
+   "topic": "m1-securitate",
+   "difficulty": 1,
+   "question": "Asociați fiecare tip de malware cu trăsătura definitorie.",
+   "left": [
+    "Virus",
+    "Vierme (worm)",
+    "Cal troian"
+   ],
+   "right": [
+    "Suprasolicită un server cu pachete trimise din mai multe surse",
+    "Se răspândește singur prin rețea, exploatând vulnerabilități",
+    "Pare un program legitim, dar ascunde funcții dăunătoare",
+    "Blochează legitim traficul nedorit",
+    "Se atașează de un fișier sau program și se activează când acesta este rulat"
+   ],
+   "answers": [
+    4,
+    1,
+    2
+   ],
+   "explanation": "Virusul are nevoie de o gazdă și de o acțiune a utilizatorului, viermele nu. Calul troian nu se multiplică, ci îl păcălește pe utilizator. Suprasolicitarea din mai multe surse este un atac DDoS."
+  },
+  {
+   "id": "m1-securitate-002",
+   "type": "single",
+   "topic": "m1-securitate",
+   "difficulty": 1,
+   "question": "Care componentă AAA înregistrează ce comenzi a dat un utilizator și cât timp a fost conectat?",
+   "options": [
+    "Authentication",
+    "Authorization",
+    "Availability",
+    "Auditing",
+    "Accounting"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Authentication stabilește cine este utilizatorul, Authorization ce are voie să facă, iar Accounting ține evidența acțiunilor. Availability face parte din triada CIA, nu din AAA."
+  },
+  {
+   "id": "m1-securitate-003",
+   "type": "text",
+   "topic": "m1-securitate",
+   "difficulty": 2,
+   "question": "Hostname-ul și domeniul unui router sunt deja configurate. Scrieți, pe o singură linie, comanda din modul de configurare globală care generează o pereche de chei RSA de 2048 de biți pentru SSH.",
+   "accept": [
+    "crypto key generate rsa modulus 2048",
+    "crypto key generate rsa general-keys modulus 2048",
+    "crypto key generate rsa general-keys mod 2048",
+    "crypto key generate rsa mod 2048",
+    "crypto key gen rsa modulus 2048",
+    "crypto key gen rsa mod 2048",
+    "crypto key gen rsa general-keys modulus 2048"
+   ],
+   "explanation": "Fără `modulus`, IOS cere interactiv lungimea cheii. SSH versiunea 2 are nevoie de o cheie de cel puțin 768 de biți, iar 2048 este valoarea recomandată uzual ca minim.",
+   "cli": true
+  },
+  {
+   "id": "m1-securitate-004",
+   "type": "single",
+   "topic": "m1-securitate",
+   "difficulty": 2,
+   "question": "Ce configurație a liniilor VTY permite numai accesul prin SSH, cu utilizatorii din baza de date locală?",
+   "options": [
+    "`login local`\n`transport input telnet ssh`",
+    "`login local`\n`transport input ssh`",
+    "`login`\n`password cisco`\n`transport input ssh`",
+    "`login local`\n`transport input all`",
+    "`login local`\n`transport output ssh`",
+    "`no login`\n`transport input ssh`"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "`transport input ssh` refuză Telnet, iar `login local` verifică utilizatorii creați cu `username`. `transport output` privește conexiunile inițiate de pe echipament, iar `login` simplu folosește numai parola liniei."
+  },
+  {
+   "id": "m1-securitate-005",
+   "type": "multi",
+   "topic": "m1-securitate",
+   "difficulty": 2,
+   "question": "Un router nou, cu setările din fabrică, refuză comanda `crypto key generate rsa` (dată fără parametrul `label`). Ce trebuie configurat înainte? (alegeți 2 variante)",
+   "options": [
+    "Un nume de domeniu, prin `ip domain-name`",
+    "O parolă `enable secret`",
+    "Un hostname diferit de cel implicit",
+    "Un banner, prin `banner motd`",
+    "Un utilizator local, prin `username`",
+    "Comanda `transport input ssh` pe liniile VTY"
+   ],
+   "answers": [
+    0,
+    2
+   ],
+   "explanation": "Numele cheii se formează din hostname și domeniu, deci ambele sunt obligatorii. Utilizatorul local și setările VTY sunt necesare pentru conectarea prin SSH, dar nu pentru generarea cheii."
+  },
+  {
+   "id": "m1-securitate-006",
+   "type": "match",
+   "topic": "m1-securitate",
+   "difficulty": 2,
+   "question": "Asociați fiecare situație cu categoria de atac.",
+   "left": [
+    "Cineva scanează porturile deschise ale serverelor companiei",
+    "Cineva încearcă mii de parole pe interfața SSH a unui router",
+    "Un server web primește milioane de cereri SYN și nu mai răspunde clienților"
+   ],
+   "right": [
+    "Inginerie socială",
+    "Recunoaștere (reconnaissance)",
+    "Acces",
+    "Denial of Service (DoS)"
+   ],
+   "answers": [
+    1,
+    2,
+    3
+   ],
+   "explanation": "Recunoașterea adună informații, atacurile de acces urmăresc intrarea în sistem, iar DoS face serviciul indisponibil. Ingineria socială manipulează oameni, ceea ce nu apare în aceste situații."
+  },
+  {
+   "id": "m1-securitate-007",
+   "type": "single",
+   "topic": "m1-securitate",
+   "difficulty": 3,
+   "question": "Ce efect are comanda `login block-for 120 attempts 3 within 60`?",
+   "options": [
+    "După 3 autentificări eșuate în 120 de secunde, conectările sunt blocate 60 de secunde",
+    "După 3 autentificări eșuate în 60 de secunde, conectările sunt blocate 120 de secunde",
+    "Fiecare utilizator are 3 încercări a câte 60 de secunde, iar sesiunea se închide după 120 de secunde",
+    "Sesiunile inactive timp de 120 de secunde sunt închise, iar parola se cere din nou de 3 ori",
+    "După 60 de autentificări eșuate, conectările sunt blocate 3 ore"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "`block-for` este durata blocării, `attempts` este numărul de eșecuri, iar `within` este intervalul în care se numără. Închiderea sesiunilor inactive se configurează cu `exec-timeout`."
+  },
+  {
+   "id": "m1-securitate-008",
+   "type": "multi",
+   "topic": "m1-securitate",
+   "difficulty": 3,
+   "question": "Pe un router nou se aplică întâi configurația de mai jos. Ce este adevărat? (alegeți 3 variante)",
+   "code": "security passwords min-length 10\nservice password-encryption\nline vty 0 4\n exec-timeout 5 30\n transport input ssh\n login local",
+   "options": [
+    "`service password-encryption` transformă parolele în hash-uri ireversibile",
+    "O parolă nouă de 8 caractere, dată prin `enable secret`, este respinsă",
+    "O sesiune SSH inactivă este închisă după 5 minute și 30 de secunde",
+    "O sesiune SSH inactivă este închisă după 5 ore și 30 de minute",
+    "Autentificarea prin SSH folosește numai parola liniei, fără nume de utilizator",
+    "Conexiunile Telnet către router sunt refuzate pe aceste linii"
+   ],
+   "answers": [
+    1,
+    2,
+    5
+   ],
+   "explanation": "Parametrii `exec-timeout` sunt minute și secunde. `login local` cere nume de utilizator și parolă, iar `service password-encryption` folosește tipul 7, care se decriptează ușor. Lungimea minimă de 10 caractere se aplică parolelor create după comandă."
+  },
+  {
+   "id": "m1-retea-mica-001",
+   "type": "single",
+   "topic": "m1-retea-mica",
+   "difficulty": 1,
+   "question": "Un PC Windows setat pe DHCP afișează adresa 169.254.33.7 cu masca 255.255.0.0. Ce s-a întâmplat?",
+   "options": [
+    "PC-ul are o adresă IP duplicată în rețea",
+    "PC-ul a primit adresa de la default gateway prin ICMP",
+    "PC-ul nu a primit răspuns de la un server DHCP și și-a ales singur o adresă APIPA",
+    "Serverul DNS nu răspunde",
+    "Serverul DHCP i-a alocat o adresă dintr-un pool public"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Blocul 169.254.0.0/16 este link-local și se folosește automat când DHCP eșuează. Cu o astfel de adresă PC-ul comunică cel mult în rețeaua locală."
+  },
+  {
+   "id": "m1-retea-mica-002",
+   "type": "single",
+   "topic": "m1-retea-mica",
+   "difficulty": 1,
+   "question": "Ce comandă afișează pe un PC Windows adresa MAC, serverul DHCP și serverele DNS ale plăcilor de rețea?",
+   "options": [
+    "`tracert`",
+    "`ipconfig`",
+    "`ipconfig /release`",
+    "`nslookup`",
+    "`ipconfig /all`",
+    "`arp -a`"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "`ipconfig` simplu arată doar adresa IP, masca și gateway-ul. `arp -a` arată adresele MAC ale altor dispozitive, nu pe cea proprie."
+  },
+  {
+   "id": "m1-retea-mica-003",
+   "type": "single",
+   "topic": "m1-retea-mica",
+   "difficulty": 2,
+   "question": "De pe un PC, `ping 8.8.8.8` reușește, însă `ping www.acadnet.ro` afișează că numele nu a putut fi găsit. Alte PC-uri din LAN nu au probleme. Care este cauza cea mai probabilă?",
+   "options": [
+    "Default gateway-ul este greșit pe acel PC",
+    "Cablul de rețea al PC-ului este defect",
+    "Masca de subrețea a PC-ului este greșită",
+    "Routerul nu are rută implicită",
+    "Adresa serverului DNS este greșită sau lipsește pe acel PC"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Faptul că 8.8.8.8 răspunde arată că adresa, masca, gateway-ul și ruta spre Internet sunt bune. Numai rezoluția de nume eșuează, iar celelalte PC-uri arată că problema este locală."
+  },
+  {
+   "id": "m1-retea-mica-004",
+   "type": "order",
+   "topic": "m1-retea-mica",
+   "difficulty": 2,
+   "question": "Ordonați etapele metodologiei de depanare din CCNA.",
+   "options": [
+    "Stabilirea unui plan de acțiune și implementarea soluției",
+    "Verificarea funcționării complete și măsuri preventive",
+    "Identificarea problemei",
+    "Testarea teoriei pentru a determina cauza",
+    "Documentarea constatărilor și a soluției",
+    "Stabilirea unei teorii despre cauzele probabile"
+   ],
+   "answers": [
+    2,
+    5,
+    3,
+    0,
+    1,
+    4
+   ],
+   "explanation": "Teoria se formulează după strângerea simptomelor și se testează înainte de orice modificare. Documentarea încheie procesul, după ce soluția a fost verificată."
+  },
+  {
+   "id": "m1-retea-mica-005",
+   "type": "text",
+   "topic": "m1-retea-mica",
+   "difficulty": 2,
+   "question": "Sunteți conectat prin SSH la un router și nu vedeți mesajele `debug`, deși apar pe consolă. Scrieți comanda de privileged EXEC care le afișează și în sesiunea curentă.",
+   "accept": [
+    "terminal monitor",
+    "terminal mon",
+    "term mon",
+    "term monitor",
+    "ter mon",
+    "terminal moni"
+   ],
+   "explanation": "Mesajele de tip log și `debug` se trimit implicit la consolă, nu și la liniile VTY. `terminal monitor` le activează pentru sesiunea curentă, iar `terminal no monitor` le oprește.",
+   "cli": true
+  },
+  {
+   "id": "m1-retea-mica-006",
+   "type": "match",
+   "topic": "m1-retea-mica",
+   "difficulty": 2,
+   "question": "Asociați fiecare comandă Windows cu efectul ei.",
+   "left": [
+    "`ipconfig /release`",
+    "`ipconfig /flushdns`",
+    "`arp -a`",
+    "`nslookup`"
+   ],
+   "right": [
+    "Golește cache-ul DNS local",
+    "Afișează corespondențele IP-MAC învățate",
+    "Afișează porturile TCP deschise",
+    "Renunță la adresa primită prin DHCP",
+    "Interoghează un server DNS",
+    "Afișează routerele până la o destinație"
+   ],
+   "answers": [
+    3,
+    0,
+    1,
+    4
+   ],
+   "explanation": "Conexiunile și porturile TCP se văd cu `netstat`, iar traseul cu `tracert`. Pentru a cere din nou o adresă prin DHCP se folosește `ipconfig /renew`."
+  },
+  {
+   "id": "m1-retea-mica-007",
+   "type": "single",
+   "topic": "m1-retea-mica",
+   "difficulty": 3,
+   "question": "Un PC are setările de mai jos. Comunică fără probleme cu PC-urile din LAN, dar nu și cu alte rețele, deși routerul și celelalte PC-uri funcționează corect. Care este cauza?",
+   "code": "IPv4 Address. . . . . : 192.168.10.140\nSubnet Mask . . . . . : 255.255.255.192\nDefault Gateway . . . : 192.168.10.193\nDNS Servers . . . . . : 8.8.8.8",
+   "options": [
+    "Default gateway-ul se află în afara subrețelei PC-ului",
+    "Serverul DNS nu este în aceeași rețea cu PC-ul",
+    "Adresa PC-ului este adresa de rețea",
+    "Adresa PC-ului este adresa de broadcast a subrețelei",
+    "Masca 255.255.255.192 nu este validă pentru o adresă din 192.168.0.0/16"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Subrețeaua /26 cuprinde 192.168.10.128-192.168.10.191, deci 192.168.10.193 este în blocul următor și nu poate fi atins direct. Serverul DNS poate fi în orice rețea."
+  },
+  {
+   "id": "m1-retea-mica-008",
+   "type": "single",
+   "topic": "m1-retea-mica",
+   "difficulty": 3,
+   "question": "O legătură FastEthernet dintre două switch-uri este up/up, dar foarte lentă. La un capăt `show interfaces` arată `Half-duplex` și multe late collisions, iar la celălalt `Full-duplex` și erori CRC. Care este cauza?",
+   "options": [
+    "Porturi oprite administrativ",
+    "Nepotrivire de duplex (duplex mismatch)",
+    "Nepotrivire de viteză între porturi",
+    "VLAN nativ diferit la cele două capete",
+    "Adresă IP duplicată pe SVI",
+    "Cablu straight-through în locul unui cablu crossover"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Capătul full-duplex transmite oricând, iar capătul half-duplex interpretează aceasta drept coliziune târzie. O viteză diferită sau un cablu nepotrivit ar ține legătura în starea down."
+  }
+ ]
+}

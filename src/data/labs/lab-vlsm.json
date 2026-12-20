@@ -1,0 +1,509 @@
+{
+ "id": "lab-vlsm",
+ "title": "Plan VLSM și rutare statică",
+ "source": "original",
+ "difficulty": 2,
+ "durationMin": 35,
+ "topics": [
+  "m1-ipv4",
+  "m2-rutare",
+  "m2-statica"
+ ],
+ "intro": "O firmă a primit blocul `172.20.16.0/22` și îl împarte între sediu (R1) și filială (R2). Cele două routere sunt legate printr-o linie principală Gigabit și una de rezervă, serială.\n\nRețele necesare:\n- LAN_A (R1 `Gi0/0/0`, PC_A): 400 de gazde\n- LAN_B (R1 `Gi0/0/1`, PC_B): 50 de gazde\n- LAN_C (R2 `Gi0/0/0`, PC_C): 120 de gazde\n- WAN1 (R1 `Gi0/0/2` - R2 `Gi0/0/2`): 2 gazde\n- WAN2 (R1 `Se0/2/0` - R2 `Se0/2/0`): 2 gazde\n\nReguli:\n- folosește VLSM: aloci subrețelele în ordinea descrescătoare a numărului de gazde, una după alta, de la începutul blocului, fiecare cât mai mică posibil; WAN1 se alocă înaintea lui WAN2\n- în LAN-uri, routerul ia prima adresă utilizabilă, iar PC-ul ultima\n- pe legăturile WAN, R1 ia prima adresă utilizabilă, iar R2 a doua\n\nRouterul ISP și serverul SRV (`198.51.100.10`) sunt deja configurate și nu se modifică.",
+ "topology": {
+  "devices": [
+   {
+    "id": "ISP",
+    "kind": "router",
+    "x": 250,
+    "y": 90,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1"
+    ],
+    "startup": [
+     "hostname ISP",
+     "interface GigabitEthernet0/0",
+     "ip address 203.0.113.1 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/1",
+     "ip address 198.51.100.1 255.255.255.0",
+     "no shutdown",
+     "ip route 172.20.16.0 255.255.252.0 203.0.113.2"
+    ]
+   },
+   {
+    "id": "SRV",
+    "kind": "server",
+    "x": 500,
+    "y": 90,
+    "config": {
+     "ip": "198.51.100.10",
+     "mask": "255.255.255.0",
+     "gateway": "198.51.100.1",
+     "services": [
+      "http"
+     ]
+    }
+   },
+   {
+    "id": "R1",
+    "kind": "router",
+    "x": 250,
+    "y": 280,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "GigabitEthernet0/0/1",
+     "GigabitEthernet0/0/2",
+     "GigabitEthernet0/1/0",
+     "Serial0/2/0"
+    ],
+    "startup": [
+     "hostname R1"
+    ]
+   },
+   {
+    "id": "R2",
+    "kind": "router",
+    "x": 700,
+    "y": 280,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "GigabitEthernet0/0/2",
+     "Serial0/2/0"
+    ],
+    "startup": [
+     "hostname R2"
+    ]
+   },
+   {
+    "id": "PC_A",
+    "kind": "pc",
+    "x": 140,
+    "y": 470,
+    "config": {}
+   },
+   {
+    "id": "PC_B",
+    "kind": "pc",
+    "x": 360,
+    "y": 470,
+    "config": {}
+   },
+   {
+    "id": "PC_C",
+    "kind": "pc",
+    "x": 700,
+    "y": 470,
+    "config": {}
+   }
+  ],
+  "links": [
+   {
+    "a": "ISP:GigabitEthernet0/0",
+    "b": "R1:GigabitEthernet0/1/0"
+   },
+   {
+    "a": "ISP:GigabitEthernet0/1",
+    "b": "SRV:FastEthernet0"
+   },
+   {
+    "a": "R1:GigabitEthernet0/0/2",
+    "b": "R2:GigabitEthernet0/0/2"
+   },
+   {
+    "a": "R1:Serial0/2/0",
+    "b": "R2:Serial0/2/0"
+   },
+   {
+    "a": "R1:GigabitEthernet0/0/0",
+    "b": "PC_A:FastEthernet0"
+   },
+   {
+    "a": "R1:GigabitEthernet0/0/1",
+    "b": "PC_B:FastEthernet0"
+   },
+   {
+    "a": "R2:GigabitEthernet0/0/0",
+    "b": "PC_C:FastEthernet0"
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "Adresarea LAN-urilor",
+   "points": 25,
+   "text": "Calculează subrețelele și configurează adresele pentru LAN_A, LAN_B și LAN_C pe interfețele routerelor și pe cele trei PC-uri (adresă, mască, gateway).",
+   "hints": [
+    "Pentru 400 de gazde ai nevoie de 9 biți de gazdă, deci de o mască `/23`.",
+    "Ordinea alocării: LAN_A, LAN_C, LAN_B, WAN1, WAN2.",
+    "LAN_C începe la `172.20.18.0`, imediat după LAN_A."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "ip address 172.20.16.1 255.255.254.0",
+     "desc": "R1 Gi0/0/0: adresa sau masca pentru LAN_A nu este corectă"
+    },
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "interface GigabitEthernet0/0/1",
+     "has": "ip address 172.20.18.129 255.255.255.192",
+     "desc": "R1 Gi0/0/1: adresa sau masca pentru LAN_B nu este corectă"
+    },
+    {
+     "type": "config",
+     "device": "R2",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "ip address 172.20.18.1 255.255.255.128",
+     "desc": "R2 Gi0/0/0: adresa sau masca pentru LAN_C nu este corectă"
+    },
+    {
+     "type": "pcip",
+     "device": "PC_A",
+     "inSubnet": "172.20.16.0/23",
+     "gateway": "172.20.16.1",
+     "desc": "PC_A: adresa, masca sau gateway-ul nu sunt corecte"
+    },
+    {
+     "type": "pcip",
+     "device": "PC_B",
+     "inSubnet": "172.20.18.128/26",
+     "gateway": "172.20.18.129",
+     "desc": "PC_B: adresa, masca sau gateway-ul nu sunt corecte"
+    },
+    {
+     "type": "pcip",
+     "device": "PC_C",
+     "inSubnet": "172.20.18.0/25",
+     "gateway": "172.20.18.1",
+     "desc": "PC_C: adresa, masca sau gateway-ul nu sunt corecte"
+    },
+    {
+     "type": "ping",
+     "from": "R1",
+     "to": "172.20.17.254",
+     "expect": true,
+     "desc": "PC_A trebuie să aibă ultima adresă utilizabilă din LAN_A"
+    },
+    {
+     "type": "ping",
+     "from": "R1",
+     "to": "172.20.18.190",
+     "expect": true,
+     "desc": "PC_B trebuie să aibă ultima adresă utilizabilă din LAN_B"
+    },
+    {
+     "type": "ping",
+     "from": "R2",
+     "to": "172.20.18.126",
+     "expect": true,
+     "desc": "PC_C trebuie să aibă ultima adresă utilizabilă din LAN_C"
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0/0",
+     "ip address 172.20.16.1 255.255.254.0",
+     "no shutdown",
+     "interface GigabitEthernet0/0/1",
+     "ip address 172.20.18.129 255.255.255.192",
+     "no shutdown",
+     "end"
+    ],
+    "R2": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0/0",
+     "ip address 172.20.18.1 255.255.255.128",
+     "no shutdown",
+     "end"
+    ],
+    "PC_A": [
+     "ip 172.20.17.254 255.255.254.0 172.20.16.1"
+    ],
+    "PC_B": [
+     "ip 172.20.18.190 255.255.255.192 172.20.18.129"
+    ],
+    "PC_C": [
+     "ip 172.20.18.126 255.255.255.128 172.20.18.1"
+    ]
+   }
+  },
+  {
+   "id": "t2",
+   "title": "Adresarea legăturilor WAN",
+   "points": 20,
+   "text": "Configurează WAN1 și WAN2 conform planului. Pe legătura cu ISP, interfața `Gi0/1/0` a lui R1 are adresa `203.0.113.2` cu masca `255.255.255.252`.",
+   "hints": [
+    "Două gazde încap într-o subrețea `/30`.",
+    "LAN_B se termină la `172.20.18.191`, deci WAN1 începe la `172.20.18.192`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "interface GigabitEthernet0/0/2",
+     "has": "ip address 172.20.18.193 255.255.255.252",
+     "desc": "R1 Gi0/0/2: adresa din WAN1 nu este corectă"
+    },
+    {
+     "type": "config",
+     "device": "R2",
+     "section": "interface GigabitEthernet0/0/2",
+     "has": "ip address 172.20.18.194 255.255.255.252",
+     "desc": "R2 Gi0/0/2: adresa din WAN1 nu este corectă"
+    },
+    {
+     "type": "config",
+     "device": "R1",
+     "section": "interface Serial0/2/0",
+     "has": "ip address 172.20.18.197 255.255.255.252",
+     "desc": "R1 Se0/2/0: adresa din WAN2 nu este corectă"
+    },
+    {
+     "type": "config",
+     "device": "R2",
+     "section": "interface Serial0/2/0",
+     "has": "ip address 172.20.18.198 255.255.255.252",
+     "desc": "R2 Se0/2/0: adresa din WAN2 nu este corectă"
+    },
+    {
+     "type": "ping",
+     "from": "R1",
+     "to": "172.20.18.194",
+     "expect": true,
+     "desc": "R1 nu ajunge la R2 prin WAN1"
+    },
+    {
+     "type": "ping",
+     "from": "R1",
+     "to": "172.20.18.198",
+     "expect": true,
+     "desc": "R1 nu ajunge la R2 prin WAN2"
+    },
+    {
+     "type": "ping",
+     "from": "R1",
+     "to": "203.0.113.1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0/2",
+     "ip address 172.20.18.193 255.255.255.252",
+     "no shutdown",
+     "interface Serial0/2/0",
+     "ip address 172.20.18.197 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/1/0",
+     "ip address 203.0.113.2 255.255.255.252",
+     "no shutdown",
+     "end"
+    ],
+    "R2": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0/2",
+     "ip address 172.20.18.194 255.255.255.252",
+     "no shutdown",
+     "interface Serial0/2/0",
+     "ip address 172.20.18.198 255.255.255.252",
+     "no shutdown",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t3",
+   "title": "Rute statice între sedii",
+   "points": 20,
+   "text": "Configurează câte o rută statică, cu distanța administrativă implicită, pentru fiecare LAN aflat la celălalt router: una pe R1 (către LAN_C) și două pe R2 (către LAN_A și LAN_B). Toate folosesc linia principală WAN1, cu adresa IP a vecinului ca next-hop.",
+   "hints": [
+    "Sintaxa: `ip route REȚEA MASCĂ NEXT-HOP`.",
+    "Next-hop-ul este adresa din WAN1 a routerului vecin."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "matches": "^ip route 172\\.20\\.18\\.0 255\\.255\\.255\\.128 (GigabitEthernet0/0/2 )?172\\.20\\.18\\.194$",
+     "desc": "R1: ruta către LAN_C prin WAN1 lipsește sau este greșită"
+    },
+    {
+     "type": "config",
+     "device": "R2",
+     "matches": "^ip route 172\\.20\\.16\\.0 255\\.255\\.254\\.0 (GigabitEthernet0/0/2 )?172\\.20\\.18\\.193$",
+     "desc": "R2: ruta către LAN_A prin WAN1 lipsește sau este greșită"
+    },
+    {
+     "type": "config",
+     "device": "R2",
+     "matches": "^ip route 172\\.20\\.18\\.128 255\\.255\\.255\\.192 (GigabitEthernet0/0/2 )?172\\.20\\.18\\.193$",
+     "desc": "R2: ruta către LAN_B prin WAN1 lipsește sau este greșită"
+    },
+    {
+     "type": "ping",
+     "from": "PC_A",
+     "to": "PC_C",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_B",
+     "to": "PC_C",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "ip route 172.20.18.0 255.255.255.128 172.20.18.194",
+     "end"
+    ],
+    "R2": [
+     "enable",
+     "configure terminal",
+     "ip route 172.20.16.0 255.255.254.0 172.20.18.193",
+     "ip route 172.20.18.128 255.255.255.192 172.20.18.193",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t4",
+   "title": "Rute implicite",
+   "points": 15,
+   "text": "Asigură accesul la Internet cu rute implicite statice: R1 trimite traficul către ISP (`203.0.113.1`), iar R2 îl trimite către R1 prin WAN1. Toate PC-urile trebuie să ajungă la SRV.",
+   "hints": [
+    "Ruta implicită are rețeaua și masca `0.0.0.0 0.0.0.0`."
+   ],
+   "checks": [
+    {
+     "type": "route",
+     "device": "R1",
+     "prefix": "0.0.0.0/0"
+    },
+    {
+     "type": "route",
+     "device": "R2",
+     "prefix": "0.0.0.0/0"
+    },
+    {
+     "type": "ping",
+     "from": "PC_A",
+     "to": "SRV",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_B",
+     "to": "SRV",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_C",
+     "to": "SRV",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "ip route 0.0.0.0 0.0.0.0 203.0.113.1",
+     "end"
+    ],
+    "R2": [
+     "enable",
+     "configure terminal",
+     "ip route 0.0.0.0 0.0.0.0 172.20.18.193",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t5",
+   "title": "Rute flotante de rezervă",
+   "points": 20,
+   "text": "Adaugă rute flotante prin linia serială WAN2, cu distanța administrativă `10`, care preiau traficul dacă WAN1 cade:\n- pe R1 către LAN_C\n- pe R2 către LAN_A, către LAN_B și ruta implicită",
+   "hints": [
+    "O rută flotantă are aceeași destinație, alt next-hop și o distanță administrativă mai mare.",
+    "Distanța administrativă se scrie la finalul comenzii `ip route`.",
+    "Testează: oprește `Gi0/0/2` pe R1, verifică ping-ul, apoi pornește interfața la loc."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "R1",
+     "matches": "^ip route 172\\.20\\.18\\.0 255\\.255\\.255\\.128 (Serial0/2/0|(Serial0/2/0 )?172\\.20\\.18\\.198) 10$",
+     "desc": "R1: ruta flotantă către LAN_C lipsește sau este greșită"
+    },
+    {
+     "type": "config",
+     "device": "R2",
+     "matches": "^ip route 172\\.20\\.16\\.0 255\\.255\\.254\\.0 (Serial0/2/0|(Serial0/2/0 )?172\\.20\\.18\\.197) 10$",
+     "desc": "R2: ruta flotantă către LAN_A lipsește sau este greșită"
+    },
+    {
+     "type": "config",
+     "device": "R2",
+     "matches": "^ip route 172\\.20\\.18\\.128 255\\.255\\.255\\.192 (Serial0/2/0|(Serial0/2/0 )?172\\.20\\.18\\.197) 10$",
+     "desc": "R2: ruta flotantă către LAN_B lipsește sau este greșită"
+    },
+    {
+     "type": "config",
+     "device": "R2",
+     "matches": "^ip route 0\\.0\\.0\\.0 0\\.0\\.0\\.0 (Serial0/2/0|(Serial0/2/0 )?172\\.20\\.18\\.197) 10$",
+     "desc": "R2: ruta implicită flotantă lipsește sau este greșită"
+    },
+    {
+     "type": "ping",
+     "from": "R1",
+     "to": "172.20.18.194",
+     "expect": true,
+     "desc": "Linia principală WAN1 trebuie să rămână activă"
+    },
+    {
+     "type": "ping",
+     "from": "PC_A",
+     "to": "PC_C",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_C",
+     "to": "SRV",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "R1": [
+     "enable",
+     "configure terminal",
+     "ip route 172.20.18.0 255.255.255.128 172.20.18.198 10",
+     "end"
+    ],
+    "R2": [
+     "enable",
+     "configure terminal",
+     "ip route 172.20.16.0 255.255.254.0 172.20.18.197 10",
+     "ip route 172.20.18.128 255.255.255.192 172.20.18.197 10",
+     "ip route 0.0.0.0 0.0.0.0 172.20.18.197 10",
+     "end"
+    ]
+   }
+  }
+ ]
+}

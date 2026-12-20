@@ -1,0 +1,825 @@
+
+Subiectul 1:
+
+Subpunctul 1: 28 pct 
+
+en
+configure terminal
+vlan 15
+name Corp_D
+vlan 30
+name Corp_C
+vlan 45 
+name Corp_B
+vlan 60 
+name Corp_A
+exit
+do write
+exit
+exit
+
+
+Subpunctul 2: 444 pct
+
+Corp_A_Research + Corp_B_Research:
+
+59 pct Switch A
+
+50 pct Switch C
+
+enable
+configure terminal
+int range fa0/1-2
+switchport mode trunk
+switchport trunk allowed vlan 15,30,45,60
+switchport trunk native vlan 99
+exit
+int fa0/3
+switchport mode access
+switchport access vlan 45
+int range fa0/4-24
+switchport mode access
+switchport access vlan 101
+shutdown
+int range gig0/1-2
+switchport mode access
+switchport access vlan 101
+shutdown
+exit
+do write
+exit
+exit
+
+
+59 pct Switch B
+
+enable
+configure terminal
+int range fa0/1-2
+switchport mode trunk
+switchport trunk allowed vlan 15,30,45,60
+switchport trunk native vlan 99
+exit
+int fa0/3
+switchport mode access
+switchport access vlan 45
+int range fa0/4-24
+switchport mode access
+switchport access vlan 101
+shutdown
+int range gig0/1-2
+switchport mode access
+switchport access vlan 101
+shutdown
+exit
+do write
+exit
+exit
+
+Corp_C_Research + Corp_D_Research:
+
+57 pct Switch C
+
+enable
+configure terminal
+int range fa0/1-3
+switchport mode trunk
+switchport trunk allowed vlan 15,30,45,60
+switchport trunk native vlan 99
+exit
+int range fa0/4-10
+switchport mode access
+switchport access vlan 30
+int range fa0/11-24
+switchport mode access
+switchport access vlan 101
+shutdown
+int range gig0/1-2
+switchport mode access
+switchport access vlan 101
+shutdown
+exit
+do write
+exit
+exit
+
+57 pct Switch D
+
+enable
+configure terminal
+int range fa0/1-3
+switchport mode trunk
+switchport trunk allowed vlan 15,30,45,60
+switchport trunk native vlan 99
+exit
+int range fa0/4-10
+switchport mode access
+switchport access vlan 15
+int range fa0/11-24
+switchport mode access
+switchport access vlan 101
+shutdown
+int range gig0/1-2
+switchport mode access
+switchport access vlan 101
+shutdown
+exit
+do write
+exit
+exit
+
+Split_Layer2.1_Research și Split_Layer2.2_Research
+
+76 pct Split_Layer2.1_Research 
+76 pct Split_Layer2.2_Research 
+
+en
+conf t
+vlan 15
+name Corp_D
+vlan 30
+name Corp_C
+vlan 45
+name Corp_B
+vlan 60
+name Corp_A
+int range gig1/0/1-5
+switchport mode trunk
+switchport trunk allowed vlan 15,30,45,60
+switchport trunk native vlan 99
+no sh
+int range gig1/0/6-24
+switchport mode access
+switchport access vlan 101
+shutdown
+int range gig1/1/1-4
+switchport mode access
+switchport access vlan 101
+shutdown
+exit
+do write
+exit
+
+
+
+Split_Layer1_Research
+
+60 pct Split_Layer1_Research
+
+en
+conf t
+vlan 15
+name Corp_D
+vlan 30
+name Corp_C
+vlan 45
+name Corp_B
+vlan 60
+name Corp_A
+int range gig1/0/2-3
+switchport mode trunk
+switchport trunk allowed vlan 15,30,45,60
+switchport trunk native vlan 99
+no sh
+int range gig1/0/4-24
+switchport mode access
+switchport access vlan 101
+shutdown
+int range gig1/1/1-4
+switchport mode access
+switchport access vlan 101
+shutdown
+exit
+do write
+exit
+
+
+Subpunctul 3: 62 pct
+
+
+en
+conf t
+int vlan 15
+ip add 10.121.0.126 255.255.255.128
+no sh
+int vlan 30
+ip add 10.121.0.190 255.255.255.192
+no sh
+int vlan 45
+ip add 10.121.0.206 255.255.255.240
+no sh
+int vlan 60
+ip add 10.121.0.222 255.255.255.240
+no sh
+exit
+ip routing
+int gig1/0/1
+no sw
+ip add 10.120.0.2 255.255.255.0
+exit
+ip dhcp pool Corp_D
+network 10.121.0.0 255.255.255.128
+default-router 10.121.0.126
+domain-name ResearchCluj
+exit
+ip dhcp excluded-address 10.121.0.126
+ip dhcp pool Corp_C
+network 10.121.0.128 255.255.255.192
+default-router 10.121.0.190
+domain-name ResearchCluj
+exit
+ip dhcp excluded-address 10.121.0.190
+ip dhcp pool Corp_B
+network 10.121.0.192 255.255.255.240
+default-router 10.121.0.206
+domain-name ResearchCluj
+exit
+ip dhcp excluded-address 10.121.0.206
+ip dhcp pool Corp_A
+network 10.121.0.208 255.255.255.240
+default-router 10.121.0.222
+domain-name ResearchCluj
+exit
+ip dhcp excluded-address 10.121.0.222
+do write
+exit
+exit
+
+Subpunctul 4:126 pct
+
+Config Split_Layer2.2_Research și Split_Layer2.1_Research
+
+31 pct Split_Layer2.2_Research
+31 pct Split_Layer2.1_Research
+
+enable
+configure terminal
+ip dhcp snooping 
+ip dhcp snooping vlan 15,30,45,60
+int range gig1/0/1-5
+ip dhcp snooping trust
+ip dhcp snooping limit rate 40
+exit
+do write
+exit 
+exit
+
+
+Corp_A Sw - Corp-B Sw:
+
+14 pct Switch A
+14 pct Switch B
+
+enable
+configure terminal
+ip dhcp snooping 
+ip dhcp snooping vlan 15,30,45,60
+int range fa0/1-2
+ip dhcp snooping trust
+ip dhcp snooping limit rate 40
+do write
+exit
+exit
+
+Corp_C Sw - Corp-D Sw:
+
+18 pct Switch C
+18 pct Switch D
+
+enable
+configure terminal
+ip dhcp snooping 
+ip dhcp snooping vlan 15,30,45,60
+int range fa0/1-3
+ip dhcp snooping trust
+ip dhcp snooping limit rate 40
+do write
+exit
+exit
+
+660 so far - mai trebuie verificat;
+=================================================
+
+Subiectul 2: 126 pct 
+
+Subpunctul 1: 36 Pct 
+
+enable
+configure terminal
+int range fa0/2-3 
+switchport port-security
+switchport port-security mac-address sticky
+switchport port-securitymaximum 2
+switchport port-securityviolation restrict
+exit
+int fa0/1
+switchport port-security
+switchport port-security mac-address sticky
+switchport port-securitymaximum 3
+switchport port-securityviolation protect
+do write
+exit
+
+Subpunctul 2: 12 pct 
+
+SO-Server -> Services -> DHCP -> Interface Wireless 1
+
+Setare Nume Pool: Wifi;
+Setare adresă Default Gateway și adresă Server DNS ca adresa configurată pe Router-ul Timișoara-Gateway, asociată cu Vlan-ul de Wifi;
+Setare Spațiu de adresare incepând cu adresa 10.1.15.3;
+Maximum no of users: 124;
+
+Subpunctul 3: 
+
+Small-Office-Wifi -> GUI
+
+Meniul Setup -> Wireless AP (10pct)
+nu puncteaza modul ap
+
+Meniul Wireless -> Basic Wireless Settings
+SSID broadcast -> Disable (10 pct SSID Cloaking)
+Network Name(SSID)-> LAN-Small-Office/LAN-Small-Office-5G (6 pct denumire SSID) 
+
+
+Meniul Wireless -> Wireless Security
+2.4GHz -> WPA2 Personal -> AES -> Acadnet2024 (4 pct + 1pct + 5 pct) 10 pct 
+5GHz - 1 -> WPA2 Personal -> AES -> Acadnet2024 10 pct 
+
+
+
+Conectare Device-uri Wifi: 30pct
+
+Pentru : SO-Tablet1, SO-Tablet2, SO-IP-Phone, SO-Printer1, SO-Laptop1, SO-Laptop2
+5pct per device 
+
+Config -> Interface - Wireless 0
+Bifare căsuța on
+Setat SSID LAN-Small-Office
+Setat Mod Autentificare -> WPA2-PSK 
+Parola Acadnet2024 
+
+Pentru SO-Server: 5 Pct 
+
+Config -> Interface - Wireless 1
+Bifare căsuța on
+Setat SSID LAN-Small-Office
+Setat Mod Autentificare -> WPA2-PSK 
+Parola Acadnet2024 
+
+
+
+==============================================
+
+Subiectul 3: Resetare parola - 250 pct
+
+Physical -> Turn Off
+In timp ce se restarta -> Ctrl + C pentru a intra in RomMonitor 
+
+confreg 0x2142
+reset
+
+en
+copy startup-config running-config
+conf terminal
+no enable secret
+enable secret acadnet2024
+do write
+config-register 0x2104
+do reload;
+
+
+==============================================
+Subiectul 4: CDP/LLDP + Telnet/SSH - 300
+
+show cdp neighbor detail
+show lldp neigh detail
+
+ssh -l maintaner <Adresă_IP>
+
+telnet <Adresă_IP>
+
+Odata ajuns pe Harry-Potter - show interfaces -> pe Loopback 3 avem mesajul:Description: This-is-What-you-are-Looking-For!
+Harry-Potter(config)#int lo3
+Harry-Potter(config-if)#no sh - 300 pct 
+
+
+============================
+
+Subiectul 5: - 86 pct 
+
+
+
+====CoreSW1==== 20 pct
+
+en
+conf t
+int range gig1/0/2-3
+speed 1000
+channel-group 1 mode desirable
+int range gig1/0/5-6
+speed 1000
+int range gig1/0/7-8
+speed 1000
+channel-group 2 mode desirable
+do write
+exit
+exit
+
+
+
+
+====CoreSW2==== 22pct
+
+en
+conf t
+int range gig1/0/2-3
+speed 1000
+channel-group 1 mode auto
+exit
+no int po3
+int range gig1/0/5-6
+speed 1000
+no sh
+channel-group 3 mode active
+int range gig1/0/7-8
+speed 1000
+channel-group 2 mode desirable
+do write
+exit
+exit
+
+
+====CoreSW3==== 22pct
+
+en
+conf t
+int range gig1/0/2-3
+speed 1000
+channel-group 1 mode desirable
+exit
+no int po3
+int range gig1/0/5-6
+speed 1000
+no sh
+int range gig1/0/7-8
+speed 1000
+channel-group 2 mode auto
+do write
+exit
+exit
+
+
+====CoreSW4==== 22pct
+
+en
+conf t
+int range gig1/0/2-3
+speed 1000
+channel-group 1 mode auto
+exit
+no int po3
+int range gig1/0/5-6
+speed 1000
+channel-group 3 mode passive
+no sh
+int range gig1/0/7-8
+speed 1000
+channel-group 2 mode auto
+do write
+exit
+exit
+
+
+============================
+
+Subiectul 6 - NAT  - 168 pct
+
+Cluj-Gateway - 47 pct
+
+en
+conf t
+int gig0/0/0
+ip nat inside 
+exit
+access-list 1 permit 10.121.0.0 0.0.0.255 
+int se0/1/0
+ip nat outside 
+int se0/1/1
+ip nat outside 
+exit
+ip nat inside source list 1 interface se0/1/0 overload 
+int gig0/0/1
+ip nat inside 
+exit
+access-list 10 permit 10.120.4.0 0.0.1.255
+ip nat pool Datacenter1-IP-Pool 141.197.26.1 141.197.26.254 netmask 255.255.255.0
+ip nat inside source list 10 pool Datacenter1-IP-Pool 
+do write
+exit
+
+
+Timisoara Gateway - 63 Pct
+
+en
+conf t
+int gig0/0/1.140
+ip nat inside 
+int gig0/0/1.145
+ip nat inside 
+int se0/1/1
+ip nat outside 
+int se0/1/0
+ip nat outside 
+exit 
+ip nat inside source static 10.1.15.130 77.232.196.1 
+ip nat inside source static 10.1.15.131 77.232.196.2 
+ip nat inside source static 10.1.15.132 77.232.196.3 
+ip nat pool Datacenter2-IP-Pool 155.190.63.1 155.190.63.6 netmask 255.255.255.248
+int gig0/0/0
+ip nat inside 
+exit
+access-list 10 permit 10.100.0.0 0.0.1.255 
+ip nat inside source list 10 pool Datacenter2-IP-Pool overload 
+access-list 1 permit 10.1.15.0 0.0.0.127 
+ip nat pool Small-Office-IP-Pool 77.232.196.4 77.232.196.6 netmask 255.255.255.248 
+ip nat inside source list 1 pool Small-Office-IP-Pool overload 
+do write
+exit
+
+
+
+Hub-Edge1 - 29 pct
+
+en
+conf t
+int gig0/0/1
+ip nat inside 
+int se0/1/0
+ip nat outside 
+int se0/1/1
+ip nat outside 
+exit
+access-list 1 permit 10.100.98.0 0.0.1.255 
+ip nat pool Unmapped-Datacenter-IP-Pool 185.100.84.1 185.100.84.6 netmask 255.255.255.248
+ip nat inside source list 1 pool Unmapped-Datacenter-IP-Pool overload 
+do write
+exit
+
+Buzau Gateway: - 29 pct
+
+en
+conf t
+int gig0/0/0
+ip nat inside 
+int se0/1/0
+ip nat outside 
+int se0/1/1
+ip nat outside 
+exit
+ip nat pool Datacenter3-IP-Pool 195.78.88.1 195.78.88.254 netmask 255.255.255.0 
+access-list 1 permit 192.168.120.0 0.0.0.255 
+ip nat inside source list 1 pool Datacenter3-IP-Pool overload 
+do write
+exit
+
+================================
+
+Subiectul 7 - 184 pct 
+
+
+
+Cluj-Gateway - 17 pct
+
+en
+conf t
+router ospf 100
+network 141.197.26.0 0.0.0.255 area 0
+exit
+int range gig0/0/0-1
+ip ospf 100 area 0
+int se0/1/0
+ip ospf 100 area 0
+int se0/1/1
+ip ospf 100 area 0
+do write
+exit
+
+
+Timisoara Gateway: - 22 pct
+
+router ospf 100
+network 77.232.196.0 0.0.0.7 area 0
+network 10.100.0.0 0.0.1.255 area 0
+exit
+intgig0/0/1.140
+ip ospf 100 area 0
+intgig0/0/1.145
+ip ospf 100 area 0
+intgig0/0/0
+ip ospf 100 area 0
+int se0/1/0
+ip ospf 100 area 0
+int se0/1/1
+ip ospf 100 area 0
+
+
+Hubedge4 - 26 pct
+
+en
+conf t
+router ospf 100
+exit
+intgig0/0/0
+ip ospf 100 area 0
+int se0/1/0
+ip ospf 100 area 0
+int se0/1/1
+ip ospf 100 area 0
+router ospf 100 
+router-id 4.4.4.4
+exit
+int gig0/0/0
+ip ospf priority 0
+ip ospf hello-interval 20
+ip ospf dead-interval 60
+
+
+
+HubEdge1 - 35 pct
+
+en
+conf t
+router ospf 100
+exit
+intgig0/0/0
+ip ospf 100 area 0
+int se0/1/0
+ip ospf 100 area 0
+int se0/1/1
+ip ospf 100 area 0
+router ospf 100 
+router-id 1.1.1.1
+int gig0/0/0
+ip ospf priority 255
+ip ospf hello-interval 20
+ip ospf dead-interval 60
+exit
+
+
+HubEdge3 - 26 pct
+
+en
+conf t
+router ospf 100
+router-id 3.3.3.3
+int gig0/0/0
+ip ospf 100 area 0
+ip ospf priority 0
+ip ospf hello-interval 20
+ip ospf dead-interval 60
+exit
+do write
+do sh hi
+int se0/1/0
+ip ospf 100
+ip ospf 100 area 0
+int se0/1/1
+ip ospf 100 area 0
+exit
+
+
+HubEdge2 - 31 pct
+
+
+en
+conf t
+ip route 0.0.0.0 0.0.0.0 10.100.100.2
+router ospf 100
+default-information originate 
+router-id 2.2.2.2
+int gig0/0/0
+ip ospf 100 area 0
+ip ospf hello-interval 20
+ip ospf dead-interval 60
+int se0/1/0
+ip ospf 100 area 0
+int se0/1/1
+ip ospf 100 area 0
+exit
+do write
+do sh hi
+
+
+
+
+Pitest: - 12 pct
+
+en
+conf t
+router ospf 100
+exit
+int se0/1/0
+ip ospf 100 area 0
+int se0/1/1
+ip ospf 100 area 0
+exit
+
+Buzau: - 15 pct
+en
+conf t
+router ospf 100
+network 195.78.88.0 0.0.0.255 area 0 
+int se0/1/0
+ip ospf 100 area 0
+int se0/1/1
+ip ospf 100 area 0
+
+
+
+============== 
+
+Subiectul 8 - IPv6 
+
+Rezovare DHCP:
+84 pct
+
+Subpunctul 1:
+
+Split_Router_Layer1 -> Stateless
+en
+conf t
+ipv6 unicast-routing
+int Gig0/0/1
+ipv6 address fe80::1 link-local
+ipv6 add 2001:db8:acad:66::1/64
+no sh
+exit
+ipv6 dhcp pool Split_Layer1
+dns-server 2001:db8:acad:66::254
+domain-name acadnet2024.com
+int gig0/0/1
+ipv6 nd other-config-flag
+ipv6 dhcp server Split_Layer1
+exit
+exit
+wr
+exit
+
+
+Subpunctul 2:
+
+
+Split_Router_Layer2 -> stateful
+89pct
+en
+conf t
+ipv6 unicast-routing
+ipv6 dhcp pool Split_Layer2
+address prefix 2001:db8:acad:67::/64
+dns-server 2001:db8:acad:67::255
+domain-name acadnet2024.com
+exit
+int gig0/0/1
+ipv6 address fe80::1 link-local
+ipv6 address 2001:db8:acad:67::1/64
+ipv6 dhcp server Split_Layer2
+ipv6 nd managed-config-flag
+no sh
+exit
+exit
+wr
+exit
+
+
+Subpunctul 3:
+Core_Split_Router 
+
+en
+conf t
+ipv6 unicast-routing 
+ipv6 route 2001:DB8:ACAD:66::/64 2001:DB8:ACAD:64::2
+ipv6 route 2001:DB8:ACAD:67::/64 2001:DB8:ACAD:65::2
+do write
+exit
+exit
+exit
+
+Split_Router_Layer2 - 6 pct
+
+en
+conf t
+ipv6 route 2001:DB8:ACAD:66::/64 2001:DB8:ACAD:65::1 
+do write
+exit
+exit
+exit
+
+Split_Router_Layer1
+
+en
+conf t
+ipv6 route 2001:DB8:ACAD:67::/64 2001:DB8:ACAD:64::1
+do write
+exit
+exit
+exit

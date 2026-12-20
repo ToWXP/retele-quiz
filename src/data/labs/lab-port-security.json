@@ -1,0 +1,934 @@
+{
+ "id": "lab-port-security",
+ "title": "Securitatea porturilor pe switch",
+ "source": "original",
+ "difficulty": 2,
+ "durationMin": 25,
+ "topics": [
+  "m2-securitate-switch",
+  "m2-securitate-lan"
+ ],
+ "intro": "SW1 este switch-ul de acces al unui birou și rulează cu setările din fabrică. Trebuie protejat împotriva dispozitivelor neautorizate.\n\nConexiuni pe SW1:\n- `Fa0/1` - PC1, adresa MAC `00D0.BC11.0001`\n- `Fa0/2` - PC2, `Fa0/3` - PC3, `Fa0/4` - PC4\n- `Gi0/1` - routerul R1 (`192.168.50.1`)\n- `Gi0/2` - serverul SRV1 (`192.168.50.100`)\n- `Fa0/5` - `Fa0/24`: porturi nefolosite\n\nAdresele IP sunt configurate. La final, toate PC-urile trebuie să ajungă în continuare la R1 și la SRV1.",
+ "topology": {
+  "devices": [
+   {
+    "id": "R1",
+    "kind": "router",
+    "x": 350,
+    "y": 90,
+    "interfaces": [
+     "GigabitEthernet0/0/0"
+    ],
+    "startup": [
+     "hostname R1",
+     "interface GigabitEthernet0/0/0",
+     "ip address 192.168.50.1 255.255.255.0",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "SRV1",
+    "kind": "server",
+    "x": 650,
+    "y": 90,
+    "config": {
+     "ip": "192.168.50.100",
+     "mask": "255.255.255.0",
+     "gateway": "192.168.50.1"
+    }
+   },
+   {
+    "id": "SW1",
+    "kind": "switch",
+    "x": 500,
+    "y": 250,
+    "startup": [
+     "hostname SW1"
+    ]
+   },
+   {
+    "id": "PC1",
+    "kind": "pc",
+    "x": 200,
+    "y": 430,
+    "config": {
+     "mac": "00d0.bc11.0001",
+     "ip": "192.168.50.11",
+     "mask": "255.255.255.0",
+     "gateway": "192.168.50.1"
+    }
+   },
+   {
+    "id": "PC2",
+    "kind": "pc",
+    "x": 400,
+    "y": 430,
+    "config": {
+     "mac": "00d0.bc11.0002",
+     "ip": "192.168.50.12",
+     "mask": "255.255.255.0",
+     "gateway": "192.168.50.1"
+    }
+   },
+   {
+    "id": "PC3",
+    "kind": "pc",
+    "x": 600,
+    "y": 430,
+    "config": {
+     "mac": "00d0.bc11.0003",
+     "ip": "192.168.50.13",
+     "mask": "255.255.255.0",
+     "gateway": "192.168.50.1"
+    }
+   },
+   {
+    "id": "PC4",
+    "kind": "pc",
+    "x": 800,
+    "y": 430,
+    "config": {
+     "mac": "00d0.bc11.0004",
+     "ip": "192.168.50.14",
+     "mask": "255.255.255.0",
+     "gateway": "192.168.50.1"
+    }
+   }
+  ],
+  "links": [
+   {
+    "a": "R1:GigabitEthernet0/0/0",
+    "b": "SW1:GigabitEthernet0/1"
+   },
+   {
+    "a": "SW1:GigabitEthernet0/2",
+    "b": "SRV1:FastEthernet0"
+   },
+   {
+    "a": "SW1:FastEthernet0/1",
+    "b": "PC1:FastEthernet0"
+   },
+   {
+    "a": "SW1:FastEthernet0/2",
+    "b": "PC2:FastEthernet0"
+   },
+   {
+    "a": "SW1:FastEthernet0/3",
+    "b": "PC3:FastEthernet0"
+   },
+   {
+    "a": "SW1:FastEthernet0/4",
+    "b": "PC4:FastEthernet0"
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "VLAN și porturi de acces",
+   "points": 15,
+   "text": "Creează VLAN-ul 50 cu numele `ANGAJATI` și configurează `Fa0/1` - `Fa0/4`, `Gi0/1` și `Gi0/2` ca porturi de acces statice în acest VLAN.",
+   "hints": [
+    "Port security funcționează doar pe porturi cu mod static, nu pe cele dinamice.",
+    "Folosește `interface range` pentru mai multe porturi."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "vlan 50",
+     "has": "name ANGAJATI",
+     "desc": "SW1: VLAN-ul 50 cu numele ANGAJATI lipsește"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/1",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/1",
+     "has": "switchport access vlan 50"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport access vlan 50"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport access vlan 50"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport access vlan 50"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface GigabitEthernet0/1",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface GigabitEthernet0/1",
+     "has": "switchport access vlan 50"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface GigabitEthernet0/2",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface GigabitEthernet0/2",
+     "has": "switchport access vlan 50"
+    },
+    {
+     "type": "ping",
+     "from": "PC1",
+     "to": "192.168.50.1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC4",
+     "to": "SRV1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "SW1": [
+     "enable",
+     "configure terminal",
+     "vlan 50",
+     "name ANGAJATI",
+     "exit",
+     "interface range FastEthernet0/1 - 4, GigabitEthernet0/1 - 2",
+     "switchport mode access",
+     "switchport access vlan 50",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t2",
+   "title": "Adresă MAC statică",
+   "points": 20,
+   "text": "Pe `Fa0/1` activează port security astfel încât să fie acceptat doar PC1, cu adresa MAC `00D0.BC11.0001` scrisă static. Numărul maxim de adrese este 1, iar la o încălcare portul se închide (modul `shutdown`).",
+   "hints": [
+    "Fără comanda simplă `switchport port-security`, celelalte setări nu au efect.",
+    "Maximul 1 și modul `shutdown` sunt valorile implicite, deci nu apar în configurație."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/1",
+     "has": "switchport port-security"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/1",
+     "has": "switchport port-security mac-address 00d0.bc11.0001"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/1",
+     "lacks": "switchport port-security violation restrict"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/1",
+     "lacks": "switchport port-security violation protect"
+    },
+    {
+     "type": "ping",
+     "from": "PC1",
+     "to": "192.168.50.1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "SW1": [
+     "enable",
+     "configure terminal",
+     "interface FastEthernet0/1",
+     "switchport port-security maximum 1",
+     "switchport port-security mac-address 00d0.bc11.0001",
+     "switchport port-security violation shutdown",
+     "switchport port-security",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t3",
+   "title": "Învățare sticky",
+   "points": 20,
+   "text": "Pe `Fa0/2` și `Fa0/3` activează port security cu cel mult 2 adrese MAC, învățate dinamic și păstrate în configurație (sticky). La o încălcare, traficul necunoscut este eliminat, portul rămâne activ, iar contorul de încălcări crește.",
+   "hints": [
+    "Modul care elimină traficul și numără încălcările este `restrict`.",
+    "Învățarea sticky se activează cu `switchport port-security mac-address sticky`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport port-security"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport port-security maximum 2"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport port-security mac-address sticky"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport port-security violation restrict"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport port-security"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport port-security maximum 2"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport port-security mac-address sticky"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport port-security violation restrict"
+    },
+    {
+     "type": "ping",
+     "from": "PC2",
+     "to": "SRV1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC3",
+     "to": "SRV1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "SW1": [
+     "enable",
+     "configure terminal",
+     "interface range FastEthernet0/2 - 3",
+     "switchport port-security maximum 2",
+     "switchport port-security mac-address sticky",
+     "switchport port-security violation restrict",
+     "switchport port-security",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t4",
+   "title": "Mod protect și expirare",
+   "points": 15,
+   "text": "Pe `Fa0/4` activează port security cu cel mult 3 adrese MAC. La o încălcare, traficul necunoscut este eliminat fără mesaje și fără ca încălcările să fie numărate. Adresele învățate expiră după 10 minute de inactivitate.",
+   "hints": [
+    "Modul care elimină traficul fără nicio notificare este `protect`.",
+    "Expirarea are două setări: `aging time` și `aging type`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport port-security"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport port-security maximum 3"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport port-security violation protect"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport port-security aging time 10"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport port-security aging type inactivity"
+    },
+    {
+     "type": "ping",
+     "from": "PC4",
+     "to": "192.168.50.1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "SW1": [
+     "enable",
+     "configure terminal",
+     "interface FastEthernet0/4",
+     "switchport port-security maximum 3",
+     "switchport port-security violation protect",
+     "switchport port-security aging time 10",
+     "switchport port-security aging type inactivity",
+     "switchport port-security",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t5",
+   "title": "Porturi nefolosite",
+   "points": 20,
+   "text": "Creează VLAN-ul 999 cu numele `PARCARE`. Configurează toate porturile nefolosite, `Fa0/5` - `Fa0/24`, ca porturi de acces statice în VLAN-ul 999 și oprește-le administrativ.",
+   "hints": [
+    "Configurează toate cele 20 de porturi deodată, cu `interface range`.",
+    "Oprirea administrativă se face cu `shutdown`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "vlan 999",
+     "has": "name PARCARE",
+     "desc": "SW1: VLAN-ul 999 cu numele PARCARE lipsește"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/5",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/6",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/6",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/6",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/7",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/7",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/7",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/8",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/8",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/8",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/9",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/9",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/9",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/10",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/10",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/10",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/11",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/11",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/11",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/12",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/12",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/12",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/13",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/13",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/13",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/14",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/14",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/14",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/15",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/15",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/15",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/16",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/16",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/16",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/17",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/17",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/17",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/18",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/18",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/18",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/19",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/19",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/19",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/20",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/20",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/20",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/21",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/21",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/21",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/22",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/22",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/22",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/23",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/23",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/23",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/24",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/24",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/24",
+     "has": "shutdown"
+    },
+    {
+     "type": "ping",
+     "from": "PC1",
+     "to": "SRV1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "SW1": [
+     "enable",
+     "configure terminal",
+     "vlan 999",
+     "name PARCARE",
+     "exit",
+     "interface range FastEthernet0/5 - 24",
+     "switchport mode access",
+     "switchport access vlan 999",
+     "shutdown",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t6",
+   "title": "Protecție împotriva switch-urilor neautorizate",
+   "points": 10,
+   "text": "Pe `Fa0/1` - `Fa0/4` activează, direct pe interfețe, PortFast și BPDU Guard, astfel încât un switch conectat de un angajat să ducă la închiderea portului.",
+   "hints": [
+    "Comenzile încep cu `spanning-tree` și se dau în modul interfață."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/1",
+     "has": "spanning-tree portfast"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/1",
+     "has": "spanning-tree bpduguard enable"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/2",
+     "has": "spanning-tree portfast"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/2",
+     "has": "spanning-tree bpduguard enable"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/3",
+     "has": "spanning-tree portfast"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/3",
+     "has": "spanning-tree bpduguard enable"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/4",
+     "has": "spanning-tree portfast"
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/4",
+     "has": "spanning-tree bpduguard enable"
+    },
+    {
+     "type": "ping",
+     "from": "PC1",
+     "to": "SRV1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC2",
+     "to": "SRV1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC3",
+     "to": "SRV1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC4",
+     "to": "SRV1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "SW1": [
+     "enable",
+     "configure terminal",
+     "interface range FastEthernet0/1 - 4",
+     "spanning-tree portfast",
+     "spanning-tree bpduguard enable",
+     "end"
+    ]
+   }
+  }
+ ]
+}

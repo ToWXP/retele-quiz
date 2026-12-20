@@ -1,0 +1,1392 @@
+{
+ "id": "2026-judeteana",
+ "title": "Practic · Etapa județeană 2026",
+ "source": "acadnet",
+ "stage": "judeteana",
+ "year": 2026,
+ "difficulty": 3,
+ "durationMin": 60,
+ "topics": [
+  "m1-router-baza",
+  "m2-vlan",
+  "m2-intervlan",
+  "m2-dhcpv4",
+  "m2-etherchannel",
+  "m2-fhrp",
+  "m3-acl",
+  "m3-ospf-multi"
+ ],
+ "intro": "O companie are departamentele Dezvoltare, Grafică și Testare, legate printr-un nucleu de routere.\n\nEnunțul original nu este disponibil: cerințele și topologia sunt reconstruite din barem. Topologia a fost redusă la echipamentele reprezentative (baremul cuprinde peste 30), iar numele, VLAN-urile și adresele din barem au fost păstrate.\n\nNucleul (adresele sunt deja configurate):\n- `LinkRouter_1` Gi0/0 101.202.101.1 și `LinkRouter_3` Gi0/0 101.202.101.3, în rețeaua 101.202.101.0/24, alături de `SwLan` (101.202.101.10)\n- `LinkRouter_1` Gi0/1 - `MainRouter_Development` Gi0/0: 172.16.0.0/30\n- `LinkRouter_1` Gi0/2 - `MainRouter_Art` Gi0/0: 172.16.0.4/30\n- `LinkRouter_3` Gi0/1 - `MainRouter_Development` Gi0/1: 172.16.0.8/30\n- `LinkRouter_3` Gi0/2 - `MainRouter_Art` Gi0/1: 172.16.0.12/30\n\nDepartamentul de Dezvoltare:\n- `MainRouter_Development` Gi0/2 - `SwDev_3` Gi0/1\n- `SwDev_3` Fa0/5-8 - `SwDev_4` Fa0/1-4\n- `PC_Floor1` (201.85.32.10) - `SwDev_4` Fa0/11, `PC_Floor3` (201.85.36.100) - `SwDev_3` Fa0/11\n\nDepartamentul de Grafică:\n- `MainRouter_Art` Gi0/2 - `MultilayerSwitch_Art` Gi1/0/1: 172.16.2.0/30\n- `MultilayerSwitch_Art` are SVI-urile VLAN 21 (201.85.34.1/24), VLAN 22 (201.85.35.129/25) și VLAN 71 (193.87.71.1/24)\n- `Server_DHCP` (193.87.71.2) - VLAN 71, `PC_Design` - VLAN 21\n\nDepartamentul de Testare (rețea separată):\n- `Router_Auto`: Gi0/0 192.168.3.1 (`Server_QA_Automation`, 192.168.3.10), Gi0/1 192.168.1.1 (`PC_QA_Manual`, 192.168.1.10)",
+ "topology": {
+  "devices": [
+   {
+    "id": "SwLan",
+    "kind": "switch",
+    "x": 400,
+    "y": 50,
+    "startup": [
+     "hostname SwLan",
+     "interface Vlan1",
+     "ip address 101.202.101.10 255.255.255.0",
+     "no shutdown",
+     "exit",
+     "ip default-gateway 101.202.101.5"
+    ]
+   },
+   {
+    "id": "LinkRouter_1",
+    "kind": "router",
+    "x": 280,
+    "y": 160,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1",
+     "GigabitEthernet0/2"
+    ],
+    "startup": [
+     "interface GigabitEthernet0/0",
+     "ip address 101.202.101.1 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/1",
+     "ip address 172.16.0.1 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/2",
+     "ip address 172.16.0.5 255.255.255.252",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "LinkRouter_3",
+    "kind": "router",
+    "x": 520,
+    "y": 160,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1",
+     "GigabitEthernet0/2"
+    ],
+    "startup": [
+     "interface GigabitEthernet0/0",
+     "ip address 101.202.101.3 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/1",
+     "ip address 172.16.0.9 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/2",
+     "ip address 172.16.0.13 255.255.255.252",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "MainRouter_Development",
+    "kind": "router",
+    "x": 280,
+    "y": 300,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1",
+     "GigabitEthernet0/2"
+    ],
+    "startup": [
+     "interface GigabitEthernet0/0",
+     "ip address 172.16.0.2 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/1",
+     "ip address 172.16.0.10 255.255.255.252",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "MainRouter_Art",
+    "kind": "router",
+    "x": 520,
+    "y": 300,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1",
+     "GigabitEthernet0/2"
+    ],
+    "startup": [
+     "interface GigabitEthernet0/0",
+     "ip address 172.16.0.6 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/1",
+     "ip address 172.16.0.14 255.255.255.252",
+     "no shutdown",
+     "interface GigabitEthernet0/2",
+     "ip address 172.16.2.1 255.255.255.252",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "SwDev_3",
+    "kind": "switch",
+    "x": 280,
+    "y": 420,
+    "startup": [
+     "hostname SwDev_3"
+    ]
+   },
+   {
+    "id": "SwDev_4",
+    "kind": "switch",
+    "x": 100,
+    "y": 420,
+    "startup": [
+     "hostname SwDev_4"
+    ]
+   },
+   {
+    "id": "PC_Floor1",
+    "kind": "pc",
+    "x": 100,
+    "y": 540,
+    "config": {
+     "ip": "201.85.32.10",
+     "mask": "255.255.254.0",
+     "gateway": "201.85.32.1"
+    }
+   },
+   {
+    "id": "PC_Floor3",
+    "kind": "pc",
+    "x": 280,
+    "y": 540,
+    "config": {
+     "ip": "201.85.36.100",
+     "mask": "255.255.255.240",
+     "gateway": "201.85.36.97"
+    }
+   },
+   {
+    "id": "MultilayerSwitch_Art",
+    "kind": "l3switch",
+    "x": 520,
+    "y": 420,
+    "startup": [
+     "hostname MultilayerSwitch_Art",
+     "ip routing",
+     "vlan 21",
+     "name Design",
+     "vlan 22",
+     "name Textures",
+     "vlan 71",
+     "name Servers",
+     "interface GigabitEthernet1/0/1",
+     "no switchport",
+     "ip address 172.16.2.2 255.255.255.252",
+     "interface GigabitEthernet1/0/2",
+     "switchport mode access",
+     "switchport access vlan 71",
+     "interface GigabitEthernet1/0/11",
+     "switchport mode access",
+     "switchport access vlan 21",
+     "interface GigabitEthernet1/0/12",
+     "switchport mode access",
+     "switchport access vlan 22",
+     "interface Vlan21",
+     "ip address 201.85.34.1 255.255.255.0",
+     "no shutdown",
+     "interface Vlan22",
+     "ip address 201.85.35.129 255.255.255.128",
+     "no shutdown",
+     "interface Vlan71",
+     "ip address 193.87.71.1 255.255.255.0",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "Server_DHCP",
+    "kind": "server",
+    "x": 450,
+    "y": 540,
+    "config": {
+     "ip": "193.87.71.2",
+     "mask": "255.255.255.0",
+     "gateway": "193.87.71.1",
+     "services": []
+    }
+   },
+   {
+    "id": "PC_Design",
+    "kind": "pc",
+    "x": 600,
+    "y": 540,
+    "config": {}
+   },
+   {
+    "id": "Router_Auto",
+    "kind": "router",
+    "x": 820,
+    "y": 300,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1"
+    ],
+    "startup": [
+     "hostname Router_Auto",
+     "interface GigabitEthernet0/0",
+     "ip address 192.168.3.1 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/1",
+     "ip address 192.168.1.1 255.255.255.0",
+     "no shutdown"
+    ]
+   },
+   {
+    "id": "PC_QA_Manual",
+    "kind": "pc",
+    "x": 820,
+    "y": 160,
+    "config": {
+     "ip": "192.168.1.10",
+     "mask": "255.255.255.0",
+     "gateway": "192.168.1.1"
+    }
+   },
+   {
+    "id": "Server_QA_Automation",
+    "kind": "server",
+    "x": 820,
+    "y": 440,
+    "config": {
+     "ip": "192.168.3.10",
+     "mask": "255.255.255.0",
+     "gateway": "192.168.3.1",
+     "services": [
+      "http",
+      "ssh"
+     ]
+    }
+   }
+  ],
+  "links": [
+   {
+    "a": "SwLan:GigabitEthernet0/1",
+    "b": "LinkRouter_1:GigabitEthernet0/0"
+   },
+   {
+    "a": "SwLan:GigabitEthernet0/2",
+    "b": "LinkRouter_3:GigabitEthernet0/0"
+   },
+   {
+    "a": "LinkRouter_1:GigabitEthernet0/1",
+    "b": "MainRouter_Development:GigabitEthernet0/0"
+   },
+   {
+    "a": "LinkRouter_1:GigabitEthernet0/2",
+    "b": "MainRouter_Art:GigabitEthernet0/0"
+   },
+   {
+    "a": "LinkRouter_3:GigabitEthernet0/1",
+    "b": "MainRouter_Development:GigabitEthernet0/1"
+   },
+   {
+    "a": "LinkRouter_3:GigabitEthernet0/2",
+    "b": "MainRouter_Art:GigabitEthernet0/1"
+   },
+   {
+    "a": "MainRouter_Development:GigabitEthernet0/2",
+    "b": "SwDev_3:GigabitEthernet0/1"
+   },
+   {
+    "a": "SwDev_3:FastEthernet0/5",
+    "b": "SwDev_4:FastEthernet0/1"
+   },
+   {
+    "a": "SwDev_3:FastEthernet0/6",
+    "b": "SwDev_4:FastEthernet0/2"
+   },
+   {
+    "a": "SwDev_3:FastEthernet0/7",
+    "b": "SwDev_4:FastEthernet0/3"
+   },
+   {
+    "a": "SwDev_3:FastEthernet0/8",
+    "b": "SwDev_4:FastEthernet0/4"
+   },
+   {
+    "a": "SwDev_4:FastEthernet0/11",
+    "b": "PC_Floor1:FastEthernet0"
+   },
+   {
+    "a": "SwDev_3:FastEthernet0/11",
+    "b": "PC_Floor3:FastEthernet0"
+   },
+   {
+    "a": "MainRouter_Art:GigabitEthernet0/2",
+    "b": "MultilayerSwitch_Art:GigabitEthernet1/0/1"
+   },
+   {
+    "a": "MultilayerSwitch_Art:GigabitEthernet1/0/2",
+    "b": "Server_DHCP:FastEthernet0"
+   },
+   {
+    "a": "MultilayerSwitch_Art:GigabitEthernet1/0/11",
+    "b": "PC_Design:FastEthernet0"
+   },
+   {
+    "a": "Router_Auto:GigabitEthernet0/1",
+    "b": "PC_QA_Manual:FastEthernet0"
+   },
+   {
+    "a": "Router_Auto:GigabitEthernet0/0",
+    "b": "Server_QA_Automation:FastEthernet0"
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "Configurare de bază",
+   "points": 5,
+   "text": "Pe routerele `MainRouter_Development`, `MainRouter_Art`, `LinkRouter_1`, `LinkRouter_3`:\n- hostname-ul este identic cu numele din topologie\n- bannerul MOTD conține mesajul `Accesul neautorizat pe acest router este strict interzis!`\n- căutarea DNS a comenzilor greșite este dezactivată",
+   "hints": [
+    "Delimitatorul bannerului nu poate fi un caracter care apare în mesaj, de exemplu folosiți `@`.",
+    "`no ip domain-lookup`"
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "MainRouter_Development",
+     "has": "hostname MainRouter_Development",
+     "desc": "Hostname-ul trebuie să fie MainRouter_Development"
+    },
+    {
+     "type": "config",
+     "device": "MainRouter_Development",
+     "matches": "^banner motd .*Accesul neautorizat pe acest router este strict interzis!",
+     "desc": "MainRouter_Development: bannerul MOTD trebuie să conțină mesajul cerut"
+    },
+    {
+     "type": "config",
+     "device": "MainRouter_Development",
+     "has": "no ip domain-lookup",
+     "desc": "MainRouter_Development: căutarea DNS trebuie dezactivată"
+    },
+    {
+     "type": "config",
+     "device": "MainRouter_Art",
+     "has": "hostname MainRouter_Art",
+     "desc": "Hostname-ul trebuie să fie MainRouter_Art"
+    },
+    {
+     "type": "config",
+     "device": "MainRouter_Art",
+     "matches": "^banner motd .*Accesul neautorizat pe acest router este strict interzis!",
+     "desc": "MainRouter_Art: bannerul MOTD trebuie să conțină mesajul cerut"
+    },
+    {
+     "type": "config",
+     "device": "MainRouter_Art",
+     "has": "no ip domain-lookup",
+     "desc": "MainRouter_Art: căutarea DNS trebuie dezactivată"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_1",
+     "has": "hostname LinkRouter_1",
+     "desc": "Hostname-ul trebuie să fie LinkRouter_1"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_1",
+     "matches": "^banner motd .*Accesul neautorizat pe acest router este strict interzis!",
+     "desc": "LinkRouter_1: bannerul MOTD trebuie să conțină mesajul cerut"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_1",
+     "has": "no ip domain-lookup",
+     "desc": "LinkRouter_1: căutarea DNS trebuie dezactivată"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_3",
+     "has": "hostname LinkRouter_3",
+     "desc": "Hostname-ul trebuie să fie LinkRouter_3"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_3",
+     "matches": "^banner motd .*Accesul neautorizat pe acest router este strict interzis!",
+     "desc": "LinkRouter_3: bannerul MOTD trebuie să conțină mesajul cerut"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_3",
+     "has": "no ip domain-lookup",
+     "desc": "LinkRouter_3: căutarea DNS trebuie dezactivată"
+    }
+   ],
+   "solution": {
+    "MainRouter_Development": [
+     "enable",
+     "configure terminal",
+     "hostname MainRouter_Development",
+     "banner motd @###Accesul neautorizat pe acest router este strict interzis!###@",
+     "no ip domain-lookup",
+     "end",
+     "write memory"
+    ],
+    "MainRouter_Art": [
+     "enable",
+     "configure terminal",
+     "hostname MainRouter_Art",
+     "banner motd @###Accesul neautorizat pe acest router este strict interzis!###@",
+     "no ip domain-lookup",
+     "end",
+     "write memory"
+    ],
+    "LinkRouter_1": [
+     "enable",
+     "configure terminal",
+     "hostname LinkRouter_1",
+     "banner motd @###Accesul neautorizat pe acest router este strict interzis!###@",
+     "no ip domain-lookup",
+     "end",
+     "write memory"
+    ],
+    "LinkRouter_3": [
+     "enable",
+     "configure terminal",
+     "hostname LinkRouter_3",
+     "banner motd @###Accesul neautorizat pe acest router este strict interzis!###@",
+     "no ip domain-lookup",
+     "end",
+     "write memory"
+    ]
+   }
+  },
+  {
+   "id": "t2",
+   "title": "VLAN-uri și trunk-uri",
+   "points": 15,
+   "text": "Pe `SwDev_3` și `SwDev_4`:\n- creați VLAN 31 (`Dev_Floor1`), VLAN 32 (`Dev_Floor2`) și VLAN 33 (`Dev_Floor3`)\n- configurați ca trunk (static) toate legăturile dintre cele două switch-uri și legătura lui `SwDev_3` cu `MainRouter_Development`\n- configurați în modul access porturile calculatoarelor: `PC_Floor1` în VLAN 31, `PC_Floor3` în VLAN 33",
+   "hints": [
+    "`interface range` scurtează configurarea porturilor identice.",
+    "Legăturile și porturile exacte sunt în introducere."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "SwDev_3",
+     "section": "vlan 31",
+     "has": "name Dev_Floor1",
+     "desc": "SwDev_3: lipsește VLAN 31 cu numele Dev_Floor1"
+    },
+    {
+     "type": "config",
+     "device": "SwDev_3",
+     "section": "vlan 32",
+     "has": "name Dev_Floor2",
+     "desc": "SwDev_3: lipsește VLAN 32 cu numele Dev_Floor2"
+    },
+    {
+     "type": "config",
+     "device": "SwDev_3",
+     "section": "vlan 33",
+     "has": "name Dev_Floor3",
+     "desc": "SwDev_3: lipsește VLAN 33 cu numele Dev_Floor3"
+    },
+    {
+     "type": "config",
+     "device": "SwDev_4",
+     "section": "vlan 31",
+     "has": "name Dev_Floor1",
+     "desc": "SwDev_4: lipsește VLAN 31 cu numele Dev_Floor1"
+    },
+    {
+     "type": "config",
+     "device": "SwDev_4",
+     "section": "vlan 32",
+     "has": "name Dev_Floor2",
+     "desc": "SwDev_4: lipsește VLAN 32 cu numele Dev_Floor2"
+    },
+    {
+     "type": "config",
+     "device": "SwDev_4",
+     "section": "vlan 33",
+     "has": "name Dev_Floor3",
+     "desc": "SwDev_4: lipsește VLAN 33 cu numele Dev_Floor3"
+    },
+    {
+     "type": "config",
+     "device": "SwDev_3",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport mode trunk",
+     "desc": "SwDev_3 FastEthernet0/5: portul trebuie să fie trunk"
+    },
+    {
+     "type": "config",
+     "device": "SwDev_3",
+     "section": "interface FastEthernet0/6",
+     "has": "switchport mode trunk",
+     "desc": "SwDev_3 FastEthernet0/6: portul trebuie să fie trunk"
+    },
+    {
+     "type": "config",
+     "device": "SwDev_3",
+     "section": "interface FastEthernet0/7",
+     "has": "switchport mode trunk",
+     "desc": "SwDev_3 FastEthernet0/7: portul trebuie să fie trunk"
+    },
+    {
+     "type": "config",
+     "device": "SwDev_3",
+     "section": "interface FastEthernet0/8",
+     "has": "switchport mode trunk",
+     "desc": "SwDev_3 FastEthernet0/8: portul trebuie să fie trunk"
+    },
+    {
+     "type": "config",
+     "device": "SwDev_3",
+     "section": "interface GigabitEthernet0/1",
+     "has": "switchport mode trunk",
+     "desc": "SwDev_3 GigabitEthernet0/1: portul trebuie să fie trunk"
+    },
+    {
+     "type": "config",
+     "device": "SwDev_4",
+     "section": "interface FastEthernet0/1",
+     "has": "switchport mode trunk",
+     "desc": "SwDev_4 FastEthernet0/1: portul trebuie să fie trunk"
+    },
+    {
+     "type": "config",
+     "device": "SwDev_4",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport mode trunk",
+     "desc": "SwDev_4 FastEthernet0/2: portul trebuie să fie trunk"
+    },
+    {
+     "type": "config",
+     "device": "SwDev_4",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport mode trunk",
+     "desc": "SwDev_4 FastEthernet0/3: portul trebuie să fie trunk"
+    },
+    {
+     "type": "config",
+     "device": "SwDev_4",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport mode trunk",
+     "desc": "SwDev_4 FastEthernet0/4: portul trebuie să fie trunk"
+    },
+    {
+     "type": "config",
+     "device": "SwDev_4",
+     "section": "interface FastEthernet0/11",
+     "has": "switchport mode access",
+     "desc": "SwDev_4 Fa0/11: portul trebuie să fie în modul access"
+    },
+    {
+     "type": "config",
+     "device": "SwDev_4",
+     "section": "interface FastEthernet0/11",
+     "has": "switchport access vlan 31",
+     "desc": "SwDev_4 Fa0/11: PC_Floor1 trebuie să fie în VLAN 31"
+    },
+    {
+     "type": "config",
+     "device": "SwDev_3",
+     "section": "interface FastEthernet0/11",
+     "has": "switchport mode access",
+     "desc": "SwDev_3 Fa0/11: portul trebuie să fie în modul access"
+    },
+    {
+     "type": "config",
+     "device": "SwDev_3",
+     "section": "interface FastEthernet0/11",
+     "has": "switchport access vlan 33",
+     "desc": "SwDev_3 Fa0/11: PC_Floor3 trebuie să fie în VLAN 33"
+    }
+   ],
+   "solution": {
+    "SwDev_3": [
+     "enable",
+     "configure terminal",
+     "vlan 31",
+     "name Dev_Floor1",
+     "vlan 32",
+     "name Dev_Floor2",
+     "vlan 33",
+     "name Dev_Floor3",
+     "exit",
+     "interface range FastEthernet0/5 - 8",
+     "switchport mode trunk",
+     "interface GigabitEthernet0/1",
+     "switchport mode trunk",
+     "interface FastEthernet0/11",
+     "switchport mode access",
+     "switchport access vlan 33",
+     "end",
+     "write memory"
+    ],
+    "SwDev_4": [
+     "enable",
+     "configure terminal",
+     "vlan 31",
+     "name Dev_Floor1",
+     "vlan 32",
+     "name Dev_Floor2",
+     "vlan 33",
+     "name Dev_Floor3",
+     "exit",
+     "interface range FastEthernet0/1 - 4",
+     "switchport mode trunk",
+     "interface FastEthernet0/11",
+     "switchport mode access",
+     "switchport access vlan 31",
+     "end",
+     "write memory"
+    ]
+   }
+  },
+  {
+   "id": "t3",
+   "title": "Rutare inter-VLAN",
+   "points": 10,
+   "text": "Configurați Router-on-a-Stick pe interfața Gi0/2 a lui `MainRouter_Development`, cu câte o subinterfață care poartă numărul VLAN-ului:\n- VLAN 31: 201.85.32.1/23\n- VLAN 32: 201.85.36.1/26\n- VLAN 33: 201.85.36.97/28",
+   "hints": [
+    "Pe subinterfață, `encapsulation dot1Q <vlan>` trebuie dată înainte de `ip address`.",
+    "Interfața fizică este inițial oprită.",
+    "Măști: /23 → 255.255.254.0, /26 → 255.255.255.192, /28 → 255.255.255.240."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "MainRouter_Development",
+     "section": "interface GigabitEthernet0/2.32",
+     "has": "encapsulation dot1Q 32",
+     "desc": "Subinterfața Gi0/2.32 trebuie să folosească VLAN 32"
+    },
+    {
+     "type": "route",
+     "device": "MainRouter_Development",
+     "prefix": "201.85.36.0/26",
+     "source": "C"
+    },
+    {
+     "type": "ping",
+     "from": "PC_Floor1",
+     "to": "201.85.32.1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Floor1",
+     "to": "201.85.36.1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Floor1",
+     "to": "PC_Floor3",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "MainRouter_Development": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/2",
+     "no shutdown",
+     "interface GigabitEthernet0/2.31",
+     "encapsulation dot1Q 31",
+     "ip address 201.85.32.1 255.255.254.0",
+     "interface GigabitEthernet0/2.32",
+     "encapsulation dot1Q 32",
+     "ip address 201.85.36.1 255.255.255.192",
+     "interface GigabitEthernet0/2.33",
+     "encapsulation dot1Q 33",
+     "ip address 201.85.36.97 255.255.255.240",
+     "end",
+     "write memory"
+    ]
+   }
+  },
+  {
+   "id": "t4",
+   "title": "DHCP cu relay",
+   "points": 15,
+   "text": "Calculatoarele din Grafică primesc adrese de la `Server_DHCP` (193.87.71.2).\n\nPe `Server_DHCP` porniți serviciul DHCP și creați pool-urile:\n- `Pool_Design` (VLAN 21): gateway 201.85.34.1, DNS 193.87.71.4, start 201.85.34.2, masca 255.255.255.0, maximum 253 de utilizatori\n- `Pool_Textures` (VLAN 22): gateway 201.85.35.129, DNS 193.87.71.4, start 201.85.35.130, masca 255.255.255.128, maximum 125 de utilizatori\n\nPe `MultilayerSwitch_Art` configurați retransmiterea cererilor DHCP din VLAN 21 și VLAN 22 către server, apoi activați DHCP pe `PC_Design`.",
+   "hints": [
+    "Pe server: `dhcp on`, apoi `dhcp pool <nume> gateway <ip> dns <ip> start <ip> mask <masca> max <n>`.",
+    "Cererile DHCP sunt broadcast; pe SVI-ul fiecărui VLAN e nevoie de `ip helper-address`.",
+    "Pe PC: `ip dhcp`."
+   ],
+   "checks": [
+    {
+     "type": "pcip",
+     "device": "PC_Design",
+     "inSubnet": "201.85.34.0/24",
+     "gateway": "201.85.34.1"
+    },
+    {
+     "type": "config",
+     "device": "Server_DHCP",
+     "has": "dhcp pool Pool_Design gateway 201.85.34.1 dns 193.87.71.4 start 201.85.34.2 mask 255.255.255.0 max 253",
+     "desc": "Server_DHCP: Pool_Design lipsește sau are alți parametri"
+    },
+    {
+     "type": "config",
+     "device": "Server_DHCP",
+     "has": "dhcp pool Pool_Textures gateway 201.85.35.129 dns 193.87.71.4 start 201.85.35.130 mask 255.255.255.128 max 125",
+     "desc": "Server_DHCP: Pool_Textures lipsește sau are alți parametri"
+    },
+    {
+     "type": "config",
+     "device": "MultilayerSwitch_Art",
+     "section": "interface Vlan21",
+     "has": "ip helper-address 193.87.71.2",
+     "desc": "MultilayerSwitch_Art: cererile DHCP din VLAN 21 nu sunt retransmise"
+    },
+    {
+     "type": "config",
+     "device": "MultilayerSwitch_Art",
+     "section": "interface Vlan22",
+     "has": "ip helper-address 193.87.71.2",
+     "desc": "MultilayerSwitch_Art: cererile DHCP din VLAN 22 nu sunt retransmise"
+    },
+    {
+     "type": "ping",
+     "from": "PC_Design",
+     "to": "Server_DHCP",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "MultilayerSwitch_Art": [
+     "enable",
+     "configure terminal",
+     "interface Vlan21",
+     "ip helper-address 193.87.71.2",
+     "interface Vlan22",
+     "ip helper-address 193.87.71.2",
+     "end",
+     "write memory"
+    ],
+    "Server_DHCP": [
+     "dhcp on",
+     "dhcp pool Pool_Design gateway 201.85.34.1 dns 193.87.71.4 start 201.85.34.2 mask 255.255.255.0 max 253",
+     "dhcp pool Pool_Textures gateway 201.85.35.129 dns 193.87.71.4 start 201.85.35.130 mask 255.255.255.128 max 125"
+    ],
+    "PC_Design": [
+     "ip dhcp"
+    ]
+   }
+  },
+  {
+   "id": "t5",
+   "title": "EtherChannel",
+   "points": 10,
+   "text": "Grupați cele patru legături dintre `SwDev_3` (Fa0/5-8) și `SwDev_4` (Fa0/1-4) într-un EtherChannel LACP cu numărul 3 pe ambele switch-uri. Ambele capete inițiază negocierea, iar legătura agregată rămâne trunk.",
+   "hints": [
+    "Modurile LACP sunt `active` și `passive`; doar `active` inițiază negocierea.",
+    "Verificați cu `show etherchannel summary`: porturile trebuie să aibă litera P."
+   ],
+   "checks": [
+    {
+     "type": "etherchannel",
+     "device": "SwDev_3",
+     "group": 3,
+     "ports": [
+      "FastEthernet0/5",
+      "FastEthernet0/6",
+      "FastEthernet0/7",
+      "FastEthernet0/8"
+     ]
+    },
+    {
+     "type": "etherchannel",
+     "device": "SwDev_4",
+     "group": 3,
+     "ports": [
+      "FastEthernet0/1",
+      "FastEthernet0/2",
+      "FastEthernet0/3",
+      "FastEthernet0/4"
+     ]
+    },
+    {
+     "type": "config",
+     "device": "SwDev_3",
+     "section": "interface FastEthernet0/5",
+     "has": "channel-group 3 mode active",
+     "desc": "SwDev_3 trebuie să inițieze negocierea LACP"
+    },
+    {
+     "type": "config",
+     "device": "SwDev_4",
+     "section": "interface FastEthernet0/1",
+     "has": "channel-group 3 mode active",
+     "desc": "SwDev_4 trebuie să inițieze negocierea LACP"
+    },
+    {
+     "type": "ping",
+     "from": "PC_Floor1",
+     "to": "PC_Floor3",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "SwDev_3": [
+     "enable",
+     "configure terminal",
+     "interface range FastEthernet0/5 - 8",
+     "channel-group 3 mode active",
+     "interface Port-channel3",
+     "switchport mode trunk",
+     "end",
+     "write memory"
+    ],
+    "SwDev_4": [
+     "enable",
+     "configure terminal",
+     "interface range FastEthernet0/1 - 4",
+     "channel-group 3 mode active",
+     "interface Port-channel3",
+     "switchport mode trunk",
+     "end",
+     "write memory"
+    ]
+   }
+  },
+  {
+   "id": "t6",
+   "title": "HSRP",
+   "points": 10,
+   "text": "Configurați HSRP, grupul 202, pe interfețele Gi0/0 ale lui `LinkRouter_1` și `LinkRouter_3`:\n- adresa virtuală 101.202.101.5\n- prioritatea 110 pe `LinkRouter_1` și 120 pe `LinkRouter_3`\n- ambele routere folosesc `preempt`\n- ambele routere urmăresc direct interfețele Gi0/1 și Gi0/2 (`track`)",
+   "hints": [
+    "Toate comenzile încep cu `standby 202`. Fără număr, comanda se aplică grupului 0.",
+    "`standby 202 track GigabitEthernet0/1`",
+    "Verificați cu `show standby brief`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "LinkRouter_1",
+     "section": "interface GigabitEthernet0/0",
+     "has": "standby 202 ip 101.202.101.5",
+     "desc": "LinkRouter_1 Gi0/0: lipsește adresa virtuală a grupului 202"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_1",
+     "section": "interface GigabitEthernet0/0",
+     "has": "standby 202 priority 110",
+     "desc": "LinkRouter_1 Gi0/0: prioritatea HSRP trebuie să fie 110"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_1",
+     "section": "interface GigabitEthernet0/0",
+     "matches": "^standby 202 preempt",
+     "desc": "LinkRouter_1: lipsește preempt în grupul 202"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_1",
+     "section": "interface GigabitEthernet0/0",
+     "matches": "^standby 202 track GigabitEthernet0/1( \\d+)?$",
+     "desc": "LinkRouter_1: grupul 202 trebuie să urmărească Gi0/1"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_1",
+     "section": "interface GigabitEthernet0/0",
+     "matches": "^standby 202 track GigabitEthernet0/2( \\d+)?$",
+     "desc": "LinkRouter_1: grupul 202 trebuie să urmărească Gi0/2"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_3",
+     "section": "interface GigabitEthernet0/0",
+     "has": "standby 202 ip 101.202.101.5",
+     "desc": "LinkRouter_3 Gi0/0: lipsește adresa virtuală a grupului 202"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_3",
+     "section": "interface GigabitEthernet0/0",
+     "has": "standby 202 priority 120",
+     "desc": "LinkRouter_3 Gi0/0: prioritatea HSRP trebuie să fie 120"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_3",
+     "section": "interface GigabitEthernet0/0",
+     "matches": "^standby 202 preempt",
+     "desc": "LinkRouter_3: lipsește preempt în grupul 202"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_3",
+     "section": "interface GigabitEthernet0/0",
+     "matches": "^standby 202 track GigabitEthernet0/1( \\d+)?$",
+     "desc": "LinkRouter_3: grupul 202 trebuie să urmărească Gi0/1"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_3",
+     "section": "interface GigabitEthernet0/0",
+     "matches": "^standby 202 track GigabitEthernet0/2( \\d+)?$",
+     "desc": "LinkRouter_3: grupul 202 trebuie să urmărească Gi0/2"
+    },
+    {
+     "type": "ping",
+     "from": "SwLan",
+     "to": "101.202.101.5",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "LinkRouter_1": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0",
+     "standby 202 ip 101.202.101.5",
+     "standby 202 priority 110",
+     "standby 202 preempt",
+     "standby 202 track GigabitEthernet0/1",
+     "standby 202 track GigabitEthernet0/2",
+     "end",
+     "write memory"
+    ],
+    "LinkRouter_3": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0",
+     "standby 202 ip 101.202.101.5",
+     "standby 202 priority 120",
+     "standby 202 preempt",
+     "standby 202 track GigabitEthernet0/1",
+     "standby 202 track GigabitEthernet0/2",
+     "end",
+     "write memory"
+    ]
+   }
+  },
+  {
+   "id": "t7",
+   "title": "ACL pentru QA Automation",
+   "points": 10,
+   "text": "Pe `Router_Auto` creați ACL-ul extins `Block-Access-To-QA_Automation` și aplicați-l pe Gi0/0, în direcția out, astfel încât spre rețeaua 192.168.3.0/24:\n- SSH este interzis din orice sursă\n- ICMP este permis din rețelele 192.168.1.0/24, 192.168.2.0/24 și 192.168.4.0/24 (câte o regulă pentru fiecare, cu destinația 192.168.3.0/24)\n- orice alt trafic este interzis\n\nRețelele 192.168.2.0/24 și 192.168.4.0/24 nu sunt încă conectate.",
+   "hints": [
+    "SSH folosește TCP, portul 22.",
+    "Wildcard mask pentru /24 este 0.0.0.255.",
+    "Direcția `out` filtrează pachetele care pleacă din router spre 192.168.3.0/24."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router_Auto",
+     "section": "ip access-list extended Block-Access-To-QA_Automation",
+     "has": "permit icmp 192.168.1.0 0.0.0.255 192.168.3.0 0.0.0.255",
+     "desc": "Lipsește regula ICMP pentru 192.168.1.0/24"
+    },
+    {
+     "type": "config",
+     "device": "Router_Auto",
+     "section": "ip access-list extended Block-Access-To-QA_Automation",
+     "has": "permit icmp 192.168.2.0 0.0.0.255 192.168.3.0 0.0.0.255",
+     "desc": "Lipsește regula ICMP pentru 192.168.2.0/24"
+    },
+    {
+     "type": "config",
+     "device": "Router_Auto",
+     "section": "ip access-list extended Block-Access-To-QA_Automation",
+     "has": "permit icmp 192.168.4.0 0.0.0.255 192.168.3.0 0.0.0.255",
+     "desc": "Lipsește regula ICMP pentru 192.168.4.0/24"
+    },
+    {
+     "type": "config",
+     "device": "Router_Auto",
+     "section": "interface GigabitEthernet0/0",
+     "has": "ip access-group Block-Access-To-QA_Automation out",
+     "desc": "ACL-ul trebuie aplicat pe Gi0/0, direcția out"
+    },
+    {
+     "type": "ping",
+     "from": "PC_QA_Manual",
+     "to": "Server_QA_Automation",
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC_QA_Manual",
+     "to": "Server_QA_Automation",
+     "proto": "tcp",
+     "port": 22,
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC_QA_Manual",
+     "to": "Server_QA_Automation",
+     "proto": "tcp",
+     "port": 80,
+     "expect": false
+    }
+   ],
+   "solution": {
+    "Router_Auto": [
+     "enable",
+     "configure terminal",
+     "ip access-list extended Block-Access-To-QA_Automation",
+     "deny tcp any 192.168.3.0 0.0.0.255 eq 22",
+     "permit icmp 192.168.1.0 0.0.0.255 192.168.3.0 0.0.0.255",
+     "permit icmp 192.168.2.0 0.0.0.255 192.168.3.0 0.0.0.255",
+     "permit icmp 192.168.4.0 0.0.0.255 192.168.3.0 0.0.0.255",
+     "deny ip any 192.168.3.0 0.0.0.255",
+     "exit",
+     "interface GigabitEthernet0/0",
+     "ip access-group Block-Access-To-QA_Automation out",
+     "end",
+     "write memory"
+    ]
+   }
+  },
+  {
+   "id": "t8",
+   "title": "OSPF multi-area",
+   "points": 25,
+   "text": "Configurați OSPF, procesul 1337.\n\nRouter ID-uri:\n- `MainRouter_Development` 20.20.20.1, `MainRouter_Art` 20.20.20.2\n- `LinkRouter_1` 10.10.10.10, `LinkRouter_3` 10.10.10.8\n- `MultilayerSwitch_Art` 30.30.30.2\n\nArii:\n- aria 0: rețeaua 101.202.101.0/24 și toate legăturile dintre routerele Link și Main\n- aria 1: subinterfețele Gi0/2.31, Gi0/2.32 și Gi0/2.33 ale lui `MainRouter_Development`\n- aria 2: legătura `MainRouter_Art` - `MultilayerSwitch_Art` și rețelele VLAN 21, 22 și 71\n\nPe legăturile dintre routerele Link și Main:\n- hello-interval 5, dead-interval 20\n- prioritatea OSPF este 150 pe `LinkRouter_1` și 200 pe `LinkRouter_3`\n\nLa final, toate departamentele din nucleu trebuie să comunice între ele.",
+   "hints": [
+    "Timerele trebuie să fie identice la ambele capete, altfel vecinătatea nu se formează.",
+    "Puteți folosi `network ... area` sau, pe interfață, `ip ospf 1337 area <n>`.",
+    "Verificați cu `show ip ospf neighbor` și `show ip route ospf`; rutele din alte arii apar cu O IA."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "MainRouter_Development",
+     "section": "router ospf 1337",
+     "has": "router-id 20.20.20.1",
+     "desc": "MainRouter_Development: router ID-ul trebuie să fie 20.20.20.1"
+    },
+    {
+     "type": "config",
+     "device": "MainRouter_Art",
+     "section": "router ospf 1337",
+     "has": "router-id 20.20.20.2",
+     "desc": "MainRouter_Art: router ID-ul trebuie să fie 20.20.20.2"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_1",
+     "section": "router ospf 1337",
+     "has": "router-id 10.10.10.10",
+     "desc": "LinkRouter_1: router ID-ul trebuie să fie 10.10.10.10"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_3",
+     "section": "router ospf 1337",
+     "has": "router-id 10.10.10.8",
+     "desc": "LinkRouter_3: router ID-ul trebuie să fie 10.10.10.8"
+    },
+    {
+     "type": "config",
+     "device": "MultilayerSwitch_Art",
+     "section": "router ospf 1337",
+     "has": "router-id 30.30.30.2",
+     "desc": "MultilayerSwitch_Art: router ID-ul trebuie să fie 30.30.30.2"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_1",
+     "section": "interface GigabitEthernet0/1",
+     "has": "ip ospf hello-interval 5",
+     "desc": "LinkRouter_1 Gi0/1: hello-interval trebuie să fie 5"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_1",
+     "section": "interface GigabitEthernet0/1",
+     "has": "ip ospf dead-interval 20",
+     "desc": "LinkRouter_1 Gi0/1: dead-interval trebuie să fie 20"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_1",
+     "section": "interface GigabitEthernet0/2",
+     "has": "ip ospf hello-interval 5",
+     "desc": "LinkRouter_1 Gi0/2: hello-interval trebuie să fie 5"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_1",
+     "section": "interface GigabitEthernet0/2",
+     "has": "ip ospf dead-interval 20",
+     "desc": "LinkRouter_1 Gi0/2: dead-interval trebuie să fie 20"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_1",
+     "section": "interface GigabitEthernet0/1",
+     "has": "ip ospf priority 150",
+     "desc": "LinkRouter_1 Gi0/1: prioritatea OSPF nu este cea cerută"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_1",
+     "section": "interface GigabitEthernet0/2",
+     "has": "ip ospf priority 150",
+     "desc": "LinkRouter_1 Gi0/2: prioritatea OSPF nu este cea cerută"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_3",
+     "section": "interface GigabitEthernet0/1",
+     "has": "ip ospf hello-interval 5",
+     "desc": "LinkRouter_3 Gi0/1: hello-interval trebuie să fie 5"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_3",
+     "section": "interface GigabitEthernet0/1",
+     "has": "ip ospf dead-interval 20",
+     "desc": "LinkRouter_3 Gi0/1: dead-interval trebuie să fie 20"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_3",
+     "section": "interface GigabitEthernet0/2",
+     "has": "ip ospf hello-interval 5",
+     "desc": "LinkRouter_3 Gi0/2: hello-interval trebuie să fie 5"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_3",
+     "section": "interface GigabitEthernet0/2",
+     "has": "ip ospf dead-interval 20",
+     "desc": "LinkRouter_3 Gi0/2: dead-interval trebuie să fie 20"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_3",
+     "section": "interface GigabitEthernet0/1",
+     "has": "ip ospf priority 200",
+     "desc": "LinkRouter_3 Gi0/1: prioritatea OSPF nu este cea cerută"
+    },
+    {
+     "type": "config",
+     "device": "LinkRouter_3",
+     "section": "interface GigabitEthernet0/2",
+     "has": "ip ospf priority 200",
+     "desc": "LinkRouter_3 Gi0/2: prioritatea OSPF nu este cea cerută"
+    },
+    {
+     "type": "config",
+     "device": "MainRouter_Development",
+     "section": "interface GigabitEthernet0/0",
+     "has": "ip ospf hello-interval 5",
+     "desc": "MainRouter_Development Gi0/0: hello-interval trebuie să fie 5"
+    },
+    {
+     "type": "config",
+     "device": "MainRouter_Development",
+     "section": "interface GigabitEthernet0/0",
+     "has": "ip ospf dead-interval 20",
+     "desc": "MainRouter_Development Gi0/0: dead-interval trebuie să fie 20"
+    },
+    {
+     "type": "config",
+     "device": "MainRouter_Development",
+     "section": "interface GigabitEthernet0/1",
+     "has": "ip ospf hello-interval 5",
+     "desc": "MainRouter_Development Gi0/1: hello-interval trebuie să fie 5"
+    },
+    {
+     "type": "config",
+     "device": "MainRouter_Development",
+     "section": "interface GigabitEthernet0/1",
+     "has": "ip ospf dead-interval 20",
+     "desc": "MainRouter_Development Gi0/1: dead-interval trebuie să fie 20"
+    },
+    {
+     "type": "config",
+     "device": "MainRouter_Art",
+     "section": "interface GigabitEthernet0/0",
+     "has": "ip ospf hello-interval 5",
+     "desc": "MainRouter_Art Gi0/0: hello-interval trebuie să fie 5"
+    },
+    {
+     "type": "config",
+     "device": "MainRouter_Art",
+     "section": "interface GigabitEthernet0/0",
+     "has": "ip ospf dead-interval 20",
+     "desc": "MainRouter_Art Gi0/0: dead-interval trebuie să fie 20"
+    },
+    {
+     "type": "config",
+     "device": "MainRouter_Art",
+     "section": "interface GigabitEthernet0/1",
+     "has": "ip ospf hello-interval 5",
+     "desc": "MainRouter_Art Gi0/1: hello-interval trebuie să fie 5"
+    },
+    {
+     "type": "config",
+     "device": "MainRouter_Art",
+     "section": "interface GigabitEthernet0/1",
+     "has": "ip ospf dead-interval 20",
+     "desc": "MainRouter_Art Gi0/1: dead-interval trebuie să fie 20"
+    },
+    {
+     "type": "neighbor",
+     "device": "LinkRouter_1",
+     "proto": "ospf",
+     "with": "MainRouter_Development"
+    },
+    {
+     "type": "neighbor",
+     "device": "LinkRouter_1",
+     "proto": "ospf",
+     "with": "MainRouter_Art"
+    },
+    {
+     "type": "neighbor",
+     "device": "LinkRouter_3",
+     "proto": "ospf",
+     "with": "MainRouter_Development"
+    },
+    {
+     "type": "neighbor",
+     "device": "LinkRouter_3",
+     "proto": "ospf",
+     "with": "MainRouter_Art"
+    },
+    {
+     "type": "neighbor",
+     "device": "LinkRouter_1",
+     "proto": "ospf",
+     "with": "LinkRouter_3"
+    },
+    {
+     "type": "neighbor",
+     "device": "MainRouter_Art",
+     "proto": "ospf",
+     "with": "MultilayerSwitch_Art"
+    },
+    {
+     "type": "route",
+     "device": "LinkRouter_1",
+     "prefix": "201.85.32.0/23",
+     "source": "O IA"
+    },
+    {
+     "type": "route",
+     "device": "LinkRouter_3",
+     "prefix": "193.87.71.0/24",
+     "source": "O IA"
+    },
+    {
+     "type": "route",
+     "device": "MultilayerSwitch_Art",
+     "prefix": "201.85.36.96/28",
+     "source": "O IA"
+    },
+    {
+     "type": "route",
+     "device": "MultilayerSwitch_Art",
+     "prefix": "101.202.101.0/24",
+     "source": "O IA"
+    },
+    {
+     "type": "ping",
+     "from": "PC_Floor1",
+     "to": "PC_Design",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Floor3",
+     "to": "Server_DHCP",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Design",
+     "to": "SwLan",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "MainRouter_Development": [
+     "enable",
+     "configure terminal",
+     "router ospf 1337",
+     "router-id 20.20.20.1",
+     "interface range GigabitEthernet0/0 - 1",
+     "ip ospf 1337 area 0",
+     "ip ospf hello-interval 5",
+     "ip ospf dead-interval 20",
+     "interface GigabitEthernet0/2.31",
+     "ip ospf 1337 area 1",
+     "interface GigabitEthernet0/2.32",
+     "ip ospf 1337 area 1",
+     "interface GigabitEthernet0/2.33",
+     "ip ospf 1337 area 1",
+     "end",
+     "write memory"
+    ],
+    "MainRouter_Art": [
+     "enable",
+     "configure terminal",
+     "router ospf 1337",
+     "router-id 20.20.20.2",
+     "interface range GigabitEthernet0/0 - 1",
+     "ip ospf 1337 area 0",
+     "ip ospf hello-interval 5",
+     "ip ospf dead-interval 20",
+     "interface GigabitEthernet0/2",
+     "ip ospf 1337 area 2",
+     "end",
+     "write memory"
+    ],
+    "LinkRouter_1": [
+     "enable",
+     "configure terminal",
+     "router ospf 1337",
+     "router-id 10.10.10.10",
+     "interface range GigabitEthernet0/0 - 2",
+     "ip ospf 1337 area 0",
+     "interface range GigabitEthernet0/1 - 2",
+     "ip ospf hello-interval 5",
+     "ip ospf dead-interval 20",
+     "ip ospf priority 150",
+     "end",
+     "write memory"
+    ],
+    "LinkRouter_3": [
+     "enable",
+     "configure terminal",
+     "router ospf 1337",
+     "router-id 10.10.10.8",
+     "interface range GigabitEthernet0/0 - 2",
+     "ip ospf 1337 area 0",
+     "interface range GigabitEthernet0/1 - 2",
+     "ip ospf hello-interval 5",
+     "ip ospf dead-interval 20",
+     "ip ospf priority 200",
+     "end",
+     "write memory"
+    ],
+    "MultilayerSwitch_Art": [
+     "enable",
+     "configure terminal",
+     "router ospf 1337",
+     "router-id 30.30.30.2",
+     "network 172.16.2.0 0.0.0.3 area 2",
+     "network 201.85.34.0 0.0.0.255 area 2",
+     "network 201.85.35.128 0.0.0.127 area 2",
+     "network 193.87.71.0 0.0.0.255 area 2",
+     "end",
+     "write memory"
+    ]
+   }
+  }
+ ]
+}

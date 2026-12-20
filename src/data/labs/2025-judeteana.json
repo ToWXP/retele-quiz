@@ -1,0 +1,1857 @@
+{
+ "id": "2025-judeteana",
+ "title": "Practic · Etapa județeană 2025",
+ "source": "acadnet",
+ "stage": "judeteana",
+ "year": 2025,
+ "difficulty": 2,
+ "durationMin": 60,
+ "topics": [
+  "m1-ipv4",
+  "m1-router-baza",
+  "m1-securitate",
+  "m2-vlan",
+  "m2-intervlan",
+  "m2-dhcpv4",
+  "m2-etherchannel",
+  "m2-ospf",
+  "m3-acl"
+ ],
+ "intro": "Studiourile Marvel, Disney și Pixar își leagă rețelele. Tu configurezi adresarea, VLAN-urile, rutarea și securitatea.\n\nEnunțul a fost reconstruit din baremul oficial. Topologia este redusă la dispozitivele reprezentative, cu numele și valorile din subiectul original.\n\nPlanul de adresare pornește de la `145.96.0.0/21`. Rețelele LAN se alocă prin VLSM, fără spații libere, în ordinea descrescătoare a numărului de stații, fiecare cu cel mai mic bloc care încape:\n- `Cars`: 588 de stații\n- `Aurora`: 159 de stații (rețea rezervată: ocupă loc în plan, dar nu apare în topologie)\n- `Rapunzel`: 80 de stații\n- `Jasmin`: 67 de stații\n- `Wolverine`: 42 de stații\n- `Hulk`: 36 de stații\n- `Deadpool`: 20 de stații\n\nÎn fiecare LAN, routerul primește prima adresă utilizabilă. Numărul de stații nu include adresa routerului.\n\nLegăturile seriale au subrețelele deja stabilite. Primul router din listă primește prima adresă utilizabilă, al doilea pe a doua:\n- `Router_Marvel1` - `Router_Disney1`: `145.96.6.160/30`\n- `Router_Disney1` - `Router_Rapunzel`: `145.96.6.180/30`\n- `Router_Disney1` - `Router_Jasmin`: `145.96.6.184/30`\n- `Router_Rapunzel` - `Router_Jasmin`: `145.96.6.192/30`\n- `Router_Cars` - `Router_Disney1`: `145.96.6.200/30`",
+ "topology": {
+  "devices": [
+   {
+    "id": "Router_Marvel1",
+    "kind": "router",
+    "x": 250,
+    "y": 220,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "Serial0/0/0"
+    ],
+    "startup": [
+     "hostname Router"
+    ]
+   },
+   {
+    "id": "Router_Disney1",
+    "kind": "router",
+    "x": 500,
+    "y": 220,
+    "interfaces": [
+     "Serial0/0/1",
+     "Serial0/2/1",
+     "Serial0/3/0",
+     "Serial0/3/1"
+    ],
+    "startup": [
+     "hostname Router"
+    ]
+   },
+   {
+    "id": "Router_Rapunzel",
+    "kind": "router",
+    "x": 400,
+    "y": 70,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "Serial0/3/0",
+     "Serial0/3/1"
+    ],
+    "startup": [
+     "hostname Router"
+    ]
+   },
+   {
+    "id": "Router_Jasmin",
+    "kind": "router",
+    "x": 600,
+    "y": 70,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "Serial0/2/0",
+     "Serial0/3/0"
+    ],
+    "startup": [
+     "hostname Router"
+    ]
+   },
+   {
+    "id": "Router_Cars",
+    "kind": "router",
+    "x": 750,
+    "y": 220,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "Serial0/3/0"
+    ],
+    "startup": [
+     "hostname Router"
+    ]
+   },
+   {
+    "id": "SW_Marvel1",
+    "kind": "switch",
+    "x": 250,
+    "y": 330,
+    "startup": [
+     "hostname SW_Marvel1"
+    ]
+   },
+   {
+    "id": "SW_Marvel3",
+    "kind": "switch",
+    "x": 250,
+    "y": 440,
+    "startup": [
+     "hostname SW_Marvel3"
+    ]
+   },
+   {
+    "id": "SW_Cars1",
+    "kind": "switch",
+    "x": 750,
+    "y": 340,
+    "startup": [
+     "hostname SW_Cars1"
+    ]
+   },
+   {
+    "id": "SW_Cars2",
+    "kind": "switch",
+    "x": 640,
+    "y": 490,
+    "startup": [
+     "hostname SW_Cars2"
+    ]
+   },
+   {
+    "id": "SW_Cars3",
+    "kind": "switch",
+    "x": 860,
+    "y": 490,
+    "startup": [
+     "hostname SW_Cars3"
+    ]
+   },
+   {
+    "id": "PC_Deadpool",
+    "kind": "pc",
+    "x": 120,
+    "y": 550
+   },
+   {
+    "id": "PC_Wolverine",
+    "kind": "pc",
+    "x": 250,
+    "y": 550
+   },
+   {
+    "id": "PC_Hulk",
+    "kind": "pc",
+    "x": 380,
+    "y": 550
+   },
+   {
+    "id": "SRV_Rapunzel",
+    "kind": "server",
+    "x": 250,
+    "y": 70,
+    "config": {
+     "services": [
+      "http"
+     ]
+    }
+   },
+   {
+    "id": "SRV_Jasmin",
+    "kind": "server",
+    "x": 750,
+    "y": 70,
+    "config": {
+     "services": [
+      "http"
+     ]
+    }
+   }
+  ],
+  "links": [
+   {
+    "a": "Router_Marvel1:Serial0/0/0",
+    "b": "Router_Disney1:Serial0/0/1"
+   },
+   {
+    "a": "Router_Disney1:Serial0/3/0",
+    "b": "Router_Rapunzel:Serial0/3/0"
+   },
+   {
+    "a": "Router_Disney1:Serial0/2/1",
+    "b": "Router_Jasmin:Serial0/2/0"
+   },
+   {
+    "a": "Router_Rapunzel:Serial0/3/1",
+    "b": "Router_Jasmin:Serial0/3/0"
+   },
+   {
+    "a": "Router_Disney1:Serial0/3/1",
+    "b": "Router_Cars:Serial0/3/0"
+   },
+   {
+    "a": "Router_Rapunzel:GigabitEthernet0/0",
+    "b": "SRV_Rapunzel:FastEthernet0"
+   },
+   {
+    "a": "Router_Jasmin:GigabitEthernet0/0",
+    "b": "SRV_Jasmin:FastEthernet0"
+   },
+   {
+    "a": "Router_Marvel1:GigabitEthernet0/0",
+    "b": "SW_Marvel1:FastEthernet0/1"
+   },
+   {
+    "a": "SW_Marvel1:FastEthernet0/2",
+    "b": "SW_Marvel3:FastEthernet0/4"
+   },
+   {
+    "a": "SW_Marvel1:FastEthernet0/3",
+    "b": "SW_Marvel3:FastEthernet0/5"
+   },
+   {
+    "a": "SW_Marvel3:FastEthernet0/1",
+    "b": "PC_Deadpool:FastEthernet0"
+   },
+   {
+    "a": "SW_Marvel3:FastEthernet0/2",
+    "b": "PC_Wolverine:FastEthernet0"
+   },
+   {
+    "a": "SW_Marvel3:FastEthernet0/3",
+    "b": "PC_Hulk:FastEthernet0"
+   },
+   {
+    "a": "Router_Cars:GigabitEthernet0/0",
+    "b": "SW_Cars1:GigabitEthernet0/1"
+   },
+   {
+    "a": "SW_Cars1:FastEthernet0/1",
+    "b": "SW_Cars2:FastEthernet0/1"
+   },
+   {
+    "a": "SW_Cars1:FastEthernet0/2",
+    "b": "SW_Cars2:FastEthernet0/2"
+   },
+   {
+    "a": "SW_Cars1:FastEthernet0/3",
+    "b": "SW_Cars2:FastEthernet0/3"
+   },
+   {
+    "a": "SW_Cars1:FastEthernet0/8",
+    "b": "SW_Cars3:FastEthernet0/8"
+   },
+   {
+    "a": "SW_Cars1:FastEthernet0/9",
+    "b": "SW_Cars3:FastEthernet0/9"
+   },
+   {
+    "a": "SW_Cars1:FastEthernet0/10",
+    "b": "SW_Cars3:FastEthernet0/10"
+   },
+   {
+    "a": "SW_Cars2:FastEthernet0/4",
+    "b": "SW_Cars3:FastEthernet0/4"
+   },
+   {
+    "a": "SW_Cars2:FastEthernet0/5",
+    "b": "SW_Cars3:FastEthernet0/5"
+   },
+   {
+    "a": "SW_Cars2:FastEthernet0/6",
+    "b": "SW_Cars3:FastEthernet0/6"
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "Configurare de bază",
+   "points": 8,
+   "text": "Pe toate cele cinci routere:\n- setați hostname-ul identic cu numele din topologie (de exemplu `Router_Marvel1`);\n- setați bannerul MOTD `ACADNET2025`;\n- dezactivați căutarea DNS a comenzilor greșite.",
+   "hints": [
+    "Bannerul se scrie între două caractere delimitatoare care nu apar în text, de exemplu `#`.",
+    "Pentru DNS: `no ip domain-lookup`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router_Marvel1",
+     "has": "hostname Router_Marvel1"
+    },
+    {
+     "type": "config",
+     "device": "Router_Marvel1",
+     "matches": "^banner motd \\^C\\s*ACADNET2025\\s*\\^C$",
+     "desc": "Router_Marvel1: bannerul MOTD trebuie să fie ACADNET2025."
+    },
+    {
+     "type": "config",
+     "device": "Router_Marvel1",
+     "has": "no ip domain-lookup"
+    },
+    {
+     "type": "config",
+     "device": "Router_Disney1",
+     "has": "hostname Router_Disney1"
+    },
+    {
+     "type": "config",
+     "device": "Router_Disney1",
+     "matches": "^banner motd \\^C\\s*ACADNET2025\\s*\\^C$",
+     "desc": "Router_Disney1: bannerul MOTD trebuie să fie ACADNET2025."
+    },
+    {
+     "type": "config",
+     "device": "Router_Disney1",
+     "has": "no ip domain-lookup"
+    },
+    {
+     "type": "config",
+     "device": "Router_Rapunzel",
+     "has": "hostname Router_Rapunzel"
+    },
+    {
+     "type": "config",
+     "device": "Router_Rapunzel",
+     "matches": "^banner motd \\^C\\s*ACADNET2025\\s*\\^C$",
+     "desc": "Router_Rapunzel: bannerul MOTD trebuie să fie ACADNET2025."
+    },
+    {
+     "type": "config",
+     "device": "Router_Rapunzel",
+     "has": "no ip domain-lookup"
+    },
+    {
+     "type": "config",
+     "device": "Router_Jasmin",
+     "has": "hostname Router_Jasmin"
+    },
+    {
+     "type": "config",
+     "device": "Router_Jasmin",
+     "matches": "^banner motd \\^C\\s*ACADNET2025\\s*\\^C$",
+     "desc": "Router_Jasmin: bannerul MOTD trebuie să fie ACADNET2025."
+    },
+    {
+     "type": "config",
+     "device": "Router_Jasmin",
+     "has": "no ip domain-lookup"
+    },
+    {
+     "type": "config",
+     "device": "Router_Cars",
+     "has": "hostname Router_Cars"
+    },
+    {
+     "type": "config",
+     "device": "Router_Cars",
+     "matches": "^banner motd \\^C\\s*ACADNET2025\\s*\\^C$",
+     "desc": "Router_Cars: bannerul MOTD trebuie să fie ACADNET2025."
+    },
+    {
+     "type": "config",
+     "device": "Router_Cars",
+     "has": "no ip domain-lookup"
+    }
+   ],
+   "solution": {
+    "Router_Marvel1": [
+     "enable",
+     "configure terminal",
+     "hostname Router_Marvel1",
+     "banner motd #ACADNET2025#",
+     "no ip domain-lookup",
+     "end"
+    ],
+    "Router_Disney1": [
+     "enable",
+     "configure terminal",
+     "hostname Router_Disney1",
+     "banner motd #ACADNET2025#",
+     "no ip domain-lookup",
+     "end"
+    ],
+    "Router_Rapunzel": [
+     "enable",
+     "configure terminal",
+     "hostname Router_Rapunzel",
+     "banner motd #ACADNET2025#",
+     "no ip domain-lookup",
+     "end"
+    ],
+    "Router_Jasmin": [
+     "enable",
+     "configure terminal",
+     "hostname Router_Jasmin",
+     "banner motd #ACADNET2025#",
+     "no ip domain-lookup",
+     "end"
+    ],
+    "Router_Cars": [
+     "enable",
+     "configure terminal",
+     "hostname Router_Cars",
+     "banner motd #ACADNET2025#",
+     "no ip domain-lookup",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t2",
+   "title": "Adresare: clusterul Disney",
+   "points": 14,
+   "text": "Calculați planul VLSM din introducere, apoi configurați și activați:\n- `Router_Rapunzel`: `Gi0/0` (LAN Rapunzel), `Se0/3/0` (spre Disney1), `Se0/3/1` (spre Jasmin);\n- `Router_Jasmin`: `Gi0/0` (LAN Jasmin), `Se0/2/0` (spre Disney1), `Se0/3/0` (spre Rapunzel);\n- `Router_Disney1`: `Se0/3/0` (spre Rapunzel), `Se0/2/1` (spre Jasmin);\n- `SRV_Rapunzel` și `SRV_Jasmin`: static, a doua adresă utilizabilă din LAN-ul lor, cu routerul ca gateway.",
+   "hints": [
+    "588 de stații cer un /22, 159 un /24, iar 80 și 67 câte un /25.",
+    "LAN Rapunzel este `145.96.5.0/25`, iar LAN Jasmin `145.96.5.128/25`.",
+    "Interfețele unui router sunt oprite implicit: `no shutdown`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router_Rapunzel",
+     "section": "interface GigabitEthernet0/0",
+     "has": "ip address 145.96.5.1 255.255.255.128",
+     "desc": "Router_Rapunzel Gi0/0: adresa sau masca nu corespunde planului de adresare."
+    },
+    {
+     "type": "config",
+     "device": "Router_Rapunzel",
+     "section": "interface Serial0/3/0",
+     "has": "ip address 145.96.6.182 255.255.255.252",
+     "desc": "Router_Rapunzel Se0/3/0: adresa sau masca nu corespunde planului de adresare."
+    },
+    {
+     "type": "config",
+     "device": "Router_Rapunzel",
+     "section": "interface Serial0/3/1",
+     "has": "ip address 145.96.6.193 255.255.255.252",
+     "desc": "Router_Rapunzel Se0/3/1: adresa sau masca nu corespunde planului de adresare."
+    },
+    {
+     "type": "config",
+     "device": "Router_Jasmin",
+     "section": "interface GigabitEthernet0/0",
+     "has": "ip address 145.96.5.129 255.255.255.128",
+     "desc": "Router_Jasmin Gi0/0: adresa sau masca nu corespunde planului de adresare."
+    },
+    {
+     "type": "config",
+     "device": "Router_Jasmin",
+     "section": "interface Serial0/2/0",
+     "has": "ip address 145.96.6.186 255.255.255.252",
+     "desc": "Router_Jasmin Se0/2/0: adresa sau masca nu corespunde planului de adresare."
+    },
+    {
+     "type": "config",
+     "device": "Router_Jasmin",
+     "section": "interface Serial0/3/0",
+     "has": "ip address 145.96.6.194 255.255.255.252",
+     "desc": "Router_Jasmin Se0/3/0: adresa sau masca nu corespunde planului de adresare."
+    },
+    {
+     "type": "config",
+     "device": "Router_Disney1",
+     "section": "interface Serial0/3/0",
+     "has": "ip address 145.96.6.181 255.255.255.252",
+     "desc": "Router_Disney1 Se0/3/0: adresa sau masca nu corespunde planului de adresare."
+    },
+    {
+     "type": "config",
+     "device": "Router_Disney1",
+     "section": "interface Serial0/2/1",
+     "has": "ip address 145.96.6.185 255.255.255.252",
+     "desc": "Router_Disney1 Se0/2/1: adresa sau masca nu corespunde planului de adresare."
+    },
+    {
+     "type": "pcip",
+     "device": "SRV_Rapunzel",
+     "inSubnet": "145.96.5.0/25",
+     "gateway": "145.96.5.1"
+    },
+    {
+     "type": "pcip",
+     "device": "SRV_Jasmin",
+     "inSubnet": "145.96.5.128/25",
+     "gateway": "145.96.5.129"
+    },
+    {
+     "type": "ping",
+     "from": "Router_Rapunzel",
+     "to": "145.96.5.2",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "Router_Jasmin",
+     "to": "145.96.5.130",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "Router_Disney1",
+     "to": "145.96.6.182",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "Router_Disney1",
+     "to": "145.96.6.186",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "Router_Rapunzel",
+     "to": "145.96.6.194",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Router_Rapunzel": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0",
+     "ip address 145.96.5.1 255.255.255.128",
+     "no shutdown",
+     "exit",
+     "interface Serial0/3/0",
+     "ip address 145.96.6.182 255.255.255.252",
+     "no shutdown",
+     "exit",
+     "interface Serial0/3/1",
+     "ip address 145.96.6.193 255.255.255.252",
+     "no shutdown",
+     "exit",
+     "end"
+    ],
+    "Router_Jasmin": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0",
+     "ip address 145.96.5.129 255.255.255.128",
+     "no shutdown",
+     "exit",
+     "interface Serial0/2/0",
+     "ip address 145.96.6.186 255.255.255.252",
+     "no shutdown",
+     "exit",
+     "interface Serial0/3/0",
+     "ip address 145.96.6.194 255.255.255.252",
+     "no shutdown",
+     "exit",
+     "end"
+    ],
+    "Router_Disney1": [
+     "enable",
+     "configure terminal",
+     "interface Serial0/3/0",
+     "ip address 145.96.6.181 255.255.255.252",
+     "no shutdown",
+     "exit",
+     "interface Serial0/2/1",
+     "ip address 145.96.6.185 255.255.255.252",
+     "no shutdown",
+     "exit",
+     "end"
+    ],
+    "SRV_Rapunzel": [
+     "ip 145.96.5.2 255.255.255.128 145.96.5.1"
+    ],
+    "SRV_Jasmin": [
+     "ip 145.96.5.130 255.255.255.128 145.96.5.129"
+    ]
+   }
+  },
+  {
+   "id": "t3",
+   "title": "Adresare: Marvel și Cars",
+   "points": 8,
+   "text": "Configurați și activați:\n- `Router_Marvel1`: `Se0/0/0`;\n- `Router_Disney1`: `Se0/0/1` (spre Marvel1) și `Se0/3/1` (spre Cars);\n- `Router_Cars`: `Gi0/0` (LAN Cars) și `Se0/3/0` (spre Disney1).",
+   "hints": [
+    "LAN Cars este primul bloc din plan: `145.96.0.0/22`, masca `255.255.252.0`.",
+    "În subrețeaua `145.96.6.200/30`, `Router_Cars` are `.201`, iar `Router_Disney1` are `.202`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router_Marvel1",
+     "section": "interface Serial0/0/0",
+     "has": "ip address 145.96.6.161 255.255.255.252",
+     "desc": "Router_Marvel1 Se0/0/0: adresa sau masca nu corespunde planului de adresare."
+    },
+    {
+     "type": "config",
+     "device": "Router_Disney1",
+     "section": "interface Serial0/0/1",
+     "has": "ip address 145.96.6.162 255.255.255.252",
+     "desc": "Router_Disney1 Se0/0/1: adresa sau masca nu corespunde planului de adresare."
+    },
+    {
+     "type": "config",
+     "device": "Router_Disney1",
+     "section": "interface Serial0/3/1",
+     "has": "ip address 145.96.6.202 255.255.255.252",
+     "desc": "Router_Disney1 Se0/3/1: adresa sau masca nu corespunde planului de adresare."
+    },
+    {
+     "type": "config",
+     "device": "Router_Cars",
+     "section": "interface GigabitEthernet0/0",
+     "has": "ip address 145.96.0.1 255.255.252.0",
+     "desc": "Router_Cars Gi0/0: adresa sau masca nu corespunde planului de adresare."
+    },
+    {
+     "type": "config",
+     "device": "Router_Cars",
+     "section": "interface Serial0/3/0",
+     "has": "ip address 145.96.6.201 255.255.255.252",
+     "desc": "Router_Cars Se0/3/0: adresa sau masca nu corespunde planului de adresare."
+    },
+    {
+     "type": "ping",
+     "from": "Router_Marvel1",
+     "to": "145.96.6.162",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "Router_Cars",
+     "to": "145.96.6.202",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "Router_Cars",
+     "to": "145.96.0.1",
+     "expect": true,
+     "desc": "Interfața Gi0/0 de pe Router_Cars nu este activă."
+    }
+   ],
+   "solution": {
+    "Router_Marvel1": [
+     "enable",
+     "configure terminal",
+     "interface Serial0/0/0",
+     "ip address 145.96.6.161 255.255.255.252",
+     "no shutdown",
+     "exit",
+     "end"
+    ],
+    "Router_Disney1": [
+     "enable",
+     "configure terminal",
+     "interface Serial0/0/1",
+     "ip address 145.96.6.162 255.255.255.252",
+     "no shutdown",
+     "exit",
+     "interface Serial0/3/1",
+     "ip address 145.96.6.202 255.255.255.252",
+     "no shutdown",
+     "exit",
+     "end"
+    ],
+    "Router_Cars": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0",
+     "ip address 145.96.0.1 255.255.252.0",
+     "no shutdown",
+     "exit",
+     "interface Serial0/3/0",
+     "ip address 145.96.6.201 255.255.255.252",
+     "no shutdown",
+     "exit",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t4",
+   "title": "VLAN-uri, trunk și porturi de acces",
+   "points": 12,
+   "text": "Pe `SW_Marvel1` și `SW_Marvel3` creați VLAN-urile 10 `Deadpool`, 20 `Wolverine` și 30 `Hulk`.\n\nTrunk static:\n- `SW_Marvel1`: `Fa0/1 - 3`;\n- `SW_Marvel3`: `Fa0/4 - 5`.\n\nPe `SW_Marvel3`, porturi de acces: `Fa0/1` în VLAN 10, `Fa0/2` în VLAN 20, `Fa0/3` în VLAN 30.",
+   "hints": [
+    "`interface range fa0/1 - 3` configurează mai multe porturi deodată.",
+    "Un port de acces cere `switchport mode access` și `switchport access vlan <id>`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "SW_Marvel1",
+     "section": "vlan 10",
+     "has": "name Deadpool"
+    },
+    {
+     "type": "config",
+     "device": "SW_Marvel1",
+     "section": "vlan 20",
+     "has": "name Wolverine"
+    },
+    {
+     "type": "config",
+     "device": "SW_Marvel1",
+     "section": "vlan 30",
+     "has": "name Hulk"
+    },
+    {
+     "type": "config",
+     "device": "SW_Marvel3",
+     "section": "vlan 10",
+     "has": "name Deadpool"
+    },
+    {
+     "type": "config",
+     "device": "SW_Marvel3",
+     "section": "vlan 20",
+     "has": "name Wolverine"
+    },
+    {
+     "type": "config",
+     "device": "SW_Marvel3",
+     "section": "vlan 30",
+     "has": "name Hulk"
+    },
+    {
+     "type": "config",
+     "device": "SW_Marvel1",
+     "section": "interface FastEthernet0/1",
+     "has": "switchport mode trunk"
+    },
+    {
+     "type": "config",
+     "device": "SW_Marvel1",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport mode trunk"
+    },
+    {
+     "type": "config",
+     "device": "SW_Marvel1",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport mode trunk"
+    },
+    {
+     "type": "config",
+     "device": "SW_Marvel3",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport mode trunk"
+    },
+    {
+     "type": "config",
+     "device": "SW_Marvel3",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport mode trunk"
+    },
+    {
+     "type": "config",
+     "device": "SW_Marvel3",
+     "section": "interface FastEthernet0/1",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW_Marvel3",
+     "section": "interface FastEthernet0/1",
+     "has": "switchport access vlan 10"
+    },
+    {
+     "type": "config",
+     "device": "SW_Marvel3",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW_Marvel3",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport access vlan 20"
+    },
+    {
+     "type": "config",
+     "device": "SW_Marvel3",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW_Marvel3",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport access vlan 30"
+    }
+   ],
+   "solution": {
+    "SW_Marvel1": [
+     "enable",
+     "configure terminal",
+     "vlan 10",
+     "name Deadpool",
+     "exit",
+     "vlan 20",
+     "name Wolverine",
+     "exit",
+     "vlan 30",
+     "name Hulk",
+     "exit",
+     "interface range fa0/1 - 3",
+     "switchport mode trunk",
+     "end"
+    ],
+    "SW_Marvel3": [
+     "enable",
+     "configure terminal",
+     "vlan 10",
+     "name Deadpool",
+     "exit",
+     "vlan 20",
+     "name Wolverine",
+     "exit",
+     "vlan 30",
+     "name Hulk",
+     "exit",
+     "interface range fa0/4 - 5",
+     "switchport mode trunk",
+     "exit",
+     "interface fa0/1",
+     "switchport mode access",
+     "switchport access vlan 10",
+     "exit",
+     "interface fa0/2",
+     "switchport mode access",
+     "switchport access vlan 20",
+     "exit",
+     "interface fa0/3",
+     "switchport mode access",
+     "switchport access vlan 30",
+     "exit",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t5",
+   "title": "Rutare inter-VLAN",
+   "points": 8,
+   "text": "Pe `Router_Marvel1` configurați router-on-a-stick pe `Gi0/0`, cu subinterfețele `Gi0/0.10`, `Gi0/0.20` și `Gi0/0.30` pentru VLAN-urile cu același număr. Fiecare primește prima adresă utilizabilă din rețeaua ei: Deadpool (VLAN 10), Wolverine (VLAN 20), Hulk (VLAN 30).",
+   "hints": [
+    "Întâi `encapsulation dot1Q <vlan>`, apoi adresa IP.",
+    "Wolverine: `145.96.6.0/26`, Hulk: `145.96.6.64/26`, Deadpool: `145.96.6.128/27`.",
+    "Activați și interfața fizică `Gi0/0`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router_Marvel1",
+     "section": "interface GigabitEthernet0/0.10",
+     "has": "encapsulation dot1Q 10"
+    },
+    {
+     "type": "config",
+     "device": "Router_Marvel1",
+     "section": "interface GigabitEthernet0/0.10",
+     "has": "ip address 145.96.6.129 255.255.255.224",
+     "desc": "Subinterfața pentru Deadpool nu are adresa din planul VLSM."
+    },
+    {
+     "type": "ping",
+     "from": "Router_Marvel1",
+     "to": "145.96.6.129",
+     "expect": true,
+     "desc": "Subinterfața Gi0/0.10 nu este activă."
+    },
+    {
+     "type": "config",
+     "device": "Router_Marvel1",
+     "section": "interface GigabitEthernet0/0.20",
+     "has": "encapsulation dot1Q 20"
+    },
+    {
+     "type": "config",
+     "device": "Router_Marvel1",
+     "section": "interface GigabitEthernet0/0.20",
+     "has": "ip address 145.96.6.1 255.255.255.192",
+     "desc": "Subinterfața pentru Wolverine nu are adresa din planul VLSM."
+    },
+    {
+     "type": "ping",
+     "from": "Router_Marvel1",
+     "to": "145.96.6.1",
+     "expect": true,
+     "desc": "Subinterfața Gi0/0.20 nu este activă."
+    },
+    {
+     "type": "config",
+     "device": "Router_Marvel1",
+     "section": "interface GigabitEthernet0/0.30",
+     "has": "encapsulation dot1Q 30"
+    },
+    {
+     "type": "config",
+     "device": "Router_Marvel1",
+     "section": "interface GigabitEthernet0/0.30",
+     "has": "ip address 145.96.6.65 255.255.255.192",
+     "desc": "Subinterfața pentru Hulk nu are adresa din planul VLSM."
+    },
+    {
+     "type": "ping",
+     "from": "Router_Marvel1",
+     "to": "145.96.6.65",
+     "expect": true,
+     "desc": "Subinterfața Gi0/0.30 nu este activă."
+    }
+   ],
+   "solution": {
+    "Router_Marvel1": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0.10",
+     "encapsulation dot1Q 10",
+     "ip address 145.96.6.129 255.255.255.224",
+     "exit",
+     "interface GigabitEthernet0/0.20",
+     "encapsulation dot1Q 20",
+     "ip address 145.96.6.1 255.255.255.192",
+     "exit",
+     "interface GigabitEthernet0/0.30",
+     "encapsulation dot1Q 30",
+     "ip address 145.96.6.65 255.255.255.192",
+     "exit",
+     "interface GigabitEthernet0/0",
+     "no shutdown",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t6",
+   "title": "Server DHCP",
+   "points": 10,
+   "text": "Pe `Router_Marvel1` creați pool-urile DHCP `Deadpool`, `Wolverine` și `Hulk`, câte unul pentru fiecare rețea, cu subinterfața corespunzătoare ca gateway. Excludeți din alocare exact cele trei adrese de gateway.\n\nSetați `PC_Deadpool`, `PC_Wolverine` și `PC_Hulk` să primească adresa prin DHCP.",
+   "hints": [
+    "Excluderea se face din modul de configurare globală: `ip dhcp excluded-address <ip>`.",
+    "În pool: `network <rețea> <mască>` și `default-router <ip>`.",
+    "Pe PC: `ip dhcp`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router_Marvel1",
+     "has": "ip dhcp excluded-address 145.96.6.129"
+    },
+    {
+     "type": "config",
+     "device": "Router_Marvel1",
+     "section": "ip dhcp pool Deadpool",
+     "has": "network 145.96.6.128 255.255.255.224"
+    },
+    {
+     "type": "pcip",
+     "device": "PC_Deadpool",
+     "inSubnet": "145.96.6.128/27",
+     "gateway": "145.96.6.129"
+    },
+    {
+     "type": "config",
+     "device": "PC_Deadpool",
+     "has": "ip dhcp",
+     "desc": "PC_Deadpool trebuie să folosească DHCP."
+    },
+    {
+     "type": "config",
+     "device": "Router_Marvel1",
+     "has": "ip dhcp excluded-address 145.96.6.1"
+    },
+    {
+     "type": "config",
+     "device": "Router_Marvel1",
+     "section": "ip dhcp pool Wolverine",
+     "has": "network 145.96.6.0 255.255.255.192"
+    },
+    {
+     "type": "pcip",
+     "device": "PC_Wolverine",
+     "inSubnet": "145.96.6.0/26",
+     "gateway": "145.96.6.1"
+    },
+    {
+     "type": "config",
+     "device": "PC_Wolverine",
+     "has": "ip dhcp",
+     "desc": "PC_Wolverine trebuie să folosească DHCP."
+    },
+    {
+     "type": "config",
+     "device": "Router_Marvel1",
+     "has": "ip dhcp excluded-address 145.96.6.65"
+    },
+    {
+     "type": "config",
+     "device": "Router_Marvel1",
+     "section": "ip dhcp pool Hulk",
+     "has": "network 145.96.6.64 255.255.255.192"
+    },
+    {
+     "type": "pcip",
+     "device": "PC_Hulk",
+     "inSubnet": "145.96.6.64/26",
+     "gateway": "145.96.6.65"
+    },
+    {
+     "type": "config",
+     "device": "PC_Hulk",
+     "has": "ip dhcp",
+     "desc": "PC_Hulk trebuie să folosească DHCP."
+    }
+   ],
+   "solution": {
+    "Router_Marvel1": [
+     "enable",
+     "configure terminal",
+     "ip dhcp excluded-address 145.96.6.129",
+     "ip dhcp excluded-address 145.96.6.1",
+     "ip dhcp excluded-address 145.96.6.65",
+     "ip dhcp pool Deadpool",
+     "network 145.96.6.128 255.255.255.224",
+     "default-router 145.96.6.129",
+     "exit",
+     "ip dhcp pool Wolverine",
+     "network 145.96.6.0 255.255.255.192",
+     "default-router 145.96.6.1",
+     "exit",
+     "ip dhcp pool Hulk",
+     "network 145.96.6.64 255.255.255.192",
+     "default-router 145.96.6.65",
+     "exit",
+     "end"
+    ],
+    "PC_Deadpool": [
+     "ip dhcp"
+    ],
+    "PC_Wolverine": [
+     "ip dhcp"
+    ],
+    "PC_Hulk": [
+     "ip dhcp"
+    ]
+   }
+  },
+  {
+   "id": "t7",
+   "title": "EtherChannel",
+   "points": 11,
+   "text": "Agregați legăturile dintre switch-urile Cars, cu toate porturile membre în mod trunk static:\n- grupul 1, PAgP: `SW_Cars1` `Fa0/1 - 3` cu `SW_Cars2` `Fa0/1 - 3`;\n- grupul 2, PAgP: `SW_Cars1` `Fa0/8 - 10` cu `SW_Cars3` `Fa0/8 - 10`;\n- grupul 3, LACP: `SW_Cars2` `Fa0/4 - 6` cu `SW_Cars3` `Fa0/4 - 6`.\n\nNumărul grupului este același la ambele capete.",
+   "hints": [
+    "PAgP folosește modurile `desirable` și `auto`, LACP modurile `active` și `passive`.",
+    "Cel puțin un capăt trebuie să inițieze negocierea: `desirable`, respectiv `active`."
+   ],
+   "checks": [
+    {
+     "type": "etherchannel",
+     "device": "SW_Cars1",
+     "group": 1,
+     "ports": [
+      "FastEthernet0/1",
+      "FastEthernet0/2",
+      "FastEthernet0/3"
+     ]
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars1",
+     "section": "interface FastEthernet0/1",
+     "matches": "^channel-group 1 mode (desirable|auto)$",
+     "desc": "SW_Cars1 FastEthernet0/1: protocolul de negociere nu este cel cerut pentru grupul 1."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars1",
+     "section": "interface FastEthernet0/2",
+     "matches": "^channel-group 1 mode (desirable|auto)$",
+     "desc": "SW_Cars1 FastEthernet0/2: protocolul de negociere nu este cel cerut pentru grupul 1."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars1",
+     "section": "interface FastEthernet0/3",
+     "matches": "^channel-group 1 mode (desirable|auto)$",
+     "desc": "SW_Cars1 FastEthernet0/3: protocolul de negociere nu este cel cerut pentru grupul 1."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars1",
+     "section": "interface FastEthernet0/1",
+     "has": "switchport mode trunk",
+     "desc": "SW_Cars1 FastEthernet0/1 trebuie să fie trunk static."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars1",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport mode trunk",
+     "desc": "SW_Cars1 FastEthernet0/2 trebuie să fie trunk static."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars1",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport mode trunk",
+     "desc": "SW_Cars1 FastEthernet0/3 trebuie să fie trunk static."
+    },
+    {
+     "type": "etherchannel",
+     "device": "SW_Cars2",
+     "group": 1,
+     "ports": [
+      "FastEthernet0/1",
+      "FastEthernet0/2",
+      "FastEthernet0/3"
+     ]
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars2",
+     "section": "interface FastEthernet0/1",
+     "matches": "^channel-group 1 mode (desirable|auto)$",
+     "desc": "SW_Cars2 FastEthernet0/1: protocolul de negociere nu este cel cerut pentru grupul 1."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars2",
+     "section": "interface FastEthernet0/2",
+     "matches": "^channel-group 1 mode (desirable|auto)$",
+     "desc": "SW_Cars2 FastEthernet0/2: protocolul de negociere nu este cel cerut pentru grupul 1."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars2",
+     "section": "interface FastEthernet0/3",
+     "matches": "^channel-group 1 mode (desirable|auto)$",
+     "desc": "SW_Cars2 FastEthernet0/3: protocolul de negociere nu este cel cerut pentru grupul 1."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars2",
+     "section": "interface FastEthernet0/1",
+     "has": "switchport mode trunk",
+     "desc": "SW_Cars2 FastEthernet0/1 trebuie să fie trunk static."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars2",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport mode trunk",
+     "desc": "SW_Cars2 FastEthernet0/2 trebuie să fie trunk static."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars2",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport mode trunk",
+     "desc": "SW_Cars2 FastEthernet0/3 trebuie să fie trunk static."
+    },
+    {
+     "type": "etherchannel",
+     "device": "SW_Cars1",
+     "group": 2,
+     "ports": [
+      "FastEthernet0/8",
+      "FastEthernet0/9",
+      "FastEthernet0/10"
+     ]
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars1",
+     "section": "interface FastEthernet0/8",
+     "matches": "^channel-group 2 mode (desirable|auto)$",
+     "desc": "SW_Cars1 FastEthernet0/8: protocolul de negociere nu este cel cerut pentru grupul 2."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars1",
+     "section": "interface FastEthernet0/9",
+     "matches": "^channel-group 2 mode (desirable|auto)$",
+     "desc": "SW_Cars1 FastEthernet0/9: protocolul de negociere nu este cel cerut pentru grupul 2."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars1",
+     "section": "interface FastEthernet0/10",
+     "matches": "^channel-group 2 mode (desirable|auto)$",
+     "desc": "SW_Cars1 FastEthernet0/10: protocolul de negociere nu este cel cerut pentru grupul 2."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars1",
+     "section": "interface FastEthernet0/8",
+     "has": "switchport mode trunk",
+     "desc": "SW_Cars1 FastEthernet0/8 trebuie să fie trunk static."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars1",
+     "section": "interface FastEthernet0/9",
+     "has": "switchport mode trunk",
+     "desc": "SW_Cars1 FastEthernet0/9 trebuie să fie trunk static."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars1",
+     "section": "interface FastEthernet0/10",
+     "has": "switchport mode trunk",
+     "desc": "SW_Cars1 FastEthernet0/10 trebuie să fie trunk static."
+    },
+    {
+     "type": "etherchannel",
+     "device": "SW_Cars3",
+     "group": 2,
+     "ports": [
+      "FastEthernet0/8",
+      "FastEthernet0/9",
+      "FastEthernet0/10"
+     ]
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars3",
+     "section": "interface FastEthernet0/8",
+     "matches": "^channel-group 2 mode (desirable|auto)$",
+     "desc": "SW_Cars3 FastEthernet0/8: protocolul de negociere nu este cel cerut pentru grupul 2."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars3",
+     "section": "interface FastEthernet0/9",
+     "matches": "^channel-group 2 mode (desirable|auto)$",
+     "desc": "SW_Cars3 FastEthernet0/9: protocolul de negociere nu este cel cerut pentru grupul 2."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars3",
+     "section": "interface FastEthernet0/10",
+     "matches": "^channel-group 2 mode (desirable|auto)$",
+     "desc": "SW_Cars3 FastEthernet0/10: protocolul de negociere nu este cel cerut pentru grupul 2."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars3",
+     "section": "interface FastEthernet0/8",
+     "has": "switchport mode trunk",
+     "desc": "SW_Cars3 FastEthernet0/8 trebuie să fie trunk static."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars3",
+     "section": "interface FastEthernet0/9",
+     "has": "switchport mode trunk",
+     "desc": "SW_Cars3 FastEthernet0/9 trebuie să fie trunk static."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars3",
+     "section": "interface FastEthernet0/10",
+     "has": "switchport mode trunk",
+     "desc": "SW_Cars3 FastEthernet0/10 trebuie să fie trunk static."
+    },
+    {
+     "type": "etherchannel",
+     "device": "SW_Cars2",
+     "group": 3,
+     "ports": [
+      "FastEthernet0/4",
+      "FastEthernet0/5",
+      "FastEthernet0/6"
+     ]
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars2",
+     "section": "interface FastEthernet0/4",
+     "matches": "^channel-group 3 mode (active|passive)$",
+     "desc": "SW_Cars2 FastEthernet0/4: protocolul de negociere nu este cel cerut pentru grupul 3."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars2",
+     "section": "interface FastEthernet0/5",
+     "matches": "^channel-group 3 mode (active|passive)$",
+     "desc": "SW_Cars2 FastEthernet0/5: protocolul de negociere nu este cel cerut pentru grupul 3."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars2",
+     "section": "interface FastEthernet0/6",
+     "matches": "^channel-group 3 mode (active|passive)$",
+     "desc": "SW_Cars2 FastEthernet0/6: protocolul de negociere nu este cel cerut pentru grupul 3."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars2",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport mode trunk",
+     "desc": "SW_Cars2 FastEthernet0/4 trebuie să fie trunk static."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars2",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport mode trunk",
+     "desc": "SW_Cars2 FastEthernet0/5 trebuie să fie trunk static."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars2",
+     "section": "interface FastEthernet0/6",
+     "has": "switchport mode trunk",
+     "desc": "SW_Cars2 FastEthernet0/6 trebuie să fie trunk static."
+    },
+    {
+     "type": "etherchannel",
+     "device": "SW_Cars3",
+     "group": 3,
+     "ports": [
+      "FastEthernet0/4",
+      "FastEthernet0/5",
+      "FastEthernet0/6"
+     ]
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars3",
+     "section": "interface FastEthernet0/4",
+     "matches": "^channel-group 3 mode (active|passive)$",
+     "desc": "SW_Cars3 FastEthernet0/4: protocolul de negociere nu este cel cerut pentru grupul 3."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars3",
+     "section": "interface FastEthernet0/5",
+     "matches": "^channel-group 3 mode (active|passive)$",
+     "desc": "SW_Cars3 FastEthernet0/5: protocolul de negociere nu este cel cerut pentru grupul 3."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars3",
+     "section": "interface FastEthernet0/6",
+     "matches": "^channel-group 3 mode (active|passive)$",
+     "desc": "SW_Cars3 FastEthernet0/6: protocolul de negociere nu este cel cerut pentru grupul 3."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars3",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport mode trunk",
+     "desc": "SW_Cars3 FastEthernet0/4 trebuie să fie trunk static."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars3",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport mode trunk",
+     "desc": "SW_Cars3 FastEthernet0/5 trebuie să fie trunk static."
+    },
+    {
+     "type": "config",
+     "device": "SW_Cars3",
+     "section": "interface FastEthernet0/6",
+     "has": "switchport mode trunk",
+     "desc": "SW_Cars3 FastEthernet0/6 trebuie să fie trunk static."
+    }
+   ],
+   "solution": {
+    "SW_Cars1": [
+     "enable",
+     "configure terminal",
+     "interface range fa0/1 - 3",
+     "switchport mode trunk",
+     "channel-group 1 mode desirable",
+     "exit",
+     "interface range fa0/8 - 10",
+     "switchport mode trunk",
+     "channel-group 2 mode desirable",
+     "exit",
+     "end"
+    ],
+    "SW_Cars2": [
+     "enable",
+     "configure terminal",
+     "interface range fa0/1 - 3",
+     "switchport mode trunk",
+     "channel-group 1 mode desirable",
+     "exit",
+     "interface range fa0/4 - 6",
+     "switchport mode trunk",
+     "channel-group 3 mode active",
+     "exit",
+     "end"
+    ],
+    "SW_Cars3": [
+     "enable",
+     "configure terminal",
+     "interface range fa0/4 - 6",
+     "switchport mode trunk",
+     "channel-group 3 mode active",
+     "exit",
+     "interface range fa0/8 - 10",
+     "switchport mode trunk",
+     "channel-group 2 mode desirable",
+     "exit",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t8",
+   "title": "OSPF",
+   "points": 12,
+   "text": "Configurați OSPF cu procesul 25, aria 0, pe toate routerele. Anunțați toate rețelele conectate direct, inclusiv cele trei VLAN-uri Marvel.\n\nRouter ID:\n- `Router_Marvel1`: `1.1.1.1`\n- `Router_Disney1`: `4.4.4.4`\n- `Router_Rapunzel`: `5.5.5.5`\n- `Router_Jasmin`: `6.6.6.6`\n- `Router_Cars`: `9.9.9.9`",
+   "hints": [
+    "Comanda `network` folosește wildcard mask: pentru /30 este `0.0.0.3`, pentru /22 este `0.0.3.255`.",
+    "Dacă router ID-ul a fost schimbat după formarea adiacențelor, rulați `clear ip ospf process`.",
+    "Verificați cu `show ip ospf neighbor` și `show ip route ospf`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router_Marvel1",
+     "section": "router ospf 25",
+     "has": "router-id 1.1.1.1"
+    },
+    {
+     "type": "config",
+     "device": "Router_Disney1",
+     "section": "router ospf 25",
+     "has": "router-id 4.4.4.4"
+    },
+    {
+     "type": "config",
+     "device": "Router_Rapunzel",
+     "section": "router ospf 25",
+     "has": "router-id 5.5.5.5"
+    },
+    {
+     "type": "config",
+     "device": "Router_Jasmin",
+     "section": "router ospf 25",
+     "has": "router-id 6.6.6.6"
+    },
+    {
+     "type": "config",
+     "device": "Router_Cars",
+     "section": "router ospf 25",
+     "has": "router-id 9.9.9.9"
+    },
+    {
+     "type": "neighbor",
+     "device": "Router_Marvel1",
+     "proto": "ospf",
+     "with": "Router_Disney1"
+    },
+    {
+     "type": "neighbor",
+     "device": "Router_Disney1",
+     "proto": "ospf",
+     "with": "Router_Rapunzel"
+    },
+    {
+     "type": "neighbor",
+     "device": "Router_Disney1",
+     "proto": "ospf",
+     "with": "Router_Jasmin"
+    },
+    {
+     "type": "neighbor",
+     "device": "Router_Rapunzel",
+     "proto": "ospf",
+     "with": "Router_Jasmin"
+    },
+    {
+     "type": "neighbor",
+     "device": "Router_Disney1",
+     "proto": "ospf",
+     "with": "Router_Cars"
+    },
+    {
+     "type": "route",
+     "device": "Router_Marvel1",
+     "prefix": "145.96.0.0/22",
+     "source": "O"
+    },
+    {
+     "type": "route",
+     "device": "Router_Marvel1",
+     "prefix": "145.96.5.0/25",
+     "source": "O"
+    },
+    {
+     "type": "route",
+     "device": "Router_Marvel1",
+     "prefix": "145.96.5.128/25",
+     "source": "O"
+    },
+    {
+     "type": "route",
+     "device": "Router_Marvel1",
+     "prefix": "145.96.6.192/30",
+     "source": "O"
+    },
+    {
+     "type": "route",
+     "device": "Router_Cars",
+     "prefix": "145.96.6.0/26",
+     "source": "O"
+    },
+    {
+     "type": "route",
+     "device": "Router_Cars",
+     "prefix": "145.96.6.64/26",
+     "source": "O"
+    },
+    {
+     "type": "route",
+     "device": "Router_Cars",
+     "prefix": "145.96.6.128/27",
+     "source": "O"
+    },
+    {
+     "type": "route",
+     "device": "Router_Cars",
+     "prefix": "145.96.6.160/30",
+     "source": "O"
+    },
+    {
+     "type": "ping",
+     "from": "PC_Hulk",
+     "to": "145.96.0.1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Deadpool",
+     "to": "SRV_Jasmin",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Router_Marvel1": [
+     "enable",
+     "configure terminal",
+     "router ospf 25",
+     "router-id 1.1.1.1",
+     "network 145.96.6.0 0.0.0.63 area 0",
+     "network 145.96.6.64 0.0.0.63 area 0",
+     "network 145.96.6.128 0.0.0.31 area 0",
+     "network 145.96.6.160 0.0.0.3 area 0",
+     "end"
+    ],
+    "Router_Disney1": [
+     "enable",
+     "configure terminal",
+     "router ospf 25",
+     "router-id 4.4.4.4",
+     "network 145.96.6.160 0.0.0.3 area 0",
+     "network 145.96.6.180 0.0.0.3 area 0",
+     "network 145.96.6.184 0.0.0.3 area 0",
+     "network 145.96.6.200 0.0.0.3 area 0",
+     "end"
+    ],
+    "Router_Rapunzel": [
+     "enable",
+     "configure terminal",
+     "router ospf 25",
+     "router-id 5.5.5.5",
+     "network 145.96.5.0 0.0.0.127 area 0",
+     "network 145.96.6.180 0.0.0.3 area 0",
+     "network 145.96.6.192 0.0.0.3 area 0",
+     "end"
+    ],
+    "Router_Jasmin": [
+     "enable",
+     "configure terminal",
+     "router ospf 25",
+     "router-id 6.6.6.6",
+     "network 145.96.5.128 0.0.0.127 area 0",
+     "network 145.96.6.184 0.0.0.3 area 0",
+     "network 145.96.6.192 0.0.0.3 area 0",
+     "end"
+    ],
+    "Router_Cars": [
+     "enable",
+     "configure terminal",
+     "router ospf 25",
+     "router-id 9.9.9.9",
+     "network 145.96.0.0 0.0.3.255 area 0",
+     "network 145.96.6.200 0.0.0.3 area 0",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t9",
+   "title": "ACL extins",
+   "points": 7,
+   "text": "Pe `Router_Marvel1` creați ACL-ul extins cu numele `Block-Marvel-to-Disney` și aplicați-l pe `Se0/0/0`, la ieșire:\n- blocați ICMP din rețeaua Deadpool către LAN Rapunzel;\n- blocați ICMP din rețeaua Wolverine către LAN Jasmin;\n- permiteți tot restul traficului, inclusiv HTTP între aceste rețele.",
+   "hints": [
+    "Un ACL are la final un `deny ip any any` implicit.",
+    "Wildcard: /25 este `0.0.0.127`, /26 este `0.0.0.63`, /27 este `0.0.0.31`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router_Marvel1",
+     "section": "interface Serial0/0/0",
+     "has": "ip access-group Block-Marvel-to-Disney out"
+    },
+    {
+     "type": "ping",
+     "from": "PC_Deadpool",
+     "to": "SRV_Rapunzel",
+     "expect": false
+    },
+    {
+     "type": "ping",
+     "from": "PC_Wolverine",
+     "to": "SRV_Jasmin",
+     "expect": false
+    },
+    {
+     "type": "ping",
+     "from": "PC_Deadpool",
+     "to": "SRV_Jasmin",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Wolverine",
+     "to": "SRV_Rapunzel",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Hulk",
+     "to": "SRV_Rapunzel",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Hulk",
+     "to": "SRV_Jasmin",
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC_Deadpool",
+     "to": "SRV_Rapunzel",
+     "proto": "tcp",
+     "port": 80,
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC_Wolverine",
+     "to": "SRV_Jasmin",
+     "proto": "tcp",
+     "port": 80,
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Router_Marvel1": [
+     "enable",
+     "configure terminal",
+     "ip access-list extended Block-Marvel-to-Disney",
+     "deny icmp 145.96.6.128 0.0.0.31 145.96.5.0 0.0.0.127",
+     "deny icmp 145.96.6.0 0.0.0.63 145.96.5.128 0.0.0.127",
+     "permit ip any any",
+     "exit",
+     "interface Serial0/0/0",
+     "ip access-group Block-Marvel-to-Disney out",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t10",
+   "title": "Acces SSH",
+   "points": 7,
+   "text": "Pe `Router_Cars` permiteți administrarea la distanță doar prin SSH:\n- domeniul `ACADNET2025` și chei RSA de 1024 de biți;\n- utilizatorul local `elev` cu parola `ACAD25`;\n- SSH versiunea 2;\n- liniile VTY 0-4 acceptă numai SSH și autentifică local.",
+   "hints": [
+    "Cheile cer hostname și domeniu setate înainte: `crypto key generate rsa general-keys modulus 1024`.",
+    "Pe linii: `transport input ssh` și `login local`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router_Cars",
+     "has": "ip domain-name ACADNET2025"
+    },
+    {
+     "type": "config",
+     "device": "Router_Cars",
+     "has": "ip ssh version 2"
+    },
+    {
+     "type": "config",
+     "device": "Router_Cars",
+     "matches": "^username elev (privilege \\d+ )?(password 0 ACAD25|password 7 \\S+|secret .+)$",
+     "desc": "Utilizatorul elev cu parola ACAD25 nu este configurat."
+    },
+    {
+     "type": "connect",
+     "from": "PC_Hulk",
+     "to": "145.96.0.1",
+     "proto": "tcp",
+     "port": 22,
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC_Hulk",
+     "to": "145.96.0.1",
+     "proto": "tcp",
+     "port": 23,
+     "expect": false
+    }
+   ],
+   "solution": {
+    "Router_Cars": [
+     "enable",
+     "configure terminal",
+     "ip domain-name ACADNET2025",
+     "crypto key generate rsa general-keys modulus 1024",
+     "username elev password ACAD25",
+     "ip ssh version 2",
+     "line vty 0 4",
+     "transport input ssh",
+     "login local",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t11",
+   "title": "Salvarea configurațiilor",
+   "points": 3,
+   "text": "Salvați configurația curentă pe toate routerele și switch-urile, ca să rămână după repornire. Orice modificare făcută ulterior trebuie salvată din nou. Se punctează doar după ce hostname-urile de la prima cerință sunt configurate.",
+   "hints": [
+    "`copy running-config startup-config` sau, mai scurt, `write`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router_Marvel1",
+     "has": "hostname Router_Marvel1"
+    },
+    {
+     "type": "config",
+     "device": "Router_Disney1",
+     "has": "hostname Router_Disney1"
+    },
+    {
+     "type": "config",
+     "device": "Router_Rapunzel",
+     "has": "hostname Router_Rapunzel"
+    },
+    {
+     "type": "config",
+     "device": "Router_Jasmin",
+     "has": "hostname Router_Jasmin"
+    },
+    {
+     "type": "config",
+     "device": "Router_Cars",
+     "has": "hostname Router_Cars"
+    },
+    {
+     "type": "saved",
+     "device": "Router_Marvel1"
+    },
+    {
+     "type": "saved",
+     "device": "Router_Disney1"
+    },
+    {
+     "type": "saved",
+     "device": "Router_Rapunzel"
+    },
+    {
+     "type": "saved",
+     "device": "Router_Jasmin"
+    },
+    {
+     "type": "saved",
+     "device": "Router_Cars"
+    },
+    {
+     "type": "saved",
+     "device": "SW_Marvel1"
+    },
+    {
+     "type": "saved",
+     "device": "SW_Marvel3"
+    },
+    {
+     "type": "saved",
+     "device": "SW_Cars1"
+    },
+    {
+     "type": "saved",
+     "device": "SW_Cars2"
+    },
+    {
+     "type": "saved",
+     "device": "SW_Cars3"
+    }
+   ],
+   "solution": {
+    "Router_Marvel1": [
+     "enable",
+     "write memory"
+    ],
+    "Router_Disney1": [
+     "enable",
+     "write memory"
+    ],
+    "Router_Rapunzel": [
+     "enable",
+     "write memory"
+    ],
+    "Router_Jasmin": [
+     "enable",
+     "write memory"
+    ],
+    "Router_Cars": [
+     "enable",
+     "write memory"
+    ],
+    "SW_Marvel1": [
+     "enable",
+     "write memory"
+    ],
+    "SW_Marvel3": [
+     "enable",
+     "write memory"
+    ],
+    "SW_Cars1": [
+     "enable",
+     "write memory"
+    ],
+    "SW_Cars2": [
+     "enable",
+     "write memory"
+    ],
+    "SW_Cars3": [
+     "enable",
+     "write memory"
+    ]
+   }
+  }
+ ]
+}

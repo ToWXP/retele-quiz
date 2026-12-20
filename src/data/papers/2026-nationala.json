@@ -1,0 +1,567 @@
+{
+ "id": "2026-nationala",
+ "title": "Etapa națională 2026 (tradus din maghiară)",
+ "stage": "nationala",
+ "year": 2026,
+ "grade": "11-12",
+ "durationMin": 30,
+ "pointsPerQuestion": 1,
+ "questions": [
+  {
+   "id": "2026-nationala-01",
+   "type": "multi",
+   "topic": "m2-etherchannel",
+   "difficulty": 1,
+   "question": "Care dintre următoarele combinații creează un EtherChannel folosind Port Aggregation Protocol (PAgP)? (Alegeți 2 variante)",
+   "options": [
+    "(Desirable, Desirable)",
+    "(Active, Active)",
+    "(Auto, Desirable)",
+    "(Active, Passive)",
+    "(Auto, Auto)",
+    "(On, Desirable)"
+   ],
+   "answers": [
+    0,
+    2
+   ],
+   "explanation": "PAgP are modurile Desirable (inițiază negocierea) și Auto (doar răspunde), deci cel puțin un capăt trebuie să fie Desirable. Auto cu Auto nu formează canal, fiindcă nimeni nu inițiază, iar Active și Passive sunt modurile LACP."
+  },
+  {
+   "id": "2026-nationala-02",
+   "type": "single",
+   "topic": "m1-icmp",
+   "difficulty": 1,
+   "question": "Care este valoarea câmpului Type pentru mesajele ICMP Echo Request?",
+   "options": [
+    "8",
+    "64",
+    "2",
+    "18",
+    "4",
+    "32"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "La ICMPv4, Echo Request are tipul 8, iar Echo Reply tipul 0. La ICMPv6 valorile sunt 128, respectiv 129. Tipul 4 este vechiul Source Quench."
+  },
+  {
+   "id": "2026-nationala-03",
+   "type": "single",
+   "topic": "m2-stp",
+   "difficulty": 2,
+   "question": "Care este rolul stării Blocking în cazul RSTP (Rapid Spanning Tree Protocol)?",
+   "options": [
+    "Starea Blocking permite temporar traficul de date.",
+    "Starea Blocking permite tranziția către starea Forwarding.",
+    "Starea Blocking nu există în cazul RSTP (Rapid Spanning Tree Protocol).",
+    "Starea Blocking permite doar transmiterea pachetelor BPDU.",
+    "Starea Blocking este starea finală a porturilor Root.",
+    "Starea Blocking permite învățarea adreselor MAC, dar blochează traficul de date."
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "RSTP are doar trei stări: Discarding, Learning și Forwarding. Discarding înlocuiește stările Disabled, Blocking și Listening din STP-ul clasic. Celelalte variante încearcă să descrie o stare care aici nu mai există."
+  },
+  {
+   "id": "2026-nationala-04",
+   "type": "single",
+   "topic": "m2-switching",
+   "difficulty": 1,
+   "question": "Alegeți dacă afirmația următoare este adevărată sau falsă:\nMetoda cut-through forwarding folosește tehnica cyclic redundancy check (CRC) pentru a asigura integritatea cadrului.",
+   "options": [
+    "Adevărat",
+    "Fals"
+   ],
+   "answers": [
+    1
+   ],
+   "fixedOrder": true,
+   "explanation": "Cut-through începe să retransmită cadrul imediat ce a citit adresa MAC destinație, înainte de a primi câmpul FCS, deci nu poate verifica CRC-ul. Verificarea este făcută de store-and-forward, care primește întâi cadrul complet."
+  },
+  {
+   "id": "2026-nationala-05",
+   "type": "single",
+   "topic": "m1-ipv4",
+   "difficulty": 3,
+   "question": "Adresa inițială este 10.10.21.53/16. Rețeaua trebuie împărțită pentru trei departamente:\n\nIT: 60 hosturi\nHR: 30 hosturi\nMarketing: 10 hosturi\n\nSe aplică metoda VLSM, iar rețelele se alocă în ordinea descrescătoare a necesarului de hosturi. Care dintre următoarele combinații de adrese este corectă? (Adresele IP de rețea și de broadcast nu sunt incluse în numărul de hosturi)",
+   "options": [
+    "IT - rețea: 10.10.1.0\nHR - al 3-lea host valid: 10.10.0.66\nMarketing - broadcast: 10.10.0.121",
+    "IT - rețea: 10.10.0.0\nHR - al 3-lea host valid: 10.10.0.60\nMarketing - broadcast: 10.10.0.127",
+    "IT - rețea: 10.10.21.0\nHR - al 3-lea host valid: 10.10.0.65\nMarketing - broadcast: 10.10.0.95",
+    "IT - rețea: 10.10.1.1\nHR - al 3-lea host valid: 10.10.0.98\nMarketing - broadcast: 10.10.0.125",
+    "IT - rețea: 10.10.0.0\nHR - al 3-lea host valid: 10.10.0.67\nMarketing - broadcast: 10.10.0.111",
+    "IT - rețea: 10.10.0.64\nHR - al 3-lea host valid: 10.10.0.67\nMarketing - broadcast: 10.10.0.111"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Rețeaua de pornire este 10.10.0.0/16, nu 10.10.21.0. IT primește 10.10.0.0/26, HR primește 10.10.0.64/27, cu al treilea host 10.10.0.67, iar Marketing 10.10.0.96/28, cu broadcast 10.10.0.111. În subiectul original, varianta corectă avea tipărit broadcastul 10.10.0.11, o greșeală de tipar corectată aici."
+  },
+  {
+   "id": "2026-nationala-06",
+   "type": "single",
+   "topic": "m2-etherchannel",
+   "difficulty": 1,
+   "question": "Alegeți dacă afirmația următoare este adevărată sau falsă:\nDacă ambele capete ale unui EtherChannel sunt configurate în modul LACP passive, canalul se formează.",
+   "options": [
+    "Adevărat",
+    "Fals"
+   ],
+   "answers": [
+    1
+   ],
+   "fixedOrder": true,
+   "explanation": "În modul passive, portul doar răspunde la mesajele LACP, nu le inițiază. Dacă ambele capete așteaptă, negocierea nu începe niciodată; cel puțin unul trebuie să fie active."
+  },
+  {
+   "id": "2026-nationala-07",
+   "type": "single",
+   "topic": "m4-wireless",
+   "difficulty": 1,
+   "question": "Care este rolul serverului RADIUS într-o rețea WPA2 Enterprise?",
+   "options": [
+    "Distribuirea automată a parolelor personale.",
+    "Autentificarea centralizată.",
+    "Crearea unui AP suplimentar.",
+    "Stocarea temporară a pachetelor de date criptate.",
+    "Evidența tuturor punctelor de acces.",
+    "Limitarea numărului de dispozitive care se conectează la rețea."
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "În WPA2 Enterprise fiecare utilizator se autentifică prin 802.1X/EAP, iar serverul RADIUS verifică centralizat credențialele. În WPA2 Personal nu există server: toți folosesc aceeași cheie partajată (PSK)."
+  },
+  {
+   "id": "2026-nationala-08",
+   "type": "single",
+   "topic": "m2-intervlan",
+   "difficulty": 2,
+   "question": "Alegeți dacă afirmația următoare este adevărată sau falsă:\nÎn metoda Legacy Inter-VLAN Routing, fiecare VLAN necesită o interfață fizică separată pe router, configurată cu o adresă IP din subrețeaua VLAN-ului respectiv, iar această interfață se conectează la un port access al switch-ului, aflat în VLAN-ul corespunzător.",
+   "options": [
+    "Adevărat",
+    "Fals"
+   ],
+   "answers": [
+    0
+   ],
+   "fixedOrder": true,
+   "explanation": "Exact așa funcționează metoda legacy, motiv pentru care nu este scalabilă: routerul rămâne repede fără interfețe fizice. Router-on-a-stick rezolvă problema cu subinterfețe pe o singură legătură trunk."
+  },
+  {
+   "id": "2026-nationala-09",
+   "type": "multi",
+   "topic": "m3-acl",
+   "difficulty": 1,
+   "question": "Alegeți din lista de mai jos nivelurile modelului OSI la care are loc filtrarea pachetelor cu ajutorul ACL-urilor. (Alegeți 2 variante)",
+   "options": [
+    "Nivelul legătură de date",
+    "Nivelul prezentare",
+    "Nivelul rețea",
+    "Nivelul sesiune",
+    "Nivelul fizic",
+    "Nivelul transport",
+    "Nivelul aplicație"
+   ],
+   "answers": [
+    2,
+    5
+   ],
+   "explanation": "ACL-urile standard filtrează la nivelul 3, după adresa IP sursă, iar cele extinse la nivelurile 3 și 4: adrese IP, protocol și porturi TCP/UDP. Filtrarea după conținutul aplicației necesită un firewall de nivel aplicație."
+  },
+  {
+   "id": "2026-nationala-10",
+   "type": "numeric",
+   "topic": "m1-ipv6",
+   "difficulty": 1,
+   "question": "Care este valoarea maximă a lungimii prefixului unei adrese IPv6? (Scrieți doar valoarea numerică în format zecimal, fără alte caractere.)",
+   "accept": [
+    "128"
+   ],
+   "explanation": "O adresă IPv6 are 128 de biți, deci prefixul poate merge de la /0 la /128. Prefixul /128 desemnează o singură adresă, de exemplu o interfață loopback sau o rută către un host."
+  },
+  {
+   "id": "2026-nationala-11",
+   "type": "single",
+   "topic": "m1-ethernet",
+   "difficulty": 3,
+   "question": "Presupunând că tabelele ARP ale dispozitivelor din rețea sunt complet populate, iar tabelele CAM ale switch-urilor sunt goale, ce va conține tabela CAM a switch-urilor SW2 și SW5 după trimiterea următoarelor pachete, în ordinea dată, fără a include pachetele de răspuns: F→A, A→E, C→A?",
+   "image": "img/papers/2026-nationala-11.png",
+   "imageAlt": "Rețea doar cu switch-uri: A-SW1 (Fa0/2), SW1 Fa0/1-SW2 Fa0/1, B-SW2 (Fa0/2), SW1 Fa0/3-SW4 Fa0/2, C-SW7 (Fa0/1), SW7 Fa0/2-SW4 Fa0/3, SW4 Fa0/4-SW3 Fa0/1, D-SW3 (Fa0/2), SW4 Fa0/1-SW5 Fa0/1, SW5 Fa0/2-SW6 Fa0/1, E-SW6 (Fa0/2), SW5 Fa0/3-SW8 Fa0/1, F-SW8 (Fa0/2).",
+   "options": [
+    "SW2: MAC_F-Fa0/1\nSW5: MAC_F-Fa0/3",
+    "SW2:\nSW5: MAC_F-Fa0/3, MAC_A-Fa0/1",
+    "SW2: MAC_F-Fa0/1, MAC_A-Fa0/1\nSW5: MAC_F-Fa0/3, MAC_A-Fa0/1",
+    "SW2: MAC_F-Fa0/2, MAC_C-Fa0/2\nSW5: MAC_F-Fa0/1, MAC_A-Fa0/2, MAC_C-Fa0/3",
+    "SW2: MAC_F-Fa0/1, MAC_A-Fa0/1, MAC_C-Fa0/1\nSW5: MAC_F-Fa0/3, MAC_A-Fa0/1, MAC_C-Fa0/1",
+    "SW2: MAC_F-Fa0/2\nSW5: MAC_F-Fa0/1, MAC_A-Fa0/2"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "F→A: destinația este necunoscută, cadrul este trimis prin flooding și toate switch-urile îl învață pe F. A→E: E este necunoscut, deci iar flooding și toate îl învață pe A. C→A: A este deja cunoscut, deci cadrul merge doar pe SW7-SW4-SW1 și nu ajunge la SW2 sau SW5, care nu îl învață pe C."
+  },
+  {
+   "id": "2026-nationala-12",
+   "type": "single",
+   "topic": "m2-ospf",
+   "difficulty": 2,
+   "question": "Alegeți dacă afirmația următoare este adevărată sau falsă:\nPrimul pas al procesului OSPF este formarea de adiacențe cu vecinii detectați pe interfețele active. Routerul OSPF trimite pachete HELLO la adresa multicast 224.0.0.6 pentru a identifica toți vecinii disponibili și pentru a începe schimbul tabelelor de rutare complete.",
+   "options": [
+    "Adevărat",
+    "Fals"
+   ],
+   "answers": [
+    1
+   ],
+   "fixedOrder": true,
+   "explanation": "Sunt două greșeli: pachetele Hello se trimit la 224.0.0.5 (toate routerele OSPF), iar 224.0.0.6 este adresa pentru DR și BDR. În plus, OSPF schimbă informații link-state (LSA-uri), nu tabele de rutare complete."
+  },
+  {
+   "id": "2026-nationala-13",
+   "type": "single",
+   "topic": "m3-nat",
+   "difficulty": 1,
+   "question": "Alegeți dacă afirmația următoare este adevărată sau falsă:\nAcronimul PAT provine de la Port Allocation Translation și este cunoscut și sub numele de NAT overload.",
+   "options": [
+    "Adevărat",
+    "Fals"
+   ],
+   "answers": [
+    1
+   ],
+   "fixedOrder": true,
+   "explanation": "PAT înseamnă Port Address Translation. Partea a doua este adevărată: PAT este numit și NAT overload, fiindcă mai multe adrese interne folosesc aceeași adresă publică, diferențiate prin port."
+  },
+  {
+   "id": "2026-nationala-14",
+   "type": "single",
+   "topic": "m1-ipv4",
+   "difficulty": 2,
+   "question": "Câte adrese IP asignabile există într-o subrețea cu masca /12?",
+   "options": [
+    "524.286",
+    "1.048.576",
+    "2.097.150",
+    "1.048.575",
+    "1.048.574",
+    "65.534"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "La /12 rămân 20 de biți de host: 2^20 = 1.048.576 de adrese, din care se scad adresa de rețea și cea de broadcast, deci 1.048.574. 1.048.576 este numărul total de adrese, nu cel al adreselor asignabile."
+  },
+  {
+   "id": "2026-nationala-15",
+   "type": "single",
+   "topic": "m3-ospf-multi",
+   "difficulty": 2,
+   "question": "Într-o rețea OSPF multi-area, un router ABR primește informații despre rețele dintr-o arie non-backbone și trebuie să le anunțe mai departe către alte arii. Ce tip de LSA generează ABR-ul pentru a transmite aceste rețele către celelalte arii?",
+   "options": [
+    "LSA de tip 3 (Summary LSA)",
+    "LSA de tip 7 (NSSA LSA)",
+    "LSA de tip 1 (Router LSA)",
+    "LSA de tip 4 (ASBR Summary LSA)",
+    "LSA de tip 2 (Network LSA)",
+    "LSA de tip 5 (External LSA)"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "ABR-ul transformă informațiile din LSA-urile de tip 1 și 2 ale unei arii în LSA-uri de tip 3, pe care le trimite în celelalte arii. Tipurile 1 și 2 nu părăsesc aria, tipul 4 anunță doar cum se ajunge la un ASBR, iar tipul 5 transportă rute externe."
+  },
+  {
+   "id": "2026-nationala-16",
+   "type": "single",
+   "topic": "m2-fhrp",
+   "difficulty": 1,
+   "question": "Care dintre următoarele protocoale FHRP permite atât redundanță, cât și load balancing între mai multe routere?",
+   "options": [
+    "VRRPv3",
+    "VRRPv2",
+    "GLBP",
+    "IRDP",
+    "HSRP pentru IPv6",
+    "HSRP"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "GLBP folosește o singură adresă IP virtuală cu mai multe adrese MAC virtuale, astfel încât mai multe routere transmit trafic simultan. La HSRP și VRRP, într-un grup transmite un singur router, iar celelalte așteaptă."
+  },
+  {
+   "id": "2026-nationala-17",
+   "type": "single",
+   "topic": "m2-dhcpv6",
+   "difficulty": 1,
+   "question": "Care este semnificația completă a acronimului SLAAC în contextul configurărilor DHCPv6?",
+   "options": [
+    "Stateless Address Autoconfiguration",
+    "Stateless Auto-Addressing Communication",
+    "Segment-based Local Addressing and Configuration",
+    "Stateful Address Autoconfiguration",
+    "Static Link Address Assignment Configuration",
+    "Server-Less Automatic Allocation Control"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "SLAAC = Stateless Address Autoconfiguration: hostul își generează adresa din prefixul primit în mesajul RA, fără ca un server să țină evidența adreselor. De aceea este „stateless”, nu „stateful”."
+  },
+  {
+   "id": "2026-nationala-18",
+   "type": "single",
+   "topic": "m3-eigrp",
+   "difficulty": 3,
+   "question": "Care este valoarea implicită a limitei de hopuri (hop limit) pentru un pachet EIGRP?",
+   "options": [
+    "127",
+    "1023",
+    "1024",
+    "128",
+    "1000",
+    "100"
+   ],
+   "answers": [
+    5
+   ],
+   "explanation": "EIGRP anunță implicit ca inaccesibile rutele aflate la mai mult de 100 de hopuri; limita se poate mări până la 255 cu `metric maximum-hops`. Numărul de hopuri nu intră în calculul metricii."
+  },
+  {
+   "id": "2026-nationala-19",
+   "type": "single",
+   "topic": "m1-ethernet",
+   "difficulty": 3,
+   "question": "Câte domenii de coliziune există în topologia de mai jos?",
+   "image": "img/papers/2026-nationala-19.png",
+   "imageAlt": "Legături: PC0 și PC1 la Hub0, PC2 și PC3 la Hub1, Hub0-Hub1, Hub0-Router0, Hub1-Router1, Router0-Router1, Router0-Switch0, Router1-Switch1, Switch0-Switch1, PC7-Switch0, PC5-Switch1, Switch0-Switch2, Switch1-Switch3, PC4-Switch2, PC6-Switch3, Switch2-Hub2, Switch3-Hub2, iar PC8, PC9 și PC10 la Hub2.",
+   "options": [
+    "5",
+    "22",
+    "13",
+    "11",
+    "12",
+    "3"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Hub0 și Hub1, fiind legate între ele, formează un singur domeniu cu toate legăturile lor, iar Hub2 formează alt domeniu. Restul de 10 legături (între routere, router-switch, switch-switch și switch-PC) sunt câte un domeniu fiecare: 2 + 10 = 12. Dacă numeri fiecare cablu separat, obții greșit un număr mult mai mare."
+  },
+  {
+   "id": "2026-nationala-20",
+   "type": "single",
+   "topic": "m3-acl",
+   "difficulty": 1,
+   "question": "Alegeți dacă afirmația următoare este adevărată sau falsă:\nListele de acces (ACL) standard filtrează pachetele atât la nivelul 3, cât și la nivelul 4 OSI, folosind adresa IPv4 și porturile TCP sau UDP.",
+   "options": [
+    "Adevărat",
+    "Fals"
+   ],
+   "answers": [
+    1
+   ],
+   "fixedOrder": true,
+   "explanation": "ACL-urile standard verifică doar adresa IPv4 sursă, deci lucrează numai la nivelul 3. Filtrarea după protocol și după porturi TCP/UDP o fac ACL-urile extinse."
+  },
+  {
+   "id": "2026-nationala-21",
+   "type": "single",
+   "topic": "m1-ethernet",
+   "difficulty": 3,
+   "question": "Câte domenii de coliziune există în topologia de mai jos?",
+   "image": "img/papers/2026-nationala-21.png",
+   "imageAlt": "Legături: PC0, PC1, PC2 și PC3 la Hub1, PC4 și PC5 la Hub0, Hub1-Hub0, Hub0-Router0, Router0-Router1, Router1-Switch0, Switch0-Switch2, Switch0-Switch1, PC6 și PC7 la Switch2, PC8 și PC10 la Switch1, Switch2-Hub2, Switch1-Hub2, iar PC11, PC12 și PC13 la Hub2.",
+   "options": [
+    "3",
+    "20",
+    "10",
+    "11",
+    "21",
+    "4"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Hub1 și Hub0 formează împreună un singur domeniu, până la Router0, iar Hub2 cu legăturile lui încă unul. Restul sunt legături individuale: Router0-Router1, Router1-Switch0, Switch0-Switch2, Switch0-Switch1 și 4 PC-uri conectate la switch-uri, adică 8. Total: 10."
+  },
+  {
+   "id": "2026-nationala-22",
+   "type": "single",
+   "topic": "m1-modele",
+   "difficulty": 2,
+   "question": "Alegeți dacă afirmația următoare este adevărată sau falsă:\nOrganizația Internet Engineering Task Force (IETF) este responsabilă de gestionarea la nivel global a adreselor IP și a numelor de domeniu.",
+   "options": [
+    "Adevărat",
+    "Fals"
+   ],
+   "answers": [
+    1
+   ],
+   "fixedOrder": true,
+   "explanation": "Adresele IP și numele de domeniu sunt coordonate global de ICANN, prin IANA; adresele IP sunt apoi distribuite de registrele regionale, de exemplu RIPE NCC. IETF dezvoltă și întreține standardele internetului, publicate ca RFC-uri."
+  },
+  {
+   "id": "2026-nationala-23",
+   "type": "single",
+   "topic": "m2-rutare",
+   "difficulty": 2,
+   "question": "Un router primește un pachet IPv4 cu adresa destinație 192.168.45.130. În tabela de rutare există mai multe rute care se potrivesc cu această destinație. Pe care dintre următoarele rute o folosește routerul pentru a transmite pachetul?",
+   "options": [
+    "0.0.0.0/0",
+    "192.168.44.0/23",
+    "192.168.0.0/16",
+    "192.168.40.0/21",
+    "192.168.45.128/25",
+    "192.168.32.0/19"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Toate rutele listate includ destinația, deci decide cea mai lungă potrivire de prefix (longest match): /25, adică 192.168.45.128 - 192.168.45.255. Ruta default, /0, se folosește doar când nu există nimic mai specific."
+  },
+  {
+   "id": "2026-nationala-24",
+   "type": "single",
+   "topic": "m2-dhcpv4",
+   "difficulty": 2,
+   "question": "Care dintre următoarele descrie caracteristica mesajului DHCPREQUEST în procesul DHCPv4?",
+   "options": [
+    "Serverul îl trimite prin broadcast, pentru a semnala acceptarea ofertei clientului.",
+    "Este trimis după DHCPACK, ca pas final al procesului.",
+    "Serverul îl trimite prin unicast, pentru a transmite oferta către client.",
+    "Clientul îl trimite înainte de a primi vreo ofertă de la servere.",
+    "Clientul îl trimite prin broadcast, pentru a anunța toate serverele DHCPv4 de alegerea sa.",
+    "Clientul îl trimite exclusiv prin unicast în toți pașii procesului DHCPv4."
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Clientul trimite DHCPREQUEST prin broadcast, astfel încât și serverele a căror ofertă nu a fost aleasă să își poată elibera adresa rezervată. Unicast se folosește la reînnoirea închirierii, direct către serverul care a acordat-o, nu în toți pașii."
+  },
+  {
+   "id": "2026-nationala-25",
+   "type": "single",
+   "topic": "m1-rezolutie",
+   "difficulty": 1,
+   "question": "Care dintre următoarele este un tip real de mesaj ICMPv6 folosit de protocolul Neighbor Discovery?",
+   "options": [
+    "Neighbor Resolution (NR)",
+    "Prefix Notification (PN)",
+    "Router Advertisement (RA)",
+    "Peer Solicitation (PS)",
+    "Address Confirmation (AC)",
+    "Router Update (RU)"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Neighbor Discovery folosește mesajele Router Solicitation, Router Advertisement, Neighbor Solicitation, Neighbor Advertisement și Redirect. Celelalte denumiri sunt inventate, deși seamănă cu cele reale."
+  },
+  {
+   "id": "2026-nationala-26",
+   "type": "multi",
+   "topic": "m3-acl",
+   "difficulty": 3,
+   "question": "Care dintre următoarele este comanda corectă pentru configurarea unui ACL 10 care să permită doar hostul 180.52.63.2/24? (Alegeți 2 variante)",
+   "options": [
+    "access-list 10 permit host 180.52.63.2 255.255.255.0",
+    "access-list 10 permit 180.52.63.2",
+    "access-list 10 permit host 180.52.63.2",
+    "access-list 10 permit 0.0.0.0 255.255.255.255",
+    "access-list 10 permit 180.52.63.2 0.0.0.0",
+    "access-list 10 permit any 180.52.63.2"
+   ],
+   "answers": [
+    1,
+    2,
+    4
+   ],
+   "officialAnswers": [
+    2,
+    4
+   ],
+   "keyNote": "Cheia oficială acceptă doar forma cu wildcard 0.0.0.0 și cea cu `host`. Tehnic și `access-list 10 permit 180.52.63.2` este corectă: la un ACL standard, dacă lipsește wildcard-ul, IOS presupune 0.0.0.0, deci exact acel host.",
+   "explanation": "Un singur host se indică prin `host 180.52.63.2` sau prin wildcard-ul 0.0.0.0. La ACL-urile standard wildcard-ul poate și lipsi, iar IOS presupune 0.0.0.0. `host` nu acceptă mască, iar 0.0.0.0 255.255.255.255 înseamnă orice adresă. Masca /24 a hostului nu contează, fiindcă se cere doar acea adresă."
+  },
+  {
+   "id": "2026-nationala-27",
+   "type": "multi",
+   "topic": "m2-stp",
+   "difficulty": 3,
+   "question": "În ce interval de timp poate lua valori Forward Delay Timer? (Alegeți 2 variante) Alegeți cea mai mică și cea mai mare valoare de timp corectă.",
+   "options": [
+    "16 secunde",
+    "1 secundă",
+    "64 de secunde",
+    "2 secunde",
+    "30 de secunde",
+    "4 secunde"
+   ],
+   "answers": [
+    4,
+    5
+   ],
+   "explanation": "Forward Delay se poate configura între 4 și 30 de secunde, cu valoarea implicită 15. Intervalul de 1-10 secunde este cel pentru Hello Timer, iar cel de 6-40 de secunde pentru Max Age."
+  },
+  {
+   "id": "2026-nationala-28",
+   "type": "single",
+   "topic": "m4-principii",
+   "difficulty": 2,
+   "question": "Alegeți dacă afirmația următoare este adevărată sau falsă:\nÎn rețeaua Tor, fiecare nod cunoaște traseul complet către destinație, ceea ce le permite dispozitivelor de securitate să blocheze ușor traficul pe baza adresei IP destinație.",
+   "options": [
+    "Adevărat",
+    "Fals"
+   ],
+   "answers": [
+    1
+   ],
+   "fixedOrder": true,
+   "explanation": "În Tor, fiecare nod cunoaște doar nodul anterior și pe cel următor, datorită criptării pe straturi (onion routing). Un dispozitiv de securitate din rețeaua locală vede doar conexiunea către nodul de intrare, nu și destinația finală, deci blocarea după IP-ul destinației nu funcționează."
+  },
+  {
+   "id": "2026-nationala-29",
+   "type": "single",
+   "topic": "m2-statica",
+   "difficulty": 2,
+   "question": "În tabela de rutare a unui router sunt configurate rutele de mai jos. Ce se întâmplă dacă next-hop-ul 192.168.1.1 devine inaccesibil?",
+   "code": "ip route 10.0.0.0 255.255.255.0 192.168.1.1\nip route 10.0.0.0 255.255.255.0 192.168.2.1 200",
+   "options": [
+    "Ambele rute vor fi folosite simultan.",
+    "Routerul va folosi în continuare prima rută.",
+    "Ruta flotantă (floating) va fi ștearsă din configurație.",
+    "Routerul nu va mai avea nicio rută către rețeaua 10.0.0.0/24.",
+    "Routerul creează automat o rută default.",
+    "Routerul va începe să folosească ruta prin 192.168.2.1."
+   ],
+   "answers": [
+    5
+   ],
+   "explanation": "A doua rută este o rută statică flotantă: are distanța administrativă 200, deci stă de rezervă cât timp există ruta cu distanța 1. Când prima dispare din tabela de rutare, este instalată cea prin 192.168.2.1. Ambele ar fi folosite simultan doar dacă ar avea distanțe egale."
+  },
+  {
+   "id": "2026-nationala-30",
+   "type": "single",
+   "topic": "m2-vlan",
+   "difficulty": 2,
+   "question": "Două switch-uri sunt conectate printr-o legătură configurată ca trunk, folosind standardul IEEE 802.1Q. VLAN-ul nativ este VLAN 1. Care dintre următoarele descrie corect modul de transmitere a datelor?",
+   "options": [
+    "Doar cadrele de broadcast sunt etichetate.",
+    "Toate cadrele sunt etichetate cu un VLAN ID, indiferent dacă provin sau nu din VLAN 1.",
+    "Cadrele nu conțin informații despre VLAN pe legătura trunk.",
+    "Cadrele provenite din VLAN 1 nu sunt etichetate, iar cadrele din celelalte VLAN-uri sunt etichetate.",
+    "Cadrele sunt etichetate doar dacă provin de la un port access, indiferent dacă aparțin sau nu VLAN-ului 1.",
+    "Toate cadrele sunt neetichetate, dacă VLAN-ul nativ este configurat."
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Pe un trunk 802.1Q, cadrele din VLAN-ul nativ circulă implicit neetichetate, iar cele din toate celelalte VLAN-uri primesc o etichetă cu VLAN ID-ul lor. Etichetarea tuturor cadrelor, inclusiv a celor din VLAN-ul nativ, se face doar cu o comandă suplimentară, `vlan dot1q tag native`."
+  }
+ ]
+}

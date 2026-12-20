@@ -1,0 +1,765 @@
+{
+  "module": 3,
+  "lessons": [
+    {
+      "topic": "m3-wlan",
+      "summary": "Standardele 802.11, modul în care un client se asociază, arhitectura AP-WLC cu CAPWAP și securitatea wireless (WPA2/WPA3).",
+      "sections": [
+        {
+          "heading": "Standarde și frecvențe",
+          "body": "- 802.11 (1997): 2,4 GHz, până la 2 Mbps\n- 802.11b: 2,4 GHz, 11 Mbps\n- 802.11a: 5 GHz, 54 Mbps (incompatibil cu b/g)\n- 802.11g: 2,4 GHz, 54 Mbps, compatibil cu b\n- 802.11n (Wi-Fi 4): 2,4 și 5 GHz, 150-600 Mbps, introduce MIMO\n- 802.11ac (Wi-Fi 5): doar 5 GHz, de la 450 Mbps la 1,3 Gbps, până la 8 antene\n- 802.11ax (Wi-Fi 6): 2,4 și 5 GHz, eficient în medii aglomerate (OFDMA)\n\nÎn 2,4 GHz canalele sunt la 5 MHz distanță și au aproximativ 22 MHz lățime, deci nu se suprapun doar cele aflate la cel puțin 5 numere distanță: 1, 6, 11. Banda de 5 GHz are 24 de canale de 20 MHz care nu se suprapun; este mai rapidă, dar cu rază mai mică."
+        },
+        {
+          "heading": "Topologii și asociere",
+          "body": "- Ad hoc (IBSS): clienți conectați direct, fără AP\n- BSS: un singur AP și clienții lui; este identificat prin BSSID, adică adresa MAC a radioului AP-ului\n- ESS: mai multe BSS-uri legate prin distribution system, cu același SSID; permite roaming\n\nDescoperirea este pasivă (clientul ascultă cadrele beacon) sau activă (clientul trimite probe request cu SSID-ul). Un SSID ascuns obligă la modul activ.\n\nEtapele sunt: descoperire, autentificare 802.11, asociere. La WPA2-Enterprise urmează 802.1X/EAP cu RADIUS și 4-way handshake; abia apoi trec datele, inclusiv DHCP.\n\nAccesul la mediu se face prin CSMA/CA, half-duplex: stația ascultă, poate trimite RTS, primește CTS, transmite și așteaptă ACK. RTS/CTS rezolvă problema nodului ascuns."
+        },
+        {
+          "heading": "AP, WLC și CAPWAP",
+          "body": "AP-urile autonome se configurează individual. AP-urile lightweight (LAP) sunt administrate de un WLC prin CAPWAP, peste IPv4 sau IPv6.\n\n- UDP 5246: control, criptat implicit cu DTLS\n- UDP 5247: date, criptarea DTLS este opțională\n- Split MAC: AP-ul se ocupă de funcțiile în timp real (beacon, probe, ACK, criptare), iar WLC de autentificare, asociere, roaming și trecerea cadrelor în 802.3\n\nFlexConnect este destinat filialelor. În modul connected, WLC este accesibil; în modul standalone, AP-ul comută local datele și autentifică local clienții.\n\nPort către un LAP în mod local: access în VLAN-ul de management. Port către WLC: trunk cu VLAN-ul de management și VLAN-urile clienților.",
+          "code": "! Port către LAP\ninterface FastEthernet0/1\n switchport mode access\n switchport access vlan 10\n spanning-tree portfast\n!\n! Port către WLC\ninterface GigabitEthernet0/1\n switchport mode trunk\n switchport trunk native vlan 99\n switchport trunk allowed vlan 10,20,99"
+        },
+        {
+          "heading": "Securitate",
+          "body": "- WEP: RC4 cu cheie statică, compromis\n- WPA: TKIP, cheie nouă pentru fiecare pachet, tot pe RC4; depășit\n- WPA2: AES-CCMP\n- WPA3-Personal: SAE în locul PSK clasic, rezistent la atacuri offline; WPA3-Enterprise oferă opțional suita de 192 de biți\n\nPersonal înseamnă o parolă comună (PSK). Enterprise înseamnă autentificare individuală prin 802.1X/EAP și un server RADIUS (UDP 1812 autentificare, 1813 accounting; vechi 1645/1646).\n\nAscunderea SSID-ului și filtrarea MAC nu sunt măsuri reale de securitate. Atacuri tipice: rogue AP, evil twin, cadre false de deautentificare."
+        },
+        {
+          "heading": "Crearea unui WLAN pe WLC",
+          "body": "- Se creează interfața dinamică: nume, VLAN ID, port, adresă IP, mască, gateway, server DHCP\n- Se creează WLAN-ul: profil, SSID, stare Enabled\n- Se leagă WLAN-ul de interfața dinamică\n- Se alege securitatea: WPA2 + AES și PSK, sau 802.1X cu serverul RADIUS definit anterior, cu același shared secret\n\nUn LAP află adresa WLC prin DHCP opțiunea 43, prin DNS (`CISCO-CAPWAP-CONTROLLER`) sau prin broadcast în subrețea."
+        }
+      ],
+      "commands": [
+        {
+          "cmd": "show vlan brief",
+          "desc": "verifică VLAN-ul porturilor către AP-uri"
+        },
+        {
+          "cmd": "show interfaces trunk",
+          "desc": "verifică VLAN-urile permise către WLC"
+        },
+        {
+          "cmd": "show power inline",
+          "desc": "verifică alimentarea PoE a AP-urilor"
+        }
+      ],
+      "traps": [
+        "SSID este numele rețelei, BSSID este adresa MAC a radioului AP-ului.",
+        "802.11ac lucrează doar în 5 GHz, pe când 802.11n și 802.11ax sunt dual-band.",
+        "CAPWAP folosește UDP, nu TCP; implicit este criptat doar canalul de control.",
+        "WLAN folosește CSMA/CA, nu CSMA/CD.",
+        "Porturile către LAP-uri în mod local sunt access; portul către WLC este trunk."
+      ]
+    },
+    {
+      "topic": "m3-ospf-multi",
+      "summary": "OSPF împărțit în arii reduce LSDB-ul și calculele SPF. Trebuie stăpânite tipurile de routere, LSA-urile, rutele O/IA/E1/E2, sumarizarea și configurarea OSPFv2 și OSPFv3.",
+      "sections": [
+        {
+          "heading": "Arii și roluri",
+          "body": "Toate ariile trebuie conectate la aria 0 (backbone). O schimbare într-o arie declanșează SPF complet doar în acea arie.\n\n- Internal router: toate interfețele în aceeași arie\n- Backbone router: cel puțin o interfață în aria 0\n- ABR: interfețe în mai multe arii, dintre care una este aria 0; ține câte un LSDB pentru fiecare arie\n- ASBR: aduce în OSPF rute din alt domeniu (redistribuire, rută implicită)\n\nDacă o arie nu poate atinge aria 0, se folosește un virtual link prin aria de tranzit, între router ID-urile celor două ABR-uri. Aria de tranzit nu poate fi stub.\n\nTipuri speciale de arii: stub blochează LSA 4 și 5 și primește o rută implicită `O*IA`; totally stubby (`no-summary` pe ABR) blochează și LSA 3; NSSA permite rute externe proprii prin LSA 7 (`O N1`/`O N2`)."
+        },
+        {
+          "heading": "Tipuri de LSA",
+          "body": "- Tip 1, Router: fiecare router, rămâne în arie\n- Tip 2, Network: DR-ul, rămâne în arie\n- Tip 3, Summary: ABR-ul, rețele din altă arie (`O IA`)\n- Tip 4, ASBR Summary: ABR-ul, cum se ajunge la ASBR\n- Tip 5, AS External: ASBR-ul, rute externe (`O E1`, `O E2`)\n- Tip 7: ASBR dintr-o arie NSSA; ABR-ul îl transformă în tip 5\n\nOSPFv3 adaugă Link LSA (tip 8, doar pe legătură) și Intra-Area Prefix LSA (tip 9). Echivalentul tipului 3 se numește Inter-Area Prefix LSA."
+        },
+        {
+          "heading": "Costuri și preferința rutelor",
+          "body": "Cost = banda de referință / banda interfeței, trunchiat la întreg, minimum 1. Implicit referința este 100 Mbps: serial 1544 kbps = 64, Ethernet 10 Mbps = 10, FastEthernet = 1, GigabitEthernet = 1. Cu `auto-cost reference-bandwidth 1000` pe toate routerele: serial 647, FastEthernet 10, Gigabit 1.\n\nCostul rutei este suma costurilor interfețelor de ieșire, inclusiv cea către LAN-ul destinație.\n\n- Ordinea preferinței: `O`, `O IA`, `O E1`, `O E2`, indiferent de cost\n- E1: metrica externă plus costul intern\n- E2 (implicit, metrica 20 la redistribuire): metrica rămâne constantă în tot domeniul\n- AD este 110 pentru toate"
+        },
+        {
+          "heading": "Configurare OSPFv2 multi-area",
+          "body": "ABR-ul are interfețe în arii diferite. Sumarizarea între arii se face pe ABR cu `area X range`, iar cea a rutelor externe pe ASBR cu `summary-address`.\n\nVecinătatea cere aceeași arie, aceleași hello/dead (10/40 s pe broadcast și point-to-point), aceeași mască pe rețele multiacces, același tip de arie, router ID-uri unice și MTU egal pentru finalizarea schimbului DBD.",
+          "code": "router ospf 1\n router-id 2.2.2.2\n auto-cost reference-bandwidth 1000\n network 10.0.0.0 0.0.0.3 area 0\n network 10.1.0.0 0.0.7.255 area 1\n area 1 range 10.1.0.0 255.255.248.0\n passive-interface GigabitEthernet0/1\n!\n! ASBR: ruta implicită către toate routerele\nip route 0.0.0.0 0.0.0.0 203.0.113.1\nrouter ospf 1\n default-information originate\n!\n! Virtual link prin aria de tranzit 1 (pe ambele ABR-uri)\nrouter ospf 1\n area 1 virtual-link 3.3.3.3"
+        },
+        {
+          "heading": "Configurare OSPFv3",
+          "body": "OSPFv3 cere `ipv6 unicast-routing`. Interfețele se activează direct, iar vecinii comunică prin adrese link-local, la FF02::5 (toate routerele OSPF) și FF02::6 (DR/BDR). OSPFv2 folosește 224.0.0.5 și 224.0.0.6. Ambele folosesc protocolul IP 89.\n\nRouter ID-ul rămâne pe 32 de biți. Fără nicio adresă IPv4 pe router, trebuie configurat manual.",
+          "code": "ipv6 unicast-routing\n!\nipv6 router ospf 10\n router-id 2.2.2.2\n auto-cost reference-bandwidth 1000\n area 1 range 2001:db8:1::/61\n!\ninterface GigabitEthernet0/0\n ipv6 ospf 10 area 0\ninterface GigabitEthernet0/1\n ipv6 ospf 10 area 1"
+        }
+      ],
+      "commands": [
+        {
+          "cmd": "show ip ospf neighbor",
+          "desc": "vecinii, starea (FULL, 2WAY, EXSTART) și rolul DR/BDR"
+        },
+        {
+          "cmd": "show ip route ospf",
+          "desc": "rutele O, O IA, O E1, O E2"
+        },
+        {
+          "cmd": "show ip ospf interface brief",
+          "desc": "aria, costul și starea fiecărei interfețe"
+        },
+        {
+          "cmd": "show ip ospf database",
+          "desc": "LSA-urile din LSDB, pe arii"
+        },
+        {
+          "cmd": "show ip protocols",
+          "desc": "router ID, rețele, arii, interfețe pasive"
+        },
+        {
+          "cmd": "show ipv6 ospf neighbor",
+          "desc": "vecinii OSPFv3"
+        },
+        {
+          "cmd": "show ip ospf virtual-links",
+          "desc": "starea legăturilor virtuale"
+        }
+      ],
+      "traps": [
+        "Numărul procesului OSPF este local; numărul ariei trebuie să coincidă pe legătură.",
+        "În `area X range` se scrie subnet mask, dar în `network` se scrie wildcard mask.",
+        "Virtual link-ul indică router ID-ul vecinului, nu adresa IP a interfeței.",
+        "O rută E1 este preferată unei rute E2 chiar dacă are metrica mai mare.",
+        "EXSTART/EXCHANGE permanent indică MTU diferit; 2WAY între doi DROTHER este normal.",
+        "Schimbarea router ID-ului are efect după `clear ip ospf process` sau repornire."
+      ]
+    },
+    {
+      "topic": "m3-eigrp",
+      "summary": "Protocol distance vector avansat care folosește DUAL, păstrează căi de rezervă fără bucle și calculează metrica din bandă și întârziere.",
+      "sections": [
+        {
+          "heading": "Caracteristici",
+          "body": "- Distanța administrativă: 90 intern, 170 extern, 5 pentru ruta sumară locală (Null0)\n- Protocol IP 88; multicast 224.0.0.10 și FF02::A\n- Hello/hold: 5/15 s; 60/180 s pe legături NBMA lente (cel mult T1)\n- Actualizări parțiale, doar la schimbări și doar către cei afectați\n- Balansare egală implicită pe 4 căi; balansare inegală cu `variance`\n- Implicit folosește cel mult 50% din banda interfeței (`ip bandwidth-percent eigrp`)\n\nPachete: Hello și Acknowledgment sunt nefiabile; Update, Query și Reply sunt livrate fiabil prin RTP.\n\nVecinătatea cere același număr AS, aceleași valori K, aceeași subrețea și aceeași autentificare, dacă există. Timerele pot fi diferite."
+        },
+        {
+          "heading": "Metrica",
+          "body": "Formula implicită (K1 = K3 = 1, K2 = K4 = K5 = 0): metrica = 256 x (10^7 / banda minimă în kbps + suma întârzierilor în zeci de microsecunde). Împărțirea se trunchiază.\n\nSe folosesc interfețele de ieșire de pe traseu, până la rețeaua destinație. Întârzieri tipice: serial 20000 µs, FastEthernet 100 µs, GigabitEthernet 10 µs, loopback 5000 µs.\n\nExemplu: serial 1544 kbps și apoi un LAN FastEthernet. 10^7/1544 = 6476; întârzierea este (20000 + 100)/10 = 2010; metrica este 256 x 8486 = 2172416.\n\nComanda `bandwidth` schimbă doar valoarea folosită în calcul, nu viteza reală a legăturii."
+        },
+        {
+          "heading": "DUAL",
+          "body": "- Successor: vecinul cu cea mai mică metrică, instalat în tabela de rutare\n- FD (feasible distance): cea mai mică metrică până la destinație\n- RD sau AD (reported/advertised distance): metrica anunțată de vecin, de la el la destinație\n- FC (feasibility condition): RD al vecinului < FD curent, strict mai mic\n- FS (feasible successor): vecin de rezervă care îndeplinește FC; păstrat în tabela de topologie\n\nÎn `show ip eigrp topology`, paranteza este (distanța prin vecin / RD). `P` (Passive) înseamnă rută stabilă, `A` (Active) înseamnă că se caută o cale.\n\nLa căderea succesorului: dacă există FS, este folosit imediat. Altfel ruta devine Active, se trimit Query și se așteaptă Reply de la toți vecinii.\n\n`variance N` folosește căile cu metrica mai mică decât N x FD, dar numai dacă îndeplinesc FC."
+        },
+        {
+          "heading": "Configurare IPv4",
+          "body": "Fără wildcard, `network` activează toată rețeaua classful. Pentru rețele necontigue, `auto-summary` trebuie oprit. Sumarizarea manuală se face pe interfața de ieșire.\n\nRuta implicită se propagă cu `redistribute static` și apare ca `D*EX`.",
+          "code": "router eigrp 100\n eigrp router-id 1.1.1.1\n network 172.16.4.0 0.0.3.255\n network 10.0.12.0 0.0.0.3\n no auto-summary\n passive-interface GigabitEthernet0/0\n redistribute static\n variance 2\n!\ninterface Serial0/0/0\n bandwidth 512\n ip hello-interval eigrp 100 10\n ip hold-time eigrp 100 30\n ip summary-address eigrp 100 172.16.4.0 255.255.252.0"
+        },
+        {
+          "heading": "Configurare EIGRP pentru IPv6",
+          "body": "Se activează pe interfață, nu cu `network`. Vecinii comunică prin adrese link-local. Router ID-ul are 32 de biți și trebuie configurat dacă nu există adrese IPv4. Procesul trebuie să fie în starea `no shutdown`.",
+          "code": "ipv6 unicast-routing\n!\nipv6 router eigrp 1\n eigrp router-id 1.1.1.1\n no shutdown\n!\ninterface GigabitEthernet0/0\n ipv6 eigrp 1\ninterface Serial0/0/0\n ipv6 eigrp 1\n ipv6 summary-address eigrp 1 2001:db8:1::/62"
+        }
+      ],
+      "commands": [
+        {
+          "cmd": "show ip eigrp neighbors",
+          "desc": "vecinii, interfața, hold time, coada Q Cnt"
+        },
+        {
+          "cmd": "show ip eigrp topology",
+          "desc": "succesorii și feasible successorii"
+        },
+        {
+          "cmd": "show ip eigrp topology all-links",
+          "desc": "toate căile, inclusiv cele care nu îndeplinesc FC"
+        },
+        {
+          "cmd": "show ip route eigrp",
+          "desc": "rutele D și D EX"
+        },
+        {
+          "cmd": "show ip protocols",
+          "desc": "AS, valori K, variance, rețele, interfețe pasive"
+        },
+        {
+          "cmd": "show interfaces serial 0/0/0",
+          "desc": "valorile BW și DLY folosite în metrică"
+        },
+        {
+          "cmd": "show ipv6 eigrp neighbors",
+          "desc": "vecinii EIGRP pentru IPv6"
+        }
+      ],
+      "traps": [
+        "Condiția de fezabilitate este strictă: RD egal cu FD nu este suficient.",
+        "Passive este starea bună a unei rute; Active înseamnă că ruta este în recalculare.",
+        "`passive-interface` oprește pachetele Hello, deci nu se mai formează vecinătăți pe interfață (spre deosebire de RIP).",
+        "`variance` nu poate folosi o cale care nu îndeplinește condiția de fezabilitate.",
+        "Numărul din `router eigrp` este sistemul autonom și trebuie să coincidă, spre deosebire de procesul OSPF.",
+        "Se folosește banda minimă, nu suma benzilor; întârzierile se adună."
+      ]
+    },
+    {
+      "topic": "m3-securitate",
+      "summary": "Vocabularul securității, tipurile de malware și de atacuri, vulnerabilitățile IP/TCP/UDP și bazele criptografiei, plus protejarea accesului la echipamente.",
+      "sections": [
+        {
+          "heading": "Termeni și atacatori",
+          "body": "- Activ (asset): orice are valoare pentru organizație\n- Vulnerabilitate: slăbiciune; amenințare: pericol potențial; exploit: mecanismul folosit\n- Risc: probabilitatea ca o amenințare să producă efecte; mitigare: contramăsura\n- Triada CIA: confidențialitate, integritate, disponibilitate\n\nVectorii de atac pot fi externi sau interni; cei interni pot produce pagube mai mari, pentru că au deja acces. Atacatori: white hat (etici), gray hat, black hat, hacktiviști, script kiddies, grupuri sponsorizate de state."
+        },
+        {
+          "heading": "Malware și atacuri",
+          "body": "- Virus: se atașează la un program și cere acțiunea utilizatorului\n- Vierme: se propagă singur prin vulnerabilități\n- Cal troian: pare legitim și nu se multiplică\n- Ransomware, spyware, adware, rootkit\n- Recunoaștere: ping sweep, scanare de porturi, căutare de informații publice\n- Acces: atacuri asupra parolelor, spoofing, man-in-the-middle, buffer overflow\n- Inginerie socială: phishing, spear phishing, pretexting, baiting, tailgating\n- DoS/DDoS: copleșirea resurselor; DDoS folosește un botnet format din zombies"
+        },
+        {
+          "heading": "Vulnerabilități ale protocoalelor",
+          "body": "- ICMP: descoperirea rețelei, redirectări false, flood\n- IP: address spoofing; reflecție și amplificare, cu adresa sursă a victimei\n- TCP: SYN flood (conexiuni pe jumătate deschise), reset attack, session hijacking\n- UDP: flood către porturi închise, care generează ICMP port unreachable\n- ARP: gratuitous ARP fals (ARP poisoning), contracarat prin Dynamic ARP Inspection\n- DNS: cache poisoning, tunneling, domain shadowing, servere deschise\n- DHCP: server fals (spoofing) și starvation, contracarate prin DHCP snooping"
+        },
+        {
+          "heading": "Criptografie pe scurt",
+          "body": "- Integritate: MD5 (128 de biți) și SHA-1 (160) sunt slabe; se preferă SHA-2 și SHA-3\n- HMAC: hash cu cheie secretă; oferă integritate și autentificarea originii, nu confidențialitate\n- Simetric (aceeași cheie, rapid): DES, 3DES, AES, SEAL, RC\n- Asimetric (pereche de chei, lent): RSA, DSA/ECDSA, ElGamal, DH, curbe eliptice\n\nConfidențialitate: se criptează cu cheia publică a destinatarului. Semnătură digitală: se semnează cu cheia privată a expeditorului, ceea ce oferă autenticitate, integritate și nerepudiere.\n\nDiffie-Hellman stabilește o cheie secretă comună fără a o transmite prin rețea."
+        },
+        {
+          "heading": "Protejarea accesului la router",
+          "body": "Defense in depth înseamnă mai multe straturi: firewall, IPS, AAA, ESA (e-mail), WSA (web), echipamente securizate. Accesul la management se face prin SSH, cu limitarea încercărilor.",
+          "code": "service password-encryption\nsecurity passwords min-length 10\nenable secret Olimpiada2027\nusername admin secret ParolaLunga27\nip domain-name acadnet.ro\ncrypto key generate rsa general-keys modulus 2048\nip ssh version 2\nlogin block-for 120 attempts 3 within 60\nlogin quiet-mode access-class ADMIN\n!\nline vty 0 4\n login local\n transport input ssh\n exec-timeout 5 0"
+        }
+      ],
+      "commands": [
+        {
+          "cmd": "show ip ssh",
+          "desc": "versiunea și parametrii SSH"
+        },
+        {
+          "cmd": "show login",
+          "desc": "starea protecției `login block-for`"
+        },
+        {
+          "cmd": "show login failures",
+          "desc": "încercările eșuate de conectare"
+        },
+        {
+          "cmd": "show ip ports all",
+          "desc": "porturile deschise pe router (versiunile noi folosesc `show control-plane host open-ports`)"
+        }
+      ],
+      "traps": [
+        "HMAC nu oferă confidențialitate și nici nerepudiere, pentru că ambele părți au aceeași cheie.",
+        "Semnarea se face cu cheia privată a expeditorului, iar criptarea cu cheia publică a destinatarului.",
+        "Viermele se propagă singur; virusul are nevoie de un program gazdă și de acțiunea utilizatorului.",
+        "`login quiet-mode access-class` definește excepțiile care se pot conecta în perioada de blocare."
+      ]
+    },
+    {
+      "topic": "m3-acl",
+      "summary": "Liste de intrări permit/deny verificate de sus în jos, până la prima potrivire, cu un deny implicit la final. Se folosesc pentru filtrare, acces VTY, NAT și VPN.",
+      "sections": [
+        {
+          "heading": "Reguli generale",
+          "body": "- Prima potrivire decide; restul liniilor nu mai contează\n- La final există `deny any` (standard), `deny ip any any` (extended) sau `deny ipv6 any any` (IPv6), care nu apare în configurație\n- Cel mult un ACL pe interfață, pe protocol (IPv4/IPv6) și pe direcție\n- `in`: verificat înainte de rutare; `out`: verificat după rutare\n- Un ACL aplicat `out` nu filtrează pachetele generate de routerul însuși\n\nStandard: numere 1-99 și 1300-1999, verifică doar sursa, se pune aproape de destinație. Extended: 100-199 și 2000-2699, verifică sursa, destinația, protocolul și porturile, se pune aproape de sursă."
+        },
+        {
+          "heading": "Wildcard mask",
+          "body": "Bitul 0 se verifică, bitul 1 se ignoră. Pentru o subrețea, wildcard = 255.255.255.255 - subnet mask.\n\n- /22: 0.0.3.255; /26: 0.0.0.63; /30: 0.0.0.3\n- `host A` = A 0.0.0.0; `any` = 0.0.0.0 255.255.255.255\n- 172.16.32.0 0.0.15.255 acoperă 172.16.32.0-172.16.47.255\n- 10.1.1.1 0.0.0.254 selectează adresele impare din 10.1.1.0/24, iar 10.1.1.0 0.0.0.254 pe cele pare"
+        },
+        {
+          "heading": "ACL-uri standard, VTY și editare",
+          "body": "Liniile sunt numerotate implicit din 10 în 10. Un ACL, și cel numerotat, poate fi editat din modul `ip access-list`, inserând sau ștergând o linie după numărul ei.\n\nPe liniile VTY se folosește `access-class`, nu `ip access-group`.",
+          "code": "access-list 10 remark Blocheaza o statie\naccess-list 10 deny host 192.168.10.5\naccess-list 10 permit 192.168.10.0 0.0.0.255\n!\nip access-list standard ADMIN\n permit 192.168.99.0 0.0.0.255\n!\ninterface GigabitEthernet0/1\n ip access-group 10 out\nline vty 0 15\n access-class ADMIN in\n!\n! Editare: inserarea și ștergerea unei linii\nip access-list standard 10\n 5 deny host 192.168.10.6\n no 10"
+        },
+        {
+          "heading": "ACL-uri extended",
+          "body": "Sintaxa: acțiune, protocol, sursă [port sursă], destinație [port destinație], opțiuni. Operatori de port: `eq`, `neq`, `gt`, `lt`, `range`.\n\n`established` (doar TCP) permite segmentele cu ACK sau RST, adică răspunsurile. Un SYN inițiat din exterior nu se potrivește.\n\nPorturi utile: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP UDP 67/68, TFTP UDP 69, HTTP 80, HTTPS 443.",
+          "code": "ip access-list extended WEB\n permit tcp 192.168.1.0 0.0.0.255 any eq 80\n permit tcp 192.168.1.0 0.0.0.255 any eq 443\n permit udp 192.168.1.0 0.0.0.255 any eq domain\n permit icmp 192.168.1.0 0.0.0.255 any echo\n!\nip access-list extended RASPUNS\n permit tcp any 192.168.1.0 0.0.0.255 established\n!\ninterface GigabitEthernet0/0\n ip access-group WEB in\n ip access-group RASPUNS out"
+        },
+        {
+          "heading": "ACL-uri IPv6",
+          "body": "Sunt doar numite și de tip extended. Folosesc lungimea prefixului, nu wildcard. Se aplică pe interfață cu `ipv6 traffic-filter`, iar pe VTY cu `ipv6 access-class`.\n\nLa final există implicit, în ordine: `permit icmp any any nd-na`, `permit icmp any any nd-ns`, `deny ipv6 any any`. Dacă se scrie explicit `deny ipv6 any any`, cele două reguli ND trebuie adăugate manual înaintea lui.",
+          "code": "ipv6 access-list LAN_V6\n permit tcp 2001:db8:1::/64 any eq 443\n permit icmp any any nd-na\n permit icmp any any nd-ns\n deny ipv6 any any log\n!\ninterface GigabitEthernet0/0\n ipv6 traffic-filter LAN_V6 in\nline vty 0 4\n ipv6 access-class ADMIN_V6 in"
+        }
+      ],
+      "commands": [
+        {
+          "cmd": "show access-lists",
+          "desc": "toate ACL-urile, numerele liniilor și contoarele de potriviri"
+        },
+        {
+          "cmd": "show ip interface GigabitEthernet0/0",
+          "desc": "ce ACL IPv4 este aplicat și în ce direcție"
+        },
+        {
+          "cmd": "show ipv6 access-list",
+          "desc": "ACL-urile IPv6"
+        },
+        {
+          "cmd": "clear access-list counters",
+          "desc": "resetează contoarele"
+        }
+      ],
+      "traps": [
+        "Un ACL numai cu linii deny blochează tot traficul, din cauza deny-ului implicit.",
+        "O linie deny pusă după un permit mai general nu are niciun efect.",
+        "`access-class` se folosește pe VTY, `ip access-group` pe interfețe, `ipv6 traffic-filter` pentru IPv6.",
+        "La extended, poziția portului contează: după sursă este port sursă, după destinație este port destinație.",
+        "`no access-list 10` șterge întreaga listă, nu doar o linie.",
+        "Un ACL aplicat pe interfață, dar inexistent, nu blochează nimic."
+      ]
+    },
+    {
+      "topic": "m3-nat",
+      "summary": "NAT înlocuiește adresele private cu adrese publice. Se folosesc NAT static (servere), dinamic (pool) și PAT (o adresă partajată prin porturi).",
+      "sections": [
+        {
+          "heading": "Adrese și termeni",
+          "body": "Adrese private (RFC 1918): 10.0.0.0/8, 172.16.0.0/12 (172.16.0.0-172.31.255.255), 192.168.0.0/16.\n\n- Inside local: adresa reală a stației interne\n- Inside global: adresa publică a stației interne, văzută din Internet\n- Outside global: adresa publică a serverului extern\n- Outside local: adresa serverului extern, văzută din interior; de obicei identică cu outside global\n\nInside/outside arată unde este dispozitivul, iar local/global din ce parte este văzut."
+        },
+        {
+          "heading": "Tipuri de NAT",
+          "body": "- Static: one-to-one permanent; potrivit pentru servere accesate din exterior\n- Dinamic: one-to-one dintr-un pool, în limita adreselor disponibile; când pool-ul se epuizează, pachetele stațiilor noi sunt respinse\n- PAT (overload): many-to-one, folosește porturile sursă TCP/UDP; pentru ICMP folosește Query ID\n- Port forwarding: translație statică de port, pentru un serviciu intern\n\nPAT încearcă să păstreze portul sursă original. Dacă este ocupat, alege primul port liber din aceeași grupă: 0-511, 512-1023, 1024-65535.\n\nTranslațiile dinamice expiră implicit după 24 de ore; o intrare statică rămâne permanent."
+        },
+        {
+          "heading": "Ordinea operațiilor",
+          "body": "Inside → outside: pachetul este rutat, apoi se verifică ACL-ul NAT, se creează intrarea și se schimbă adresa sursă. Outside → inside: se schimbă întâi adresa destinație, apoi pachetul este rutat.\n\nUn ACL de intrare pe interfața outside vede pachetul înainte de translatare, deci cu destinația inside global.\n\nAvantaje: conservă adresele publice, flexibilitate la schimbarea ISP-ului, ascunde adresele interne. Dezavantaje: întârziere, pierderea adresării end-to-end, probleme cu IPsec și cu aplicațiile care transportă adrese IP în date.\n\nPentru IPv6, NAT64 traduce între IPv6 și IPv4 și înlocuiește NAT-PT, care este depășit."
+        },
+        {
+          "heading": "Configurare NAT static și port forwarding",
+          "body": "Rolurile `ip nat inside` și `ip nat outside` se pun pe interfețe. La translația statică ordinea este inside local, apoi inside global.",
+          "code": "interface GigabitEthernet0/0\n ip address 192.168.1.1 255.255.255.0\n ip nat inside\ninterface GigabitEthernet0/1\n ip address 203.0.113.2 255.255.255.248\n ip nat outside\n!\n! NAT static one-to-one\nip nat inside source static 192.168.1.80 203.0.113.3\n!\n! Port forwarding: din Internet pe 8080, intern pe 80\nip nat inside source static tcp 192.168.1.81 80 203.0.113.2 8080"
+        },
+        {
+          "heading": "Configurare NAT dinamic și PAT",
+          "body": "Există trei variante pentru același ACL; se alege doar una.",
+          "code": "access-list 1 permit 192.168.1.0 0.0.0.255\nip nat pool PUBLIC 203.0.113.4 203.0.113.6 netmask 255.255.255.248\n!\n! Varianta 1: NAT dinamic (cel mult 3 stații simultan)\nip nat inside source list 1 pool PUBLIC\n!\n! Varianta 2: PAT cu pool\nip nat inside source list 1 pool PUBLIC overload\n!\n! Varianta 3: PAT pe adresa interfeței\nip nat inside source list 1 interface GigabitEthernet0/1 overload"
+        }
+      ],
+      "commands": [
+        {
+          "cmd": "show ip nat translations",
+          "desc": "intrările active: inside global, inside local, outside local, outside global"
+        },
+        {
+          "cmd": "show ip nat statistics",
+          "desc": "interfețele inside/outside, ACL-ul, pool-ul, adresele alocate, hits și misses"
+        },
+        {
+          "cmd": "clear ip nat translation *",
+          "desc": "șterge toate translațiile dinamice"
+        },
+        {
+          "cmd": "debug ip nat",
+          "desc": "afișează translatarea pachetelor; `s=A->B` arată sursa modificată"
+        }
+      ],
+      "traps": [
+        "Fără `overload`, numărul stațiilor simultane este egal cu numărul adreselor din pool.",
+        "ACL-ul pentru NAT selectează adresele de translatat; nu se aplică pe interfață.",
+        "Inversarea interfețelor inside și outside este cea mai frecventă greșeală din subiecte.",
+        "Pentru un server accesat din Internet este nevoie de o translație statică; PAT nu creează intrări pentru conexiuni inițiate din exterior.",
+        "172.32.0.0 și 192.169.0.0 nu sunt adrese private.",
+        "Routerul de la ISP trebuie să aibă rută către adresele din pool, nu către rețeaua privată."
+      ]
+    },
+    {
+      "topic": "m3-wan",
+      "summary": "Tehnologii și topologii WAN, încapsulările seriale HDLC și PPP cu autentificare PAP/CHAP, MPLS și accesul de bandă largă prin DSL, cablu și PPPoE.",
+      "sections": [
+        {
+          "heading": "Topologii și termeni",
+          "body": "- Point-to-point, hub-and-spoke (n-1 circuite), dual-homed, full mesh (n(n-1)/2 circuite), partial mesh\n- CPE: echipamentul de la client; punct de demarcație: limita responsabilității furnizorului; local loop: legătura până la furnizor\n- DTE: de obicei routerul clientului; DCE: capătul care dă semnalul de ceas (`clock rate`)\n- CSU/DSU: pentru linii digitale; modem: pentru linii analogice\n\nWAN-ul lucrează mai ales la nivelurile 1 și 2 OSI. Linii închiriate: T1 = 1,544 Mbps, E1 = 2,048 Mbps, T3 = 44,736 Mbps, E3 = 34,368 Mbps."
+        },
+        {
+          "heading": "Tehnologii",
+          "body": "- Linie închiriată: dedicată, scumpă, capacitate fixă\n- Comutare de circuite: PSTN, ISDN\n- Comutare de pachete sau celule: Frame Relay (DLCI), ATM (celule de 53 de octeți: 5 antet + 48 date)\n- Optic: SONET (SUA), SDH (Europa), DWDM (mai multe lungimi de undă pe aceeași fibră)\n- Metro Ethernet și MPLS: soluțiile moderne\n\nMPLS adaugă o etichetă între nivelurile 2 și 3 („nivelul 2,5”). Routerele CE aparțin clientului și nu rulează MPLS, PE este la marginea furnizorului și adaugă eticheta, iar P comută în interior pe baza etichetei. MPLS transportă diverse protocoale și oferă VPN-uri de nivel 2 și 3."
+        },
+        {
+          "heading": "HDLC și PPP",
+          "body": "HDLC în varianta Cisco este implicit pe interfețele seriale și are un câmp proprietar Type. PPP este standard și oferă autentificare, compresie, detectarea erorilor și multilink.\n\nPPP are două componente: LCP (stabilirea, testarea și închiderea legăturii, negocierea opțiunilor) și NCP (câte unul pentru fiecare protocol de nivel 3: IPCP, IPV6CP).\n\nOrdinea este LCP, autentificare, NCP, date, închidere prin LCP.\n\n- PAP: two-way handshake, nume și parolă în clar, o singură verificare\n- CHAP: three-way handshake (challenge, response, accept/reject), hash MD5, verificare repetată periodic",
+          "code": "hostname R1\nusername R2 password Acad2027\n!\ninterface Serial0/0/0\n ip address 10.0.0.1 255.255.255.252\n encapsulation ppp\n ppp authentication chap\n ! doar pe capătul DCE:\n clock rate 64000\n no shutdown\n!\n! Pe R2 contul este: username R1 password Acad2027\n!\n! Varianta PAP:\n! interface Serial0/0/0\n!  ppp authentication pap\n!  ppp pap sent-username R1 password Acad2027"
+        },
+        {
+          "heading": "Acces de bandă largă și PPPoE",
+          "body": "- DSL: folosește linia telefonică; modemul este la client, iar DSLAM la furnizor. ADSL are download mai mare decât upload, SDSL este simetric\n- Cablu: standardul DOCSIS, cu CMTS la furnizor; banda este împărțită între utilizatorii zonei\n- Fibră: FTTH, FTTB, FTTN\n- Wireless: 4G/5G, WiMAX, satelit\n\nPPPoE transportă cadre PPP prin Ethernet, permițând autentificarea CHAP a abonatului. Antetele PPPoE și PPP ocupă 8 octeți, deci MTU IP devine 1492, iar TCP MSS 1452.",
+          "code": "interface Dialer1\n mtu 1492\n ip address negotiated\n encapsulation ppp\n dialer pool 1\n ppp chap hostname Client1\n ppp chap password Acad2027\n!\ninterface GigabitEthernet0/1\n no ip address\n pppoe enable\n pppoe-client dial-pool-number 1\n no shutdown\n!\ninterface GigabitEthernet0/0\n ip tcp adjust-mss 1452\n!\nip route 0.0.0.0 0.0.0.0 Dialer1"
+        }
+      ],
+      "commands": [
+        {
+          "cmd": "show interfaces serial 0/0/0",
+          "desc": "încapsularea, starea liniei și starea LCP/NCP"
+        },
+        {
+          "cmd": "show controllers serial 0/0/0",
+          "desc": "arată dacă la port este legat capătul DCE sau DTE al cablului"
+        },
+        {
+          "cmd": "debug ppp authentication",
+          "desc": "mesajele PAP/CHAP"
+        },
+        {
+          "cmd": "show pppoe session",
+          "desc": "sesiunile PPPoE active"
+        },
+        {
+          "cmd": "show ip interface brief",
+          "desc": "starea interfețelor, inclusiv Dialer"
+        }
+      ],
+      "traps": [
+        "La CHAP, `username` conține hostname-ul celuilalt router, iar parola este aceeași pe ambele.",
+        "`up/down` la o legătură serială indică încapsulare diferită, lipsa ceasului sau autentificare eșuată.",
+        "`clock rate` se configurează doar pe capătul DCE; `bandwidth` nu modifică viteza reală.",
+        "CHAP autentifică, dar nu criptează datele.",
+        "HDLC Cisco nu este potrivit către echipamente ale altor producători; se folosește PPP."
+      ]
+    },
+    {
+      "topic": "m3-vpn",
+      "summary": "VPN-urile creează conexiuni private prin rețele publice. GRE încapsulează fără criptare, iar IPsec oferă confidențialitate, integritate, autentificare și schimb sigur de chei.",
+      "sections": [
+        {
+          "heading": "Tipuri de VPN",
+          "body": "- Site-to-site: între gateway-uri; stațiile nu știu de existența tunelului\n- Remote access: utilizatorul pornește conexiunea, cu client (AnyConnect) sau fără client, prin browser și TLS\n- IPsec protejează orice aplicație IP; SSL/TLS este mai simplu de folosit, dar în varianta clientless este limitat mai ales la aplicații web\n- GRE over IPsec: GRE transportă multicast și rutare, IPsec criptează\n- DMVPN: tuneluri dinamice hub-spoke și spoke-spoke, cu mGRE, NHRP și IPsec\n- VTI: interfață virtuală de tunel IPsec, transportă unicast și multicast fără GRE separat\n- MPLS VPN: oferit de furnizor, de nivel 2 (VPLS) sau de nivel 3"
+        },
+        {
+          "heading": "Cadrul IPsec",
+          "body": "- AH (protocol IP 51): integritate și autentificare, fără criptare\n- ESP (protocol IP 50): criptare, plus integritate și autentificare\n- Confidențialitate: DES și 3DES (slabe), AES\n- Integritate: HMAC cu MD5 (slab) sau SHA\n- Autentificarea partenerului: PSK, RSA, ECDSA\n- Schimbul cheilor: grupuri Diffie-Hellman; 1, 2 și 5 sunt depășite, se preferă 14 sau mai mare, inclusiv grupurile eliptice 19, 20, 21\n\nTransport mode păstrează antetul IP original și protejează doar conținutul. Tunnel mode protejează întregul pachet original și adaugă un antet IP nou; este folosit între gateway-uri.\n\nIKE folosește UDP 500, iar cu NAT pe traseu, NAT-T folosește UDP 4500."
+        },
+        {
+          "heading": "Negocierea IPsec",
+          "body": "- Apare trafic interesant, definit de crypto ACL\n- Faza 1 IKE: se negociază politica ISAKMP (criptare, hash, autentificare, grup DH), se calculează cheia comună și se autentifică partenerul\n- Faza 2 IKE: se negociază transform set-ul și se creează IPsec SA, câte una pentru fiecare sens\n- Se transmit datele, apoi SA-urile expiră sau sunt șterse\n\nNumărul politicii ISAKMP este doar o prioritate locală; contează ca parametrii să se potrivească. Pentru politica ISAKMP se poate reține HAGLE: Hash, Authentication, Group, Lifetime, Encryption."
+        },
+        {
+          "heading": "Configurare GRE",
+          "body": "Sursa și destinația tunelului sunt adresele fizice, iar `ip address` din Tunnel0 este adresa din interiorul tunelului. GRE este protocolul IP 47 și adaugă 24 de octeți, deci MTU IP devine 1476.",
+          "code": "interface Tunnel0\n ip address 10.10.10.1 255.255.255.252\n tunnel source GigabitEthernet0/0\n tunnel destination 203.0.113.1\n tunnel mode gre ip\n!\nrouter ospf 1\n network 10.10.10.0 0.0.0.3 area 0\n network 192.168.1.0 0.0.0.255 area 0"
+        },
+        {
+          "heading": "Configurare IPsec site-to-site",
+          "body": "Exemplul este pentru R1; pe R2 se inversează crypto ACL, iar `set peer` și cheia indică adresa lui R1. Dacă routerul face și NAT, traficul VPN trebuie exclus din NAT.",
+          "code": "crypto isakmp policy 10\n encryption aes 256\n hash sha\n authentication pre-share\n group 14\n lifetime 3600\ncrypto isakmp key CheieVPN27 address 203.0.113.1\n!\ncrypto ipsec transform-set TS esp-aes 256 esp-sha-hmac\n!\naccess-list 110 permit ip 10.1.1.0 0.0.0.255 10.2.2.0 0.0.0.255\n!\ncrypto map VPN 10 ipsec-isakmp\n set peer 203.0.113.1\n set transform-set TS\n match address 110\n!\ninterface GigabitEthernet0/0\n crypto map VPN"
+        }
+      ],
+      "commands": [
+        {
+          "cmd": "show crypto isakmp sa",
+          "desc": "faza 1; starea QM_IDLE înseamnă că este stabilită"
+        },
+        {
+          "cmd": "show crypto ipsec sa",
+          "desc": "faza 2; contoarele de pachete criptate și decriptate"
+        },
+        {
+          "cmd": "show crypto map",
+          "desc": "peer, ACL, transform set și interfața"
+        },
+        {
+          "cmd": "show interfaces tunnel 0",
+          "desc": "sursa, destinația și modul tunelului"
+        }
+      ],
+      "traps": [
+        "Crypto ACL-urile celor două capete trebuie să fie în oglindă.",
+        "GRE nu criptează; IPsec singur, cu crypto map, nu transportă multicast.",
+        "`tunnel destination` este adresa publică a partenerului, nu adresa din interiorul tunelului.",
+        "AH nu oferă confidențialitate și nu funcționează prin NAT.",
+        "ESP, AH și GRE sunt protocoale IP (50, 51, 47), nu porturi TCP sau UDP."
+      ]
+    },
+    {
+      "topic": "m3-qos",
+      "summary": "QoS prioritizează traficul sensibil atunci când există congestie: clasificare, marcare, cozi, shaping și policing.",
+      "sections": [
+        {
+          "heading": "Cerințele traficului",
+          "body": "- Latență: întârzierea totală; jitter: variația întârzierii; pierderi: pachete abandonate\n- Voce: latență cel mult 150 ms, jitter cel mult 30 ms, pierderi cel mult 1%, minimum 30 kbps\n- Video: latență cel mult 200-400 ms, jitter cel mult 30-50 ms, pierderi cel mult 0,1-1%, minimum 384 kbps\n- Date: tolerante la întârziere, retransmise prin TCP\n\nVocea și video interactiv folosesc UDP, deci pachetele pierdute nu se retransmit. Un playout delay buffer compensează jitter-ul. Congestia apare la agregarea legăturilor și la trecerea de la viteză mare la mică."
+        },
+        {
+          "heading": "Modele QoS",
+          "body": "- Best effort: implicit, fără garanții\n- IntServ: rezervă resurse end-to-end cu RSVP și admission control; garanții ferme, dar scalează greu, din cauza stării per flux\n- DiffServ: împarte traficul în clase marcate, tratate la fiecare hop (PHB); scalabil, fără garanții absolute"
+        },
+        {
+          "heading": "Marcare",
+          "body": "Nivelul 2: CoS (802.1p), 3 biți în tag-ul 802.1Q, valori 0-7; vocea folosește 5. Dispare la trecerea printr-un router. Nivelul 3: DSCP, 6 biți, valori 0-63, în câmpul ToS (IPv4) sau Traffic Class (IPv6); ceilalți 2 biți sunt ECN.\n\n- BE = 0; EF = 46 (voce)\n- AFxy = 8x + 2y: x este clasa (1-4), y este probabilitatea de abandon (1-3)\n- AF11 10, AF21 18, AF31 26, AF41 34, AF43 38\n- CSx = 8x: CS3 = 24, CS5 = 40, CS6 = 48\n\nOctetul ToS = DSCP x 4 + ECN: EF apare ca 184 (0xB8).\n\nMarcarea se face cât mai aproape de sursă, la trust boundary: un telefon IP este de încredere, PC-ul din spatele lui nu. NBAR recunoaște aplicațiile la nivelurile 4-7."
+        },
+        {
+          "heading": "Cozi și controlul congestiei",
+          "body": "- FIFO: o singură coadă, fără prioritate\n- WFQ: împarte banda echitabil între fluxuri, automat; nu se poate folosi cu tuneluri și criptare\n- CBWFQ: clase definite de administrator, fiecare cu bandă minimă garantată\n- LLQ: CBWFQ plus o coadă strict prioritară, pentru voce\n- WRED: evitarea congestiei; abandonează pachete din timp, întâi pe cele cu prioritate mică\n- Shaping: păstrează excesul în coadă, netezește traficul, la ieșire; adaugă întârziere\n- Policing: abandonează sau remarchează excesul, fără coadă; de obicei la intrare"
+        },
+        {
+          "heading": "Configurare MQC",
+          "body": "Trei pași: `class-map` (ce trafic), `policy-map` (ce acțiune), `service-policy` (unde). În congestie, `priority` garantează banda, dar o și limitează la valoarea dată.",
+          "code": "class-map match-any VOCE\n match dscp ef\nclass-map match-all WEB\n match access-group name WEB_ACL\n!\npolicy-map WAN\n class VOCE\n  priority percent 30\n class WEB\n  bandwidth percent 40\n  random-detect dscp-based\n class class-default\n  fair-queue\n!\ninterface Serial0/0/0\n service-policy output WAN"
+        }
+      ],
+      "commands": [
+        {
+          "cmd": "show policy-map interface serial 0/0/0",
+          "desc": "pachetele potrivite și abandonate pe fiecare clasă"
+        },
+        {
+          "cmd": "show class-map",
+          "desc": "criteriile claselor"
+        },
+        {
+          "cmd": "show policy-map",
+          "desc": "acțiunile politicilor"
+        }
+      ],
+      "traps": [
+        "În aceeași clasă AF, cifra a doua mai mare înseamnă abandonare mai devreme: AF23 înaintea AF21.",
+        "CoS are 3 biți și rămâne la nivelul 2; DSCP are 6 biți și ajunge end-to-end.",
+        "Shaping introduce întârziere (coadă), policing introduce pierderi.",
+        "RSVP aparține IntServ, nu DiffServ.",
+        "DSCP 46 nu este același lucru cu valoarea octetului ToS, care este 184."
+      ]
+    },
+    {
+      "topic": "m3-management",
+      "summary": "Descoperirea vecinilor (CDP/LLDP), sincronizarea ceasului (NTP), monitorizarea (SNMP, Syslog) și întreținerea fișierelor IOS.",
+      "sections": [
+        {
+          "heading": "CDP și LLDP",
+          "body": "CDP este proprietar Cisco, de nivel 2 și activ implicit: anunțuri la 60 s, holdtime 180 s. LLDP este standardul IEEE 802.1AB: 30 s, respectiv 120 s; se activează cu `lldp run`, iar pe interfață transmisia și recepția se configurează separat.\n\nAmbele divulgă informații (model, IOS, adrese), deci se opresc către rețele externe.",
+          "code": "cdp run\ninterface GigabitEthernet0/1\n no cdp enable\n!\nlldp run\ninterface GigabitEthernet0/0\n lldp transmit\n lldp receive"
+        },
+        {
+          "heading": "NTP",
+          "body": "NTP folosește UDP 123. Stratum 0 este sursa de referință (ceas atomic, GPS), iar fiecare nivel adaugă 1. Maximum utilizabil este 15; stratum 16 înseamnă nesincronizat. Clientul are stratum-ul serverului plus 1.",
+          "code": "clock timezone EET 2\nntp server 209.165.200.225\n!\n! Router fără sursă externă, folosit ca referință internă\nntp master 3\n!\nservice timestamps log datetime msec"
+        },
+        {
+          "heading": "Syslog",
+          "body": "Folosește UDP 514. Formatul mesajului: `seq: timestamp: %facility-severity-MNEMONIC: description`.\n\n- 0 Emergency, 1 Alert, 2 Critical, 3 Error\n- 4 Warning, 5 Notification, 6 Informational, 7 Debugging\n\nUn prag N trimite mesajele cu nivelul 0-N. Implicit consola primește toate nivelurile (0-7), iar serverul syslog nivelul 6 și cele mai grave.",
+          "code": "logging host 192.168.1.50\nlogging trap warnings\nlogging source-interface GigabitEthernet0/0\nlogging buffered 16384\nlogging on"
+        },
+        {
+          "heading": "SNMP",
+          "body": "Managerul (NMS) interoghează agentul pe UDP 161; agentul trimite trap și inform pe UDP 162. MIB este baza de variabile, identificate prin OID.\n\n- get-request, get-next-request, get-bulk-request: citire; set-request: modificare\n- trap: fără confirmare; inform: cu confirmare\n- SNMPv1 și v2c: community string în clar, `ro` sau `rw`; v2c adaugă get-bulk și inform\n- SNMPv3: noAuthNoPriv, authNoPriv, authPriv (autentificare și criptare)",
+          "code": "! SNMPv2c doar pentru citire, limitat prin ACL\nip access-list standard SNMP_ACL\n permit host 192.168.1.50\nsnmp-server community Acad2027 ro SNMP_ACL\nsnmp-server location Laborator\nsnmp-server host 192.168.1.50 version 2c Acad2027\nsnmp-server enable traps\n!\n! SNMPv3 cu autentificare și criptare\nsnmp-server view TOT iso included\nsnmp-server group ADMINI v3 priv read TOT\nsnmp-server user elev ADMINI v3 auth sha ParolaAuth27 priv aes 128 ParolaPriv27"
+        },
+        {
+          "heading": "Fișiere, IOS și recuperarea parolei",
+          "body": "Startup-config este în NVRAM, running-config în RAM, imaginea IOS în flash. `copy` suprascrie startup-config, dar când destinația este running-config, comenzile se îmbină cu cele existente.\n\nRecuperarea parolei: intrare în ROMMON, `confreg 0x2142`, `reset`, `copy startup-config running-config`, parolă nouă, `config-register 0x2102`, salvare. 0x2102 este valoarea normală; 0x2142 ignoră startup-config.",
+          "code": "! Copie de rezervă și actualizare IOS\nR1# copy running-config tftp:\nR1# show flash:\nR1# copy tftp: flash:\nR1(config)# boot system flash:c1900-universalk9-mz.SPA.157-3.M.bin\nR1# copy running-config startup-config\nR1# reload"
+        }
+      ],
+      "commands": [
+        {
+          "cmd": "show cdp neighbors detail",
+          "desc": "vecinii Cisco, cu adrese IP și versiunea IOS"
+        },
+        {
+          "cmd": "show lldp neighbors",
+          "desc": "vecinii descoperiți prin LLDP"
+        },
+        {
+          "cmd": "show ntp status",
+          "desc": "sincronizarea și stratum-ul propriu"
+        },
+        {
+          "cmd": "show ntp associations",
+          "desc": "serverele NTP; `*` marchează sursa aleasă"
+        },
+        {
+          "cmd": "show logging",
+          "desc": "setările syslog și mesajele din buffer"
+        },
+        {
+          "cmd": "show snmp community",
+          "desc": "community string-urile și ACL-urile asociate"
+        },
+        {
+          "cmd": "show version",
+          "desc": "versiunea IOS și registrul de configurare"
+        }
+      ],
+      "traps": [
+        "Nivel syslog mai mic înseamnă eveniment mai grav; `logging trap 4` trimite 0-4, nu 4-7.",
+        "Interogările SNMP merg la UDP 161, notificările la UDP 162.",
+        "`no cdp run` este global, `no cdp enable` este pe interfață.",
+        "Trap nu este confirmat; inform este confirmat.",
+        "După recuperarea parolei trebuie revenit la 0x2102, altfel configurația este ignorată la repornire."
+      ]
+    },
+    {
+      "topic": "m3-proiectare",
+      "summary": "O rețea scalabilă este ierarhică, redundantă și cu domenii de defectare mici. Contează rolul fiecărui nivel și caracteristicile echipamentelor.",
+      "sections": [
+        {
+          "heading": "Modelul ierarhic",
+          "body": "- Access: conectează dispozitivele finale; port security, 802.1X, PoE, VLAN-uri, marcare QoS\n- Distribution: agregă access-ul; granița dintre nivelurile 2 și 3, rutare inter-VLAN, ACL, sumarizare, FHRP\n- Core: backbone de viteză mare, disponibilitate ridicată, fără prelucrări inutile asupra pachetelor\n\nCollapsed core combină distribution și core într-un singur nivel, pentru rețele mici. Principiile sunt ierarhie, modularitate, reziliență și flexibilitate."
+        },
+        {
+          "heading": "Scalabilitate și redundanță",
+          "body": "- Legături redundante între access și distribution; STP blochează buclele\n- EtherChannel: mai multe legături fizice, o singură legătură logică\n- FHRP (HSRP, VRRP, GLBP): gateway virtual redundant\n- Protocol de rutare scalabil: OSPF multi-area sau EIGRP\n- Wireless pentru extinderea accesului\n\nDomeniul de defectare este zona afectată când se defectează un dispozitiv. Se reduce prin redundanță și prin limitarea ariei fiecărui echipament. La nivelul distribution, routerele sau switch-urile multilayer se instalează în perechi, formând un switch block."
+        },
+        {
+          "heading": "Alegerea switch-urilor",
+          "body": "- Configurație fixă: nu se pot adăuga module; modulară: șasiu cu line card-uri; stackable: mai multe switch-uri funcționează ca unul singur\n- Densitatea porturilor: numărul porturilor pe un switch\n- Forwarding rate: câte date procesează pe secundă. Wire speed: 48 x 1 Gbps = 48 Gbps\n- PoE: alimentarea telefoanelor și AP-urilor prin cablul de date\n- Switching multilayer: CEF și rutare în hardware\n- Cut-through are latență mică; store-and-forward verifică FCS\n\nOversubscription = banda porturilor de acces / banda uplink-urilor. Exemplu: 48 Gbps / 4 Gbps = 12:1.\n\nCategorii Cisco: campus LAN, cloud-managed (Meraki), data center (Nexus), service provider, virtual."
+        },
+        {
+          "heading": "Routere și management",
+          "body": "Routere de tip branch, network edge, service provider și industriale. Routerele limitează broadcast-ul, leagă locații diferite și filtrează traficul.\n\nManagement out-of-band: consolă sau AUX, necesar la configurarea inițială. In-band: SSH, Telnet sau HTTPS, prin rețea, cu o interfață activă și o adresă IP.",
+          "code": "! Uplink EtherChannel LACP între access și distribution\ninterface range GigabitEthernet0/1 - 2\n channel-group 1 mode active\n!\ninterface Port-channel1\n switchport mode trunk\n switchport trunk allowed vlan 10,20,99"
+        }
+      ],
+      "commands": [
+        {
+          "cmd": "show etherchannel summary",
+          "desc": "verifică agregarea legăturilor"
+        },
+        {
+          "cmd": "show platform",
+          "desc": "informații despre hardware (pe platformele care suportă comanda)"
+        },
+        {
+          "cmd": "show interfaces",
+          "desc": "viteza, duplex-ul, încărcarea și erorile"
+        },
+        {
+          "cmd": "show power inline",
+          "desc": "bugetul PoE și consumul pe port"
+        }
+      ],
+      "traps": [
+        "Collapsed core înseamnă distribution și core împreună, nu access și distribution.",
+        "Port security, 802.1X și PoE țin de access; ACL-urile și rutarea inter-VLAN de distribution.",
+        "Core-ul trebuie să fie rapid; politicile complexe nu se aplică aici.",
+        "Legăturile redundante fără FHRP nu rezolvă defectarea gateway-ului.",
+        "Forwarding rate se calculează într-un singur sens pe port, în convenția CCNA."
+      ]
+    },
+    {
+      "topic": "m3-depanare",
+      "summary": "Depanarea eficientă are nevoie de documentație, de un baseline, de o metodă structurată și de legătura corectă dintre simptome și nivelurile OSI.",
+      "sections": [
+        {
+          "heading": "Documentație și baseline",
+          "body": "Documentația cuprinde topologia fizică (cabluri, porturi, locații) și logică (adrese, VLAN-uri, protocoale), plus configurațiile echipamentelor și ale stațiilor.\n\nBaseline-ul arată comportamentul normal al rețelei: încărcare, erori, trafic. Măsurarea durează cel puțin 7 zile și se repetă periodic. Fără baseline nu se poate decide ce este anormal."
+        },
+        {
+          "heading": "Procesul în șapte pași",
+          "body": "- Definirea problemei\n- Colectarea informațiilor\n- Analizarea informațiilor\n- Eliminarea cauzelor posibile\n- Propunerea unei ipoteze\n- Testarea ipotezei; dacă eșuează, se revine la altă ipoteză\n- Rezolvarea problemei și documentarea soluției\n\nUtilizatorilor li se pun întrebări deschise: ce nu funcționează, de când, ce s-a schimbat. Se verifică responsabilitatea (ownership) înainte de a acționa în altă zonă a rețelei."
+        },
+        {
+          "heading": "Metode",
+          "body": "- Bottom-up: de la nivelul fizic în sus; bună când se bănuiește o problemă fizică\n- Top-down: de la aplicație în jos; bună pentru probleme software\n- Divide and conquer: pornește din mijloc, de exemplu cu `ping`\n- Follow the path: urmează traseul pachetului\n- Substitution: înlocuiește componenta suspectă\n- Comparison: compară cu un sistem funcțional\n- Educated guess: se bazează pe experiență\n\nInstrumente: cable tester, multimetru, TDR/OTDR (distanța până la defect), analizor de protocoale (Wireshark), NMS, server syslog."
+        },
+        {
+          "heading": "Simptome pe niveluri",
+          "body": "- Nivelul 1: interfață down, erori CRC, atenuare, zgomot, cablu defect, lipsa alimentării\n- Nivelul 2: line protocol down, încapsulare diferită, bucle STP, MAC flapping, VLAN greșit\n- Nivelul 3: rută lipsă, mască sau gateway greșite, vecini absenți, buclă de rutare\n- Nivelul 4: ACL greșit (ordine, sens, deny implicit, porturi), NAT cu interfețe inversate\n- Nivelurile 5-7: DNS, DHCP, servicii oprite, autentificare\n\nNepotrivirea de duplex: interfețele rămân up/up, capătul half-duplex arată late collisions, iar cel full-duplex arată erori CRC și runts."
+        },
+        {
+          "heading": "Testarea conectivității IP",
+          "body": "Ordinea pentru o stație: cablu, duplex, adresă IP și mască, gateway, DNS, ACL-uri, traseu.\n\nSimboluri `ping` în IOS: `!` succes, `.` timeout, `U` destinație inaccesibilă, `M` fragmentare imposibilă. Primul pachet se pierde uneori din cauza ARP.\n\nPing-ul din router pleacă cu adresa interfeței de ieșire. Pentru a testa ruta de întoarcere către LAN se specifică sursa.",
+          "code": "R1# ping 192.168.3.10 source GigabitEthernet0/0\nR1# traceroute 192.168.3.10\nR1# show ip route 192.168.3.10\nR1# show ip interface brief\nR1# show interfaces GigabitEthernet0/0\nR1# show arp\n\nC:\\> ipconfig /all\nC:\\> arp -a\nC:\\> tracert 192.168.3.10\nC:\\> nslookup www.acadnet.ro"
+        }
+      ],
+      "commands": [
+        {
+          "cmd": "show ip interface brief",
+          "desc": "starea nivelurilor 1 și 2 și adresele"
+        },
+        {
+          "cmd": "show interfaces",
+          "desc": "duplex, viteză, CRC, runts, collisions"
+        },
+        {
+          "cmd": "show ip route",
+          "desc": "verifică ruta către destinație și ruta de întoarcere"
+        },
+        {
+          "cmd": "show access-lists",
+          "desc": "contoarele arată ce linie se potrivește"
+        },
+        {
+          "cmd": "show running-config | section ospf",
+          "desc": "filtrează configurația"
+        },
+        {
+          "cmd": "telnet 192.168.3.10 80",
+          "desc": "testează dacă un port TCP este deschis"
+        }
+      ],
+      "traps": [
+        "Un ping reușit din router nu dovedește că LAN-ul are conectivitate: lipsa rutei de întoarcere este o cauză clasică.",
+        "Dacă merge ping la IP, dar nu la nume, problema este DNS.",
+        "Două adrese care alternează în traceroute înseamnă buclă de rutare.",
+        "Nepotrivirea de duplex nu oprește interfața, doar produce erori și viteză mică.",
+        "Gateway-ul trebuie să fie în aceeași subrețea cu stația: se verifică masca."
+      ]
+    },
+    {
+      "topic": "m3-virtualizare",
+      "summary": "Cloud computing, hipervizoare, separarea control plane de data plane, SDN și arhitectura Cisco ACI cu spine-leaf.",
+      "sections": [
+        {
+          "heading": "Cloud",
+          "body": "- SaaS: aplicații gata de folosit (e-mail, Microsoft 365)\n- PaaS: platformă de dezvoltare și rulare a aplicațiilor\n- IaaS: mașini virtuale, stocare și rețea, administrate de client de la sistemul de operare în sus\n- Implementare: public, privat, hibrid (două sau mai multe cloud-uri conectate), community\n\nUn centru de date este o clădire cu echipamente; cloud-ul este serviciul oferit la cerere, măsurat și elastic, de obicei folosind centre de date."
+        },
+        {
+          "heading": "Virtualizare",
+          "body": "Virtualizarea separă sistemul de operare de hardware. Avantaje: consolidarea serverelor, consum mai mic, disponibilitate, instalare rapidă, migrare.\n\n- Hipervizor tip 1 (bare metal): VMware ESXi, Microsoft Hyper-V, Citrix XenServer, KVM; performant, pentru servere\n- Hipervizor tip 2 (hosted): VirtualBox, VMware Workstation, VMware Fusion, Parallels; peste un sistem de operare gazdă\n- Containerele împart kernelul gazdei și sunt mai ușoare decât mașinile virtuale\n\nTrafic East-West: între servere din centrul de date. North-South: între centrul de date și exterior.\n\nVRF (Virtual Routing and Forwarding) creează mai multe tabele de rutare separate pe același router."
+        },
+        {
+          "heading": "Planuri funcționale și SDN",
+          "body": "- Control plane: deciziile (protocoale de rutare, STP, ARP, tabele), prelucrate de CPU\n- Data plane: transmiterea pachetelor (FIB, tabela de adiacențe, ASIC)\n- Management plane: administrarea (SSH, SNMP, NETCONF)\n\nÎn SDN, control plane-ul este centralizat într-un controller. Northbound API leagă controllerul de aplicații (de obicei REST); southbound API îl leagă de dispozitive (OpenFlow, OpFlex, NETCONF).\n\nTabele OpenFlow: flow table (potrivire și acțiuni), group table (acțiuni pentru unul sau mai multe fluxuri), meter table (limitarea ratei).\n\nTipuri de SDN: device-based (pe dispozitive, de exemplu onePK), controller-based (OpenDaylight), policy-based (APIC-EM)."
+        },
+        {
+          "heading": "Cisco ACI și spine-leaf",
+          "body": "- ANP (Application Network Profile): grupuri de endpoint-uri (EPG), conexiunile și politicile lor\n- APIC: controllerul care traduce politicile în programarea rețelei; nu este în traseul datelor\n- Nexus 9000: switch-urile spine și leaf\n\nÎntr-o topologie spine-leaf, fiecare leaf este legat la fiecare spine. Leaf-urile nu se leagă între ele, iar spine-urile nu se leagă între ele. Numărul legăturilor este spine x leaf; orice două leaf-uri sunt la distanță egală.",
+          "code": "! VRF: două tabele de rutare separate pe același router\nip vrf CLIENT_A\n!\ninterface GigabitEthernet0/0\n ip vrf forwarding CLIENT_A\n ip address 10.0.0.1 255.255.255.0\n!\n! Verificare\nshow ip route vrf CLIENT_A\nping vrf CLIENT_A 10.0.0.10"
+        }
+      ],
+      "commands": [
+        {
+          "cmd": "show ip cef",
+          "desc": "tabela FIB, folosită de data plane"
+        },
+        {
+          "cmd": "show adjacency",
+          "desc": "informațiile de nivel 2 pentru next-hop"
+        },
+        {
+          "cmd": "show ip route vrf NUME",
+          "desc": "tabela de rutare a unui VRF"
+        }
+      ],
+      "traps": [
+        "APIC nu comută traficul; dacă dispare, rețeaua continuă să transmită pachete.",
+        "Northbound este către aplicații, southbound către dispozitive; nu se confundă cu traficul North-South.",
+        "VirtualBox și VMware Workstation sunt de tip 2; ESXi este de tip 1.",
+        "La IaaS clientul administrează sistemul de operare, la PaaS nu.",
+        "`ip vrf forwarding` șterge adresa IP a interfeței, care trebuie reconfigurată."
+      ]
+    },
+    {
+      "topic": "m3-automatizare",
+      "summary": "Formate de date (JSON, YAML, XML), API-uri REST, instrumente de administrare a configurației și intent-based networking cu Cisco DNA Center.",
+      "sections": [
+        {
+          "heading": "Formate de date",
+          "body": "- JSON: obiecte `{}`, tablouri `[]`, chei între ghilimele duble, fără virgulă după ultimul element, fără comentarii\n- YAML: ierarhie prin indentare cu spații, liste cu `-`, comentarii cu `#`; este un superset al JSON\n- XML: etichete `<nume>valoare</nume>`, asemănător cu HTML, dar etichetele se definesc liber\n\nTipuri de valori JSON: șir (cu ghilimele), număr, true/false, null, obiect, tablou. Indexarea tablourilor începe de la 0.",
+          "code": "{\n  \"hostname\": \"R1\",\n  \"ssh\": true,\n  \"vlans\": [10, 20],\n  \"interfaces\": [\n    {\"name\": \"G0/0\", \"address\": \"10.0.0.1\", \"prefix\": 30}\n  ]\n}\n\n# Aceleași date în YAML\nhostname: R1\nssh: true\nvlans: [10, 20]\ninterfaces:\n  - name: G0/0\n    address: 10.0.0.1\n    prefix: 30"
+        },
+        {
+          "heading": "API și REST",
+          "body": "Un API permite unei aplicații să acceseze date sau funcții ale alteia. Poate fi public (open), intern sau pentru parteneri. Tipuri: REST (cel mai folosit, JSON/XML/YAML), SOAP (XML), JSON-RPC, XML-RPC.\n\nREST este client-server, stateless și cacheable, peste HTTP/HTTPS.\n\n- POST = create, GET = read, PUT/PATCH = update, DELETE = delete\n- 200 OK, 201 Created, 400 Bad Request, 401 neautentificat, 403 interzis, 404 inexistent, 500 eroare de server\n\nURI-ul identifică o resursă: protocol, hostname, cale, query după `?`, fragment după `#`. URN este doar numele în spațiul de nume; URL include și protocolul.\n\nAutentificarea cererilor: fără, Basic (Base64, neprotejat fără HTTPS), token (bearer), API key, OAuth.",
+          "code": "GET https://api.example.com/v1/routers/R1?format=json\nAccept: application/json\nAuthorization: Bearer <token>\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n{\"name\": \"R1\", \"status\": \"up\"}"
+        },
+        {
+          "heading": "Administrarea configurației",
+          "body": "- Ansible: agentless, model push, playbook în YAML\n- Puppet: cu agent (poate lucra și agentless), model pull, manifest\n- Chef: cu agent, model pull, cookbook și recipe, bazat pe Ruby\n- SaltStack: cu sau fără agent, model push, pillar, bazat pe Python\n\nAutomatizarea reduce erorile umane, dă rezultate uniforme și permite aplicarea aceleiași configurații pe multe dispozitive. Orchestrarea coordonează mai multe sarcini automate într-un flux de lucru.",
+          "code": "---\n- name: Configurare NTP\n  hosts: routere\n  gather_facts: false\n  tasks:\n    - name: Adaugă serverul NTP\n      cisco.ios.ios_config:\n        lines:\n          - ntp server 10.0.0.5"
+        },
+        {
+          "heading": "IBN și Cisco DNA Center",
+          "body": "- Translation: administratorul exprimă intenția, care este transformată în politici\n- Activation: politicile sunt aplicate automat în rețea\n- Assurance: verificare continuă că intenția este respectată\n\nUnderlay este rețeaua fizică; overlay este topologia logică (de exemplu tuneluri VXLAN, CAPWAP sau GRE); împreună formează fabric-ul.\n\nCisco DNA Center este controllerul pentru campus, filiale și WAN. Meniuri: Design, Policy, Provision, Assurance, Platform. SD-Access automatizează accesul și segmentarea utilizatorilor."
+        }
+      ],
+      "commands": [
+        {
+          "cmd": "ansible-playbook -i hosts ntp.yml",
+          "desc": "rulează un playbook pe inventarul indicat"
+        },
+        {
+          "cmd": "python -m json.tool fisier.json",
+          "desc": "verifică dacă un fișier JSON este valid"
+        },
+        {
+          "cmd": "curl -X GET https://api.example.com/v1/routers",
+          "desc": "trimite o cerere REST din linia de comandă"
+        }
+      ],
+      "traps": [
+        "În JSON, virgula după ultimul element și ghilimelele simple fac documentul invalid.",
+        "`true` și `\"true\"` sunt valori diferite: boolean, respectiv șir.",
+        "Ansible și SaltStack împing configurația; Puppet și Chef folosesc modelul pull.",
+        "401 înseamnă lipsa autentificării, 403 înseamnă lipsa dreptului de acces.",
+        "Indexul 1 indică al doilea element al unui tablou."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2790 @@
+{
+ "module": 3,
+ "questions": [
+  {
+   "id": "m3-wlan-001",
+   "type": "single",
+   "topic": "m3-wlan",
+   "difficulty": 1,
+   "question": "Trei access point-uri 802.11g din aceeași sală se aud reciproc în banda de 2,4 GHz (canale late de aproximativ 22 MHz). Ce canale trebuie alocate pentru a evita interferența dintre ele?",
+   "options": [
+    "6, 8, 11",
+    "1, 6, 11",
+    "1, 4, 11",
+    "3, 6, 9",
+    "1, 2, 3",
+    "5, 7, 11"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "În banda de 2,4 GHz centrele canalelor sunt la 5 MHz distanță, deci două canale nu se suprapun doar dacă diferă prin cel puțin 5 numere. Doar combinația 1, 6, 11 respectă regula pentru toate cele trei perechi."
+  },
+  {
+   "id": "m3-wlan-002",
+   "type": "multi",
+   "topic": "m3-wlan",
+   "difficulty": 1,
+   "question": "Care dintre următoarele standarde pot funcționa în banda de 5 GHz? (alegeți 3 variante)",
+   "options": [
+    "802.3af",
+    "802.11g",
+    "802.11ac",
+    "802.11n",
+    "802.11a",
+    "802.11b"
+   ],
+   "answers": [
+    2,
+    3,
+    4
+   ],
+   "explanation": "802.11a și 802.11ac lucrează în 5 GHz, iar 802.11n este dual-band (2,4 și 5 GHz). 802.11b și 802.11g folosesc numai 2,4 GHz, iar 802.3af este un standard PoE, nu unul wireless."
+  },
+  {
+   "id": "m3-wlan-003",
+   "type": "match",
+   "topic": "m3-wlan",
+   "difficulty": 2,
+   "question": "Asociați fiecare metodă de securitate wireless cu mecanismul care o caracterizează.",
+   "left": [
+    "WPA",
+    "WPA3-Personal",
+    "WPA2",
+    "WEP"
+   ],
+   "right": [
+    "3DES cu HMAC-MD5",
+    "AES în modul CCMP",
+    "TKIP, care schimbă cheia pentru fiecare pachet",
+    "SAE (Simultaneous Authentication of Equals)",
+    "RC4 cu o cheie statică"
+   ],
+   "answers": [
+    2,
+    3,
+    1,
+    4
+   ],
+   "explanation": "WEP folosește RC4 cu cheie statică, WPA a introdus TKIP ca soluție de tranziție, WPA2 cere AES-CCMP, iar WPA3-Personal înlocuiește autentificarea PSK clasică cu SAE, rezistentă la ghicirea offline a parolei."
+  },
+  {
+   "id": "m3-wlan-004",
+   "type": "single",
+   "topic": "m3-wlan",
+   "difficulty": 2,
+   "question": "Un administrator dezactivează difuzarea SSID-ului pe un access point. Ce trebuie să facă un client pentru a se conecta la această rețea?",
+   "options": [
+    "Să trimită un DHCP Discover pe canalul access point-ului",
+    "Nu se poate conecta niciun client până la reactivarea difuzării",
+    "Să cunoască SSID-ul și să trimită cadre probe request care îl conțin (modul activ)",
+    "Să trimită un cadru RTS către adresa MAC de broadcast",
+    "Să aștepte cadrele beacon, care conțin în continuare SSID-ul în clar (modul pasiv)"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Fără SSID în beacon, clientul nu poate descoperi pasiv numele rețelei, deci trebuie să îl aibă configurat și să îl ceară explicit prin probe request. Din acest motiv ascunderea SSID-ului nu este o măsură reală de securitate: numele apare în cadrele clienților legitimi."
+  },
+  {
+   "id": "m3-wlan-005",
+   "type": "multi",
+   "topic": "m3-wlan",
+   "difficulty": 2,
+   "question": "Ce afirmații despre protocolul CAPWAP sunt adevărate? (alegeți 2 variante)",
+   "options": [
+    "Tunelul CAPWAP se stabilește între fiecare client wireless și WLC",
+    "Folosește portul UDP 5246 pentru control și portul UDP 5247 pentru date",
+    "Folosește porturile TCP 5246 și 5247 pentru a garanta livrarea cadrelor",
+    "Criptarea DTLS este obligatorie și implicită pe ambele canale",
+    "Poate fi transportat numai peste IPv4",
+    "Canalul de control este criptat implicit cu DTLS, iar criptarea canalului de date este opțională"
+   ],
+   "answers": [
+    1,
+    5
+   ],
+   "explanation": "CAPWAP leagă access point-ul (nu clientul) de WLC, peste IPv4 sau IPv6, cu UDP 5246 pentru control și UDP 5247 pentru date. DTLS protejează implicit doar controlul; pentru date trebuie activat separat."
+  },
+  {
+   "id": "m3-wlan-006",
+   "type": "multi",
+   "topic": "m3-wlan",
+   "difficulty": 3,
+   "question": "Un FlexConnect AP dintr-o filială pierde legătura WAN către WLC și trece în modul standalone. Ce poate face în continuare acest AP? (alegeți 2 variante)",
+   "options": [
+    "Să primească de la WLC modificările de configurație ale WLAN-urilor",
+    "Să transforme switch-ul de acces într-un server RADIUS",
+    "Să comute local traficul de date al clienților",
+    "Să trimită datele clienților la WLC prin tunelul CAPWAP",
+    "Să preia rolul de WLC pentru celelalte access point-uri ale companiei",
+    "Să realizeze local autentificarea clienților"
+   ],
+   "answers": [
+    2,
+    5
+   ],
+   "explanation": "În modul standalone conexiunea CAPWAP către WLC este întreruptă, dar un FlexConnect AP preia local comutarea datelor și autentificarea. Orice funcție care cere comunicare cu WLC (tunelarea datelor, configurarea centralizată) nu mai este disponibilă."
+  },
+  {
+   "id": "m3-wlan-007",
+   "type": "order",
+   "topic": "m3-wlan",
+   "difficulty": 3,
+   "question": "Ordonați etapele prin care un client nou ajunge să aibă conectivitate IP într-un WLAN protejat cu WPA2-Enterprise.",
+   "options": [
+    "Clientul descoperă access point-ul (beacon sau probe)",
+    "Asocierea cu access point-ul",
+    "Obținerea adresei IP prin DHCP",
+    "Autentificarea 802.11 de tip Open System",
+    "Schimbul 4-way handshake, care generează cheile de criptare",
+    "Autentificarea 802.1X/EAP prin serverul RADIUS"
+   ],
+   "answers": [
+    0,
+    3,
+    1,
+    5,
+    4,
+    2
+   ],
+   "explanation": "802.11 cere întâi descoperire, autentificare (Open) și asociere. Abia după asociere rulează 802.1X/EAP, din care rezultă cheia principală folosită în 4-way handshake; traficul de date, inclusiv DHCP, trece doar după instalarea cheilor."
+  },
+  {
+   "id": "m3-wlan-008",
+   "type": "single",
+   "topic": "m3-wlan",
+   "difficulty": 3,
+   "question": "WLAN-ul `Elevi` este legat pe WLC de o interfață dinamică din VLAN 20. Clienții se asociază cu succes la `Elevi`, dar primesc adrese 169.254.x.x. Serverul DHCP și rutarea pentru VLAN 20 funcționează corect pentru stațiile cablate. Toate AP-urile sunt în mod local (datele sunt tunelate la WLC), iar WLC este legat la portul Gi0/1 al switch-ului S1. Care este cauza?",
+   "code": "S1# show running-config interface GigabitEthernet0/1\ninterface GigabitEthernet0/1\n description Legatura catre WLC\n switchport trunk native vlan 99\n switchport trunk allowed vlan 10,99\n switchport mode trunk\n\nS1# show vlan brief\nVLAN Name                 Status    Ports\n10   Management-AP        active    Fa0/1, Fa0/2, Fa0/3\n20   Elevi                active    Fa0/10, Fa0/11\n99   Nativ                active",
+   "options": [
+    "VLAN 20 nu este permis pe trunk-ul dintre S1 și WLC",
+    "Porturile Fa0/1-Fa0/3 către AP-uri trebuie să fie trunk cu VLAN 20 permis",
+    "VLAN-ul nativ trebuie să fie 20 pe toate porturile switch-ului",
+    "VLAN 20 nu este creat pe S1",
+    "Parola WPA2 a WLAN-ului este greșită pe clienți"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Traficul clienților ajunge prin CAPWAP la WLC, care îl trimite în VLAN 20 spre S1, dar trunk-ul permite doar VLAN 10 și 99, deci DHCP Discover este blocat. Porturile către AP-urile în mod local pot rămâne access în VLAN-ul de management, iar o parolă greșită ar fi împiedicat conectarea la WLAN."
+  },
+  {
+   "id": "m3-wlan-009",
+   "type": "single",
+   "topic": "m3-wlan",
+   "difficulty": 2,
+   "question": "Două laptopuri aflate la capetele opuse ale unei săli aud amândouă access point-ul, dar nu se aud între ele. Cadrele lor se ciocnesc frecvent la access point. Ce mecanism 802.11 rezolvă această problemă?",
+   "options": [
+    "Schimbul de cadre RTS/CTS cu access point-ul înainte de transmisie",
+    "Detectarea coliziunilor prin CSMA/CD pe fiecare laptop",
+    "Activarea filtrării după adresa MAC",
+    "Trecerea access point-ului în mod full-duplex",
+    "Ascunderea SSID-ului"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Este problema nodului ascuns: stațiile nu își detectează reciproc transmisia. Prin RTS/CTS, access point-ul rezervă mediul, iar CTS este auzit de toate stațiile. WLAN-ul este half-duplex și folosește CSMA/CA, pentru că o stație radio nu poate detecta coliziunile în timp ce transmite."
+  },
+  {
+   "id": "m3-ospf-multi-001",
+   "type": "match",
+   "topic": "m3-ospf-multi",
+   "difficulty": 2,
+   "question": "Asociați fiecare tip de LSA din OSPFv2 cu descrierea sa.",
+   "left": [
+    "Tip 2 (Network LSA)",
+    "Tip 4 (ASBR Summary LSA)",
+    "Tip 1 (Router LSA)",
+    "Tip 5 (AS External LSA)",
+    "Tip 3 (Summary LSA)"
+   ],
+   "right": [
+    "Generat de ABR, indică modul de a ajunge la ASBR",
+    "Generat de DR pentru o rețea multiacces",
+    "Generat de ASBR, anunță rețele din afara domeniului OSPF",
+    "Generat de ABR, anunță rețele dintr-o altă arie",
+    "Generat de fiecare router, descrie legăturile proprii și rămâne în aria de origine"
+   ],
+   "answers": [
+    1,
+    0,
+    4,
+    2,
+    3
+   ],
+   "explanation": "Tipurile 1 și 2 nu părăsesc aria. ABR-ul creează tipul 3 pentru rețelele din alte arii și tipul 4 pentru localizarea ASBR-ului, iar ASBR-ul creează tipul 5 pentru rutele redistribuite."
+  },
+  {
+   "id": "m3-ospf-multi-002",
+   "type": "single",
+   "topic": "m3-ospf-multi",
+   "difficulty": 1,
+   "question": "Ce indică codul `O IA` în fața unei rute din tabela de rutare?",
+   "options": [
+    "Rețeaua a fost redistribuită în OSPF dintr-un alt protocol",
+    "Rețeaua se află în altă arie OSPF a aceluiași domeniu",
+    "Rețeaua este direct conectată și inclusă în OSPF",
+    "Rețeaua se află în aceeași arie OSPF ca routerul",
+    "Ruta a fost învățată dintr-un sistem autonom extern prin BGP"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "IA înseamnă inter-area: ruta provine dintr-un LSA de tip 3 generat de ABR. Rețelele din aceeași arie apar doar cu `O`, iar cele redistribuite cu `O E1` sau `O E2`."
+  },
+  {
+   "id": "m3-ospf-multi-003",
+   "type": "numeric",
+   "topic": "m3-ospf-multi",
+   "difficulty": 2,
+   "question": "Toate routerele au configurat `auto-cost reference-bandwidth 1000`. R1 ajunge la LAN-ul lui R3 prin: o legătură GigabitEthernet R1-R2, o legătură serială R2-R3 cu bandwidth 1544 kbps și interfața FastEthernet a lui R3 către LAN. Ce cost OSPF are ruta în tabela lui R1?",
+   "accept": [
+    "658"
+   ],
+   "explanation": "Costul este banda de referință împărțită la banda interfeței, trunchiat: 1000/1000 = 1, 1000/1,544 = 647, 1000/100 = 10. Se adună interfețele de ieșire de pe traseu: 1 + 647 + 10 = 658."
+  },
+  {
+   "id": "m3-ospf-multi-004",
+   "type": "single",
+   "topic": "m3-ospf-multi",
+   "difficulty": 3,
+   "question": "R1 primește prin OSPF două rute externe către 203.0.113.0/24: una anunțată de ASBR-ul A ca E2 cu metrica 20 (cost intern până la A: 500) și una anunțată de ASBR-ul B ca E1 cu metrica redistribuită 100 (cost intern până la B: 50). Ce apare în tabela de rutare a lui R1?",
+   "options": [
+    "Ambele rute, cu balansare inegală",
+    "Doar ruta prin B, cu cost 100",
+    "Doar ruta prin B, cu cost 150",
+    "Doar ruta prin A, cu cost 520",
+    "Doar ruta prin A, cu cost 20"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Pentru același prefix, o rută E1 este întotdeauna preferată unei rute E2, indiferent de valoarea metricii. La E1 se adună costul intern, deci 100 + 50 = 150; la E2 metrica afișată rămâne cea de la redistribuire."
+  },
+  {
+   "id": "m3-ospf-multi-005",
+   "type": "single",
+   "topic": "m3-ospf-multi",
+   "difficulty": 3,
+   "question": "În rețeaua de mai jos, rețelele din aria 2 nu apar în tabelele routerelor din aria 0. Ce comandă trebuie introdusă pe R1, în modul `router ospf 1` (cu perechea ei pe R2), pentru a rezolva problema fără recablare?",
+   "code": "[Aria 0] --- R1 --- [Aria 1] --- R2 --- [Aria 2]\n\nR1: router-id 1.1.1.1, G0/1 (aria 1) 10.1.1.1/30\nR2: router-id 2.2.2.2, G0/0 (aria 1) 10.1.1.2/30",
+   "options": [
+    "`area 1 virtual-link 10.1.1.2`",
+    "`area 0 virtual-link 2.2.2.2`",
+    "`area 1 virtual-link 1.1.1.1`",
+    "`area 1 virtual-link 2.2.2.2`",
+    "`area 2 virtual-link 2.2.2.2`"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Aria 2 nu atinge aria 0, deci se creează un virtual link prin aria de tranzit, aria 1. Comanda indică aria de tranzit și router ID-ul celuilalt capăt, nu adresa interfeței; pe R2 se scrie `area 1 virtual-link 1.1.1.1`."
+  },
+  {
+   "id": "m3-ospf-multi-006",
+   "type": "single",
+   "topic": "m3-ospf-multi",
+   "difficulty": 2,
+   "question": "Un ABR are în aria 1 rețelele 10.1.0.0/24, 10.1.1.0/24, ..., 10.1.7.0/24. Ce comandă anunță în celelalte arii o singură rută care acoperă exact aceste opt rețele?",
+   "options": [
+    "`area 1 range 10.1.0.0 255.255.248.0`",
+    "`summary-address 10.1.0.0 255.255.248.0`",
+    "`area 0 range 10.1.0.0 255.255.248.0`",
+    "`area 1 range 10.1.0.0 0.0.7.255`",
+    "`area 1 range 10.1.0.0 255.255.240.0`"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Opt rețele /24 consecutive, aliniate la 0, formează un /21 (255.255.248.0). `area X range` se configurează pe ABR cu aria din care provin rețelele și cu subnet mask, nu wildcard; `summary-address` se folosește pe ASBR pentru rutele externe."
+  },
+  {
+   "id": "m3-ospf-multi-007",
+   "type": "text",
+   "topic": "m3-ospf-multi",
+   "difficulty": 1,
+   "question": "Scrieți comanda introdusă în modul de configurare al interfeței care include interfața în procesul OSPFv3 cu numărul 10, în aria 1 (IPv6).",
+   "accept": [
+    "ipv6 ospf 10 area 1",
+    "ospfv3 10 ipv6 area 1"
+   ],
+   "explanation": "În OSPFv3 interfața se activează direct, cu `ipv6 ospf 10 area 1`, nu printr-o comandă `network` în modul de rutare.",
+   "cli": true
+  },
+  {
+   "id": "m3-ospf-multi-008",
+   "type": "multi",
+   "topic": "m3-ospf-multi",
+   "difficulty": 2,
+   "question": "Două routere sunt legate printr-un segment Ethernet și rulează OSPFv2. Ce parametri trebuie să fie identici pe cele două interfețe pentru a se forma adiacența? (alegeți 3 variante)",
+   "options": [
+    "Prioritatea OSPF",
+    "Costul OSPF al interfeței",
+    "Intervalele hello și dead",
+    "Masca de rețea a segmentului",
+    "Numărul ariei",
+    "Numărul procesului OSPF"
+   ],
+   "answers": [
+    2,
+    3,
+    4
+   ],
+   "explanation": "Aria, timerele și, pe rețele multiacces, masca sunt transmise în pachetele OSPF și trebuie să coincidă. Numărul procesului are doar semnificație locală, iar prioritatea și costul pot fi diferite."
+  },
+  {
+   "id": "m3-ospf-multi-009",
+   "type": "single",
+   "topic": "m3-ospf-multi",
+   "difficulty": 3,
+   "question": "Pe R3, care are doar adrese IPv6 configurate, OSPFv3 nu formează nicio vecinătate, deși interfețele sunt active. Ce trebuie făcut?",
+   "code": "R3(config)# interface GigabitEthernet0/0\nR3(config-if)# ipv6 ospf 1 area 0\n%OSPFv3-4-NORTRID: OSPFv3 process 1 could not pick a router-id,\nplease configure manually",
+   "options": [
+    "Se configurează `router-id 2001:db8::3` în `ipv6 router ospf 1`",
+    "Se adaugă `network 2001:db8:1::/64 area 0` în `ipv6 router ospf 1`",
+    "Se configurează `router-id 3.3.3.3` în `ipv6 router ospf 1`",
+    "Se configurează o interfață Loopback0 cu adresa 2001:db8::3/128",
+    "Se configurează o adresă link-local statică pe GigabitEthernet0/0"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Router ID-ul este o valoare de 32 de biți scrisă ca o adresă IPv4 și în OSPFv3. Dacă routerul nu are nicio adresă IPv4 din care să îl aleagă, trebuie configurat manual; o adresă IPv6 pe loopback nu ajută."
+  },
+  {
+   "id": "m3-ospf-multi-010",
+   "type": "multi",
+   "topic": "m3-ospf-multi",
+   "difficulty": 2,
+   "question": "Ce afirmații despre OSPFv3 (IPv6), comparativ cu OSPFv2, sunt corecte? (alegeți 3 variante)",
+   "options": [
+    "Două routere devin vecine doar dacă au prefixe globale IPv6 din aceeași rețea",
+    "Vecinii comunică folosind ca sursă adresa link-local a interfeței",
+    "Nu mai folosește DR și BDR pe rețelele Ethernet",
+    "Metrica nu mai este costul, ci numărul de hopuri",
+    "Folosește adresele multicast FF02::5 și FF02::6",
+    "Router ID-ul rămâne o valoare pe 32 de biți, scrisă ca o adresă IPv4"
+   ],
+   "answers": [
+    1,
+    4,
+    5
+   ],
+   "explanation": "OSPFv3 comunică prin adrese link-local, deci vecinii nu au nevoie de prefixe globale comune. Rămân la fel ca în OSPFv2 costul, router ID-ul pe 32 de biți și alegerea DR/BDR pe rețelele multiacces."
+  },
+  {
+   "id": "m3-ospf-multi-011",
+   "type": "single",
+   "topic": "m3-ospf-multi",
+   "difficulty": 3,
+   "question": "Aria 1 este legată de aria 0 printr-un singur ABR. Pe ABR se configurează `area 1 stub no-summary`, iar pe toate celelalte routere din aria 1 `area 1 stub`. Ce rute OSPF vede un router intern din aria 1?",
+   "options": [
+    "Rutele `O` din aria 1, toate rutele `O IA` și rutele `O E2`",
+    "Rutele `O` din aria 1, toate rutele `O IA` și o rută implicită `O*IA`",
+    "Rutele `O` din aria 1 și o rută implicită `O*IA`",
+    "Rutele `O` din aria 1 și o rută implicită `O*E2`",
+    "Doar rutele `O` din aria 1, fără rută implicită"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "`no-summary` transformă aria în totally stubby: ABR-ul blochează LSA-urile de tip 3, 4 și 5 și injectează o singură rută implicită, printr-un LSA de tip 3, afișată ca `O*IA`. Într-o arie stub simplă rutele `O IA` ar fi rămas."
+  },
+  {
+   "id": "m3-ospf-multi-012",
+   "type": "order",
+   "topic": "m3-ospf-multi",
+   "difficulty": 3,
+   "question": "Același prefix este învățat prin OSPF în patru moduri diferite. Ordonați tipurile de rute de la cel mai preferat la cel mai puțin preferat.",
+   "options": [
+    "`O E2`",
+    "`O IA` (inter-area)",
+    "`O E1`",
+    "`O` (intra-area)"
+   ],
+   "answers": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "explanation": "OSPF compară întâi tipul rutei și abia apoi costul: intra-area, inter-area, extern tip 1, extern tip 2. O rută `O` cu cost 1000 este preferată unei rute `O IA` cu cost 10."
+  },
+  {
+   "id": "m3-ospf-multi-013",
+   "type": "single",
+   "topic": "m3-ospf-multi",
+   "difficulty": 2,
+   "question": "Două routere OSPF conectate direct afișează permanent starea de mai jos. Ping-ul între ele funcționează. Care este cauza cea mai probabilă?",
+   "code": "R1# show ip ospf neighbor\n\nNeighbor ID   Pri   State          Dead Time   Address      Interface\n2.2.2.2         1   EXSTART/DR     00:00:34    10.0.12.2    GigabitEthernet0/0",
+   "options": [
+    "Numerele proceselor OSPF sunt diferite",
+    "Valorile MTU ale celor două interfețe sunt diferite",
+    "Interfețele sunt în arii diferite",
+    "Interfața lui R2 este configurată ca `passive-interface`",
+    "Intervalele hello sunt diferite"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Vecinătatea a trecut de schimbul de Hello, dar se blochează la începutul schimbului de DBD, semnul tipic al unui MTU diferit. Timerele sau ariile diferite și o interfață pasivă ar fi împiedicat complet apariția vecinului, iar numărul procesului nu contează."
+  },
+  {
+   "id": "m3-eigrp-001",
+   "type": "match",
+   "topic": "m3-eigrp",
+   "difficulty": 1,
+   "question": "Asociați fiecare tip de rută EIGRP cu distanța administrativă implicită.",
+   "left": [
+    "Rută EIGRP internă",
+    "Rută EIGRP externă (redistribuită)",
+    "Rută EIGRP sumară, creată local (către Null0)"
+   ],
+   "right": [
+    "110",
+    "120",
+    "5",
+    "170",
+    "90"
+   ],
+   "answers": [
+    4,
+    3,
+    2
+   ],
+   "explanation": "EIGRP are trei valori: 5 pentru ruta sumară locală, 90 pentru rute interne și 170 pentru rute externe. 110 aparține OSPF, iar 120 aparține RIP."
+  },
+  {
+   "id": "m3-eigrp-002",
+   "type": "multi",
+   "topic": "m3-eigrp",
+   "difficulty": 1,
+   "question": "Ce valori intră implicit în calculul metricii compuse EIGRP? (alegeți 2 variante)",
+   "options": [
+    "Suma întârzierilor interfețelor de ieșire de pe traseu",
+    "Încărcarea (load) legăturilor",
+    "MTU-ul minim de pe traseu",
+    "Cea mai mică lățime de bandă de pe traseu",
+    "Numărul de hopuri",
+    "Suma lățimilor de bandă de pe traseu"
+   ],
+   "answers": [
+    0,
+    3
+   ],
+   "explanation": "Implicit doar K1 și K3 sunt 1, deci contează banda minimă și întârzierea cumulată. Load și reliability intră doar dacă se modifică valorile K, iar MTU și numărul de hopuri sunt transportate în update-uri fără să intre în metrică."
+  },
+  {
+   "id": "m3-eigrp-003",
+   "type": "numeric",
+   "topic": "m3-eigrp",
+   "difficulty": 3,
+   "question": "Calculați metrica EIGRP clasică (valorile K implicite) pentru ruta de la R1 către LAN-ul lui R3.",
+   "code": "R1 S0/0/0 -> R2 : BW 512 Kbit/sec,     DLY 20000 usec\nR2 G0/0   -> R3 : BW 1000000 Kbit/sec, DLY 10 usec\nR3 F0/1   -> LAN: BW 100000 Kbit/sec,  DLY 100 usec",
+   "accept": [
+    "5514752"
+   ],
+   "explanation": "Banda minimă este 512 kbps: 10^7/512 = 19531 (trunchiat). Întârzierea totală este 20000 + 10 + 100 = 20110 µs, adică 2011 zeci de microsecunde. Metrica = 256 x (19531 + 2011) = 5514752."
+  },
+  {
+   "id": "m3-eigrp-004",
+   "type": "single",
+   "topic": "m3-eigrp",
+   "difficulty": 3,
+   "question": "Pe R1, succesorul către 10.9.0.0/16 este vecinul A. Ce vecin este feasible successor?",
+   "code": "Distanțe către 10.9.0.0/16 văzute de R1:\nVecin   Distanța prin vecin   Distanța raportată (RD)\nA       2172416               28160\nB       2684416               2172416\nC       3014400               2169856\nD       2681856               2297856",
+   "options": [
+    "Doar B",
+    "B și C",
+    "Niciunul",
+    "Doar D",
+    "B, C și D",
+    "Doar C"
+   ],
+   "answers": [
+    5
+   ],
+   "explanation": "Condiția de fezabilitate cere ca RD-ul vecinului să fie strict mai mic decât FD-ul curent, 2172416. Doar C o îndeplinește (2169856). B are RD egal cu FD, ceea ce nu este suficient, iar faptul că D are distanța totală mai mică decât C nu contează."
+  },
+  {
+   "id": "m3-eigrp-005",
+   "type": "single",
+   "topic": "m3-eigrp",
+   "difficulty": 3,
+   "question": "Pe R1 se configurează `variance 2`. Prin ce vecini va trimite R1 trafic către 172.20.0.0/16?",
+   "code": "R1# show ip eigrp topology all-links\nP 172.20.0.0/16, 1 successors, FD is 1500000\n        via 10.0.1.2 (1500000/1200000), Serial0/0/0\n        via 10.0.2.2 (2900000/1400000), Serial0/0/1\n        via 10.0.3.2 (2000000/1600000), Serial0/1/0\n        via 10.0.4.2 (3100000/1300000), Serial0/1/1",
+   "options": [
+    "Doar 10.0.1.2",
+    "10.0.1.2 și 10.0.2.2",
+    "Toți cei patru vecini",
+    "10.0.1.2 și 10.0.3.2",
+    "10.0.1.2, 10.0.2.2 și 10.0.4.2",
+    "10.0.1.2, 10.0.2.2 și 10.0.3.2"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "O cale intră în balansare dacă are metrica mai mică decât variance x FD (3000000) și îndeplinește condiția de fezabilitate (RD < 1500000). 10.0.3.2 are metrică bună, dar RD 1600000; 10.0.4.2 are RD bun, dar metrica 3100000 depășește limita."
+  },
+  {
+   "id": "m3-eigrp-006",
+   "type": "order",
+   "topic": "m3-eigrp",
+   "difficulty": 2,
+   "question": "Succesorul unei rute cade, iar în tabela de topologie nu există feasible successor. Ordonați acțiunile DUAL.",
+   "options": [
+    "Routerul trimite pachete Query vecinilor",
+    "Ruta trece din starea Passive în starea Active",
+    "Routerul caută un feasible successor în tabela de topologie și nu găsește",
+    "Se alege noul succesor, iar ruta revine în starea Passive",
+    "Routerul primește pachete Reply de la toți vecinii interogați"
+   ],
+   "answers": [
+    2,
+    1,
+    0,
+    4,
+    3
+   ],
+   "explanation": "Dacă ar fi existat un feasible successor, acesta ar fi fost folosit imediat. În lipsa lui ruta devine Active, se trimit Query și se așteaptă toate Reply-urile înainte de alegerea noului succesor. Passive înseamnă rută stabilă, nu inactivă."
+  },
+  {
+   "id": "m3-eigrp-007",
+   "type": "single",
+   "topic": "m3-eigrp",
+   "difficulty": 2,
+   "question": "R1 și R2 sunt legate prin Serial0/0/0, iar ping-ul între ele funcționează. Pe R1 comanda `show ip eigrp neighbors` nu afișează niciun vecin. Care este cauza?",
+   "code": "R1# show running-config | section eigrp\nrouter eigrp 100\n network 10.0.0.0\n network 192.168.1.0\n passive-interface default\n no passive-interface GigabitEthernet0/0\n\nR1# show ip interface brief\nInterface            IP-Address     OK? Method Status   Protocol\nGigabitEthernet0/0   192.168.1.1    YES manual up       up\nSerial0/0/0          10.0.12.1      YES manual up       up\n\nR2# show running-config | section eigrp\nrouter eigrp 100\n network 10.0.0.0\n network 192.168.2.0\n passive-interface GigabitEthernet0/0",
+   "options": [
+    "Lipsește comanda `no auto-summary`, obligatorie pentru formarea vecinătății",
+    "Cele două routere au numere diferite de sistem autonom",
+    "Serial0/0/0 de pe R1 este pasivă, deci nu trimite pachete Hello",
+    "Comanda `network 10.0.0.0` nu include adresa 10.0.12.1",
+    "Pe R2 trebuie eliminată comanda `passive-interface GigabitEthernet0/0`"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "`passive-interface default` face toate interfețele pasive, iar excepția a fost pusă pe interfața LAN în loc de Serial0/0/0. Fără wildcard, `network 10.0.0.0` include toată rețeaua de clasă A, iar auto-summary nu influențează vecinătatea."
+  },
+  {
+   "id": "m3-eigrp-008",
+   "type": "multi",
+   "topic": "m3-eigrp",
+   "difficulty": 2,
+   "question": "Ce parametri trebuie să coincidă pentru ca două routere EIGRP din aceeași subrețea să devină vecine? (alegeți 2 variante)",
+   "options": [
+    "Setarea auto-summary",
+    "Router ID-ul",
+    "Valorile K",
+    "Valoarea bandwidth a interfețelor",
+    "Intervalele hello și hold",
+    "Numărul sistemului autonom"
+   ],
+   "answers": [
+    2,
+    5
+   ],
+   "explanation": "EIGRP verifică numărul AS și valorile K (plus autentificarea, dacă este configurată). Spre deosebire de OSPF, timerele hello și hold pot fi diferite. Router ID-urile trebuie să fie unice, nu identice."
+  },
+  {
+   "id": "m3-eigrp-009",
+   "type": "single",
+   "topic": "m3-eigrp",
+   "difficulty": 2,
+   "question": "R1 și R2 sunt vecini EIGRP pentru IPv6, dar R2 nu învață rețeaua 2001:db8:1:1::/64. Ce comandă rezolvă problema?",
+   "code": "R1# show running-config\nipv6 unicast-routing\n!\ninterface GigabitEthernet0/0\n description LAN\n ipv6 address 2001:db8:1:1::1/64\n!\ninterface Serial0/0/0\n description Legatura catre R2\n ipv6 address 2001:db8:1:12::1/64\n ipv6 eigrp 1\n!\nipv6 router eigrp 1\n eigrp router-id 1.1.1.1\n no shutdown",
+   "options": [
+    "`network 2001:db8:1:1::/64` în `ipv6 router eigrp 1` pe R1",
+    "`no passive-interface GigabitEthernet0/0` în `ipv6 router eigrp 1` pe R1",
+    "`no auto-summary` în `ipv6 router eigrp 1` pe R1",
+    "`ipv6 eigrp 1` pe GigabitEthernet0/0 a lui R1",
+    "`ipv6 eigrp 1` pe interfața serială a lui R2"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "EIGRP pentru IPv6 se activează pe fiecare interfață cu `ipv6 eigrp AS`; comanda `network` nu se folosește în acest mod. Interfața LAN nu este inclusă în EIGRP, deci rețeaua ei nu este anunțată. Vecinătatea există deja, deci legătura serială este corectă."
+  },
+  {
+   "id": "m3-eigrp-010",
+   "type": "single",
+   "topic": "m3-eigrp",
+   "difficulty": 3,
+   "question": "R1 (LAN 172.16.1.0/24) și R3 (LAN 172.16.2.0/24) sunt legați fiecare de R2 prin rețele din 10.0.0.0/8. Toate routerele rulează EIGRP cu `auto-summary` activat, iar căile R2-R1 și R2-R3 au metrici egale. Ce se întâmplă cu traficul pe care R2 îl primește pentru rețeaua 172.16.1.0/24?",
+   "options": [
+    "R2 nu are nicio rută către 172.16.0.0, deoarece EIGRP este classful",
+    "R2 marchează rețeaua ca fiind Active până la dezactivarea auto-summary",
+    "R2 are rutele 172.16.1.0/24 și 172.16.2.0/24, deci livrarea este corectă",
+    "R2 trimite tot traficul către Null0, deoarece are o rută sumară locală 172.16.0.0/16",
+    "R2 are două căi egale către 172.16.0.0/16, deci o parte din trafic poate ajunge greșit la R3"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Cu auto-summary, R1 și R3 anunță amândoi rețeaua de clasă B 172.16.0.0/16 peste granița cu rețeaua 10.0.0.0, iar R2 balansează între ei. Rețelele necontigue cer `no auto-summary`. Ruta către Null0 apare pe R1 și R3, care fac sumarizarea, nu pe R2."
+  },
+  {
+   "id": "m3-eigrp-011",
+   "type": "text",
+   "topic": "m3-eigrp",
+   "difficulty": 2,
+   "question": "R1 rulează EIGRP cu AS 1 și are rețelele 192.168.8.0/24, 192.168.9.0/24, 192.168.10.0/24 și 192.168.11.0/24. Scrieți comanda completă din modul de configurare al interfeței care le anunță printr-o singură rută sumară exactă.",
+   "accept": [
+    "ip summary-address eigrp 1 192.168.8.0 255.255.252.0",
+    "ip summary-address eigrp 1 192.168.8.0/22"
+   ],
+   "explanation": "Patru rețele /24 care încep la un multiplu de 4 (8, 9, 10, 11) formează 192.168.8.0/22, adică 255.255.252.0. În EIGRP sumarizarea manuală se face pe interfața prin care pleacă anunțul, cu AS-ul în comandă.",
+   "cli": true
+  },
+  {
+   "id": "m3-eigrp-012",
+   "type": "match",
+   "topic": "m3-eigrp",
+   "difficulty": 2,
+   "question": "Asociați fiecare tip de pachet EIGRP cu rolul său.",
+   "left": [
+    "Hello",
+    "Reply",
+    "Query",
+    "Acknowledgment",
+    "Update"
+   ],
+   "right": [
+    "Confirmă primirea unui pachet livrat fiabil",
+    "Răspunde la o solicitare de rută primită de la un vecin",
+    "Descrie pe scurt conținutul bazei de date link-state",
+    "Transmite informații de rutare către routerele care au nevoie de ele",
+    "Descoperă vecinii și menține vecinătatea",
+    "Cere vecinilor o cale atunci când DUAL nu are feasible successor"
+   ],
+   "answers": [
+    4,
+    1,
+    5,
+    0,
+    3
+   ],
+   "explanation": "Hello și Acknowledgment sunt trimise nefiabil, iar Update, Query și Reply sunt trimise fiabil prin RTP. Descrierea pe scurt a bazei link-state este rolul pachetelor DBD din OSPF."
+  },
+  {
+   "id": "m3-eigrp-013",
+   "type": "multi",
+   "topic": "m3-eigrp",
+   "difficulty": 2,
+   "question": "Pe un router se configurează `network 172.16.4.0 0.0.3.255` în `router eigrp 5`. Ce interfețe vor participa la EIGRP? (alegeți 2 variante)",
+   "options": [
+    "Interfața cu adresa 172.17.4.1/22",
+    "Interfața cu adresa 172.16.7.254/24",
+    "Interfața cu adresa 172.16.3.1/24",
+    "Interfața cu adresa 172.16.8.1/24",
+    "Interfața cu adresa 172.16.5.1/30",
+    "Interfața cu adresa 172.16.40.1/24"
+   ],
+   "answers": [
+    1,
+    4
+   ],
+   "explanation": "Wildcard-ul 0.0.3.255 acoperă intervalul 172.16.4.0-172.16.7.255. Contează doar dacă adresa interfeței se află în interval; masca interfeței poate fi diferită."
+  },
+  {
+   "id": "m3-securitate-001",
+   "type": "match",
+   "topic": "m3-securitate",
+   "difficulty": 1,
+   "question": "Asociați fiecare definiție cu termenul de securitate corespunzător.",
+   "left": [
+    "Contramăsură care reduce probabilitatea sau severitatea unui atac",
+    "Pericol potențial la adresa unui activ al companiei",
+    "Slăbiciune a unui sistem sau a proiectării sale",
+    "Probabilitatea ca un pericol să producă efecte negative",
+    "Mecanism prin care se profită de o slăbiciune"
+   ],
+   "right": [
+    "Amenințare",
+    "Mitigare",
+    "Risc",
+    "Exploit",
+    "Vulnerabilitate"
+   ],
+   "answers": [
+    1,
+    0,
+    4,
+    2,
+    3
+   ],
+   "explanation": "Vulnerabilitatea este slăbiciunea, amenințarea este pericolul care o poate viza, exploit-ul este metoda concretă, riscul măsoară probabilitatea efectelor negative, iar mitigarea este contramăsura."
+  },
+  {
+   "id": "m3-securitate-002",
+   "type": "match",
+   "topic": "m3-securitate",
+   "difficulty": 2,
+   "question": "Asociați fiecare comportament cu tipul de malware.",
+   "left": [
+    "Pare un program legitim, dar conține cod malițios",
+    "Se multiplică singur în rețea, exploatând vulnerabilități",
+    "Se atașează la un fișier executabil și are nevoie de acțiunea utilizatorului pentru a se răspândi",
+    "Criptează fișierele și cere plată pentru recuperare",
+    "Modifică sistemul de operare pentru a-și ascunde prezența și a păstra accesul privilegiat"
+   ],
+   "right": [
+    "Virus",
+    "Cal troian",
+    "Adware",
+    "Vierme (worm)",
+    "Ransomware",
+    "Rootkit"
+   ],
+   "answers": [
+    1,
+    3,
+    0,
+    4,
+    5
+   ],
+   "explanation": "Diferența esențială este modul de răspândire: virusul are nevoie de un program gazdă, viermele se propagă singur, iar calul troian se bazează pe păcălirea utilizatorului și nu se multiplică."
+  },
+  {
+   "id": "m3-securitate-003",
+   "type": "single",
+   "topic": "m3-securitate",
+   "difficulty": 2,
+   "question": "Utilizatorii din 192.168.1.0/24 observă că traficul spre Internet este lent. Gateway-ul real (192.168.1.1) are adresa MAC 00-1a-2b-00-00-01. Ce atac indică rezultatul de pe stația unui utilizator?",
+   "code": "C:\\> arp -a\n\nInterface: 192.168.1.20 --- 0x4\n  Internet Address      Physical Address      Type\n  192.168.1.1           00-0c-29-aa-bb-cc     dynamic\n  192.168.1.66          00-0c-29-aa-bb-cc     dynamic\n  192.168.1.50          00-1a-2b-00-00-50     dynamic",
+   "options": [
+    "DHCP starvation asupra serverului DHCP",
+    "MAC address table overflow asupra switch-ului",
+    "DNS cache poisoning pe serverul DNS",
+    "ARP spoofing: stația 192.168.1.66 se interpune între victimă și gateway",
+    "VLAN hopping prin double tagging"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Adresa gateway-ului este asociată cu MAC-ul stației 192.168.1.66, deci cadrele spre Internet trec prin atacator (man-in-the-middle). Măsura tipică pe switch este Dynamic ARP Inspection."
+  },
+  {
+   "id": "m3-securitate-004",
+   "type": "single",
+   "topic": "m3-securitate",
+   "difficulty": 2,
+   "question": "Pe un server web, `netstat` arată mii de conexiuni în starea `SYN_RECEIVED`, de la adrese sursă care nu răspund. Ce atac are loc?",
+   "options": [
+    "Scanare ICMP (ping sweep)",
+    "Ping of Death",
+    "TCP session hijacking",
+    "TCP reset attack",
+    "TCP SYN flood"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Atacatorul începe three-way handshake-ul cu multe segmente SYN și nu trimite niciodată ACK-ul final, astfel încât conexiunile pe jumătate deschise consumă resursele serverului. La session hijacking conexiunile sunt deja stabilite."
+  },
+  {
+   "id": "m3-securitate-005",
+   "type": "single",
+   "topic": "m3-securitate",
+   "difficulty": 3,
+   "question": "Ana îi trimite lui Bogdan un mesaj care trebuie să fie confidențial și a cărui origine să poată fi dovedită. Se folosește criptografie asimetrică. Ce chei folosește Ana?",
+   "options": [
+    "Semnează și criptează cu cheia ei privată",
+    "Semnează cu cheia privată a lui Bogdan și criptează cu cheia ei publică",
+    "Semnează cu cheia ei publică și criptează cu cheia privată a lui Bogdan",
+    "Semnează cu cheia ei privată și criptează cu cheia publică a lui Bogdan",
+    "Semnează cu cheia publică a lui Bogdan și criptează cu cheia ei privată"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Doar Ana are cheia ei privată, deci semnătura dovedește originea și oferă nerepudiere. Doar Bogdan are cheia lui privată, deci ceea ce se criptează cu cheia lui publică poate fi citit numai de el."
+  },
+  {
+   "id": "m3-securitate-006",
+   "type": "multi",
+   "topic": "m3-securitate",
+   "difficulty": 2,
+   "question": "Care dintre următorii algoritmi sunt asimetrici? (alegeți 3 variante)",
+   "options": [
+    "Diffie-Hellman",
+    "SHA-256",
+    "ECDSA",
+    "AES",
+    "3DES",
+    "RSA"
+   ],
+   "answers": [
+    0,
+    2,
+    5
+   ],
+   "explanation": "RSA, Diffie-Hellman și ECDSA lucrează cu perechi de chei publică/privată. AES și 3DES sunt algoritmi de criptare simetrică, iar SHA-256 este o funcție hash, fără cheie."
+  },
+  {
+   "id": "m3-securitate-007",
+   "type": "multi",
+   "topic": "m3-securitate",
+   "difficulty": 3,
+   "question": "Două routere își trimit mesaje în clar, însoțite de un HMAC-SHA256 calculat cu o cheie secretă comună. Ce proprietăți sunt asigurate? (alegeți 2 variante)",
+   "options": [
+    "Integritatea mesajului",
+    "Disponibilitatea serviciului",
+    "Confidențialitatea mesajului",
+    "Autentificarea originii mesajului",
+    "Nerepudierea față de o terță parte"
+   ],
+   "answers": [
+    0,
+    3
+   ],
+   "explanation": "HMAC combină un hash cu o cheie secretă, deci orice modificare este detectată și doar cine are cheia putea crea codul. Mesajul rămâne citibil. Nerepudierea lipsește, pentru că ambele părți au aceeași cheie și oricare putea genera codul."
+  },
+  {
+   "id": "m3-securitate-008",
+   "type": "single",
+   "topic": "m3-securitate",
+   "difficulty": 3,
+   "question": "Un atacator trimite către mii de servere DNS deschise interogări mici, având ca adresă IP sursă adresa victimei. Victima este inundată de răspunsuri mari. Cum se numește această tehnică?",
+   "options": [
+    "Atac de tip smurf",
+    "Atac DoS de tip reflecție și amplificare",
+    "DNS domain shadowing",
+    "DNS tunneling",
+    "DNS cache poisoning"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Serverele „reflectă” răspunsurile către adresa falsificată, iar răspunsul mult mai mare decât cererea amplifică traficul. Cache poisoning introduce înregistrări false, tunneling ascunde date în interogări, iar smurf folosește ICMP echo către o adresă de broadcast."
+  },
+  {
+   "id": "m3-securitate-009",
+   "type": "single",
+   "topic": "m3-securitate",
+   "difficulty": 3,
+   "question": "Pe R1 există configurația de mai jos. De la stația 10.0.0.5 se introduc 3 parole greșite în 40 de secunde. Ce se întâmplă în următoarele două minute?",
+   "code": "ip access-list standard ADMIN\n permit 192.168.99.0 0.0.0.255\n!\nlogin block-for 120 attempts 3 within 60\nlogin quiet-mode access-class ADMIN\n!\nline vty 0 4\n login local\n transport input ssh",
+   "options": [
+    "Routerul refuză conectările de la distanță, cu excepția celor din 192.168.99.0/24",
+    "Routerul refuză toate conectările de la distanță, inclusiv cele din 192.168.99.0/24",
+    "Routerul refuză doar conectările de la 10.0.0.5",
+    "Routerul refuză doar conectările din 192.168.99.0/24",
+    "Routerul acceptă conectările, deoarece cele 3 greșeli au fost în mai puțin de 60 de secunde"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Trei eșecuri în interval de 60 de secunde declanșează 120 de secunde de quiet mode, în care sunt blocate conectările din orice sursă. ACL-ul din `login quiet-mode access-class` definește excepția, adică rețeaua administratorilor."
+  },
+  {
+   "id": "m3-acl-001",
+   "type": "single",
+   "topic": "m3-acl",
+   "difficulty": 1,
+   "question": "Ce număr identifică un ACL IPv4 de tip extended?",
+   "options": [
+    "2010",
+    "1999",
+    "75",
+    "99",
+    "1350"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "ACL-urile extended folosesc intervalele 100-199 și 2000-2699. Intervalele 1-99 și 1300-1999 sunt pentru ACL-uri standard."
+  },
+  {
+   "id": "m3-acl-002",
+   "type": "text",
+   "topic": "m3-acl",
+   "difficulty": 1,
+   "question": "Ce wildcard mask se folosește într-un ACL pentru a selecta exact toate adresele din rețeaua 172.20.12.0/22?",
+   "accept": [
+    "0.0.3.255"
+   ],
+   "explanation": "Masca /22 este 255.255.252.0, iar wildcard mask se obține prin scădere din 255.255.255.255: 0.0.3.255."
+  },
+  {
+   "id": "m3-acl-003",
+   "type": "multi",
+   "topic": "m3-acl",
+   "difficulty": 2,
+   "question": "Ce adrese sursă se potrivesc cu `access-list 10 permit 172.16.32.0 0.0.15.255`? (alegeți 2 variante)",
+   "options": [
+    "172.16.64.32",
+    "172.32.32.1",
+    "172.16.47.254",
+    "172.16.40.1",
+    "172.16.48.1",
+    "172.16.31.255"
+   ],
+   "answers": [
+    2,
+    3
+   ],
+   "explanation": "Wildcard-ul 0.0.15.255 lasă liberi ultimii 12 biți, deci intervalul este 172.16.32.0-172.16.47.255. 172.16.48.1 este deja în blocul următor."
+  },
+  {
+   "id": "m3-acl-004",
+   "type": "multi",
+   "topic": "m3-acl",
+   "difficulty": 3,
+   "question": "Ce pachete sunt permise de `access-list 20 permit 10.1.1.1 0.0.0.254`, singura linie a ACL-ului? (alegeți 2 variante)",
+   "options": [
+    "Cele cu sursa 10.1.1.129",
+    "Cele cu sursa 10.1.1.2",
+    "Cele cu sursa 10.1.1.128",
+    "Cele cu sursa 10.1.1.77",
+    "Cele cu sursa 10.1.2.1"
+   ],
+   "answers": [
+    0,
+    3
+   ],
+   "explanation": "254 este 11111110 în binar: din ultimul octet se verifică doar ultimul bit, care trebuie să fie 1 ca în adresa de referință. Sunt deci permise toate adresele impare din 10.1.1.0/24; restul sunt blocate de `deny any` implicit."
+  },
+  {
+   "id": "m3-acl-005",
+   "type": "multi",
+   "topic": "m3-acl",
+   "difficulty": 3,
+   "question": "ACL-ul WEB este aplicat `in` pe interfața către LAN-ul 192.168.1.0/24. Ce trafic inițiat de stația 192.168.1.50 este permis? (alegeți 2 variante)",
+   "code": "ip access-list extended WEB\n 10 permit tcp any host 10.0.0.10 eq www\n 20 deny ip 192.168.1.0 0.0.0.255 host 10.0.0.10\n 30 permit ip any any",
+   "options": [
+    "HTTP către 10.0.0.10",
+    "HTTPS către 10.0.0.10",
+    "Ping către 10.0.0.11",
+    "SSH către 10.0.0.10",
+    "Ping către 10.0.0.10"
+   ],
+   "answers": [
+    0,
+    2
+   ],
+   "explanation": "Liniile se verifică în ordine, până la prima potrivire. HTTP se potrivește cu linia 10. Orice alt trafic către 10.0.0.10 (ICMP, TCP 443, TCP 22) este respins de linia 20, iar traficul către alte destinații ajunge la linia 30."
+  },
+  {
+   "id": "m3-acl-006",
+   "type": "single",
+   "topic": "m3-acl",
+   "difficulty": 3,
+   "question": "ACL-ul 110 este aplicat `in` pe interfața LAN, apoi se introduc comenzile afișate. Ce se întâmplă cu un pachet Telnet trimis de la 192.168.5.5 către 10.1.1.1?",
+   "code": "R1# show access-lists 110\nExtended IP access list 110\n    10 permit tcp 192.168.5.0 0.0.0.255 any\n    20 deny udp any any eq tftp\n    30 permit ip any any\n\nR1(config)# ip access-list extended 110\nR1(config-ext-nacl)# 15 deny tcp any any eq telnet",
+   "options": [
+    "Este permis de linia 30, pentru că linia 15 este adăugată la finalul listei",
+    "Este blocat de linia 15, pentru că este mai specifică decât linia 10",
+    "Este blocat de linia implicită `deny ip any any`",
+    "Este permis de linia 10, pentru că linia 15 este verificată după ea",
+    "Este blocat de linia 15, pentru că deny are prioritate față de permit"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Linia 15 se inserează între 10 și 20, iar ACL-ul se oprește la prima potrivire: linia 10 permite deja orice trafic TCP din 192.168.5.0/24. Pentru a bloca Telnet, linia trebuia să aibă un număr mai mic decât 10. ACL-urile nu țin cont de specificitate."
+  },
+  {
+   "id": "m3-acl-007",
+   "type": "text",
+   "topic": "m3-acl",
+   "difficulty": 2,
+   "question": "ACL-ul standard 21 conține adresele administratorilor. Scrieți comanda din modul `line vty 0 15` prin care doar aceste adrese se pot conecta la router prin SSH sau Telnet.",
+   "accept": [
+    "access-class 21 in"
+   ],
+   "explanation": "Pe liniile VTY se folosește `access-class`, nu `ip access-group`, care este comanda pentru interfețe. Direcția `in` filtrează conexiunile care vin spre router.",
+   "cli": true
+  },
+  {
+   "id": "m3-acl-008",
+   "type": "single",
+   "topic": "m3-acl",
+   "difficulty": 2,
+   "question": "ACL-ul de mai jos este aplicat `in` pe interfața către Internet a lui R1. Ce segment este blocat?",
+   "code": "access-list 120 permit tcp any 192.168.1.0 0.0.0.255 established",
+   "options": [
+    "Un SYN-ACK trimis de un server web din Internet ca răspuns la o cerere din 192.168.1.0/24",
+    "Un SYN trimis din Internet pentru a deschide o conexiune către un server din 192.168.1.0/24",
+    "Un ACK cu date trimis de un server web din Internet către o stație din 192.168.1.0/24",
+    "Un RST trimis de un server din Internet către o stație din 192.168.1.0/24",
+    "Un SYN trimis de o stație din 192.168.1.0/24 către Internet"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "`established` potrivește segmentele TCP cu bitul ACK sau RST setat, adică traficul de răspuns. Primul segment al unei conexiuni are doar SYN, deci este respins de deny-ul implicit. SYN-ul care pleacă din LAN iese prin interfață, iar ACL-ul filtrează doar sensul de intrare."
+  },
+  {
+   "id": "m3-acl-009",
+   "type": "single",
+   "topic": "m3-acl",
+   "difficulty": 2,
+   "question": "Se dorește filtrarea traficului IPv6 care intră în R1 prin GigabitEthernet0/0 folosind ACL-ul IPv6 numit `LAN_V6`. Ce comandă se introduce în modul de configurare al interfeței?",
+   "options": [
+    "`ipv6 traffic-filter LAN_V6 in`",
+    "`ip access-group LAN_V6 in`",
+    "`ipv6 access-class LAN_V6 in`",
+    "`ipv6 access-group LAN_V6 in`",
+    "`ipv6 access-list LAN_V6 in`"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Pe interfețe, ACL-urile IPv6 se aplică cu `ipv6 traffic-filter`. `ipv6 access-class` este pentru liniile VTY, iar `ipv6 access-list` creează lista în modul global de configurare."
+  },
+  {
+   "id": "m3-acl-010",
+   "type": "single",
+   "topic": "m3-acl",
+   "difficulty": 3,
+   "question": "ACL-ul de mai jos funcționa corect pe interfața Ethernet a lui R1. După adăugarea ultimei linii (`deny ipv6 any any log`), stațiile din LAN nu mai pot comunica prin R1 după expirarea cache-ului de vecini. De ce?",
+   "code": "interface GigabitEthernet0/0\n ipv6 address 2001:db8:1::1/64\n ipv6 traffic-filter LAN_V6 in\n!\nipv6 access-list LAN_V6\n permit tcp 2001:db8:1::/64 any eq 443\n permit tcp 2001:db8:1::/64 any eq 80\n deny ipv6 any any log",
+   "options": [
+    "Linia explicită este verificată prima, pentru că deny are prioritate",
+    "Linia explicită blochează cererile ARP ale stațiilor",
+    "Linia explicită se aplică înaintea regulilor implicite care permit ND, deci mesajele NS și NA sunt blocate",
+    "ACL-urile IPv6 nu acceptă o linie deny explicită, deci lista este ignorată",
+    "Cuvântul `log` oprește transmiterea pachetelor până la trimiterea mesajului syslog"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "ACL-urile IPv6 se termină implicit cu `permit icmp any any nd-na`, `permit icmp any any nd-ns` și `deny ipv6 any any`. Un deny explicit este atins înaintea lor, deci rezolvarea adreselor MAC prin ND eșuează. Trebuie adăugate explicit cele două linii permit înainte de deny. IPv6 nu folosește ARP."
+  },
+  {
+   "id": "m3-acl-011",
+   "type": "single",
+   "topic": "m3-acl",
+   "difficulty": 2,
+   "question": "Rețeaua 192.168.10.0/24 (R1 G0/0) nu trebuie să ajungă la 192.168.30.0/24 (R3 G0/0), dar trebuie să ajungă la celelalte rețele, inclusiv la 192.168.31.0/24 (R3 G0/1). Traseul este R1 - R2 - R3. Se poate folosi doar un ACL standard cu `deny 192.168.10.0 0.0.0.255` și `permit any`. Unde se aplică?",
+   "options": [
+    "Pe R1, interfața G0/0, direcția in",
+    "Pe R3, interfața G0/0, direcția out",
+    "Pe R1, interfața către R2, direcția out",
+    "Pe R3, interfața G0/0, direcția in",
+    "Pe R3, interfața dinspre R2, direcția in"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "ACL-ul standard verifică doar sursa, deci se pune cât mai aproape de destinație. În celelalte puncte ale traseului ar bloca și accesul la alte rețele, inclusiv la 192.168.31.0/24. Pe R3 G0/0 direcția in ar verifica traficul care vine din 192.168.30.0/24."
+  },
+  {
+   "id": "m3-acl-012",
+   "type": "single",
+   "topic": "m3-acl",
+   "difficulty": 3,
+   "question": "Pe R1 există un singur ACL, aplicat pe interfața către R2. PC1 se află în LAN-ul lui R1, iar rutarea este corectă. Ce rezultat au ping-urile către adresa 10.0.12.2 a lui R2?",
+   "code": "access-list 130 deny icmp any any\naccess-list 130 permit ip any any\n!\ninterface Serial0/0/0\n description Legatura catre R2\n ip address 10.0.12.1 255.255.255.252\n ip access-group 130 out",
+   "options": [
+    "Ping-ul din CLI-ul lui R1 reușește, iar cel de pe PC1 eșuează",
+    "Ambele ping-uri reușesc",
+    "Ping-ul din CLI-ul lui R1 eșuează, iar cel de pe PC1 reușește",
+    "Ambele ping-uri eșuează"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Un ACL aplicat `out` filtrează traficul care tranzitează routerul, nu și pachetele generate de routerul însuși. Răspunsurile lui R2 intră prin Serial0/0/0, unde nu există ACL de intrare. Cererile de la PC1 sunt în tranzit, deci sunt blocate."
+  },
+  {
+   "id": "m3-acl-013",
+   "type": "order",
+   "topic": "m3-acl",
+   "difficulty": 2,
+   "question": "Un ACL standard numit trebuie să îndeplinească simultan: stația 192.168.10.5 este blocată; restul rețelei 192.168.10.0/24 este permis; restul adreselor 192.168.0.0/16 sunt blocate; orice altă sursă este permisă. Ordonați intrările.",
+   "options": [
+    "`deny 192.168.0.0 0.0.255.255`",
+    "`permit any`",
+    "`permit 192.168.10.0 0.0.0.255`",
+    "`deny host 192.168.10.5`"
+   ],
+   "answers": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "explanation": "ACL-ul se oprește la prima potrivire, deci intrările se pun de la cea mai specifică la cea mai generală. Dacă rețeaua /24 ar fi înaintea stației, 192.168.10.5 ar fi permisă."
+  },
+  {
+   "id": "m3-nat-001",
+   "type": "match",
+   "topic": "m3-nat",
+   "difficulty": 1,
+   "question": "Un PC din rețeaua companiei accesează prin NAT un server din Internet. Asociați descrierile cu termenii NAT.",
+   "left": [
+    "Adresa serverului, așa cum este văzută din rețeaua companiei",
+    "Adresa PC-ului, așa cum este văzută din Internet",
+    "Adresa serverului, așa cum este văzută din Internet",
+    "Adresa PC-ului, așa cum este văzută în rețeaua companiei"
+   ],
+   "right": [
+    "Outside global",
+    "Inside local",
+    "Outside local",
+    "Inside global"
+   ],
+   "answers": [
+    2,
+    3,
+    0,
+    1
+   ],
+   "explanation": "Inside/outside arată unde se află dispozitivul, iar local/global arată din ce parte este văzută adresa. De obicei outside local și outside global coincid."
+  },
+  {
+   "id": "m3-nat-002",
+   "type": "multi",
+   "topic": "m3-nat",
+   "difficulty": 1,
+   "question": "Ce adrese sursă sunt private (RFC 1918) și trebuie translatate pentru acces la Internet? (alegeți 3 variante)",
+   "options": [
+    "172.31.200.5",
+    "192.168.255.9",
+    "10.255.0.1",
+    "172.32.0.1",
+    "11.0.0.1",
+    "192.169.1.1"
+   ],
+   "answers": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "Spațiile private sunt 10.0.0.0/8, 172.16.0.0/12 (până la 172.31.255.255) și 192.168.0.0/16. Restul adreselor din listă sunt publice, deși seamănă cu cele private."
+  },
+  {
+   "id": "m3-nat-003",
+   "type": "single",
+   "topic": "m3-nat",
+   "difficulty": 2,
+   "question": "Ce concluzie se poate trage din rezultatul de mai jos?",
+   "code": "R2# show ip nat translations\nPro Inside global       Inside local        Outside local       Outside global\ntcp 203.0.113.5:1444    192.168.10.10:1444  198.51.100.80:80    198.51.100.80:80\ntcp 203.0.113.5:1445    192.168.10.11:1444  198.51.100.80:80    198.51.100.80:80",
+   "options": [
+    "Se folosește NAT static: fiecare stație are o adresă publică proprie",
+    "Se folosește NAT dinamic fără overload, cu două adrese publice în pool",
+    "Se folosește port forwarding: două stații din Internet accesează un server intern",
+    "Se folosește PAT: două stații împart aceeași adresă publică și sunt diferențiate prin portul sursă",
+    "O singură stație internă a deschis două conexiuni către același server"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Două adrese inside local diferite apar cu aceeași adresă inside global. Ambele stații au folosit portul sursă 1444, de aceea routerul l-a schimbat pe al doilea în 1445. Portul 80 este la destinația externă, deci conexiunile sunt inițiate din interior."
+  },
+  {
+   "id": "m3-nat-004",
+   "type": "single",
+   "topic": "m3-nat",
+   "difficulty": 3,
+   "question": "Stațiile 192.168.1.10, 192.168.1.11 și 192.168.1.12 au deja sesiuni active către Internet. Ce se întâmplă când și 192.168.1.13 încearcă să acceseze Internetul?",
+   "code": "ip nat pool PUBLIC 203.0.113.9 203.0.113.11 netmask 255.255.255.248\naccess-list 1 permit 192.168.1.0 0.0.0.255\nip nat inside source list 1 pool PUBLIC",
+   "options": [
+    "Pachetele îi sunt trimise în Internet cu adresa privată ca sursă",
+    "Pachetele îi sunt abandonate până când se eliberează o adresă din pool",
+    "Îi este alocată adresa celei mai vechi translații, care este ștearsă",
+    "Împarte adresa 203.0.113.9 cu 192.168.1.10, folosind alt port sursă",
+    "Primește adresa 203.0.113.12, care face parte din aceeași rețea /29"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "NAT dinamic fără `overload` este one-to-one, iar pool-ul are doar trei adrese (.9, .10, .11). Când se epuizează, pachetele stațiilor noi sunt respinse. Masca din comandă nu extinde intervalul, iar partajarea prin porturi cere `overload`."
+  },
+  {
+   "id": "m3-nat-005",
+   "type": "single",
+   "topic": "m3-nat",
+   "difficulty": 2,
+   "question": "Stația 192.168.10.50 accesează Internetul, dar stația 192.168.10.200 nu. Interfețele inside și outside sunt corecte. Ce trebuie corectat?",
+   "code": "interface GigabitEthernet0/0\n ip address 192.168.10.1 255.255.255.0\n ip nat inside\n!\naccess-list 1 permit 192.168.10.0 0.0.0.127\nip nat inside source list 1 interface GigabitEthernet0/1 overload",
+   "options": [
+    "ACL-ul trebuie să fie `deny` pentru stația 192.168.10.200",
+    "ACL-ul trebuie aplicat pe GigabitEthernet0/0 cu `ip access-group 1 in`",
+    "Trebuie configurat un pool cu cel puțin două adrese publice",
+    "Trebuie eliminat cuvântul `overload`",
+    "Wildcard mask din ACL trebuie să fie 0.0.0.255"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Wildcard 0.0.0.127 acoperă doar 192.168.10.0-192.168.10.127, deci .200 nu este selectată pentru translatare. ACL-ul folosit de NAT nu se aplică pe interfață, iar PAT pe adresa interfeței este suficient pentru multe stații."
+  },
+  {
+   "id": "m3-nat-006",
+   "type": "single",
+   "topic": "m3-nat",
+   "difficulty": 3,
+   "question": "LAN-ul 192.168.1.0/24 este conectat la G0/0, iar ISP-ul la G0/1. Stațiile nu au acces la Internet. Ce este greșit?",
+   "code": "interface GigabitEthernet0/0\n ip address 192.168.1.1 255.255.255.0\n ip nat outside\n!\ninterface GigabitEthernet0/1\n ip address 203.0.113.2 255.255.255.252\n ip nat inside\n!\naccess-list 1 permit 192.168.1.0 0.0.0.255\nip nat inside source list 1 interface GigabitEthernet0/1 overload\nip route 0.0.0.0 0.0.0.0 203.0.113.1",
+   "options": [
+    "ACL-ul trebuie să permită rețeaua 203.0.113.0/30",
+    "Ruta implicită trebuie să indice adresa 203.0.113.2",
+    "Comanda NAT trebuie să folosească interfața GigabitEthernet0/0",
+    "Un ACL standard nu poate fi folosit pentru PAT",
+    "Rolurile `ip nat inside` și `ip nat outside` sunt inversate între interfețe"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Interfața către LAN trebuie să fie inside, iar cea către ISP outside. Cu rolurile inversate, traficul din LAN nu este considerat inside → outside, deci nu este translatat. ACL-ul, ruta și interfața din comanda NAT sunt corecte."
+  },
+  {
+   "id": "m3-nat-007",
+   "type": "text",
+   "topic": "m3-nat",
+   "difficulty": 2,
+   "question": "Scrieți comanda globală care translatează toate stațiile permise de ACL-ul 1, folosind adresa interfeței Serial0/1/0 partajată prin porturi (PAT).",
+   "accept": [
+    "ip nat inside source list 1 interface serial0/1/0 overload",
+    "ip nat inside source list 1 interface serial 0/1/0 overload",
+    "ip nat inside source list 1 interface s0/1/0 overload",
+    "ip nat inside source list 1 interface s 0/1/0 overload",
+    "ip nat inside source list 1 interface se0/1/0 overload",
+    "ip nat inside source list 1 int s0/1/0 overload",
+    "ip nat inside source list 1 int serial0/1/0 overload",
+    "ip nat inside source list 1 int serial 0/1/0 overload"
+   ],
+   "explanation": "Cuvântul `overload` activează PAT. În locul unui pool se indică direct interfața a cărei adresă publică este partajată.",
+   "cli": true
+  },
+  {
+   "id": "m3-nat-008",
+   "type": "single",
+   "topic": "m3-nat",
+   "difficulty": 2,
+   "question": "Serverul web intern 192.168.1.80 ascultă pe portul 80. Din Internet trebuie să fie accesat la `http://203.0.113.2:8080`. Ce comandă se folosește?",
+   "options": [
+    "`ip nat inside source list 80 interface GigabitEthernet0/1 overload`",
+    "`ip nat inside source static tcp 192.168.1.80 8080 203.0.113.2 80`",
+    "`ip nat outside source static tcp 192.168.1.80 80 203.0.113.2 8080`",
+    "`ip nat inside source static tcp 203.0.113.2 8080 192.168.1.80 80`",
+    "`ip nat inside source static tcp 192.168.1.80 80 203.0.113.2 8080`"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "La port forwarding ordinea este protocol, adresa și portul inside local, apoi adresa și portul inside global. Serverul intern are portul 80, iar portul public este 8080."
+  },
+  {
+   "id": "m3-nat-009",
+   "type": "multi",
+   "topic": "m3-nat",
+   "difficulty": 2,
+   "question": "Care sunt dezavantaje ale folosirii NAT? (alegeți 3 variante)",
+   "options": [
+    "Se complică folosirea protocoalelor de tunelare precum IPsec",
+    "Crește întârzierea la transmiterea pachetelor",
+    "Fiecare stație internă are nevoie de o adresă publică proprie",
+    "Adresele interne devin vizibile direct din Internet",
+    "Schimbarea ISP-ului obligă la readresarea întregii rețele interne",
+    "Se pierde adresarea end-to-end"
+   ],
+   "answers": [
+    0,
+    1,
+    5
+   ],
+   "explanation": "NAT modifică antetele, ceea ce adaugă procesare, rupe identificarea end-to-end și afectează verificările de integritate din IPsec. Celelalte afirmații descriu opusul: NAT conservă adresele publice, permite schimbarea ISP-ului fără readresare și ascunde adresele interne."
+  },
+  {
+   "id": "m3-nat-010",
+   "type": "order",
+   "topic": "m3-nat",
+   "difficulty": 3,
+   "question": "Un router cu NAT dinamic primește de la o stație internă primul pachet destinat Internetului. Ordonați acțiunile routerului.",
+   "options": [
+    "Înlocuiește adresa sursă și trimite pachetul pe interfața de ieșire",
+    "Stabilește prin tabela de rutare că ieșirea este o interfață `ip nat outside`",
+    "Verifică dacă adresa sursă este permisă de ACL-ul asociat NAT",
+    "Primește pachetul pe interfața `ip nat inside`",
+    "Alege o adresă inside global liberă și creează intrarea în tabela NAT"
+   ],
+   "answers": [
+    3,
+    1,
+    2,
+    4,
+    0
+   ],
+   "explanation": "În sensul inside → outside rutarea are loc înaintea translatării: abia după alegerea interfeței de ieșire routerul știe că pachetul trece din inside în outside. ACL-ul decide dacă pachetul trebuie translatat."
+  },
+  {
+   "id": "m3-nat-011",
+   "type": "single",
+   "topic": "m3-nat",
+   "difficulty": 2,
+   "question": "PC1 (192.168.1.10) accesează serverul 198.51.100.80. R1 translatează PC1 în 203.0.113.5. Ce adrese are pachetul de răspuns al serverului pe traseul dintre server și R1?",
+   "options": [
+    "Sursă 203.0.113.5, destinație 198.51.100.80",
+    "Sursă 203.0.113.5, destinație 192.168.1.10",
+    "Sursă 198.51.100.80, destinație 192.168.1.10",
+    "Sursă 198.51.100.80, destinație 203.0.113.5",
+    "Sursă 192.168.1.10, destinație 198.51.100.80"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Serverul cunoaște doar adresa inside global a lui PC1, deci îi răspunde la 203.0.113.5. Destinația devine 192.168.1.10 abia după ce R1 consultă tabela NAT și trimite pachetul în LAN."
+  },
+  {
+   "id": "m3-nat-012",
+   "type": "numeric",
+   "topic": "m3-nat",
+   "difficulty": 2,
+   "question": "Câte stații interne pot avea simultan acces la Internet cu configurația de mai jos?",
+   "code": "ip nat pool P1 209.165.200.226 209.165.200.240 netmask 255.255.255.224\naccess-list 7 permit 10.0.0.0 0.0.255.255\nip nat inside source list 7 pool P1",
+   "accept": [
+    "15"
+   ],
+   "explanation": "Fără `overload`, fiecare stație ocupă o adresă din pool. De la .226 la .240 sunt 240 - 226 + 1 = 15 adrese. ACL-ul permite mult mai multe stații, dar limita este dată de pool."
+  },
+  {
+   "id": "m3-nat-013",
+   "type": "single",
+   "topic": "m3-nat",
+   "difficulty": 3,
+   "question": "R1 are o singură adresă IP publică, pe interfața GigabitEthernet0/1. Pe lângă accesul stațiilor din LAN la Internet, un server de mail intern trebuie să primească din Internet conexiuni SMTP (TCP 25). Ce configurație NAT este necesară?",
+   "options": [
+    "NAT static one-to-one pentru fiecare stație și pentru server",
+    "NAT dinamic cu un pool care conține doar adresa interfeței",
+    "PAT pe adresa interfeței pentru stații și o translație statică de port TCP 25 pentru server",
+    "Doar un ACL extended care permite TCP 25 către adresa privată a serverului",
+    "Doar PAT pe adresa interfeței, pentru că acesta creează automat translații în ambele sensuri"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "PAT creează intrări doar pentru traficul inițiat din interior, deci o conexiune nouă din exterior nu are translație. Port forwarding adaugă o intrare permanentă doar pentru TCP 25, lăsând restul porturilor adresei publice pentru stații. Un ACL permite traficul, dar nu îl translatează."
+  },
+  {
+   "id": "m3-wan-001",
+   "type": "single",
+   "topic": "m3-wan",
+   "difficulty": 1,
+   "question": "Ce încapsulare folosesc implicit interfețele seriale ale routerelor Cisco?",
+   "options": [
+    "HDLC (varianta Cisco)",
+    "Frame Relay",
+    "Ethernet 802.3",
+    "PPP",
+    "PPPoE"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Implicit se folosește HDLC în varianta Cisco, care adaugă un câmp Type și de aceea funcționează doar între echipamente compatibile. Pentru legături între producători diferiți sau pentru autentificare se configurează PPP."
+  },
+  {
+   "id": "m3-wan-002",
+   "type": "match",
+   "topic": "m3-wan",
+   "difficulty": 1,
+   "question": "Asociați fiecare tehnologie WAN cu elementul specific.",
+   "left": [
+    "Frame Relay",
+    "Cablu TV",
+    "MPLS",
+    "ATM",
+    "DSL"
+   ],
+   "right": [
+    "Etichete (labels) folosite la comutarea pachetelor",
+    "DSLAM, care concentrează liniile abonaților",
+    "Standardul DOCSIS și echipamentul CMTS",
+    "Circuite virtuale identificate prin DLCI",
+    "Celule cu lungime fixă de 53 de octeți"
+   ],
+   "answers": [
+    3,
+    2,
+    0,
+    4,
+    1
+   ],
+   "explanation": "ATM folosește celule mici și fixe (5 octeți antet + 48 octeți date), Frame Relay identifică circuitele prin DLCI, DSL folosește linia telefonică până la DSLAM, iar accesul prin cablu se bazează pe DOCSIS, cu CMTS la furnizor."
+  },
+  {
+   "id": "m3-wan-003",
+   "type": "order",
+   "topic": "m3-wan",
+   "difficulty": 2,
+   "question": "Ordonați etapele unei sesiuni PPP cu autentificare, de la inițiere până la închidere.",
+   "options": [
+    "LCP închide legătura",
+    "LCP stabilește legătura și negociază opțiunile",
+    "Se transmit datele",
+    "Se realizează autentificarea PAP sau CHAP",
+    "NCP negociază protocoalele de nivel 3 (de exemplu IPCP)"
+   ],
+   "answers": [
+    1,
+    3,
+    4,
+    2,
+    0
+   ],
+   "explanation": "LCP deschide, testează și închide legătura. Autentificarea, dacă este cerută, are loc înainte de NCP, deci o parolă greșită oprește sesiunea înainte de negocierea IPv4 sau IPv6."
+  },
+  {
+   "id": "m3-wan-004",
+   "type": "single",
+   "topic": "m3-wan",
+   "difficulty": 3,
+   "question": "Legătura serială dintre R1 și R2 are statusul `up`, dar line protocol rămâne `down`. Ce trebuie corectat?",
+   "code": "hostname R1                          hostname R2\nusername R2 password Acad2027        username R2 password Acad2027\n!                                    !\ninterface Serial0/0/0                interface Serial0/0/0\n ip address 10.0.0.1 255.255.255.252  ip address 10.0.0.2 255.255.255.252\n encapsulation ppp                    encapsulation ppp\n ppp authentication chap              ppp authentication chap",
+   "options": [
+    "Cele două routere trebuie să aibă parole diferite",
+    "Masca de rețea trebuie să fie 255.255.255.0",
+    "Trebuie configurat `ppp authentication pap` pe unul dintre routere",
+    "Pe R2 trebuie definit utilizatorul `R1` cu parola Acad2027",
+    "Pe R1 trebuie definit utilizatorul `R1` cu parola Acad2027"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "La CHAP, fiecare router are nevoie de un cont cu numele (hostname) celuilalt router și cu aceeași parolă. R1 are corect contul R2, dar R2 are un cont cu propriul nume în loc de `username R1 password Acad2027`."
+  },
+  {
+   "id": "m3-wan-005",
+   "type": "multi",
+   "topic": "m3-wan",
+   "difficulty": 2,
+   "question": "Ce afirmații despre autentificarea PPP sunt corecte? (alegeți 3 variante)",
+   "options": [
+    "PAP trimite un hash MD5 al parolei",
+    "CHAP poate repeta verificarea periodic, în timpul sesiunii",
+    "PAP trimite numele și parola în clar",
+    "CHAP folosește un three-way handshake: challenge, response, accept/reject",
+    "CHAP criptează tot traficul de date după autentificare",
+    "CHAP trimite parola criptată cu AES"
+   ],
+   "answers": [
+    1,
+    2,
+    3
+   ],
+   "explanation": "PAP este un two-way handshake cu parola în clar, făcut o singură dată. CHAP trimite doar un hash calculat din challenge și din parola comună, deci parola nu circulă pe legătură. Niciunul nu criptează datele utilizatorilor."
+  },
+  {
+   "id": "m3-wan-006",
+   "type": "single",
+   "topic": "m3-wan",
+   "difficulty": 2,
+   "question": "R1 și R2 sunt legate printr-un cablu serial, iar ping-ul între ele eșuează. Care este cauza?",
+   "code": "R1# show interfaces serial 0/0/0\nSerial0/0/0 is up, line protocol is down\n  Internet address is 10.0.0.1/30\n  Encapsulation HDLC, loopback not set\n\nR2# show interfaces serial 0/0/0\nSerial0/0/0 is up, line protocol is down\n  Internet address is 10.0.0.2/30\n  Encapsulation PPP, LCP REQsent",
+   "options": [
+    "Interfața lui R1 este oprită administrativ",
+    "Autentificarea CHAP folosește parole diferite",
+    "Cablul serial nu este conectat la R2",
+    "Încapsulările celor două capete sunt diferite",
+    "Adresele IP sunt în rețele diferite"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Nivelul fizic este funcțional (up), dar nivelul legătură de date nu, pentru că un capăt folosește HDLC și celălalt PPP. O interfață oprită ar afișa `administratively down`, iar fără cablu statusul ar fi `down`. Adresele sunt în aceeași rețea /30."
+  },
+  {
+   "id": "m3-wan-007",
+   "type": "single",
+   "topic": "m3-wan",
+   "difficulty": 3,
+   "question": "Un client (routere CE) este conectat la rețeaua MPLS a unui furnizor (routere PE la margine, P în interior). Unde se adaugă eticheta MPLS pachetului IP al clientului?",
+   "options": [
+    "Pe routerul CE al clientului, în antetul IP",
+    "Pe routerul PE de intrare, între antetul de nivel 2 și cel de nivel 3",
+    "Pe routerul PE de ieșire, înaintea livrării către client",
+    "Pe routerul P din mijlocul rețelei, în locul antetului IP",
+    "Pe routerul CE al clientului, în locul antetului Ethernet"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Routerele CE nu rulează MPLS. PE-ul de intrare adaugă eticheta (push) între nivelurile 2 și 3, routerele P comută pe baza ei (swap), iar eticheta este eliminată (pop) înainte ca pachetul să ajungă la client."
+  },
+  {
+   "id": "m3-wan-008",
+   "type": "numeric",
+   "topic": "m3-wan",
+   "difficulty": 3,
+   "question": "Un client DSL folosește PPPoE peste Ethernet cu MTU 1500. Care este valoarea maximă a TCP MSS, în octeți, care evită fragmentarea (IPv4 și TCP fără opțiuni)?",
+   "accept": [
+    "1452"
+   ],
+   "explanation": "PPPoE (6 octeți) și PPP (2 octeți) ocupă 8 octeți din cei 1500, deci MTU pentru IP devine 1492. Scăzând 20 de octeți IPv4 și 20 de octeți TCP rezultă 1452, valoare folosită în `ip tcp adjust-mss 1452`."
+  },
+  {
+   "id": "m3-wan-009",
+   "type": "numeric",
+   "topic": "m3-wan",
+   "difficulty": 2,
+   "question": "O companie are 7 sedii legate prin circuite virtuale. Cu câte circuite mai multe are nevoie o topologie full mesh față de o topologie hub-and-spoke cu un singur hub?",
+   "accept": [
+    "15"
+   ],
+   "explanation": "Full mesh cere n(n-1)/2 = 7 x 6 / 2 = 21 de circuite, iar hub-and-spoke cere n-1 = 6. Diferența este 15."
+  },
+  {
+   "id": "m3-vpn-001",
+   "type": "match",
+   "topic": "m3-vpn",
+   "difficulty": 1,
+   "question": "Asociați fiecare funcție din cadrul IPsec cu tehnologia care o poate îndeplini.",
+   "left": [
+    "Autentificarea partenerului",
+    "Integritate",
+    "Confidențialitate",
+    "Schimbul de chei"
+   ],
+   "right": [
+    "Telnet",
+    "AES",
+    "HMAC cu SHA-256",
+    "PSK sau certificate RSA",
+    "Diffie-Hellman"
+   ],
+   "answers": [
+    3,
+    2,
+    1,
+    4
+   ],
+   "explanation": "IPsec este un cadru care combină algoritmi: criptarea oferă confidențialitate, funcțiile hash oferă integritate, cheile PSK sau certificatele autentifică partenerul, iar Diffie-Hellman stabilește cheia secretă comună."
+  },
+  {
+   "id": "m3-vpn-002",
+   "type": "match",
+   "topic": "m3-vpn",
+   "difficulty": 2,
+   "question": "Un firewall trebuie să permită trafic VPN. Asociați fiecare protocol cu numărul sau portul său.",
+   "left": [
+    "AH",
+    "IPsec NAT Traversal",
+    "GRE",
+    "ESP",
+    "IKE (ISAKMP)"
+   ],
+   "right": [
+    "Protocol IP 47",
+    "Port UDP 4500",
+    "Port UDP 500",
+    "Protocol IP 51",
+    "Protocol IP 50"
+   ],
+   "answers": [
+    3,
+    1,
+    0,
+    4,
+    2
+   ],
+   "explanation": "ESP, AH și GRE sunt transportate direct peste IP și au numere de protocol, nu porturi. IKE folosește UDP 500, iar când între capete există NAT, traficul IPsec este încapsulat în UDP 4500."
+  },
+  {
+   "id": "m3-vpn-003",
+   "type": "single",
+   "topic": "m3-vpn",
+   "difficulty": 3,
+   "question": "Se configurează un VPN IPsec între R1 (LAN 10.1.1.0/24) și R2 (LAN 10.2.2.0/24). Ce trebuie corectat?",
+   "code": "R1: access-list 110 permit ip 10.1.1.0 0.0.0.255 10.2.2.0 0.0.0.255\nR2: access-list 110 permit ip 10.1.1.0 0.0.0.255 10.2.2.0 0.0.0.255\n\nAmbele: crypto map VPN 10 ipsec-isakmp\n         match address 110",
+   "options": [
+    "ACL-urile trebuie să permită doar protocolul ESP",
+    "Pe R2, sursa trebuie să fie 10.2.2.0 și destinația 10.1.1.0",
+    "Pe R1, sursa trebuie să fie 10.2.2.0 și destinația 10.1.1.0",
+    "Cele două ACL-uri trebuie să aibă numere diferite",
+    "ACL-urile trebuie să folosească adresele publice ale routerelor"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Crypto ACL definește traficul interesant, văzut din perspectiva routerului local: sursa este LAN-ul propriu. ACL-urile celor două capete trebuie să fie în oglindă. Numărul ACL-ului este local și poate coincide."
+  },
+  {
+   "id": "m3-vpn-004",
+   "type": "single",
+   "topic": "m3-vpn",
+   "difficulty": 3,
+   "question": "Tunelul IPsec nu se stabilește: faza 1 IKE eșuează. Cheia PSK este aceeași și adresele peer sunt corecte. Ce diferență o explică?",
+   "code": "R1# show running-config | section isakmp\ncrypto isakmp policy 10\n encr aes 256\n hash sha256\n authentication pre-share\n group 14\n\nR2# show running-config | section isakmp\ncrypto isakmp policy 20\n encr aes 256\n hash sha256\n authentication pre-share\n group 5",
+   "options": [
+    "Numărul politicii ISAKMP",
+    "Algoritmul de criptare",
+    "Algoritmul hash",
+    "Grupul Diffie-Hellman",
+    "Metoda de autentificare"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Pentru faza 1, cele două capete trebuie să aibă o politică cu aceiași parametri: criptare, hash, autentificare și grup DH. Numărul politicii este doar prioritatea locală, deci 10 și 20 pot fi compatibile."
+  },
+  {
+   "id": "m3-vpn-005",
+   "type": "multi",
+   "topic": "m3-vpn",
+   "difficulty": 2,
+   "question": "Ce afirmații despre un tunel GRE sunt corecte? (alegeți 2 variante)",
+   "options": [
+    "Criptează implicit datele cu AES",
+    "Poate transporta doar pachete IPv4 unicast",
+    "Poate transporta trafic multicast, deci și pachetele protocoalelor de rutare",
+    "Folosește portul TCP 47",
+    "Nu oferă implicit confidențialitate pentru datele transportate",
+    "Necesită o legătură directă, fără routere intermediare, între capete"
+   ],
+   "answers": [
+    2,
+    4
+   ],
+   "explanation": "GRE încapsulează diverse protocoale de nivel 3, inclusiv multicast, dar nu criptează. De aceea este combinat cu IPsec (GRE over IPsec). 47 este numărul protocolului IP, nu un port TCP."
+  },
+  {
+   "id": "m3-vpn-006",
+   "type": "single",
+   "topic": "m3-vpn",
+   "difficulty": 2,
+   "question": "Un tunel GRE între R1 și R2 nu funcționează. Configurația lui R2 este corectă. Ce trebuie corectat pe R1?",
+   "code": "R1:\ninterface GigabitEthernet0/0\n ip address 198.51.100.1 255.255.255.252\n!\ninterface Tunnel0\n ip address 10.10.10.1 255.255.255.252\n tunnel source GigabitEthernet0/0\n tunnel destination 10.10.10.2\n\nR2:\ninterface GigabitEthernet0/0\n ip address 203.0.113.1 255.255.255.252\n!\ninterface Tunnel0\n ip address 10.10.10.2 255.255.255.252\n tunnel source GigabitEthernet0/0\n tunnel destination 198.51.100.1",
+   "options": [
+    "`ip address 203.0.113.2 255.255.255.252` pe Tunnel0",
+    "`ip address 10.10.10.2 255.255.255.252` pe Tunnel0",
+    "`tunnel source Tunnel0`",
+    "`tunnel destination 203.0.113.1`",
+    "`tunnel destination 198.51.100.1`"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Destinația tunelului este adresa fizică (publică) a celuilalt capăt, accesibilă fără tunel. Adresa 10.10.10.2 este cea din interiorul tunelului și nu poate fi folosită pentru a-l construi."
+  },
+  {
+   "id": "m3-vpn-007",
+   "type": "order",
+   "topic": "m3-vpn",
+   "difficulty": 2,
+   "question": "Ordonați etapele unui VPN IPsec site-to-site.",
+   "options": [
+    "IKE faza 1 stabilește canalul de management securizat (ISAKMP SA)",
+    "Datele sunt transmise protejat prin tunel",
+    "Un router primește trafic interesant, care se potrivește cu crypto ACL",
+    "Tunelul se închide la expirarea sau ștergerea SA-urilor",
+    "IKE faza 2 negociază asocierile de securitate IPsec (IPsec SA)"
+   ],
+   "answers": [
+    2,
+    0,
+    4,
+    1,
+    3
+   ],
+   "explanation": "Tunelul se inițiază doar când apare trafic interesant. Faza 1 creează canalul protejat prin care se negociază faza 2, iar SA-urile din faza 2 protejează datele utilizatorilor."
+  },
+  {
+   "id": "m3-vpn-008",
+   "type": "single",
+   "topic": "m3-vpn",
+   "difficulty": 2,
+   "question": "Un VPN site-to-site folosește ESP în tunnel mode între două gateway-uri. Ce vede un atacator care capturează pachetele în Internet?",
+   "options": [
+    "Tot conținutul, pentru că ESP asigură doar integritatea",
+    "Adresele IP ale celor două gateway-uri; antetul IP original este criptat",
+    "Adresele IP ale stațiilor și porturile TCP, dar nu și datele aplicației",
+    "Adresele MAC ale stațiilor și conținutul criptat",
+    "Adresele IP ale stațiilor; doar datele TCP sunt criptate"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "În tunnel mode, întregul pachet original (antet și date) este criptat și primește un antet IP nou, cu adresele gateway-urilor. În transport mode antetul IP original ar fi rămas vizibil. Integritatea fără criptare este caracteristica AH."
+  },
+  {
+   "id": "m3-vpn-009",
+   "type": "numeric",
+   "topic": "m3-vpn",
+   "difficulty": 3,
+   "question": "O interfață fizică are MTU 1500. Ce MTU IP, în octeți, are la dispoziție un tunel GRE simplu (antet GRE fără opțiuni) peste IPv4, fără fragmentare?",
+   "accept": [
+    "1476"
+   ],
+   "explanation": "GRE adaugă un antet IPv4 nou de 20 de octeți și un antet GRE de 4 octeți, în total 24. Rămân 1500 - 24 = 1476 de octeți pentru pachetul original."
+  },
+  {
+   "id": "m3-qos-001",
+   "type": "match",
+   "topic": "m3-qos",
+   "difficulty": 2,
+   "question": "Asociați fiecare marcaj DSCP cu valoarea sa zecimală.",
+   "left": [
+    "AF41",
+    "EF",
+    "AF31",
+    "Best Effort (implicit)",
+    "CS3"
+   ],
+   "right": [
+    "46",
+    "34",
+    "26",
+    "40",
+    "24",
+    "0"
+   ],
+   "answers": [
+    1,
+    0,
+    2,
+    5,
+    4
+   ],
+   "explanation": "Pentru AFxy valoarea este 8x + 2y: AF41 = 34, AF31 = 26. Pentru CSx este 8x: CS3 = 24. EF are valoarea 46, iar traficul nemarcat are 0."
+  },
+  {
+   "id": "m3-qos-002",
+   "type": "match",
+   "topic": "m3-qos",
+   "difficulty": 1,
+   "question": "Asociați fiecare parametru cu limita maximă recomandată pentru voce (valorile din curricula CCNA).",
+   "left": [
+    "Pierderi de pachete",
+    "Latență (într-un singur sens)",
+    "Jitter"
+   ],
+   "right": [
+    "150 ms",
+    "10%",
+    "30 ms",
+    "1%",
+    "400 ms"
+   ],
+   "answers": [
+    3,
+    0,
+    2
+   ],
+   "explanation": "Vocea cere o latență de cel mult 150 ms, jitter de cel mult 30 ms și pierderi de cel mult 1%. Limita de 400 ms apare la video, care tolerează mai multă întârziere."
+  },
+  {
+   "id": "m3-qos-003",
+   "type": "single",
+   "topic": "m3-qos",
+   "difficulty": 1,
+   "question": "Ce mecanism de cozi adaugă la CBWFQ o coadă cu prioritate strictă, recomandată pentru voce?",
+   "options": [
+    "FIFO",
+    "Traffic shaping",
+    "WRED",
+    "WFQ",
+    "LLQ"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "LLQ (Low Latency Queuing) servește înaintea celorlalte coada strict prioritară, fără să renunțe la clasele CBWFQ. WFQ împarte banda echitabil între fluxuri, dar nu garantează prioritate strictă, iar WRED este un mecanism de evitare a congestiei."
+  },
+  {
+   "id": "m3-qos-004",
+   "type": "multi",
+   "topic": "m3-qos",
+   "difficulty": 2,
+   "question": "Ce afirmații descriu corect traffic shaping și traffic policing? (alegeți 2 variante)",
+   "options": [
+    "Shaping reține pachetele în exces într-o coadă și le trimite mai târziu",
+    "Shaping abandonează imediat tot traficul în exces, fără coadă",
+    "Policing abandonează sau remarchează traficul care depășește rata",
+    "Policing memorează excesul într-o coadă și netezește rata de ieșire",
+    "Ambele reduc întârzierea pachetelor în exces",
+    "Shaping se aplică de obicei pe traficul de intrare"
+   ],
+   "answers": [
+    0,
+    2
+   ],
+   "explanation": "Shaping are nevoie de memorie și introduce întârziere, dar netezește traficul; se aplică la ieșire. Policing nu folosește cozi: excesul este abandonat sau remarcat, de obicei la intrarea în rețeaua furnizorului."
+  },
+  {
+   "id": "m3-qos-005",
+   "type": "numeric",
+   "topic": "m3-qos",
+   "difficulty": 3,
+   "question": "Într-o captură Wireshark, un pachet IPv4 are DSCP AF41, iar biții ECN sunt 0. Ce valoare zecimală are întregul octet Type of Service (DiffServ)?",
+   "accept": [
+    "136"
+   ],
+   "explanation": "AF41 are DSCP 34. DSCP ocupă primii 6 biți ai octetului, iar ECN ultimii 2, deci valoarea se deplasează cu 2 biți: 34 x 4 = 136 (0x88)."
+  },
+  {
+   "id": "m3-qos-006",
+   "type": "single",
+   "topic": "m3-qos",
+   "difficulty": 2,
+   "question": "Pe o interfață congestionată cu WRED bazat pe DSCP ajung pachete marcate AF21, AF22, AF23. Care au cea mai mare probabilitate să fie abandonate?",
+   "options": [
+    "AF23",
+    "Toate au aceeași probabilitate, fiind în clasa AF2",
+    "AF21",
+    "Niciunul, deoarece clasele AF garantează livrarea",
+    "AF22"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "În AFxy, prima cifră este clasa, iar a doua este probabilitatea de abandon: 1 mică, 2 medie, 3 mare. În aceeași clasă, AF23 este abandonat cel mai devreme, deși are valoarea DSCP cea mai mare."
+  },
+  {
+   "id": "m3-qos-007",
+   "type": "single",
+   "topic": "m3-qos",
+   "difficulty": 3,
+   "question": "Interfața este congestionată, iar clasa VOCE trimite trafic care ocupă 45% din bandă. Ce se întâmplă?",
+   "code": "class-map match-any VOCE\n match dscp ef\nclass-map match-any WEB\n match dscp af21\n!\npolicy-map WAN\n class VOCE\n  priority percent 30\n class WEB\n  bandwidth percent 40\n class class-default\n  fair-queue\n!\ninterface Serial0/0/0\n service-policy output WAN",
+   "options": [
+    "Traficul de voce primește 45%, pentru că are prioritate strictă nelimitată",
+    "Politica nu are efect, pentru că procentele nu însumează 100%",
+    "Traficul de voce peste 30% trece automat în clasa WEB",
+    "Traficul de voce peste 30% este abandonat",
+    "Traficul WEB este abandonat complet până la terminarea congestiei"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Comanda `priority` creează coada LLQ, dar în timpul congestiei o limitează la banda configurată, pentru a nu bloca celelalte clase. `bandwidth` garantează un minim de 40% pentru WEB. Banda rămasă este folosită de class-default."
+  },
+  {
+   "id": "m3-qos-008",
+   "type": "single",
+   "topic": "m3-qos",
+   "difficulty": 2,
+   "question": "Un telefon IP marchează cadrele cu CoS 5, dar marcajul trebuie să se păstreze de la un capăt la altul al unei rețele rutate. Ce soluție este corectă?",
+   "options": [
+    "Configurarea VLAN-ului de voce ca VLAN nativ",
+    "Marcarea CoS în antetul 802.1Q, care se copiază automat în fiecare cadru nou",
+    "Marcarea adresei MAC sursă a telefonului",
+    "Marcarea DSCP în antetul IP, care se păstrează la trecerea prin routere",
+    "Mărirea valorii CoS la 7 pe toate switch-urile"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "CoS (3 biți) există doar în tag-ul 802.1Q, care dispare când cadrul este decapsulat de router. DSCP (6 biți) face parte din pachetul IP și ajunge la destinație. Pe VLAN-ul nativ nu există tag, deci nici CoS."
+  },
+  {
+   "id": "m3-qos-009",
+   "type": "multi",
+   "topic": "m3-qos",
+   "difficulty": 3,
+   "question": "Ce caracterizează modelul QoS Integrated Services (IntServ)? (alegeți 2 variante)",
+   "options": [
+    "Marchează traficul exclusiv cu DSCP, fără semnalizare",
+    "Nu oferă nicio garanție și nu necesită configurare",
+    "Scalează greu, pentru că routerele păstrează starea fiecărui flux",
+    "Împarte traficul în clase, iar fiecare router aplică independent politica proprie (per-hop behavior)",
+    "Folosește RSVP pentru a rezerva resurse pe tot traseul"
+   ],
+   "answers": [
+    2,
+    4
+   ],
+   "explanation": "IntServ oferă garanții end-to-end prin semnalizare RSVP și admission control, cu prețul stării per flux. Clasele cu tratament per-hop și marcajul DSCP definesc DiffServ, iar lipsa garanțiilor definește best effort."
+  },
+  {
+   "id": "m3-management-001",
+   "type": "order",
+   "topic": "m3-management",
+   "difficulty": 1,
+   "question": "Ordonați nivelurile de severitate Syslog de la cel mai grav la cel mai puțin grav.",
+   "options": [
+    "Warning",
+    "Informational",
+    "Critical",
+    "Error",
+    "Emergency"
+   ],
+   "answers": [
+    4,
+    2,
+    3,
+    0,
+    1
+   ],
+   "explanation": "Cu cât numărul este mai mic, cu atât evenimentul este mai grav: Emergency 0, Alert 1, Critical 2, Error 3, Warning 4, Notification 5, Informational 6, Debugging 7."
+  },
+  {
+   "id": "m3-management-002",
+   "type": "multi",
+   "topic": "m3-management",
+   "difficulty": 2,
+   "question": "Pe R1 este configurat `logging trap 4`. Ce mesaje ajung la serverul syslog? (alegeți 2 variante)",
+   "options": [
+    "`%SYS-2-MALLOCFAIL: Memory allocation failed`",
+    "`%SYS-5-CONFIG_I: Configured from console by vty0`",
+    "`%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to up`",
+    "`%LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to up`",
+    "`%SEC-6-IPACCESSLOGP: list 110 denied tcp`"
+   ],
+   "answers": [
+    0,
+    3
+   ],
+   "explanation": "Cifra din mesaj este severitatea. Nivelul 4 trimite mesajele cu severitatea 0-4, deci doar cele cu 3 și 2. Mesajele de nivel 5 și 6 sunt mai puțin grave decât pragul."
+  },
+  {
+   "id": "m3-management-003",
+   "type": "numeric",
+   "topic": "m3-management",
+   "difficulty": 2,
+   "question": "R2 are ca unică sursă de timp routerul R1 (`ntp server 10.0.0.1`, adresa lui R1) și s-a sincronizat cu acesta. Ce stratum are R2?",
+   "code": "R1# show ntp status\nClock is synchronized, stratum 4, reference is 192.168.99.1",
+   "accept": [
+    "5"
+   ],
+   "explanation": "Un client NTP are stratum-ul sursei sale plus 1. R1 este pe stratum 4, deci R2 este pe stratum 5. Valoarea maximă utilizabilă este 15, iar 16 înseamnă nesincronizat."
+  },
+  {
+   "id": "m3-management-004",
+   "type": "match",
+   "topic": "m3-management",
+   "difficulty": 2,
+   "question": "Asociați fiecare operație SNMP cu descrierea ei.",
+   "left": [
+    "get-request",
+    "get-bulk-request",
+    "set-request",
+    "trap",
+    "inform"
+   ],
+   "right": [
+    "Notificare trimisă de agent, care trebuie confirmată",
+    "Managerul modifică o valoare pe dispozitiv",
+    "Managerul citește eficient blocuri mari de date, cum ar fi mai multe rânduri dintr-un tabel",
+    "Agentul anunță din proprie inițiativă un eveniment, fără confirmare",
+    "Managerul citește valoarea unei variabile din MIB"
+   ],
+   "answers": [
+    4,
+    2,
+    1,
+    3,
+    0
+   ],
+   "explanation": "Cererile get și set merg de la manager la agent, pe UDP 161. Notificările trap și inform merg de la agent la manager, pe UDP 162; diferența este că inform cere confirmare."
+  },
+  {
+   "id": "m3-management-005",
+   "type": "single",
+   "topic": "m3-management",
+   "difficulty": 2,
+   "question": "Ce nivel de securitate SNMPv3 asigură atât autentificarea mesajelor, cât și criptarea lor?",
+   "options": [
+    "noAuthNoPriv",
+    "authPriv",
+    "authNoPriv",
+    "community string de tip RW",
+    "AAA cu TACACS+"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "`authPriv` folosește HMAC pentru autentificare și un algoritm precum AES pentru criptare. `authNoPriv` autentifică fără să cripteze, iar `noAuthNoPriv` verifică doar numele de utilizator. Community string aparține versiunilor 1 și 2c și circulă în clar."
+  },
+  {
+   "id": "m3-management-006",
+   "type": "single",
+   "topic": "m3-management",
+   "difficulty": 3,
+   "question": "Stația NMS 10.1.1.5 reușește să citească informații de pe R1, dar nu poate modifica nicio valoare prin set-request. Care este cauza?",
+   "code": "ip access-list standard SNMP_ACL\n permit 10.1.1.0 0.0.0.15\n!\nsnmp-server community Acad2027 ro SNMP_ACL\nsnmp-server host 10.1.1.5 version 2c Acad2027\nsnmp-server enable traps",
+   "options": [
+    "Comanda `snmp-server host` permite doar stației 10.1.1.6 să modifice valori",
+    "SNMPv2c nu suportă operații set",
+    "Community string-ul este configurat doar pentru citire (ro)",
+    "Lipsește `snmp-server enable set`",
+    "ACL-ul nu permite adresa 10.1.1.5"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Pentru set-request este necesar un community `rw`. ACL-ul acoperă 10.1.1.0-10.1.1.15, deci stația este permisă, dovadă că citirea funcționează. `snmp-server host` stabilește doar destinația notificărilor."
+  },
+  {
+   "id": "m3-management-007",
+   "type": "text",
+   "topic": "m3-management",
+   "difficulty": 2,
+   "question": "CDP este activ global pe un router. Scrieți comanda din modul de configurare al interfeței care oprește CDP doar pe interfața către ISP.",
+   "accept": [
+    "no cdp enable"
+   ],
+   "explanation": "`no cdp enable` acționează pe interfață, iar `no cdp run`, în modul global, oprește CDP pe tot dispozitivul. CDP divulgă modelul, versiunea IOS și adresele, deci se oprește spre rețele externe.",
+   "cli": true
+  },
+  {
+   "id": "m3-management-008",
+   "type": "order",
+   "topic": "m3-management",
+   "difficulty": 3,
+   "question": "Ordonați pașii de recuperare a parolei pe un router Cisco, păstrând configurația existentă.",
+   "options": [
+    "Se introduce `confreg 0x2142`, apoi `reset`",
+    "Se copiază `startup-config` în `running-config`",
+    "Se revine la registrul 0x2102 și se salvează configurația",
+    "Se repornește routerul și se intră în ROMMON",
+    "Se configurează o parolă nouă cu `enable secret`"
+   ],
+   "answers": [
+    3,
+    0,
+    1,
+    4,
+    2
+   ],
+   "explanation": "0x2142 face routerul să ignore startup-config la pornire. Configurația veche se încarcă apoi în RAM, fără cererea parolei, deoarece utilizatorul este deja în modul privilegiat. Fără revenirea la 0x2102 configurația ar fi ignorată la fiecare pornire."
+  },
+  {
+   "id": "m3-management-009",
+   "type": "single",
+   "topic": "m3-management",
+   "difficulty": 1,
+   "question": "Un switch Cisco este conectat la un switch al altui producător. Ce protocol standard permite descoperirea reciprocă a vecinilor?",
+   "options": [
+    "LLDP",
+    "DTP",
+    "VTP",
+    "CDP",
+    "PAgP"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "LLDP este standardul IEEE 802.1AB, independent de producător; pe Cisco se activează global cu `lldp run`. CDP, VTP, DTP și PAgP sunt protocoale proprietare Cisco."
+  },
+  {
+   "id": "m3-proiectare-001",
+   "type": "match",
+   "topic": "m3-proiectare",
+   "difficulty": 1,
+   "question": "Asociați fiecare nivel al modelului ierarhic cu rolul său principal.",
+   "left": [
+    "Core",
+    "Distribution",
+    "Access"
+   ],
+   "right": [
+    "Transportă rapid traficul între părțile rețelei, ca backbone",
+    "Traduce numele de domeniu în adrese IP",
+    "Conectează dispozitivele finale la rețea",
+    "Agregă switch-urile de acces și aplică politici de rutare și filtrare"
+   ],
+   "answers": [
+    0,
+    3,
+    2
+   ],
+   "explanation": "Nivelul access oferă porturi utilizatorilor, distribution este granița dintre comutarea de nivel 2 și rutarea de nivel 3, iar core asigură viteză și disponibilitate."
+  },
+  {
+   "id": "m3-proiectare-002",
+   "type": "single",
+   "topic": "m3-proiectare",
+   "difficulty": 1,
+   "question": "Ce înseamnă un design de tip collapsed core?",
+   "options": [
+    "Nivelurile access și core sunt eliminate",
+    "Toate dispozitivele finale sunt conectate direct la switch-urile core",
+    "Nivelurile distribution și core sunt combinate într-unul singur",
+    "Nivelul core este mutat la furnizorul de Internet",
+    "Nivelurile access și distribution sunt combinate într-unul singur"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "În rețelele mai mici, cu o singură clădire, un core separat nu se justifică, așa că modelul în trei niveluri devine unul în două niveluri: access și collapsed core/distribution."
+  },
+  {
+   "id": "m3-proiectare-003",
+   "type": "numeric",
+   "topic": "m3-proiectare",
+   "difficulty": 2,
+   "question": "Un switch are 24 de porturi de 1 Gbps și 2 porturi de 10 Gbps. Ce forwarding rate minim, în Gbps, îi permite să funcționeze la viteza maximă pe toate porturile (se numără un singur sens pe port, convenția CCNA)?",
+   "accept": [
+    "44"
+   ],
+   "explanation": "Se adună vitezele porturilor: 24 x 1 + 2 x 10 = 44 Gbps. Dacă switch-ul procesează mai puțin, nu poate susține simultan viteza maximă pe toate porturile."
+  },
+  {
+   "id": "m3-proiectare-004",
+   "type": "single",
+   "topic": "m3-proiectare",
+   "difficulty": 3,
+   "question": "Între switch-ul de acces S1 și switch-ul de distribuție D1 există două legături Gigabit. Rulează Rapid PVST+, iar toate VLAN-urile au aceeași rădăcină, D1. Administratorul vrea ca ambele legături să transporte simultan trafic pentru fiecare VLAN. Ce soluție se potrivește?",
+   "options": [
+    "Mărirea costului STP pe una dintre legături",
+    "Activarea PortFast pe ambele legături",
+    "Trecerea la 802.1D clasic",
+    "Alegerea lui S1 ca root bridge pentru toate VLAN-urile",
+    "Gruparea legăturilor într-un EtherChannel"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "STP blochează una dintre cele două legături paralele, indiferent de rădăcină sau de cost. Un EtherChannel este văzut de STP ca o singură legătură logică, deci toate porturile fizice transportă trafic și se păstrează redundanța."
+  },
+  {
+   "id": "m3-proiectare-005",
+   "type": "multi",
+   "topic": "m3-proiectare",
+   "difficulty": 2,
+   "question": "Ce funcții sunt tipice nivelului distribution? (alegeți 3 variante)",
+   "options": [
+    "Agregarea legăturilor de la switch-urile de acces",
+    "Rutarea între VLAN-uri",
+    "Filtrarea traficului prin ACL-uri",
+    "Autentificarea 802.1X pe portul stației",
+    "Alimentarea PoE a telefoanelor IP",
+    "Port security pentru stațiile utilizatorilor"
+   ],
+   "answers": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "Distribution agregă access-ul și aplică politicile: rutare inter-VLAN, ACL, sumarizare. PoE, port security și 802.1X se configurează acolo unde se conectează dispozitivele finale, la nivelul access."
+  },
+  {
+   "id": "m3-proiectare-006",
+   "type": "numeric",
+   "topic": "m3-proiectare",
+   "difficulty": 2,
+   "question": "Un switch de acces are 48 de porturi de 1 Gbps către utilizatori și un uplink EtherChannel din 4 legături de 1 Gbps. Raportul de oversubscription este N:1. Cât este N?",
+   "accept": [
+    "12"
+   ],
+   "explanation": "Banda totală către utilizatori este 48 Gbps, iar cea a uplink-ului 4 Gbps. Raportul este 48/4 = 12, adică 12:1."
+  },
+  {
+   "id": "m3-proiectare-007",
+   "type": "single",
+   "topic": "m3-proiectare",
+   "difficulty": 2,
+   "question": "Toate legăturile din schemă sunt unice (fără redundanță). Ce dispozitive pierd accesul la routerul R1 dacă se defectează switch-ul S3?",
+   "code": "R1 ---- S1 ---- S2 ---- H1\n         |       +----- H2\n         |\n         +----- S3 ---- H3\n                 +----- AP1 ~~~ H4, H5 (wireless)",
+   "options": [
+    "Doar H4 și H5",
+    "H3, AP1, H4 și H5",
+    "H1, H2, H3, H4 și H5",
+    "Doar H3",
+    "H3 și AP1, dar nu H4 și H5"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Domeniul de defectare al lui S3 cuprinde tot ce depinde de el: stația H3, access point-ul și clienții wireless ai acestuia. H1 și H2 ajung la R1 prin S2 și S1, care funcționează."
+  },
+  {
+   "id": "m3-proiectare-008",
+   "type": "multi",
+   "topic": "m3-proiectare",
+   "difficulty": 3,
+   "question": "Ce afirmații despre switch-urile stackable, conectate printr-un cablu special de stack, sunt corecte? (alegeți 2 variante)",
+   "options": [
+    "Funcționează ca un singur switch logic",
+    "Trebuie să ruleze STP între ele, pe cablul de stack",
+    "Pot fi administrate printr-o singură adresă IP",
+    "Fiecare membru trebuie configurat separat, prin propria consolă",
+    "Pot primi line card-uri în sloturi, ca un switch modular cu șasiu"
+   ],
+   "answers": [
+    0,
+    2
+   ],
+   "explanation": "Switch-urile dintr-un stack sunt văzute de rețea și de administrator ca un singur dispozitiv. Line card-urile în sloturi sunt caracteristice platformelor modulare, iar legătura internă de stack nu este o legătură STP obișnuită."
+  },
+  {
+   "id": "m3-proiectare-009",
+   "type": "single",
+   "topic": "m3-proiectare",
+   "difficulty": 3,
+   "question": "O clădire are două switch-uri de distribuție de nivel 3, D1 și D2, iar fiecare switch de acces este legat la ambele. Ce trebuie adăugat pentru ca stațiile să își păstreze gateway-ul implicit când D1 se defectează?",
+   "options": [
+    "Un server DNS redundant",
+    "BPDU Guard pe legăturile dintre acces și distribuție",
+    "Un al doilea gateway implicit configurat manual pe fiecare stație",
+    "Port security pe legăturile către D2",
+    "Un protocol FHRP, precum HSRP, între D1 și D2"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Legăturile redundante nu sunt suficiente, deoarece stațiile cunosc o singură adresă de gateway. FHRP oferă o adresă IP și una MAC virtuale, preluate de D2 la defectarea lui D1. BPDU Guard ar dezactiva legăturile dintre switch-uri."
+  },
+  {
+   "id": "m3-depanare-001",
+   "type": "order",
+   "topic": "m3-depanare",
+   "difficulty": 2,
+   "question": "Ordonați pașii procesului structurat de depanare în șapte pași (Cisco).",
+   "options": [
+    "Testarea ipotezei",
+    "Definirea problemei",
+    "Analizarea informațiilor",
+    "Propunerea unei ipoteze",
+    "Rezolvarea problemei și documentarea soluției",
+    "Eliminarea cauzelor posibile",
+    "Colectarea informațiilor"
+   ],
+   "answers": [
+    1,
+    6,
+    2,
+    5,
+    3,
+    0,
+    4
+   ],
+   "explanation": "Datele se colectează și se analizează înainte de orice ipoteză, iar o ipoteză se testează înainte de a considera problema rezolvată. Dacă testul eșuează, se revine la o altă ipoteză."
+  },
+  {
+   "id": "m3-depanare-002",
+   "type": "single",
+   "topic": "m3-depanare",
+   "difficulty": 1,
+   "question": "De pe un PC, `ping 8.8.8.8` reușește, dar `ping www.acadnet.ro` afișează că numele nu poate fi găsit. Unde este cel mai probabil problema?",
+   "options": [
+    "La gateway-ul implicit al PC-ului",
+    "La cablul de rețea al PC-ului",
+    "La masca de rețea a PC-ului",
+    "La configurația sau la funcționarea DNS",
+    "La ruta implicită a routerului"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Ping-ul către o adresă IP din Internet dovedește că nivelurile 1-3, gateway-ul și rutarea funcționează. Eșuează doar traducerea numelui în adresă, adică serviciul DNS."
+  },
+  {
+   "id": "m3-depanare-003",
+   "type": "single",
+   "topic": "m3-depanare",
+   "difficulty": 1,
+   "question": "Un tehnician începe depanarea verificând conectivitatea IP cu `ping`. Dacă reușește, caută problema la nivelurile superioare; dacă eșuează, la cele inferioare. Ce metodă folosește?",
+   "options": [
+    "Substitution",
+    "Bottom-up",
+    "Top-down",
+    "Follow the path",
+    "Divide and conquer"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Metoda divide and conquer pornește de la un nivel din mijlocul modelului OSI și alege direcția după rezultat. Bottom-up începe de la nivelul fizic, iar top-down de la aplicație."
+  },
+  {
+   "id": "m3-depanare-004",
+   "type": "single",
+   "topic": "m3-depanare",
+   "difficulty": 2,
+   "question": "Utilizatorii legați prin S1 la R1 reclamă transferuri foarte lente. Care este cauza cea mai probabilă?",
+   "code": "S1# show interfaces FastEthernet0/1\nFastEthernet0/1 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100BaseTX\n     0 runts, 0 giants, 0 throttles\n     4872 output errors, 4872 collisions, 1 interface resets\n     0 babbles, 3961 late collision, 0 deferred\n\nR1# show interfaces FastEthernet0/0\nFastEthernet0/0 is up, line protocol is up\n  Full-duplex, 100Mb/s, 100BaseTX/FX\n     2954 runts, 0 giants, 0 throttles\n     3120 input errors, 3087 CRC",
+   "options": [
+    "Interfața lui R1 nu are adresă IP",
+    "Nepotrivire de duplex între S1 și R1",
+    "VLAN nativ diferit pe cele două capete",
+    "Port security a blocat portul lui S1",
+    "Nepotrivire de viteză între S1 și R1"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "S1 este half-duplex, iar R1 full-duplex, deci R1 transmite fără să asculte mediul. Apar late collisions pe capătul half-duplex și erori CRC și runts pe capătul full-duplex. Viteza este 100 Mb/s la ambele capete, iar interfețele sunt up."
+  },
+  {
+   "id": "m3-depanare-005",
+   "type": "single",
+   "topic": "m3-depanare",
+   "difficulty": 3,
+   "question": "Ce indică rezultatul de mai jos?",
+   "code": "PC> tracert 172.30.5.10\n\n  1    1 ms    1 ms    1 ms   192.168.1.1\n  2    5 ms    4 ms    5 ms   10.0.12.2\n  3    9 ms    9 ms    8 ms   10.0.12.1\n  4   12 ms   13 ms   12 ms   10.0.12.2\n  5   16 ms   17 ms   16 ms   10.0.12.1\n  6   20 ms   21 ms   20 ms   10.0.12.2",
+   "options": [
+    "O buclă de rutare: două routere își trimit reciproc pachetele pentru această destinație",
+    "Un ACL care blochează ICMP pe al doilea router",
+    "Gateway-ul implicit al PC-ului este greșit",
+    "Serverul destinație este oprit, dar rutarea este corectă",
+    "O buclă STP în LAN-ul PC-ului"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Alternarea adreselor 10.0.12.1 și 10.0.12.2 arată că fiecare router îl consideră pe celălalt next-hop, de exemplu prin rute implicite care indică unul spre celălalt. Pachetul circulă până când TTL ajunge la 0."
+  },
+  {
+   "id": "m3-depanare-006",
+   "type": "single",
+   "topic": "m3-depanare",
+   "difficulty": 3,
+   "question": "PC1 (192.168.1.10) este în LAN-ul lui R1. Din CLI-ul lui R1, `ping 192.168.3.10` reușește, dar de pe PC1 același ping eșuează, deși PC1 ajunge la gateway. Care este cauza?",
+   "code": "R1# show ip route | begin Gateway\nGateway of last resort is not set\nC   10.0.13.0/30 is directly connected, Serial0/0/0\nC   192.168.1.0/24 is directly connected, GigabitEthernet0/0\nS   192.168.3.0/24 [1/0] via 10.0.13.2\n\nR3# show ip route | begin Gateway\nGateway of last resort is not set\nC   10.0.13.0/30 is directly connected, Serial0/0/0\nC   192.168.3.0/24 is directly connected, GigabitEthernet0/0",
+   "options": [
+    "R3 nu are rută de întoarcere către 192.168.1.0/24",
+    "R1 trebuie să aibă o rută statică către 192.168.1.0/24",
+    "R3 nu are rută către 10.0.13.0/30",
+    "R1 nu are rută către 192.168.3.0/24",
+    "Masca legăturii seriale nu permite două adrese de router"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Ping-ul din R1 pleacă implicit cu sursa 10.0.13.1, pe care R3 o cunoaște ca rețea conectată. R3 nu poate trimite însă pachetele de răspuns către 192.168.1.10. Testul corect din R1 este un ping cu sursa GigabitEthernet0/0."
+  },
+  {
+   "id": "m3-depanare-007",
+   "type": "match",
+   "topic": "m3-depanare",
+   "difficulty": 2,
+   "question": "Asociați simbolurile afișate de comanda `ping` din IOS cu semnificația lor.",
+   "left": [
+    "`.`",
+    "`!`",
+    "`U`",
+    "`M`"
+   ],
+   "right": [
+    "S-a primit un mesaj Destination Unreachable",
+    "S-a primit un răspuns Echo Reply",
+    "Pachetul nu a putut fi fragmentat",
+    "A expirat timpul de așteptare a răspunsului"
+   ],
+   "answers": [
+    3,
+    1,
+    0,
+    2
+   ],
+   "explanation": "Semnul exclamării înseamnă succes, iar punctul înseamnă lipsa oricărui răspuns. `U` arată că un dispozitiv de pe traseu a raportat destinația ca inaccesibilă, de exemplu din lipsa unei rute, iar `M` indică fragmentare necesară, dar interzisă."
+  },
+  {
+   "id": "m3-depanare-008",
+   "type": "single",
+   "topic": "m3-depanare",
+   "difficulty": 3,
+   "question": "Stația de mai jos comunică cu 192.168.10.140, dar nu cu alte rețele. Gateway-ul routerului pentru acest LAN este configurat corect, cu prima adresă utilizabilă a subrețelei. Ce trebuie modificat pe stație?",
+   "code": "C:\\> ipconfig\n\n   IPv4 Address. . . . . . . . . . . : 192.168.10.130\n   Subnet Mask . . . . . . . . . . . : 255.255.255.192\n   Default Gateway . . . . . . . . . : 192.168.10.1",
+   "options": [
+    "Adresa IP trebuie să fie 192.168.10.191",
+    "Gateway-ul implicit trebuie să fie 192.168.10.126",
+    "Gateway-ul implicit trebuie să fie 192.168.10.129",
+    "Gateway-ul implicit trebuie să fie 192.168.10.65",
+    "Masca trebuie să fie 255.255.255.224"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Masca /26 împarte rețeaua în blocuri de 64, deci stația este în 192.168.10.128/26, cu prima adresă utilizabilă .129. 192.168.10.1 este în altă subrețea, deci stația nu îl poate folosi ca gateway. Adresa .191 este adresa de broadcast."
+  },
+  {
+   "id": "m3-depanare-009",
+   "type": "multi",
+   "topic": "m3-depanare",
+   "difficulty": 2,
+   "question": "Pe o legătură UTP cu ambele capete full-duplex, la aceeași viteză, contorul CRC al interfeței crește continuu. Ce cauze sunt plauzibile? (alegeți 2 variante)",
+   "options": [
+    "O adresă de gateway greșită pe stații",
+    "Lipsa unei rute implicite",
+    "Interferențe electromagnetice lângă cablu",
+    "Un server DNS inaccesibil",
+    "Un ACL cu `deny ip any any`",
+    "Cablu sau conector defect"
+   ],
+   "answers": [
+    2,
+    5
+   ],
+   "explanation": "Erorile CRC arată cadre modificate în timpul transmisiei, deci o problemă la nivelul fizic. Ruta, ACL-ul, gateway-ul și DNS-ul afectează livrarea pachetelor, dar nu corup biții cadrelor."
+  },
+  {
+   "id": "m3-virtualizare-001",
+   "type": "match",
+   "topic": "m3-virtualizare",
+   "difficulty": 1,
+   "question": "Asociați fiecare scenariu cu modelul de serviciu cloud.",
+   "left": [
+    "Elevii folosesc o aplicație de e-mail direct din browser",
+    "Un administrator închiriază mașini virtuale și își instalează singur sistemele de operare",
+    "Un programator publică o aplicație web, fără să administreze sistemul de operare"
+   ],
+   "right": [
+    "PaaS",
+    "SaaS",
+    "IaaS",
+    "Cloud privat"
+   ],
+   "answers": [
+    1,
+    2,
+    0
+   ],
+   "explanation": "La SaaS se folosește aplicația gata făcută, la PaaS furnizorul oferă platforma de dezvoltare și rulare, iar la IaaS clientul primește resurse de calcul, stocare și rețea și administrează sistemul de operare. Cloud privat este un model de implementare, nu de serviciu."
+  },
+  {
+   "id": "m3-virtualizare-002",
+   "type": "multi",
+   "topic": "m3-virtualizare",
+   "difficulty": 2,
+   "question": "Care dintre următoarele sunt hipervizoare de tip 1 (bare metal)? (alegeți 2 variante)",
+   "options": [
+    "VMware Workstation",
+    "VMware ESXi",
+    "Oracle VirtualBox",
+    "Docker Engine",
+    "Citrix XenServer"
+   ],
+   "answers": [
+    1,
+    4
+   ],
+   "explanation": "Hipervizoarele de tip 1 se instalează direct pe hardware. VirtualBox și VMware Workstation rulează ca aplicații peste un sistem de operare gazdă (tip 2), iar Docker folosește containere care împart kernelul gazdei."
+  },
+  {
+   "id": "m3-virtualizare-003",
+   "type": "multi",
+   "topic": "m3-virtualizare",
+   "difficulty": 2,
+   "question": "Ce operații aparțin control plane-ului unui dispozitiv de rețea? (alegeți 3 variante)",
+   "options": [
+    "Rescrierea antetului Ethernet al unui pachet tranzitat",
+    "Calculul rutelor de către OSPF",
+    "Construirea tabelei ARP",
+    "Transmiterea pachetelor tranzitate pe baza tabelei FIB",
+    "Alegerea root bridge-ului prin STP"
+   ],
+   "answers": [
+    1,
+    2,
+    4
+   ],
+   "explanation": "Control plane ia deciziile: protocoale de rutare, STP, ARP și tabelele rezultate. Data plane mută efectiv traficul utilizatorilor, folosind FIB, tabela de adiacențe și circuite ASIC."
+  },
+  {
+   "id": "m3-virtualizare-004",
+   "type": "match",
+   "topic": "m3-virtualizare",
+   "difficulty": 2,
+   "question": "Asociați elementele unei arhitecturi SDN cu rolul lor.",
+   "left": [
+    "Southbound API",
+    "Data plane",
+    "SDN controller",
+    "Northbound API"
+   ],
+   "right": [
+    "Leagă controllerul de aplicații",
+    "Transmite traficul utilizatorilor pe dispozitivele de rețea",
+    "Centralizează control plane-ul rețelei",
+    "Leagă controllerul de switch-uri și routere"
+   ],
+   "answers": [
+    3,
+    1,
+    2,
+    0
+   ],
+   "explanation": "Controllerul primește cerințe de la aplicații prin API-uri northbound (de obicei REST) și programează dispozitivele prin API-uri southbound, de exemplu OpenFlow. Transmiterea traficului rămâne pe dispozitive."
+  },
+  {
+   "id": "m3-virtualizare-005",
+   "type": "multi",
+   "topic": "m3-virtualizare",
+   "difficulty": 3,
+   "question": "Ce afirmații despre o topologie spine-leaf sunt corecte? (alegeți 2 variante)",
+   "options": [
+    "Serverele sunt conectate direct la switch-urile spine",
+    "Switch-urile leaf sunt conectate între ele pentru redundanță",
+    "Între două servere de pe leaf-uri diferite traficul trece printr-un singur switch spine",
+    "Switch-urile spine sunt conectate între ele în full mesh",
+    "Fiecare switch leaf este conectat la fiecare switch spine"
+   ],
+   "answers": [
+    2,
+    4
+   ],
+   "explanation": "Leaf-urile se leagă doar la spine-uri (și la servere), iar spine-urile doar la leaf-uri. Astfel orice două leaf-uri sunt la aceeași distanță, leaf-spine-leaf, cu latență previzibilă."
+  },
+  {
+   "id": "m3-virtualizare-006",
+   "type": "match",
+   "topic": "m3-virtualizare",
+   "difficulty": 3,
+   "question": "Asociați tabelele unui switch OpenFlow cu rolul lor.",
+   "left": [
+    "Group table",
+    "Flow table",
+    "Meter table"
+   ],
+   "right": [
+    "Aplică acțiuni legate de performanță, cum este limitarea ratei",
+    "Potrivește pachetele cu un flux și stabilește acțiunile aplicate",
+    "Aplică acțiuni unuia sau mai multor fluxuri direcționate către ea",
+    "Asociază adrese IP cu nume de domeniu"
+   ],
+   "answers": [
+    2,
+    1,
+    0
+   ],
+   "explanation": "Controllerul populează aceste tabele prin OpenFlow. Flow table clasifică traficul, group table permite acțiuni comune pentru mai multe fluxuri, iar meter table controlează rata traficului."
+  },
+  {
+   "id": "m3-virtualizare-007",
+   "type": "single",
+   "topic": "m3-virtualizare",
+   "difficulty": 3,
+   "question": "Ce rol are APIC în arhitectura Cisco ACI?",
+   "options": [
+    "Traduce politicile aplicațiilor în programarea rețelei, fără să fie pe traseul datelor",
+    "Este protocolul prin care switch-urile leaf aleg un root bridge",
+    "Este hipervizorul pe care rulează mașinile virtuale",
+    "Comută tot traficul dintre servere, ca switch central",
+    "Înlocuiește switch-urile spine din topologie"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "APIC este controllerul centralizat al ACI: administrează politicile și programează switch-urile Nexus 9000. Nu manipulează direct traficul, deci comutarea continuă chiar dacă APIC devine indisponibil."
+  },
+  {
+   "id": "m3-virtualizare-008",
+   "type": "numeric",
+   "topic": "m3-virtualizare",
+   "difficulty": 2,
+   "question": "Un centru de date are o topologie spine-leaf cu 4 switch-uri spine și 10 switch-uri leaf, cu câte o legătură între fiecare leaf și fiecare spine. Câte legături spine-leaf există?",
+   "accept": [
+    "40"
+   ],
+   "explanation": "Fiecare dintre cele 10 leaf-uri are câte o legătură către fiecare dintre cele 4 spine-uri: 10 x 4 = 40. Nu există legături spine-spine sau leaf-leaf."
+  },
+  {
+   "id": "m3-virtualizare-009",
+   "type": "single",
+   "topic": "m3-virtualizare",
+   "difficulty": 1,
+   "question": "Cum se numește traficul schimbat între două servere virtuale din același centru de date?",
+   "options": [
+    "Southbound",
+    "East-West",
+    "Out-of-band",
+    "North-South",
+    "Trafic de management"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Traficul East-West circulă între serverele din centrul de date, iar cel North-South intră sau iese din acesta. Northbound și southbound descriu API-urile unui controller SDN, nu direcția traficului."
+  },
+  {
+   "id": "m3-automatizare-001",
+   "type": "match",
+   "topic": "m3-automatizare",
+   "difficulty": 1,
+   "question": "Asociați fiecare operație CRUD cu metoda HTTP folosită de un API REST.",
+   "left": [
+    "Read",
+    "Delete",
+    "Update",
+    "Create"
+   ],
+   "right": [
+    "POST",
+    "GET",
+    "PUT sau PATCH",
+    "CONNECT",
+    "DELETE"
+   ],
+   "answers": [
+    1,
+    4,
+    2,
+    0
+   ],
+   "explanation": "Un API RESTful folosește metodele HTTP pentru operațiile asupra resurselor: POST creează, GET citește, PUT/PATCH modifică, iar DELETE șterge."
+  },
+  {
+   "id": "m3-automatizare-002",
+   "type": "single",
+   "topic": "m3-automatizare",
+   "difficulty": 2,
+   "question": "De ce nu este valid documentul JSON de mai jos?",
+   "code": "{\n  \"hostname\": \"R1\",\n  \"interfaces\": [\n    {\"name\": \"G0/0\", \"enabled\": true},\n    {\"name\": \"G0/1\", \"enabled\": false}\n  ],\n  \"vlans\": [10, 20, 30],\n}",
+   "options": [
+    "Valorile true și false trebuie scrise între ghilimele",
+    "Un tablou nu poate conține obiecte",
+    "După ultima pereche cheie-valoare există o virgulă în plus",
+    "Cheile nu trebuie scrise între ghilimele",
+    "Numerele dintr-un tablou trebuie scrise între ghilimele"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "JSON nu permite virgulă după ultimul element al unui obiect sau tablou. Valorile booleene și numerele se scriu fără ghilimele, cheile se scriu obligatoriu între ghilimele duble, iar tablourile pot conține obiecte."
+  },
+  {
+   "id": "m3-automatizare-003",
+   "type": "text",
+   "topic": "m3-automatizare",
+   "difficulty": 2,
+   "question": "Documentul de mai jos este încărcat în Python în variabila `data`. Ce valoare are expresia `data[\"interfaces\"][1][\"ipv4\"][\"address\"]`? (fără ghilimele)",
+   "code": "{\n  \"interfaces\": [\n    {\"name\": \"G0/0\", \"ipv4\": {\"address\": \"10.0.0.1\", \"prefix\": 30}},\n    {\"name\": \"G0/1\", \"ipv4\": {\"address\": \"10.0.1.1\", \"prefix\": 24}},\n    {\"name\": \"G0/2\", \"ipv4\": {\"address\": \"10.0.2.1\", \"prefix\": 24}}\n  ]\n}",
+   "accept": [
+    "10.0.1.1",
+    "\"10.0.1.1\"",
+    "'10.0.1.1'"
+   ],
+   "explanation": "Indexarea tablourilor începe de la 0, deci elementul 1 este a doua interfață, G0/1. Din obiectul `ipv4` al acesteia se citește cheia `address`."
+  },
+  {
+   "id": "m3-automatizare-004",
+   "type": "match",
+   "topic": "m3-automatizare",
+   "difficulty": 1,
+   "question": "Asociați fiecare instrument de automatizare cu denumirea folosită pentru setul său de instrucțiuni.",
+   "left": [
+    "Ansible",
+    "SaltStack",
+    "Chef",
+    "Puppet"
+   ],
+   "right": [
+    "Cookbook",
+    "Manifest",
+    "Pillar",
+    "Playbook"
+   ],
+   "answers": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "explanation": "Conform curriculei CCNA: Ansible folosește playbook-uri scrise în YAML, Puppet manifeste, Chef cookbook-uri, iar SaltStack pillar."
+  },
+  {
+   "id": "m3-automatizare-005",
+   "type": "single",
+   "topic": "m3-automatizare",
+   "difficulty": 2,
+   "question": "În ce format de date este scris fragmentul de mai jos?",
+   "code": "interfaces:\n  - name: G0/0\n    enabled: true\n    ipv4:\n      address: 10.0.0.1\n      prefix: 30\n  - name: G0/1\n    enabled: false",
+   "options": [
+    "JSON",
+    "HTML",
+    "CSV",
+    "XML",
+    "YAML"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "YAML exprimă ierarhia prin indentare, perechile prin `cheie: valoare`, iar elementele listelor prin cratimă. JSON ar folosi acolade și paranteze drepte, iar XML etichete de deschidere și închidere."
+  },
+  {
+   "id": "m3-automatizare-006",
+   "type": "match",
+   "topic": "m3-automatizare",
+   "difficulty": 2,
+   "question": "Asociați componentele următorului URI cu denumirea lor: `https://api.example.com/v1/routers/R1?format=json#interfaces`",
+   "left": [
+    "`api.example.com`",
+    "`interfaces`",
+    "`format=json`",
+    "`/v1/routers/R1`",
+    "`https`"
+   ],
+   "right": [
+    "Cale și numele resursei",
+    "Fragment",
+    "Query (parametri)",
+    "Hostname",
+    "Protocol (schemă)"
+   ],
+   "answers": [
+    3,
+    1,
+    2,
+    0,
+    4
+   ],
+   "explanation": "Schema precedă `://`, hostname-ul identifică serverul, calea identifică resursa, parametrii query urmează după `?`, iar fragmentul după `#`."
+  },
+  {
+   "id": "m3-automatizare-007",
+   "type": "multi",
+   "topic": "m3-automatizare",
+   "difficulty": 3,
+   "question": "Ce caracterizează Ansible în administrarea dispozitivelor de rețea? (alegeți 2 variante)",
+   "options": [
+    "Dispozitivele întreabă periodic un server master ce configurație să aplice (model pull)",
+    "Dispozitivele trebuie să aibă Python și un client Puppet",
+    "Nodul de control trimite modificările către dispozitive (model push)",
+    "Playbook-urile sunt scrise obligatoriu în Ruby",
+    "Nu cere instalarea unui agent pe dispozitivele administrate"
+   ],
+   "answers": [
+    2,
+    4
+   ],
+   "explanation": "Ansible este agentless: se conectează de obicei prin SSH și împinge configurația descrisă în playbook-uri YAML. Modelul pull, cu agent, este tipic pentru Puppet și Chef."
+  },
+  {
+   "id": "m3-automatizare-008",
+   "type": "single",
+   "topic": "m3-automatizare",
+   "difficulty": 3,
+   "question": "În intent-based networking (IBN), ce funcție verifică permanent dacă rețeaua respectă intenția definită și propune corecții?",
+   "options": [
+    "Assurance",
+    "Orchestration",
+    "Translation",
+    "Underlay",
+    "Activation"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Translation transformă intenția în politici, Activation aplică politicile în rețea, iar Assurance validează continuu rezultatul. Underlay este topologia fizică peste care se construiește overlay-ul."
+  },
+  {
+   "id": "m3-automatizare-009",
+   "type": "match",
+   "topic": "m3-automatizare",
+   "difficulty": 3,
+   "question": "Un script trimite cereri către un API REST. Asociați situația cu codul HTTP returnat.",
+   "left": [
+    "Cererea nu conține date de autentificare valide",
+    "O cerere GET a returnat datele cerute",
+    "Resursa cerută nu există",
+    "O cerere POST a creat o resursă nouă",
+    "Utilizatorul este autentificat, dar nu are dreptul la resursă"
+   ],
+   "right": [
+    "503",
+    "401",
+    "403",
+    "404",
+    "201",
+    "200"
+   ],
+   "answers": [
+    1,
+    5,
+    3,
+    4,
+    2
+   ],
+   "explanation": "Codurile 2xx indică succes (200 OK, 201 Created), iar 4xx erori ale clientului. 401 cere autentificare, pe când 403 înseamnă că identitatea este cunoscută, dar accesul este interzis. 5xx ar indica o eroare a serverului."
+  }
+ ]
+}

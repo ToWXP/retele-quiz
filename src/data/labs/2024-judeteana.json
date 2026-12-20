@@ -1,0 +1,1442 @@
+{
+ "id": "2024-judeteana",
+ "title": "Practic · Etapa județeană 2024",
+ "source": "acadnet",
+ "stage": "judeteana",
+ "year": 2024,
+ "difficulty": 2,
+ "durationMin": 60,
+ "topics": [
+  "m1-config-baza",
+  "m1-ipv4",
+  "m2-vlan",
+  "m2-intervlan",
+  "m2-dhcpv4",
+  "m2-etherchannel",
+  "m2-ospf",
+  "m3-acl"
+ ],
+ "intro": "Enunțul este reconstituit din baremul oficial al etapei județene 2024; din switch-urile identice ale băncii au rămas doar câteva reprezentative.\n\nO bancă are departamentele HR și PR în spatele routerului `Router_Bank` și o cameră de servere în spatele routerului `Router_Server`. Cele două sedii sunt legate redundant prin `Router_Split1` și `Router_Split2`.\n\nBanca a primit blocul `122.230.0.0/18`. Împărțiți-l cu VLSM, de la începutul blocului, fără spații libere, exact în această ordine:\n- camera de servere (Server_Room): 400 de gazde\n- departamentul PR: 221 de gazde\n- departamentul HR: 54 de gazde\n- legătura Router_Bank - Router_Split1: 2 gazde\n- legătura Router_Bank - Router_Split2: 2 gazde\n- legătura Router_Split1 - Router_Server: 2 gazde\n- legătura Router_Split2 - Router_Server: 2 gazde\n\nFiecare subrețea este cea mai mică în care încap gazdele cerute. Reguli de adresare:\n- într-un LAN, routerul (gateway-ul) primește prima adresă utilizabilă\n- pe o legătură serială, primul router din denumirea legăturii primește prima adresă utilizabilă, iar al doilea router pe a doua\n\nSarcinile se bazează una pe alta: rezolvați-le în ordine.",
+ "topology": {
+  "devices": [
+   {
+    "id": "Router_Bank",
+    "kind": "router",
+    "x": 450,
+    "y": 300,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "Serial0/1/1",
+     "Serial0/2/0"
+    ]
+   },
+   {
+    "id": "Router_Split1",
+    "kind": "router",
+    "x": 580,
+    "y": 150,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "Serial0/1/0",
+     "Serial0/1/1"
+    ]
+   },
+   {
+    "id": "Router_Split2",
+    "kind": "router",
+    "x": 580,
+    "y": 450,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "Serial0/1/1",
+     "Serial0/2/0"
+    ]
+   },
+   {
+    "id": "Router_Server",
+    "kind": "router",
+    "x": 700,
+    "y": 300,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "Serial0/1/0",
+     "Serial0/1/1"
+    ]
+   },
+   {
+    "id": "SW3",
+    "kind": "switch",
+    "x": 815,
+    "y": 300,
+    "startup": [
+     "hostname SW3"
+    ]
+   },
+   {
+    "id": "SW4",
+    "kind": "switch",
+    "x": 940,
+    "y": 300,
+    "startup": [
+     "hostname SW4"
+    ]
+   },
+   {
+    "id": "Server_1",
+    "kind": "server",
+    "x": 940,
+    "y": 130,
+    "config": {
+     "services": [
+      "http",
+      "ssh",
+      "telnet"
+     ]
+    }
+   },
+   {
+    "id": "PC_2",
+    "kind": "pc",
+    "x": 940,
+    "y": 470
+   },
+   {
+    "id": "SW_Split1",
+    "kind": "switch",
+    "x": 320,
+    "y": 300,
+    "startup": [
+     "hostname SW_Split1"
+    ]
+   },
+   {
+    "id": "SW_Split4",
+    "kind": "switch",
+    "x": 190,
+    "y": 180,
+    "startup": [
+     "hostname SW_Split4"
+    ]
+   },
+   {
+    "id": "SW_Split6",
+    "kind": "switch",
+    "x": 190,
+    "y": 420,
+    "startup": [
+     "hostname SW_Split6"
+    ]
+   },
+   {
+    "id": "PC_HR1",
+    "kind": "pc",
+    "x": 60,
+    "y": 120
+   },
+   {
+    "id": "PC_PR1",
+    "kind": "pc",
+    "x": 60,
+    "y": 240
+   },
+   {
+    "id": "PC_PR2",
+    "kind": "pc",
+    "x": 60,
+    "y": 360
+   },
+   {
+    "id": "PC_HR2",
+    "kind": "pc",
+    "x": 60,
+    "y": 480
+   }
+  ],
+  "links": [
+   {
+    "a": "Router_Bank:Serial0/1/1",
+    "b": "Router_Split1:Serial0/1/1"
+   },
+   {
+    "a": "Router_Bank:Serial0/2/0",
+    "b": "Router_Split2:Serial0/2/0"
+   },
+   {
+    "a": "Router_Split1:Serial0/1/0",
+    "b": "Router_Server:Serial0/1/0"
+   },
+   {
+    "a": "Router_Split2:Serial0/1/1",
+    "b": "Router_Server:Serial0/1/1"
+   },
+   {
+    "a": "Router_Server:GigabitEthernet0/0/0",
+    "b": "SW3:GigabitEthernet0/1"
+   },
+   {
+    "a": "SW3:FastEthernet0/1",
+    "b": "SW4:FastEthernet0/1"
+   },
+   {
+    "a": "SW3:FastEthernet0/2",
+    "b": "SW4:FastEthernet0/2"
+   },
+   {
+    "a": "SW3:FastEthernet0/3",
+    "b": "SW4:FastEthernet0/3"
+   },
+   {
+    "a": "SW3:FastEthernet0/4",
+    "b": "SW4:FastEthernet0/4"
+   },
+   {
+    "a": "SW4:FastEthernet0/5",
+    "b": "Server_1:FastEthernet0"
+   },
+   {
+    "a": "SW4:FastEthernet0/6",
+    "b": "PC_2:FastEthernet0"
+   },
+   {
+    "a": "Router_Bank:GigabitEthernet0/0/0",
+    "b": "SW_Split1:FastEthernet0/1"
+   },
+   {
+    "a": "SW_Split1:FastEthernet0/2",
+    "b": "SW_Split4:FastEthernet0/1"
+   },
+   {
+    "a": "SW_Split1:FastEthernet0/3",
+    "b": "SW_Split6:FastEthernet0/1"
+   },
+   {
+    "a": "SW_Split4:FastEthernet0/2",
+    "b": "PC_HR1:FastEthernet0"
+   },
+   {
+    "a": "SW_Split4:FastEthernet0/3",
+    "b": "PC_PR1:FastEthernet0"
+   },
+   {
+    "a": "SW_Split6:FastEthernet0/2",
+    "b": "PC_PR2:FastEthernet0"
+   },
+   {
+    "a": "SW_Split6:FastEthernet0/3",
+    "b": "PC_HR2:FastEthernet0"
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "Configurări de bază pe routere",
+   "points": 6,
+   "text": "Pe fiecare dintre cele patru routere setați numele de gazdă exact ca în topologie (`Router_Bank`, `Router_Split1`, `Router_Split2`, `Router_Server`) și dezactivați căutarea DNS a comenzilor scrise greșit.",
+   "hints": [
+    "Numele se schimbă cu `hostname`, din modul de configurare globală.",
+    "Căutarea DNS se oprește cu forma `no` a comenzii `ip domain-lookup`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router_Bank",
+     "has": "hostname Router_Bank"
+    },
+    {
+     "type": "config",
+     "device": "Router_Bank",
+     "has": "no ip domain-lookup",
+     "desc": "Căutarea DNS este încă activă pe Router_Bank."
+    },
+    {
+     "type": "config",
+     "device": "Router_Split1",
+     "has": "hostname Router_Split1"
+    },
+    {
+     "type": "config",
+     "device": "Router_Split1",
+     "has": "no ip domain-lookup",
+     "desc": "Căutarea DNS este încă activă pe Router_Split1."
+    },
+    {
+     "type": "config",
+     "device": "Router_Split2",
+     "has": "hostname Router_Split2"
+    },
+    {
+     "type": "config",
+     "device": "Router_Split2",
+     "has": "no ip domain-lookup",
+     "desc": "Căutarea DNS este încă activă pe Router_Split2."
+    },
+    {
+     "type": "config",
+     "device": "Router_Server",
+     "has": "hostname Router_Server"
+    },
+    {
+     "type": "config",
+     "device": "Router_Server",
+     "has": "no ip domain-lookup",
+     "desc": "Căutarea DNS este încă activă pe Router_Server."
+    }
+   ],
+   "solution": {
+    "Router_Bank": [
+     "enable",
+     "configure terminal",
+     "hostname Router_Bank",
+     "no ip domain-lookup",
+     "end"
+    ],
+    "Router_Split1": [
+     "enable",
+     "configure terminal",
+     "hostname Router_Split1",
+     "no ip domain-lookup",
+     "end"
+    ],
+    "Router_Split2": [
+     "enable",
+     "configure terminal",
+     "hostname Router_Split2",
+     "no ip domain-lookup",
+     "end"
+    ],
+    "Router_Server": [
+     "enable",
+     "configure terminal",
+     "hostname Router_Server",
+     "no ip domain-lookup",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t2",
+   "title": "Adresarea camerei de servere",
+   "points": 8,
+   "text": "Configurați și activați `GigabitEthernet0/0/0` de pe `Router_Server` cu adresa de gateway a subrețelei Server_Room.\n\nConfigurați static, cu mască și gateway:\n- `Server_1`: a doua adresă utilizabilă\n- `PC_2`: a treia adresă utilizabilă",
+   "hints": [
+    "400 de gazde + adresa de rețea + adresa de broadcast = 402 adrese, deci este nevoie de 9 biți de gazdă.",
+    "Subrețeaua este `122.230.0.0/23`, cu masca `255.255.254.0`.",
+    "Pe un PC sau server: `ip <adresă> <mască> <gateway>`. Interfața routerului are nevoie și de `no shutdown`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router_Server",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "ip address 122.230.0.1 255.255.254.0"
+    },
+    {
+     "type": "pcip",
+     "device": "Server_1",
+     "inSubnet": "122.230.0.0/23",
+     "gateway": "122.230.0.1"
+    },
+    {
+     "type": "pcip",
+     "device": "PC_2",
+     "inSubnet": "122.230.0.0/23",
+     "gateway": "122.230.0.1"
+    },
+    {
+     "type": "ping",
+     "from": "PC_2",
+     "to": "122.230.0.1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "Router_Server",
+     "to": "122.230.0.2",
+     "expect": true,
+     "desc": "Server_1 nu răspunde la a doua adresă utilizabilă."
+    },
+    {
+     "type": "ping",
+     "from": "Router_Server",
+     "to": "122.230.0.3",
+     "expect": true,
+     "desc": "PC_2 nu răspunde la a treia adresă utilizabilă."
+    }
+   ],
+   "solution": {
+    "Router_Server": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0/0",
+     "ip address 122.230.0.1 255.255.254.0",
+     "no shutdown",
+     "end"
+    ],
+    "Server_1": [
+     "ip 122.230.0.2 255.255.254.0 122.230.0.1"
+    ],
+    "PC_2": [
+     "ip 122.230.0.3 255.255.254.0 122.230.0.1"
+    ]
+   }
+  },
+  {
+   "id": "t3",
+   "title": "Legăturile dintre routere",
+   "points": 10,
+   "text": "Adresați și activați cele patru legături seriale, după regulile din introducere:\n- Router_Bank `Se0/1/1` - Router_Split1 `Se0/1/1`\n- Router_Bank `Se0/2/0` - Router_Split2 `Se0/2/0`\n- Router_Split1 `Se0/1/0` - Router_Server `Se0/1/0`\n- Router_Split2 `Se0/1/1` - Router_Server `Se0/1/1`",
+   "hints": [
+    "După Server_Room (/23) urmează PR (/24), apoi HR (/26), apoi legăturile seriale (/30).",
+    "PR = `122.230.2.0/24`, HR = `122.230.3.0/26`, deci prima legătură începe la `122.230.3.64`.",
+    "Masca unui /30 este `255.255.255.252`, iar subrețelele /30 merg din 4 în 4."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router_Bank",
+     "section": "interface Serial0/1/1",
+     "has": "ip address 122.230.3.65 255.255.255.252",
+     "desc": "Adresa de pe Router_Bank Serial0/1/1 lipsește sau este greșită."
+    },
+    {
+     "type": "config",
+     "device": "Router_Split1",
+     "section": "interface Serial0/1/1",
+     "has": "ip address 122.230.3.66 255.255.255.252",
+     "desc": "Adresa de pe Router_Split1 Serial0/1/1 lipsește sau este greșită."
+    },
+    {
+     "type": "config",
+     "device": "Router_Bank",
+     "section": "interface Serial0/2/0",
+     "has": "ip address 122.230.3.69 255.255.255.252",
+     "desc": "Adresa de pe Router_Bank Serial0/2/0 lipsește sau este greșită."
+    },
+    {
+     "type": "config",
+     "device": "Router_Split2",
+     "section": "interface Serial0/2/0",
+     "has": "ip address 122.230.3.70 255.255.255.252",
+     "desc": "Adresa de pe Router_Split2 Serial0/2/0 lipsește sau este greșită."
+    },
+    {
+     "type": "config",
+     "device": "Router_Split1",
+     "section": "interface Serial0/1/0",
+     "has": "ip address 122.230.3.73 255.255.255.252",
+     "desc": "Adresa de pe Router_Split1 Serial0/1/0 lipsește sau este greșită."
+    },
+    {
+     "type": "config",
+     "device": "Router_Server",
+     "section": "interface Serial0/1/0",
+     "has": "ip address 122.230.3.74 255.255.255.252",
+     "desc": "Adresa de pe Router_Server Serial0/1/0 lipsește sau este greșită."
+    },
+    {
+     "type": "config",
+     "device": "Router_Split2",
+     "section": "interface Serial0/1/1",
+     "has": "ip address 122.230.3.77 255.255.255.252",
+     "desc": "Adresa de pe Router_Split2 Serial0/1/1 lipsește sau este greșită."
+    },
+    {
+     "type": "config",
+     "device": "Router_Server",
+     "section": "interface Serial0/1/1",
+     "has": "ip address 122.230.3.78 255.255.255.252",
+     "desc": "Adresa de pe Router_Server Serial0/1/1 lipsește sau este greșită."
+    },
+    {
+     "type": "ping",
+     "from": "Router_Bank",
+     "to": "122.230.3.66",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "Router_Bank",
+     "to": "122.230.3.70",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "Router_Server",
+     "to": "122.230.3.73",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "Router_Server",
+     "to": "122.230.3.77",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Router_Bank": [
+     "enable",
+     "configure terminal",
+     "interface Serial0/1/1",
+     "ip address 122.230.3.65 255.255.255.252",
+     "no shutdown",
+     "interface Serial0/2/0",
+     "ip address 122.230.3.69 255.255.255.252",
+     "no shutdown",
+     "end"
+    ],
+    "Router_Split1": [
+     "enable",
+     "configure terminal",
+     "interface Serial0/1/1",
+     "ip address 122.230.3.66 255.255.255.252",
+     "no shutdown",
+     "interface Serial0/1/0",
+     "ip address 122.230.3.73 255.255.255.252",
+     "no shutdown",
+     "end"
+    ],
+    "Router_Split2": [
+     "enable",
+     "configure terminal",
+     "interface Serial0/2/0",
+     "ip address 122.230.3.70 255.255.255.252",
+     "no shutdown",
+     "interface Serial0/1/1",
+     "ip address 122.230.3.77 255.255.255.252",
+     "no shutdown",
+     "end"
+    ],
+    "Router_Server": [
+     "enable",
+     "configure terminal",
+     "interface Serial0/1/0",
+     "ip address 122.230.3.74 255.255.255.252",
+     "no shutdown",
+     "interface Serial0/1/1",
+     "ip address 122.230.3.78 255.255.255.252",
+     "no shutdown",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t4",
+   "title": "VLAN-uri, trunk-uri și porturi de acces",
+   "points": 14,
+   "text": "Pe `SW_Split1`, `SW_Split4` și `SW_Split6` creați VLAN-urile 101 (nume `HR`) și 202 (nume `PR`).\n\nConfigurați explicit modul porturilor:\n- `SW_Split1`: Fa0/1, Fa0/2 și Fa0/3 trunk\n- `SW_Split4`: Fa0/1 trunk, Fa0/2 acces în VLAN 101, Fa0/3 acces în VLAN 202\n- `SW_Split6`: Fa0/1 trunk, Fa0/2 acces în VLAN 202, Fa0/3 acces în VLAN 101",
+   "hints": [
+    "Atenție: pe SW_Split6 porturile HR și PR sunt inversate față de SW_Split4.",
+    "VLAN: `vlan 101`, apoi `name HR`. Port de acces: `switchport mode access` și `switchport access vlan 101`.",
+    "Mai multe porturi deodată: `interface range fa0/1 - 3`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "SW_Split1",
+     "section": "vlan 101",
+     "has": "name HR"
+    },
+    {
+     "type": "config",
+     "device": "SW_Split1",
+     "section": "vlan 202",
+     "has": "name PR"
+    },
+    {
+     "type": "config",
+     "device": "SW_Split4",
+     "section": "vlan 101",
+     "has": "name HR"
+    },
+    {
+     "type": "config",
+     "device": "SW_Split4",
+     "section": "vlan 202",
+     "has": "name PR"
+    },
+    {
+     "type": "config",
+     "device": "SW_Split6",
+     "section": "vlan 101",
+     "has": "name HR"
+    },
+    {
+     "type": "config",
+     "device": "SW_Split6",
+     "section": "vlan 202",
+     "has": "name PR"
+    },
+    {
+     "type": "config",
+     "device": "SW_Split1",
+     "section": "interface FastEthernet0/1",
+     "has": "switchport mode trunk"
+    },
+    {
+     "type": "config",
+     "device": "SW_Split1",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport mode trunk"
+    },
+    {
+     "type": "config",
+     "device": "SW_Split1",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport mode trunk"
+    },
+    {
+     "type": "config",
+     "device": "SW_Split4",
+     "section": "interface FastEthernet0/1",
+     "has": "switchport mode trunk"
+    },
+    {
+     "type": "config",
+     "device": "SW_Split6",
+     "section": "interface FastEthernet0/1",
+     "has": "switchport mode trunk"
+    },
+    {
+     "type": "config",
+     "device": "SW_Split4",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW_Split4",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport access vlan 101"
+    },
+    {
+     "type": "config",
+     "device": "SW_Split4",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW_Split4",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport access vlan 202"
+    },
+    {
+     "type": "config",
+     "device": "SW_Split6",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW_Split6",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport access vlan 202"
+    },
+    {
+     "type": "config",
+     "device": "SW_Split6",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "SW_Split6",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport access vlan 101"
+    }
+   ],
+   "solution": {
+    "SW_Split1": [
+     "enable",
+     "configure terminal",
+     "vlan 101",
+     "name HR",
+     "vlan 202",
+     "name PR",
+     "exit",
+     "interface range fa0/1 - 3",
+     "switchport mode trunk",
+     "end"
+    ],
+    "SW_Split4": [
+     "enable",
+     "configure terminal",
+     "vlan 101",
+     "name HR",
+     "vlan 202",
+     "name PR",
+     "exit",
+     "interface FastEthernet0/1",
+     "switchport mode trunk",
+     "interface FastEthernet0/2",
+     "switchport mode access",
+     "switchport access vlan 101",
+     "interface FastEthernet0/3",
+     "switchport mode access",
+     "switchport access vlan 202",
+     "end"
+    ],
+    "SW_Split6": [
+     "enable",
+     "configure terminal",
+     "vlan 101",
+     "name HR",
+     "vlan 202",
+     "name PR",
+     "exit",
+     "interface FastEthernet0/1",
+     "switchport mode trunk",
+     "interface FastEthernet0/3",
+     "switchport mode access",
+     "switchport access vlan 101",
+     "interface FastEthernet0/2",
+     "switchport mode access",
+     "switchport access vlan 202",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t5",
+   "title": "Rutare inter-VLAN (router-on-a-stick)",
+   "points": 10,
+   "text": "Pe `Router_Bank`, pe interfața `GigabitEthernet0/0/0`, creați câte o subinterfață pentru fiecare VLAN, cu numărul egal cu VLAN ID-ul:\n- `GigabitEthernet0/0/0.101` pentru HR\n- `GigabitEthernet0/0/0.202` pentru PR\n\nFiecare subinterfață primește prima adresă utilizabilă din subrețeaua departamentului. Activați interfața fizică.",
+   "hints": [
+    "Întâi `encapsulation dot1Q <vlan>`, abia apoi `ip address`.",
+    "HR are nevoie de 56 de adrese (/26), PR de 223 (/24).",
+    "Subinterfețele rămân down cât timp interfața fizică este `shutdown`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router_Bank",
+     "section": "interface GigabitEthernet0/0/0.101",
+     "has": "encapsulation dot1Q 101"
+    },
+    {
+     "type": "config",
+     "device": "Router_Bank",
+     "section": "interface GigabitEthernet0/0/0.101",
+     "has": "ip address 122.230.3.1 255.255.255.192"
+    },
+    {
+     "type": "config",
+     "device": "Router_Bank",
+     "section": "interface GigabitEthernet0/0/0.202",
+     "has": "encapsulation dot1Q 202"
+    },
+    {
+     "type": "config",
+     "device": "Router_Bank",
+     "section": "interface GigabitEthernet0/0/0.202",
+     "has": "ip address 122.230.2.1 255.255.255.0"
+    },
+    {
+     "type": "route",
+     "device": "Router_Bank",
+     "prefix": "122.230.3.0/26",
+     "source": "C"
+    },
+    {
+     "type": "route",
+     "device": "Router_Bank",
+     "prefix": "122.230.2.0/24",
+     "source": "C"
+    }
+   ],
+   "solution": {
+    "Router_Bank": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0/0.101",
+     "encapsulation dot1Q 101",
+     "ip address 122.230.3.1 255.255.255.192",
+     "interface GigabitEthernet0/0/0.202",
+     "encapsulation dot1Q 202",
+     "ip address 122.230.2.1 255.255.255.0",
+     "interface GigabitEthernet0/0/0",
+     "no shutdown",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t6",
+   "title": "DHCP pentru HR și PR",
+   "points": 12,
+   "text": "Configurați `Router_Bank` ca server DHCP, cu pool-urile `HR` și `PR`, fiecare cu subrețeaua și gateway-ul departamentului. Excludeți adresele gateway-urilor din alocare.\n\nSetați `PC_HR1`, `PC_HR2`, `PC_PR1` și `PC_PR2` să își ia adresa prin DHCP.",
+   "hints": [
+    "Adresele excluse se declară global: `ip dhcp excluded-address <adresă>`.",
+    "În pool: `network <rețea> <mască>` și `default-router <gateway>`.",
+    "Pe PC: `ip dhcp`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router_Bank",
+     "section": "ip dhcp pool HR",
+     "has": "network 122.230.3.0 255.255.255.192"
+    },
+    {
+     "type": "config",
+     "device": "Router_Bank",
+     "section": "ip dhcp pool PR",
+     "has": "network 122.230.2.0 255.255.255.0"
+    },
+    {
+     "type": "config",
+     "device": "Router_Bank",
+     "matches": "^ip dhcp excluded-address 122\\.230\\.3\\.1( |$)",
+     "desc": "Gateway-ul HR nu este exclus din alocare."
+    },
+    {
+     "type": "config",
+     "device": "Router_Bank",
+     "matches": "^ip dhcp excluded-address 122\\.230\\.2\\.1( |$)",
+     "desc": "Gateway-ul PR nu este exclus din alocare."
+    },
+    {
+     "type": "pcip",
+     "device": "PC_HR1",
+     "inSubnet": "122.230.3.0/26",
+     "gateway": "122.230.3.1"
+    },
+    {
+     "type": "pcip",
+     "device": "PC_HR2",
+     "inSubnet": "122.230.3.0/26",
+     "gateway": "122.230.3.1"
+    },
+    {
+     "type": "pcip",
+     "device": "PC_PR1",
+     "inSubnet": "122.230.2.0/24",
+     "gateway": "122.230.2.1"
+    },
+    {
+     "type": "pcip",
+     "device": "PC_PR2",
+     "inSubnet": "122.230.2.0/24",
+     "gateway": "122.230.2.1"
+    },
+    {
+     "type": "config",
+     "device": "PC_HR1",
+     "has": "ip dhcp",
+     "desc": "PC_HR1 nu este setat pe DHCP."
+    },
+    {
+     "type": "config",
+     "device": "PC_HR2",
+     "has": "ip dhcp",
+     "desc": "PC_HR2 nu este setat pe DHCP."
+    },
+    {
+     "type": "config",
+     "device": "PC_PR1",
+     "has": "ip dhcp",
+     "desc": "PC_PR1 nu este setat pe DHCP."
+    },
+    {
+     "type": "config",
+     "device": "PC_PR2",
+     "has": "ip dhcp",
+     "desc": "PC_PR2 nu este setat pe DHCP."
+    },
+    {
+     "type": "ping",
+     "from": "PC_HR1",
+     "to": "PC_HR2",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_HR1",
+     "to": "PC_PR2",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Router_Bank": [
+     "enable",
+     "configure terminal",
+     "ip dhcp excluded-address 122.230.3.1",
+     "ip dhcp excluded-address 122.230.2.1",
+     "ip dhcp pool HR",
+     "network 122.230.3.0 255.255.255.192",
+     "default-router 122.230.3.1",
+     "ip dhcp pool PR",
+     "network 122.230.2.0 255.255.255.0",
+     "default-router 122.230.2.1",
+     "end"
+    ],
+    "PC_HR1": [
+     "ip dhcp"
+    ],
+    "PC_HR2": [
+     "ip dhcp"
+    ],
+    "PC_PR1": [
+     "ip dhcp"
+    ],
+    "PC_PR2": [
+     "ip dhcp"
+    ]
+   }
+  },
+  {
+   "id": "t7",
+   "title": "EtherChannel în camera de servere",
+   "points": 10,
+   "text": "Grupați cele patru legături dintre `SW3` și `SW4` (Fa0/1 - Fa0/4 pe ambele switch-uri) în EtherChannel-ul cu numărul 5. Folosiți PAgP, cu ambele capete în modul care inițiază negocierea. Canalul trebuie să fie trunk.",
+   "hints": [
+    "PAgP are modurile `desirable` (inițiază) și `auto` (așteaptă).",
+    "`channel-group 5 mode desirable` pe porturi, apoi `switchport mode trunk` pe `interface port-channel 5`."
+   ],
+   "checks": [
+    {
+     "type": "etherchannel",
+     "device": "SW3",
+     "group": 5,
+     "ports": [
+      "FastEthernet0/1",
+      "FastEthernet0/2",
+      "FastEthernet0/3",
+      "FastEthernet0/4"
+     ]
+    },
+    {
+     "type": "config",
+     "device": "SW3",
+     "section": "interface Port-channel5",
+     "has": "switchport mode trunk"
+    },
+    {
+     "type": "config",
+     "device": "SW3",
+     "section": "interface FastEthernet0/1",
+     "has": "channel-group 5 mode desirable"
+    },
+    {
+     "type": "config",
+     "device": "SW3",
+     "section": "interface FastEthernet0/2",
+     "has": "channel-group 5 mode desirable"
+    },
+    {
+     "type": "config",
+     "device": "SW3",
+     "section": "interface FastEthernet0/3",
+     "has": "channel-group 5 mode desirable"
+    },
+    {
+     "type": "config",
+     "device": "SW3",
+     "section": "interface FastEthernet0/4",
+     "has": "channel-group 5 mode desirable"
+    },
+    {
+     "type": "config",
+     "device": "SW4",
+     "section": "interface Port-channel5",
+     "has": "switchport mode trunk"
+    },
+    {
+     "type": "config",
+     "device": "SW4",
+     "section": "interface FastEthernet0/1",
+     "has": "channel-group 5 mode desirable"
+    },
+    {
+     "type": "config",
+     "device": "SW4",
+     "section": "interface FastEthernet0/2",
+     "has": "channel-group 5 mode desirable"
+    },
+    {
+     "type": "config",
+     "device": "SW4",
+     "section": "interface FastEthernet0/3",
+     "has": "channel-group 5 mode desirable"
+    },
+    {
+     "type": "config",
+     "device": "SW4",
+     "section": "interface FastEthernet0/4",
+     "has": "channel-group 5 mode desirable"
+    },
+    {
+     "type": "ping",
+     "from": "PC_2",
+     "to": "122.230.0.1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "SW3": [
+     "enable",
+     "configure terminal",
+     "interface range fa0/1 - 4",
+     "channel-group 5 mode desirable",
+     "exit",
+     "interface port-channel 5",
+     "switchport mode trunk",
+     "end"
+    ],
+    "SW4": [
+     "enable",
+     "configure terminal",
+     "interface range fa0/1 - 4",
+     "channel-group 5 mode desirable",
+     "exit",
+     "interface port-channel 5",
+     "switchport mode trunk",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t8",
+   "title": "OSPF între sedii",
+   "points": 12,
+   "text": "Configurați OSPF cu procesul 1, aria 0, pe toate cele patru routere și anunțați toate subrețelele conectate (legăturile seriale, HR, PR și Server_Room).\n\nRouter ID-uri:\n- `Router_Split1`: 1.1.1.1\n- `Router_Bank`: 2.2.2.2\n- `Router_Split2`: 3.3.3.3\n- `Router_Server`: 4.4.4.4",
+   "hints": [
+    "`router ospf 1`, apoi `router-id` și câte un `network <rețea> <wildcard> area 0` pentru fiecare subrețea.",
+    "Wildcard-ul este masca inversată: /30 devine `0.0.0.3`, /26 devine `0.0.0.63`, /23 devine `0.0.1.255`.",
+    "Verificați cu `show ip ospf neighbor` și `show ip route`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router_Bank",
+     "section": "router ospf 1",
+     "has": "router-id 2.2.2.2"
+    },
+    {
+     "type": "config",
+     "device": "Router_Split1",
+     "section": "router ospf 1",
+     "has": "router-id 1.1.1.1"
+    },
+    {
+     "type": "config",
+     "device": "Router_Split2",
+     "section": "router ospf 1",
+     "has": "router-id 3.3.3.3"
+    },
+    {
+     "type": "config",
+     "device": "Router_Server",
+     "section": "router ospf 1",
+     "has": "router-id 4.4.4.4"
+    },
+    {
+     "type": "neighbor",
+     "device": "Router_Bank",
+     "proto": "ospf",
+     "with": "Router_Split1"
+    },
+    {
+     "type": "neighbor",
+     "device": "Router_Bank",
+     "proto": "ospf",
+     "with": "Router_Split2"
+    },
+    {
+     "type": "neighbor",
+     "device": "Router_Server",
+     "proto": "ospf",
+     "with": "Router_Split1"
+    },
+    {
+     "type": "neighbor",
+     "device": "Router_Server",
+     "proto": "ospf",
+     "with": "Router_Split2"
+    },
+    {
+     "type": "route",
+     "device": "Router_Server",
+     "prefix": "122.230.2.0/24",
+     "source": "O"
+    },
+    {
+     "type": "route",
+     "device": "Router_Server",
+     "prefix": "122.230.3.0/26",
+     "source": "O"
+    },
+    {
+     "type": "route",
+     "device": "Router_Bank",
+     "prefix": "122.230.0.0/23",
+     "source": "O"
+    },
+    {
+     "type": "ping",
+     "from": "PC_HR1",
+     "to": "122.230.0.2",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_PR2",
+     "to": "122.230.0.3",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Router_Bank": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "router-id 2.2.2.2",
+     "network 122.230.3.64 0.0.0.3 area 0",
+     "network 122.230.3.68 0.0.0.3 area 0",
+     "network 122.230.2.0 0.0.0.255 area 0",
+     "network 122.230.3.0 0.0.0.63 area 0",
+     "end"
+    ],
+    "Router_Split1": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "router-id 1.1.1.1",
+     "network 122.230.3.64 0.0.0.3 area 0",
+     "network 122.230.3.72 0.0.0.3 area 0",
+     "end"
+    ],
+    "Router_Split2": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "router-id 3.3.3.3",
+     "network 122.230.3.68 0.0.0.3 area 0",
+     "network 122.230.3.76 0.0.0.3 area 0",
+     "end"
+    ],
+    "Router_Server": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "router-id 4.4.4.4",
+     "network 122.230.3.72 0.0.0.3 area 0",
+     "network 122.230.3.76 0.0.0.3 area 0",
+     "network 122.230.0.0 0.0.1.255 area 0",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t9",
+   "title": "Temporizatoare OSPF",
+   "points": 6,
+   "text": "Pe toate interfețele seriale dintre routere setați intervalul hello la 11 secunde și intervalul dead la 33 de secunde. Toate adiacențele OSPF trebuie să rămână active.",
+   "hints": [
+    "Temporizatoarele se setează pe interfață și trebuie să fie identice la ambele capete.",
+    "`ip ospf hello-interval 11` și `ip ospf dead-interval 33`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router_Bank",
+     "section": "interface Serial0/1/1",
+     "has": "ip ospf hello-interval 11"
+    },
+    {
+     "type": "config",
+     "device": "Router_Bank",
+     "section": "interface Serial0/1/1",
+     "has": "ip ospf dead-interval 33"
+    },
+    {
+     "type": "config",
+     "device": "Router_Split1",
+     "section": "interface Serial0/1/1",
+     "has": "ip ospf hello-interval 11"
+    },
+    {
+     "type": "config",
+     "device": "Router_Split1",
+     "section": "interface Serial0/1/1",
+     "has": "ip ospf dead-interval 33"
+    },
+    {
+     "type": "config",
+     "device": "Router_Bank",
+     "section": "interface Serial0/2/0",
+     "has": "ip ospf hello-interval 11"
+    },
+    {
+     "type": "config",
+     "device": "Router_Bank",
+     "section": "interface Serial0/2/0",
+     "has": "ip ospf dead-interval 33"
+    },
+    {
+     "type": "config",
+     "device": "Router_Split2",
+     "section": "interface Serial0/2/0",
+     "has": "ip ospf hello-interval 11"
+    },
+    {
+     "type": "config",
+     "device": "Router_Split2",
+     "section": "interface Serial0/2/0",
+     "has": "ip ospf dead-interval 33"
+    },
+    {
+     "type": "config",
+     "device": "Router_Split1",
+     "section": "interface Serial0/1/0",
+     "has": "ip ospf hello-interval 11"
+    },
+    {
+     "type": "config",
+     "device": "Router_Split1",
+     "section": "interface Serial0/1/0",
+     "has": "ip ospf dead-interval 33"
+    },
+    {
+     "type": "config",
+     "device": "Router_Server",
+     "section": "interface Serial0/1/0",
+     "has": "ip ospf hello-interval 11"
+    },
+    {
+     "type": "config",
+     "device": "Router_Server",
+     "section": "interface Serial0/1/0",
+     "has": "ip ospf dead-interval 33"
+    },
+    {
+     "type": "config",
+     "device": "Router_Split2",
+     "section": "interface Serial0/1/1",
+     "has": "ip ospf hello-interval 11"
+    },
+    {
+     "type": "config",
+     "device": "Router_Split2",
+     "section": "interface Serial0/1/1",
+     "has": "ip ospf dead-interval 33"
+    },
+    {
+     "type": "config",
+     "device": "Router_Server",
+     "section": "interface Serial0/1/1",
+     "has": "ip ospf hello-interval 11"
+    },
+    {
+     "type": "config",
+     "device": "Router_Server",
+     "section": "interface Serial0/1/1",
+     "has": "ip ospf dead-interval 33"
+    },
+    {
+     "type": "neighbor",
+     "device": "Router_Bank",
+     "proto": "ospf",
+     "with": "Router_Split1"
+    },
+    {
+     "type": "neighbor",
+     "device": "Router_Bank",
+     "proto": "ospf",
+     "with": "Router_Split2"
+    },
+    {
+     "type": "neighbor",
+     "device": "Router_Server",
+     "proto": "ospf",
+     "with": "Router_Split1"
+    },
+    {
+     "type": "neighbor",
+     "device": "Router_Server",
+     "proto": "ospf",
+     "with": "Router_Split2"
+    }
+   ],
+   "solution": {
+    "Router_Bank": [
+     "enable",
+     "configure terminal",
+     "interface Serial0/1/1",
+     "ip ospf hello-interval 11",
+     "ip ospf dead-interval 33",
+     "interface Serial0/2/0",
+     "ip ospf hello-interval 11",
+     "ip ospf dead-interval 33",
+     "end"
+    ],
+    "Router_Split1": [
+     "enable",
+     "configure terminal",
+     "interface Serial0/1/1",
+     "ip ospf hello-interval 11",
+     "ip ospf dead-interval 33",
+     "interface Serial0/1/0",
+     "ip ospf hello-interval 11",
+     "ip ospf dead-interval 33",
+     "end"
+    ],
+    "Router_Split2": [
+     "enable",
+     "configure terminal",
+     "interface Serial0/2/0",
+     "ip ospf hello-interval 11",
+     "ip ospf dead-interval 33",
+     "interface Serial0/1/1",
+     "ip ospf hello-interval 11",
+     "ip ospf dead-interval 33",
+     "end"
+    ],
+    "Router_Server": [
+     "enable",
+     "configure terminal",
+     "interface Serial0/1/0",
+     "ip ospf hello-interval 11",
+     "ip ospf dead-interval 33",
+     "interface Serial0/1/1",
+     "ip ospf hello-interval 11",
+     "ip ospf dead-interval 33",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t10",
+   "title": "ACL pentru protejarea serverului",
+   "points": 8,
+   "text": "Pe `Router_Server` creați lista de acces extinsă cu numărul 100, care blochează conexiunile SSH și Telnet din orice sursă către `Server_1` și permite tot restul traficului. Aplicați-o la intrare pe ambele interfețe seriale (`Se0/1/0` și `Se0/1/1`).",
+   "hints": [
+    "SSH folosește TCP 22, iar Telnet TCP 23.",
+    "Orice ACL se termină cu un `deny` implicit: este nevoie de `permit ip any any` la final, altfel cade și OSPF.",
+    "Pe interfață: `ip access-group 100 in`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router_Server",
+     "section": "interface Serial0/1/0",
+     "has": "ip access-group 100 in"
+    },
+    {
+     "type": "config",
+     "device": "Router_Server",
+     "section": "interface Serial0/1/1",
+     "has": "ip access-group 100 in"
+    },
+    {
+     "type": "connect",
+     "from": "PC_HR1",
+     "to": "122.230.0.2",
+     "proto": "tcp",
+     "port": 22,
+     "expect": false,
+     "desc": "PC_HR1 se poate conecta încă prin SSH la Server_1."
+    },
+    {
+     "type": "connect",
+     "from": "PC_PR1",
+     "to": "122.230.0.2",
+     "proto": "tcp",
+     "port": 23,
+     "expect": false,
+     "desc": "PC_PR1 se poate conecta încă prin Telnet la Server_1."
+    },
+    {
+     "type": "connect",
+     "from": "PC_HR1",
+     "to": "122.230.0.2",
+     "proto": "tcp",
+     "port": 80,
+     "expect": true,
+     "desc": "PC_HR1 nu mai ajunge la serviciul web de pe Server_1."
+    },
+    {
+     "type": "connect",
+     "from": "PC_2",
+     "to": "122.230.0.2",
+     "proto": "tcp",
+     "port": 22,
+     "expect": true,
+     "desc": "PC_2, din camera de servere, trebuie să ajungă prin SSH la Server_1."
+    },
+    {
+     "type": "ping",
+     "from": "PC_PR1",
+     "to": "122.230.0.2",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_HR1",
+     "to": "122.230.0.3",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Router_Server": [
+     "enable",
+     "configure terminal",
+     "access-list 100 deny tcp any host 122.230.0.2 eq 22",
+     "access-list 100 deny tcp any host 122.230.0.2 eq 23",
+     "access-list 100 permit ip any any",
+     "interface Serial0/1/0",
+     "ip access-group 100 in",
+     "interface Serial0/1/1",
+     "ip access-group 100 in",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t11",
+   "title": "Salvarea configurației",
+   "points": 4,
+   "text": "Salvați configurația curentă a celor patru routere, astfel încât să se păstreze după repornire. Dacă modificați ceva ulterior, salvați din nou.",
+   "hints": [
+    "`copy running-config startup-config` sau, mai scurt, `write memory`."
+   ],
+   "checks": [
+    {
+     "type": "saved",
+     "device": "Router_Bank"
+    },
+    {
+     "type": "saved",
+     "device": "Router_Split1"
+    },
+    {
+     "type": "saved",
+     "device": "Router_Split2"
+    },
+    {
+     "type": "saved",
+     "device": "Router_Server"
+    }
+   ],
+   "solution": {
+    "Router_Bank": [
+     "enable",
+     "write memory"
+    ],
+    "Router_Split1": [
+     "enable",
+     "write memory"
+    ],
+    "Router_Split2": [
+     "enable",
+     "write memory"
+    ],
+    "Router_Server": [
+     "enable",
+     "write memory"
+    ]
+   }
+  }
+ ]
+}

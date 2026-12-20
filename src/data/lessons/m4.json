@@ -1,0 +1,614 @@
+{
+ "module": 4,
+ "lessons": [
+  {
+   "topic": "m4-protectie",
+   "summary": "Cum se apără o rețea prin mai multe straturi: politici, segmentare, hardening, redundanță și protecția stațiilor. Accentul cade pe defense in depth și pe metodele de detecție antimalware.",
+   "sections": [
+    {
+     "heading": "Apărarea în profunzime",
+     "body": "Un plan de apărare pornește de la trei întrebări: ce active (assets) avem, ce vulnerabilități au și ce amenințări le vizează. Defense in depth înseamnă mai multe straturi diferite, astfel încât căderea unuia să nu expună datele.\n\n- Security onion: atacatorul trebuie să decojească toate straturile, pe rând.\n- Security artichoke: în rețelele fără frontiere (mobil, cloud) este suficient să îndepărteze unele „frunze” pentru a ajunge la date.\n- Straturi tipice: router de margine, firewall, IPS, router intern, switch-uri de acces securizate, protecția stațiilor."
+    },
+    {
+     "heading": "Politici de securitate",
+     "body": "- AUP (Acceptable Use Policy): ce pot și ce nu pot face utilizatorii cu resursele rețelei.\n- Politica BYOD: ce dispozitive personale sunt admise și în ce condiții (PIN, criptare, ștergere de la distanță prin MDM).\n- Alte politici: identificare și autentificare, parole, acces la distanță, întreținerea rețelei, tratarea incidentelor.\n- Separation of duties împarte o sarcină critică între mai multe persoane. Least privilege dă fiecăruia numai drepturile necesare."
+    },
+    {
+     "heading": "Protecția stațiilor",
+     "body": "- Detecție pe semnături: recunoaște doar malware cunoscut, deci baza trebuie actualizată.\n- Detecție euristică: caută trăsături generale ale familiilor de malware.\n- Detecție comportamentală: urmărește acțiunile programului; poate prinde amenințări noi.\n- Allowlisting: rulează doar ce este aprobat. Blocklisting: rulează orice, în afară de ce este interzis.\n- Firewall de host, HIDS/HIPS, sandboxing (rularea fișierului suspect într-un mediu izolat), criptarea discului și actualizări la zi.\n\nSuprafața de atac are trei componente: rețea, software și factorul uman."
+    },
+    {
+     "heading": "Hardening, segmentare și momeli",
+     "body": "Hardening: se opresc serviciile inutile, se schimbă parolele implicite, se înlocuiesc protocoalele nesigure (Telnet cu SSH, HTTP cu HTTPS, FTP cu SFTP, SNMPv1/v2c cu SNMPv3).\n\nSegmentarea prin VLAN, subrețele și DMZ limitează deplasarea laterală a atacatorului.\n\n- Honeypot: un sistem-momeală. Honeynet: o rețea întreagă de momeli.\n- DNS sinkhole: serverul DNS răspunde la domeniile malițioase cu o adresă controlată de apărători."
+    },
+    {
+     "heading": "Reziliență",
+     "body": "Disponibilitatea se exprimă în „nouari”. Nefuncționare admisă pe an: 99,9% = 8,76 ore; 99,99% = 52,56 minute; 99,999% = 5,26 minute.\n\n- RAID 0: striping, fără redundanță, minimum 2 discuri.\n- RAID 1: oglindă, minimum 2 discuri.\n- RAID 5: paritate distribuită, minimum 3 discuri, suportă 1 disc defect.\n- RAID 6: paritate dublă, minimum 4 discuri, suportă oricare 2 discuri defecte.\n- RAID 10: oglindă + striping, minimum 4 discuri.\n\nN+1 înseamnă că există cel puțin o componentă de rezervă. La nivel de rețea, redundanța vine din STP, EtherChannel și FHRP."
+    }
+   ],
+   "commands": [],
+   "traps": [
+    "„Onion” = toate straturile pe rând; „artichoke” = doar câteva frunze. Definițiile sunt ușor de inversat.",
+    "RAID nu înlocuiește backup-ul: ștergerea unui fișier sau un ransomware afectează toate discurile.",
+    "RAID 10 suportă două discuri defecte doar dacă nu fac parte din aceeași oglindă; RAID 6 suportă oricare două.",
+    "DNS sinkhole este o metodă de apărare, DNS tunneling este una de atac.",
+    "Allowlisting blochează implicit tot ce nu este aprobat; blocklisting permite implicit tot ce nu este interzis."
+   ]
+  },
+  {
+   "topic": "m4-acces",
+   "summary": "Modelele de control al accesului, cadrul AAA și diferențele dintre RADIUS și TACACS+, cu configurarea completă pe IOS. Subiect frecvent la teorie și la practic.",
+   "sections": [
+    {
+     "heading": "AAA și modelele de acces",
+     "body": "- Authentication: cine ești? (parolă, token, amprentă)\n- Authorization: ce ai voie să faci?\n- Accounting: ce ai făcut, când și cât timp?\n\nFactori de autentificare: ceva ce știi, ceva ce ai, ceva ce ești. Autentificarea multifactor cere factori de tipuri diferite.\n\n- DAC: proprietarul resursei decide. Este modelul cel mai puțin restrictiv.\n- MAC: etichete de securitate și niveluri de autorizare, impuse de sistem. Este cel mai strict.\n- RBAC: drepturi după rolul din organizație.\n- ABAC: drepturi după atribute ale utilizatorului, resursei și mediului.\n- Rule-based: reguli de tipul celor dintr-un ACL. Time-based: acces după oră și dată.\n\nZero Trust („never trust, always verify”) are la Cisco trei piloni: workforce, workloads și workplace."
+    },
+    {
+     "heading": "RADIUS și TACACS+",
+     "body": "RADIUS:\n\n- UDP 1812 pentru autentificare și autorizare, 1813 pentru accounting (vechi: 1645 și 1646).\n- Criptează numai parola din pachetul Access-Request.\n- Combină autentificarea și autorizarea; accounting detaliat. Standard deschis, folosit la 802.1X, VPN și Wi-Fi.\n\nTACACS+:\n\n- TCP 49.\n- Criptează tot corpul pachetului; antetul rămâne în clar.\n- Separă cele trei funcții, deci poate autoriza fiecare comandă. Creat de Cisco, potrivit pentru administrarea echipamentelor."
+    },
+    {
+     "heading": "AAA local",
+     "body": "Utilizatorii sunt definiți pe router, soluție potrivită rețelelor mici. `local-case` ține cont de majuscule și în numele de utilizator, nu doar în parolă.\n\nLista `default` se aplică tuturor liniilor. O listă cu nume se aplică numai unde este indicată cu `login authentication` și are prioritate față de `default`.",
+     "code": "R1(config)# username ADMIN algorithm-type scrypt secret Str0ngPa55\nR1(config)# enable algorithm-type scrypt secret Enable2026\nR1(config)# aaa new-model\nR1(config)# aaa authentication login default local-case enable\nR1(config)# aaa authentication login SSH-LOGIN local-case\nR1(config)# aaa local authentication attempts max-fail 3\nR1(config)# line vty 0 4\nR1(config-line)# login authentication SSH-LOGIN\nR1(config-line)# transport input ssh"
+    },
+    {
+     "heading": "AAA bazat pe server",
+     "body": "Pașii sunt: activarea AAA, definirea serverului, setarea cheii comune și crearea listei de metode care folosește serverul.\n\nMetodele se încearcă în ordine, dar se trece la următoarea doar dacă metoda curentă întoarce o eroare (serverul nu răspunde). Un refuz oprește procesul. De aceea la final se pune o metodă locală, pentru cazul în care serverul este indisponibil.",
+     "code": "R1(config)# username BACKUP algorithm-type scrypt secret Rezerva2026\nR1(config)# aaa new-model\nR1(config)# tacacs server SRV-T\nR1(config-server-tacacs)# address ipv4 192.168.1.101\nR1(config-server-tacacs)# single-connection\nR1(config-server-tacacs)# key CheieTacacs\nR1(config-server-tacacs)# exit\nR1(config)# radius server SRV-R\nR1(config-radius-server)# address ipv4 192.168.1.100 auth-port 1812 acct-port 1813\nR1(config-radius-server)# key CheieRadius\nR1(config-radius-server)# exit\nR1(config)# aaa authentication login default group tacacs+ group radius local-case\nR1(config)# aaa authorization exec default group tacacs+ local\nR1(config)# aaa accounting exec default start-stop group tacacs+"
+    },
+    {
+     "heading": "802.1X",
+     "body": "- Supplicant: stația care cere acces.\n- Authenticator: switch-ul sau access point-ul; ține portul blocat până la răspuns.\n- Authentication server: serverul RADIUS, care verifică datele.\n\nÎntre supplicant și authenticator circulă EAPOL, iar între authenticator și server RADIUS. Configurarea pe switch cere `aaa new-model`, un server RADIUS, `aaa authentication dot1x default group radius`, comanda globală `dot1x system-auth-control` și activarea pe port.",
+     "code": "S1(config)# aaa new-model\nS1(config)# radius server NETSEC\nS1(config-radius-server)# address ipv4 10.1.1.50 auth-port 1812 acct-port 1813\nS1(config-radius-server)# key CheieRadius\nS1(config-radius-server)# exit\nS1(config)# aaa authentication dot1x default group radius\nS1(config)# dot1x system-auth-control\nS1(config)# interface FastEthernet0/1\nS1(config-if)# switchport mode access\nS1(config-if)# authentication port-control auto\nS1(config-if)# dot1x pae authenticator"
+    }
+   ],
+   "commands": [
+    {
+     "cmd": "aaa new-model",
+     "desc": "Activează AAA pe echipament"
+    },
+    {
+     "cmd": "aaa authentication login default group tacacs+ local",
+     "desc": "Autentificare prin TACACS+, cu baza locală dacă serverul nu răspunde"
+    },
+    {
+     "cmd": "login authentication NUME",
+     "desc": "Aplică o listă de metode pe o linie (console, vty)"
+    },
+    {
+     "cmd": "show aaa local user lockout",
+     "desc": "Afișează utilizatorii blocați după prea multe încercări"
+    },
+    {
+     "cmd": "clear aaa local user lockout username ADMIN",
+     "desc": "Deblochează un utilizator"
+    },
+    {
+     "cmd": "debug aaa authentication",
+     "desc": "Urmărește procesul de autentificare"
+    }
+   ],
+   "traps": [
+    "Un refuz al serverului NU duce la metoda următoare; doar lipsa răspunsului.",
+    "RADIUS = UDP și criptează numai parola; TACACS+ = TCP 49 și criptează tot corpul pachetului.",
+    "Portul 1812 este pentru autentificare, 1813 pentru accounting; perechea veche este 1645, respectiv 1646.",
+    "Parola + PIN nu înseamnă doi factori: ambele sunt „ceva ce știi”.",
+    "MAC poate însemna Mandatory Access Control, fără legătură cu adresa MAC.",
+    "La 802.1X switch-ul este authenticator, nu authentication server."
+   ]
+  },
+  {
+   "topic": "m4-firewall",
+   "summary": "Tipurile de firewall, zonele clasice de securitate și diferențele dintre IDS și IPS. Trebuie știut ce poate vedea și ce poate bloca fiecare.",
+   "sections": [
+    {
+     "heading": "Tipuri de firewall",
+     "body": "- Packet filtering (stateless): verifică fiecare pachet separat, la nivelurile 3 și 4 (ACL-uri). Este rapid, dar nu cunoaște starea conexiunilor.\n- Stateful: ține o tabelă cu sesiunile active și permite automat răspunsurile. Lucrează la nivelurile 3, 4 și 5 și nu oprește atacurile de nivel aplicație.\n- Application gateway (proxy): intermediază conexiunea și filtrează la nivelurile 3, 4, 5 și 7.\n- Next-generation (NGFW): stateful + controlul aplicațiilor, IPS integrat și informații despre amenințări.\n\nUn firewall transparent funcționează la nivelul 2, ca un bridge. Un firewall de host protejează un singur calculator."
+    },
+    {
+     "heading": "Inside, outside și DMZ",
+     "body": "- Din inside spre outside sau DMZ: traficul este permis și inspectat, iar răspunsurile revin.\n- Din outside spre inside: blocat, dacă nu este răspuns la o sesiune inițiată din interior.\n- Din outside spre DMZ: permis selectiv, numai către serviciile publice (web, DNS, e-mail).\n- Din DMZ spre inside: blocat, cu excepții stricte. Un server compromis din DMZ nu trebuie să ajungă în LAN.\n\nFirewall-ul nu protejează de traficul care nu trece prin el, de exemplu atacurile interne dintr-un același segment."
+    },
+    {
+     "heading": "IDS și IPS",
+     "body": "IDS primește o copie a traficului (SPAN sau TAP). Nu introduce întârzieri și nu afectează rețeaua dacă se defectează, dar nu poate opri pachetul declanșator.\n\nIPS este montat inline. Poate opri primul pachet și poate normaliza fluxul, dar introduce latență și jitter, iar supraîncărcarea lui afectează rețeaua.\n\n- NIPS: protejează un segment întreg, independent de sistemul de operare, dar nu poate examina traficul criptat.\n- HIPS: instalat pe stație, vede procesele, fișierele și datele după decriptare, dar numai pe acea stație."
+    },
+    {
+     "heading": "Semnături și metode de detecție",
+     "body": "- Semnătură atomică: un singur pachet este suficient (ex. atacul LAND). Nu cere memorarea stării.\n- Semnătură compusă (stateful): o succesiune de pachete într-un interval de timp (ex. scanare de porturi).\n- Detecție pe tipare: caută un șir cunoscut. Nu prinde atacuri noi.\n- Detecție pe anomalii: compară cu profilul normal. Poate prinde atacuri noi, dar produce mai multe alerte false.\n- Detecție pe politici: reguli stabilite de administrator.\n- Detecție prin honeypot: un server-momeală.\n\nAcțiuni posibile: alertă, jurnalizare, aruncarea pachetului, resetarea conexiunii TCP, blocarea traficului viitor."
+    },
+    {
+     "heading": "SPAN",
+     "body": "SPAN (port mirroring) copiază cadrele de pe un port sursă pe un port destinație, unde se află IDS-ul sau analizorul. Sursa și destinația trebuie să aibă același număr de sesiune. RSPAN transportă copia prin VLAN-uri până la alt switch.",
+     "code": "S1(config)# monitor session 1 source interface GigabitEthernet0/1 both\nS1(config)# monitor session 1 destination interface GigabitEthernet0/24\nS1(config)# end\nS1# show monitor"
+    }
+   ],
+   "commands": [
+    {
+     "cmd": "monitor session 1 source interface g0/1",
+     "desc": "Definește portul monitorizat"
+    },
+    {
+     "cmd": "monitor session 1 destination interface g0/24",
+     "desc": "Definește portul unde ajunge copia traficului"
+    },
+    {
+     "cmd": "show monitor",
+     "desc": "Afișează sesiunile SPAN configurate"
+    }
+   ],
+   "traps": [
+    "IDS = copie, offline, fără blocarea primului pachet; IPS = inline.",
+    "Un NIPS nu vede conținutul TLS; un HIPS instalat pe server îl vede după decriptare.",
+    "Un filtru stateless are nevoie de reguli și pentru traficul de răspuns.",
+    "Detecția pe anomalii găsește atacuri noi, dar are mai multe fals pozitive decât cea pe semnături.",
+    "Serverele publice stau în DMZ, nu în inside."
+   ]
+  },
+  {
+   "topic": "m4-zpf",
+   "summary": "Zone-Based Policy Firewall aplică politici între zone, nu pe interfețe. Cei cinci pași de configurare și regulile pentru traficul implicit apar des la concurs.",
+   "sections": [
+    {
+     "heading": "Principii",
+     "body": "O zonă grupează una sau mai multe interfețe cu același nivel de încredere. Politica se aplică pe o pereche de zone (zone-pair), într-un singur sens: de la sursă la destinație.\n\nAcțiuni în policy-map:\n\n- `inspect`: permite traficul și ține starea sesiunii, deci răspunsurile revin automat.\n- `pass`: permite, fără stare, într-un singur sens; răspunsul are nevoie de altă politică.\n- `drop`: aruncă; opțional `log`. Este acțiunea implicită din class-default."
+    },
+    {
+     "heading": "Cei cinci pași",
+     "body": "- 1. Se creează zonele.\n- 2. Se identifică traficul cu un class-map de tip inspect.\n- 3. Se definește acțiunea cu un policy-map de tip inspect.\n- 4. Se creează perechea de zone și i se atașează politica.\n- 5. Se asociază interfețele cu zonele.",
+     "code": "R1(config)# zone security INSIDE\nR1(config-sec-zone)# exit\nR1(config)# zone security OUTSIDE\nR1(config-sec-zone)# exit\nR1(config)# class-map type inspect match-any CM-WEB\nR1(config-cmap)# match protocol http\nR1(config-cmap)# match protocol https\nR1(config-cmap)# match protocol dns\nR1(config-cmap)# exit\nR1(config)# policy-map type inspect PM-IN-OUT\nR1(config-pmap)# class type inspect CM-WEB\nR1(config-pmap-c)# inspect\nR1(config-pmap-c)# exit\nR1(config-pmap)# exit\nR1(config)# zone-pair security ZP-IN-OUT source INSIDE destination OUTSIDE\nR1(config-sec-zone-pair)# service-policy type inspect PM-IN-OUT\nR1(config-sec-zone-pair)# exit\nR1(config)# interface GigabitEthernet0/0\nR1(config-if)# zone-member security INSIDE\nR1(config-if)# interface GigabitEthernet0/1\nR1(config-if)# zone-member security OUTSIDE"
+    },
+    {
+     "heading": "Ce se întâmplă cu traficul de tranzit",
+     "body": "- Nicio interfață nu este într-o zonă: permis (rutare normală).\n- Ambele interfețe în aceeași zonă: permis.\n- O interfață în zonă, cealaltă nu: aruncat.\n- Zone diferite, fără zone-pair: aruncat.\n- Zone diferite, cu zone-pair, dar fără politică: aruncat.\n- Zone diferite, cu zone-pair și politică: se aplică acțiunea din politică."
+    },
+    {
+     "heading": "Zona self",
+     "body": "Zona `self` există automat și se referă la traficul destinat routerului sau generat de el (SSH, OSPF, ping către router). Nu i se asociază interfețe.\n\nImplicit, acest trafic este permis. Devine filtrat doar când există o pereche de zone care include `self` și are o politică atașată."
+    },
+    {
+     "heading": "Class-map și reguli de configurare",
+     "body": "- `match-any`: este suficientă o condiție. `match-all`: trebuie îndeplinite toate; este varianta implicită.\n- Se poate potrivi după ACL (`match access-group`), protocol (`match protocol`) sau alt class-map.\n- O interfață poate fi membră a unei singure zone.\n- ZPF și inspecția clasică (CBAC, `ip inspect`) pot coexista pe router, dar nu pe aceeași interfață."
+    }
+   ],
+   "commands": [
+    {
+     "cmd": "zone security INSIDE",
+     "desc": "Creează o zonă"
+    },
+    {
+     "cmd": "zone-member security INSIDE",
+     "desc": "Asociază interfața cu zona (mod interfață)"
+    },
+    {
+     "cmd": "service-policy type inspect PM",
+     "desc": "Atașează politica la perechea de zone"
+    },
+    {
+     "cmd": "show policy-map type inspect zone-pair sessions",
+     "desc": "Afișează sesiunile inspectate pentru fiecare pereche"
+    },
+    {
+     "cmd": "show zone security",
+     "desc": "Afișează zonele și interfețele membre"
+    },
+    {
+     "cmd": "show zone-pair security",
+     "desc": "Afișează perechile, sursa, destinația și politica"
+    }
+   ],
+   "traps": [
+    "Pentru trafic inițiat din LAN, perechea are source INSIDE și destination OUTSIDE; răspunsurile nu cer altă pereche dacă se folosește `inspect`.",
+    "`pass` nu ține starea sesiunii, deci răspunsul este aruncat fără o politică inversă.",
+    "HTTP și HTTPS în același class-map `match-all` nu se potrivesc niciodată împreună; se folosește `match-any`.",
+    "O interfață rămasă fără zonă nu mai poate comunica cu interfețele aflate în zone.",
+    "Pașii recomandați se termină cu asocierea interfețelor, nu încep cu ea.",
+    "Excepția de la blocarea implicită este zona self, unde traficul este permis."
+   ]
+  },
+  {
+   "topic": "m4-cloud",
+   "summary": "Modelele de servicii și de implementare cloud, responsabilitatea partajată și riscurile virtualizării. Întrebarea tipică este cine răspunde pentru fiecare componentă.",
+   "sections": [
+    {
+     "heading": "Modele de servicii și de implementare",
+     "body": "- IaaS: furnizorul oferă calcul, stocare și rețea; clientul își instalează sistemul de operare.\n- PaaS: furnizorul oferă și sistemul de operare și mediul de rulare; clientul își aduce aplicația.\n- SaaS: aplicația este gata de folosit, de obicei din browser.\n\n- Public: resurse oferite oricui, de un furnizor.\n- Private: folosit de o singură organizație.\n- Community: partajat de organizații cu cerințe comune.\n- Hybrid: două sau mai multe modele distincte, legate între ele."
+    },
+    {
+     "heading": "Caracteristici esențiale (NIST)",
+     "body": "- On-demand self-service: clientul își alocă singur resurse.\n- Broad network access: acces prin rețea, de pe dispozitive diverse.\n- Resource pooling: resurse comune pentru mai mulți clienți.\n- Rapid elasticity: resursele cresc și scad rapid, după nevoie.\n- Measured service: consumul este măsurat și facturat."
+    },
+    {
+     "heading": "Responsabilitate partajată",
+     "body": "Furnizorul răspunde mereu de centrul de date, hardware, rețeaua fizică și hipervizor. Clientul răspunde mereu de datele sale, de conturi și de drepturile utilizatorilor.\n\n- IaaS: clientul administrează sistemul de operare, aplicațiile și firewall-ul mașinii virtuale.\n- PaaS: clientul administrează aplicația și datele; furnizorul, tot ce este dedesubt.\n- SaaS: clientul administrează datele, conturile și setările de partajare; furnizorul, restul.\n\nCASB este un punct de control între utilizatori și serviciile cloud: oferă vizibilitate și aplică politicile companiei."
+    },
+    {
+     "heading": "Virtualizare: riscuri și protecție",
+     "body": "Hipervizorul de tip 1 rulează direct pe hardware, iar cel de tip 2 peste un sistem de operare. Containerele nu au kernel propriu: îl folosesc pe cel al gazdei, deci sunt mai ușoare, dar mai slab izolate.\n\n- VM escape: codul din mașina virtuală ajunge să controleze hipervizorul.\n- VM sprawl: mașini virtuale uitate, neactualizate și neadministrate.\n- Trafic est-vest: traficul dintre mașini virtuale din același centru de date poate ocoli firewall-ul de perimetru. Soluția este microsegmentarea.\n\nProtecție: actualizarea hipervizorului și a mașinilor virtuale, acces administrativ limitat, oprirea serviciilor inutile, criptarea datelor stocate și transmise."
+    }
+   ],
+   "commands": [],
+   "traps": [
+    "În IaaS sistemul de operare guest este actualizat de client, nu de furnizor.",
+    "Datele și conturile rămân responsabilitatea clientului inclusiv în SaaS.",
+    "VM escape este un atac asupra hipervizorului; VM sprawl este o problemă de administrare.",
+    "Containerele împart kernelul gazdei; mașinile virtuale au fiecare propriul sistem de operare.",
+    "Community cloud nu este același lucru cu hybrid cloud: primul descrie cine îl folosește, al doilea combină modele."
+   ]
+  },
+  {
+   "topic": "m4-cripto",
+   "summary": "Hashing, criptare simetrică și asimetrică, semnături digitale și PKI. Se cer lungimi exacte și, mai ales, ce cheie se folosește în fiecare situație.",
+   "sections": [
+    {
+     "heading": "Integritate: hash și HMAC",
+     "body": "O funcție hash produce un rezultat de lungime fixă, nu este reversibilă și nu folosește cheie.\n\n- MD5: 128 de biți (nesigur).\n- SHA-1: 160 de biți (nesigur).\n- SHA-2: 224, 256, 384 sau 512 biți. SHA-3: aceleași lungimi, alt algoritm.\n\nHash-ul simplu detectează modificările accidentale, dar un atacator poate schimba mesajul și recalcula hash-ul. HMAC adaugă o cheie secretă: integritate + autentificarea originii."
+    },
+    {
+     "heading": "Criptare simetrică",
+     "body": "Aceeași cheie la criptare și decriptare; rapidă, potrivită pentru volume mari de date.\n\n- DES: cheie de 56 de biți, bloc de 64 (învechit).\n- 3DES: DES aplicat de trei ori, cheie de 112 sau 168 de biți, bloc de 64.\n- AES: cheie de 128, 192 sau 256 de biți, bloc de 128. Recomandat.\n- SEAL: cifru pe flux, cheie de 160 de biți. RC4: cifru pe flux, nesigur.\n\nPentru n utilizatori care comunică fiecare cu fiecare sunt necesare n(n-1)/2 chei."
+    },
+    {
+     "heading": "Criptare asimetrică și Diffie-Hellman",
+     "body": "Pereche cheie publică + cheie privată; mai lentă, folosită pentru schimbul de chei, semnături și volume mici. Exemple: RSA, DSA, ElGamal, curbe eliptice (ECC), Diffie-Hellman.\n\n- Confidențialitate: se criptează cu cheia publică a destinatarului; el decriptează cu cheia lui privată.\n- Autentificare: se criptează cu cheia privată a expeditorului; oricine verifică folosind cheia lui publică.\n- Ambele: întâi cheia privată a expeditorului, apoi cheia publică a destinatarului.\n\nDiffie-Hellman creează o cheie comună fără a o transmite. Se aleg p și g publice. Ana trimite A = g^a mod p, Bogdan trimite B = g^b mod p. Cheia comună este B^a mod p = A^b mod p. DH nu criptează date și nu autentifică singur părțile. Se evită grupurile 1, 2 și 5; se preferă 14 sau cele cu curbe eliptice (19, 20, 21)."
+    },
+    {
+     "heading": "Semnătura digitală",
+     "body": "- 1. Semnatarul calculează hash-ul documentului.\n- 2. Criptează hash-ul cu cheia sa privată: rezultatul este semnătura.\n- 3. Trimite documentul și semnătura.\n- 4. Destinatarul decriptează semnătura cu cheia publică a semnatarului.\n- 5. Recalculează hash-ul documentului și compară valorile.\n\nOferă integritate, autenticitatea originii și non-repudiere, dar nu confidențialitate. Algoritmi: DSA, RSA, ECDSA."
+    },
+    {
+     "heading": "PKI",
+     "body": "Certificatul X.509 leagă o cheie publică de o identitate și este semnat de o autoritate (CA). Nu conține cheia privată.\n\n- CA emite certificate, RA verifică identitatea solicitantului în numele CA.\n- CRL: lista certificatelor revocate. OCSP: interogarea stării unui singur certificat, în timp real.\n- SCEP: înrolarea automată a echipamentelor. PKCS #10: cererea de certificat.\n- Topologii: single-root, ierarhică (CA subordonate), cross-certified."
+    }
+   ],
+   "commands": [],
+   "traps": [
+    "Cheia publică a destinatarului = confidențialitate; cheia privată a expeditorului = semnătură.",
+    "Blocul AES are mereu 128 de biți, chiar dacă cheia are 256.",
+    "HMAC nu oferă non-repudiere, deoarece ambele părți cunosc aceeași cheie.",
+    "Diffie-Hellman este asimetric, dar servește la stabilirea cheii, nu la criptarea datelor.",
+    "Hash-ul nu este criptare: nu se poate „decripta”.",
+    "CRL este o listă descărcată; OCSP întreabă despre un singur certificat."
+   ]
+  },
+  {
+   "topic": "m4-date",
+   "summary": "Ce date lasă în urmă traficul din rețea și cum complică atacatorii monitorizarea lor. Se cer tipurile de date NSM, syslog, NetFlow și tcpdump.",
+   "sections": [
+    {
+     "heading": "Tipuri de date pentru monitorizare",
+     "body": "- Alertă: un sistem (ex. Snort) anunță că o regulă s-a potrivit.\n- Sesiune: rezumatul unei conversații, adică 5-tuple, durată și volum.\n- Tranzacție: cererile și răspunsurile din sesiune (ex. jurnalul unui server web).\n- Captură completă: toate pachetele, cu tot cu conținut; ocupă cel mai mult spațiu.\n- Date statistice: rezultă din analiza celorlalte; arată abateri de la normal.\n\n5-tuple: IP sursă, port sursă, IP destinație, port destinație, protocol."
+    },
+    {
+     "heading": "Syslog și NTP",
+     "body": "Syslog folosește implicit UDP 514. Severități: 0 emergency, 1 alert, 2 critical, 3 error, 4 warning, 5 notification, 6 informational, 7 debugging.\n\nPRI = facility × 8 + severitate. Exemplu: local4 (20) și severitatea 6 dau 166.\n\n`logging trap warnings` trimite nivelurile 0-4. În `%LINK-3-UPDOWN`, LINK este facility, 3 severitatea, iar UPDOWN mnemonicul.\n\nFără NTP (UDP 123), evenimentele din jurnale diferite nu pot fi ordonate corect. Atacatorii pot ținti atât serverul syslog, cât și NTP.",
+     "code": "R1(config)# ntp server 10.1.1.10\nR1(config)# service timestamps log datetime msec\nR1(config)# logging host 10.1.1.5\nR1(config)# logging trap warnings\nR1(config)# end\nR1# show logging"
+    },
+    {
+     "heading": "NetFlow, tcpdump și alte surse",
+     "body": "- NetFlow: metadate despre fluxuri, fără conținut. Este util pentru cine, cu cine, când și cât.\n- tcpdump: captură din linia de comandă; `-i` interfața, `-w` scriere în fișier, `-r` citire, `-n` fără rezolvarea numelor.\n- Wireshark: captură și analiză grafică.\n- AVC (Application Visibility and Control): recunoaște aplicațiile cu NBAR2, nu doar porturile.\n- SIEM: adună, corelează și păstrează jurnalele; SOAR automatizează răspunsul.\n- Jurnalele proxy, NGFW, ESA și WSA completează imaginea.",
+     "code": "tcpdump -i eth0 -n port 53\ntcpdump -i eth0 -w captura.pcap host 10.1.1.20 and tcp port 80\ntcpdump -r captura.pcap"
+    },
+    {
+     "heading": "Tehnologii care îngreunează monitorizarea",
+     "body": "- Criptarea (HTTPS, VPN): conținutul este ascuns, dar adresele, porturile și volumul rămân vizibile.\n- NAT și PAT: mai multe stații apar cu aceeași adresă, deci este nevoie de jurnalele de translatare.\n- DNS tunneling: date codificate în interogări pentru subdomenii lungi și neobișnuite.\n- ICMP tunneling: date ascunse în conținutul mesajelor ICMP.\n- Tor și P2P: ascund destinația reală sau folosesc porturi variabile.\n- Load balancing: o conversație poate apărea împărțită pe mai multe legături sau servere."
+    }
+   ],
+   "commands": [
+    {
+     "cmd": "show logging",
+     "desc": "Afișează configurația syslog și mesajele din buffer"
+    },
+    {
+     "cmd": "show ntp status",
+     "desc": "Arată dacă ceasul este sincronizat și stratumul"
+    },
+    {
+     "cmd": "tcpdump -i eth0 port 53",
+     "desc": "Captează traficul DNS de pe eth0"
+    },
+    {
+     "cmd": "show ip cache flow",
+     "desc": "Afișează fluxurile NetFlow de pe router (NetFlow clasic)"
+    }
+   ],
+   "traps": [
+    "La syslog, un număr mai mic înseamnă un eveniment mai grav.",
+    "`logging trap 4` include nivelurile 0, 1, 2, 3 și 4, nu doar nivelul 4.",
+    "NetFlow nu păstrează conținutul pachetelor.",
+    "Datele de sesiune spun cine a comunicat; datele de tranzacție spun ce s-a cerut și ce s-a răspuns.",
+    "HTTPS ascunde conținutul, nu și adresele IP."
+   ]
+  },
+  {
+   "topic": "m4-alerte",
+   "summary": "Cum decide un analist dacă o alertă este reală și ce instrumente folosește. Clasificarea TP, FP, TN și FN este esențială.",
+   "sections": [
+    {
+     "heading": "Clasificarea alertelor",
+     "body": "- True positive: există alertă și atacul este real. Se investighează și se răspunde.\n- False positive: există alertă, dar activitatea este legitimă. Consumă timp; regula trebuie ajustată.\n- True negative: nu există alertă și nici atac. Este situația normală.\n- False negative: atacul are loc, dar nu există alertă. Este cazul cel mai periculos.\n\n„Positive/negative” spune dacă există alertă, iar „true/false” dacă sistemul a avut dreptate.\n\nFormule utile: FP = alerte - TP; FN = atacuri - TP; TN = evenimente normale - FP."
+    },
+    {
+     "heading": "Security Onion",
+     "body": "Este o suită open-source pentru monitorizarea securității rețelei.\n\n- Snort, Suricata: NIDS pe bază de reguli.\n- Zeek: descrie traficul în jurnale (conexiuni, HTTP, DNS etc.).\n- Wazuh (succesorul lui OSSEC): HIDS cu agenți pe stații.\n- Sguil: consola din care analistul preia alertele.\n- Kibana: căutare și grafice. Wireshark: analiza pachetelor. CapME: afișează transcrierea unei sesiuni.\n\nDin alertă se trece (pivotare) la datele de sesiune și apoi la captura de pachete."
+    },
+    {
+     "heading": "Structura unei reguli Snort",
+     "body": "Antetul conține acțiunea, protocolul, adresa și portul sursă, sensul, adresa și portul destinație. Opțiunile, între paranteze, conțin mesajul, conținutul căutat și identificarea regulii.\n\n- `->` un singur sens, `<>` ambele sensuri.\n- `msg` textul alertei, `content` șirul căutat, `flow` sensul și starea sesiunii.\n- `sid` identificatorul regulii, `rev` versiunea ei.\n\nToate condițiile trebuie îndeplinite simultan.",
+     "code": "alert tcp $EXTERNAL_NET any -> $HTTP_SERVERS 80 (msg:\"Acces la fisier sensibil\"; flow:to_server,established; content:\"/etc/passwd\"; sid:1000001; rev:1;)"
+    },
+    {
+     "heading": "Metode de analiză",
+     "body": "- Deterministă: toate condițiile exploitului sunt cunoscute; se verifică dacă fiecare etapă a fost îndeplinită.\n- Probabilistică: informațiile sunt incomplete; se estimează șansele ca atacul să fi reușit.\n\nO semnătură mai strictă reduce alertele false, dar crește riscul de false negative. O semnătură mai largă are efectul opus.\n\nAnaliza retrospectivă reia datele mai vechi după apariția unor informații noi despre amenințări."
+    }
+   ],
+   "commands": [],
+   "traps": [
+    "False negative este mai periculos decât false positive, deoarece atacul trece neobservat.",
+    "Adresa MAC și TTL nu fac parte din 5-tuple.",
+    "Snort este NIDS, Wazuh este HIDS.",
+    "Zeek descrie traficul prin jurnale; nu este în primul rând un motor de semnături.",
+    "O regulă cu `flow:to_server` nu se declanșează pe răspunsul serverului."
+   ]
+  },
+  {
+   "topic": "m4-atacuri",
+   "summary": "Tipuri de malware și atacuri asupra protocoalelor IP, TCP, UDP, ARP, DNS și DHCP. La concurs trebuie recunoscut atacul după simptome și aleasă măsura de protecție.",
+   "sections": [
+    {
+     "heading": "Malware și inginerie socială",
+     "body": "- Virus: se atașează de un program și cere acțiunea utilizatorului.\n- Vierme: se răspândește singur, prin vulnerabilități.\n- Cal troian: pare util, dar face altceva pe ascuns; nu se multiplică singur.\n- Ransomware: blochează datele și cere bani. Rootkit: ascunde prezența atacatorului, cu privilegii mari. Spyware: spionează utilizatorul.\n\n- Phishing: mesaje false în masă. Spear phishing: mesaj personalizat. Whaling: ținta este un director.\n- Pretexting: un scenariu inventat pentru a obține date. Baiting: o momeală, de exemplu un stick USB „pierdut”.\n- Tailgating: intrarea într-un spațiu protejat în urma unei persoane autorizate."
+    },
+    {
+     "heading": "Categorii și etape",
+     "body": "- Recunoaștere: informații publice, ping sweep, scanare de porturi, scanare de vulnerabilități, exploatare.\n- Acces: ghicirea parolelor, spoofing, buffer overflow, man-in-the-middle.\n- DoS: volum mare de trafic sau pachete malformate. DDoS: același lucru, din mai multe surse, printr-un botnet (zombies controlați de un server C2)."
+    },
+    {
+     "heading": "Atacuri asupra IP și ICMP",
+     "body": "- IP spoofing non-blind: atacatorul vede traficul dintre victime; blind: nu îl vede.\n- Reflexie și amplificare (Smurf): cereri cu adresa sursă a victimei; toate răspunsurile ajung la ea. Cu DNS și NTP se folosesc servere deschise.\n- ICMP redirect: o stație este convinsă să trimită traficul prin atacator.\n- ICMP echo: descoperirea stațiilor; unreachable: ajută la scanare.\n\nProtecție anti-spoofing la marginea rețelei: dinspre Internet se blochează adrese sursă private (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16), loopback 127.0.0.0/8, multicast și propriul prefix.",
+     "code": "R1(config)# ip access-list extended ANTI-SPOOF\nR1(config-ext-nacl)# deny ip 10.0.0.0 0.255.255.255 any\nR1(config-ext-nacl)# deny ip 172.16.0.0 0.15.255.255 any\nR1(config-ext-nacl)# deny ip 192.168.0.0 0.0.255.255 any\nR1(config-ext-nacl)# deny ip 127.0.0.0 0.255.255.255 any\nR1(config-ext-nacl)# deny ip 224.0.0.0 15.255.255.255 any\nR1(config-ext-nacl)# deny ip 203.0.113.0 0.0.0.255 any\nR1(config-ext-nacl)# permit ip any any\nR1(config-ext-nacl)# interface GigabitEthernet0/1\nR1(config-if)# ip access-group ANTI-SPOOF in"
+    },
+    {
+     "heading": "Atacuri asupra TCP și UDP",
+     "body": "- TCP SYN flood: multe cereri SYN fără ACK final; serverul rămâne cu mii de conexiuni semideschise (SYN_RECV).\n- TCP reset: un segment RST falsificat închide imediat conexiunea.\n- TCP session hijacking: atacatorul trebuie să cunoască sau să ghicească următorul număr de secvență. Următorul Seq = Seq + numărul de octeți trimiși.\n- UDP flood: datagrame în număr mare, adesea spre porturi închise; victima răspunde cu ICMP Port Unreachable.\n\nÎnchiderea normală TCP folosește FIN și ACK, în patru pași."
+    },
+    {
+     "heading": "Atacuri asupra serviciilor",
+     "body": "- ARP poisoning: răspunsuri ARP false leagă IP-ul gateway-ului de MAC-ul atacatorului. Protecție: DAI.\n- DHCP starvation epuizează adresele; DHCP spoofing oferă gateway sau DNS fals. Protecție: DHCP snooping și port security.\n- DNS: cache poisoning, amplificare prin resolvere deschise, tunneling.\n- Ascundere prin DNS: fast flux (adrese IP schimbate des), double IP flux (și serverele DNS autoritative), domain generation algorithm (nume noi), domain shadowing (subdomenii ascunse sub un domeniu legitim).\n- Web: SQL injection ajunge la baza de date; XSS execută cod în browserul victimei. Protecție: validarea datelor introduse."
+    }
+   ],
+   "commands": [],
+   "traps": [
+    "Viermele se răspândește singur; virusul are nevoie de un program gazdă și de utilizator.",
+    "În atacurile prin reflexie, adresa sursă falsificată este a victimei, nu a atacatorului.",
+    "SYN flood lasă conexiuni semideschise; TCP reset închide conexiuni existente.",
+    "Blocul privat 172.16.0.0/12 se termină la 172.31.255.255; 172.32.x.x este public.",
+    "UDP nu are numere de secvență, deci ele nu trebuie ghicite."
+   ]
+  },
+  {
+   "topic": "m4-wireless",
+   "summary": "Amenințările specifice rețelelor Wi-Fi și evoluția protecției, de la WEP la WPA3. Se cer mecanismele de criptare și autentificare ale fiecărei metode.",
+   "sections": [
+    {
+     "heading": "Amenințări",
+     "body": "- Interceptare: semnalul poate fi capturat de oricine se află în apropiere.\n- Rogue AP: un access point instalat fără autorizare în rețeaua firmei.\n- Evil twin: un access point fals cu SSID-ul rețelei legitime, folosit pentru man-in-the-middle.\n- DoS: interferențe radio sau cadre de deautentificare falsificate. Protecție: 802.11w (PMF) autentifică aceste cadre.\n\nAscunderea SSID-ului și filtrarea MAC nu opresc un atacator: SSID-ul și adresele MAC apar în clar în cadrele capturate."
+    },
+    {
+     "heading": "Metode de securitate",
+     "body": "- Open: fără parolă și fără criptare.\n- WEP: RC4, cheie statică, IV de 24 de biți. Nesigur.\n- WPA: TKIP (tot RC4, cu chei schimbate pentru fiecare pachet). Învechit.\n- WPA2: AES în modul CCMP.\n- WPA3: SAE la varianta Personal, PMF obligatoriu.\n- OWE (Enhanced Open): criptare individuală într-o rețea fără parolă, dar fără autentificarea rețelei."
+    },
+    {
+     "heading": "Personal și Enterprise",
+     "body": "Personal: toți utilizatorii folosesc aceeași parolă (PSK, 8-63 de caractere).\n\nEnterprise: fiecare utilizator se autentifică prin 802.1X/EAP. Clientul este supplicant, access point-ul sau WLC-ul este authenticator, iar serverul RADIUS verifică datele. Pe WLC se configurează adresa serverului RADIUS, portul 1812 și secretul partajat.\n\nWPA3-Enterprise oferă un mod cu criptare de 192 de biți."
+    },
+    {
+     "heading": "Handshake-ul și SAE",
+     "body": "În 4-way handshake, AP-ul trimite ANonce, clientul trimite SNonce și MIC, AP-ul trimite GTK, iar clientul confirmă. PTK protejează traficul unicast al fiecărui client, iar GTK pe cel de broadcast și multicast.\n\nLa WPA2-Personal, un handshake capturat permite testarea offline a parolelor. SAE (WPA3) elimină acest atac: fiecare încercare cere o interacțiune cu rețeaua. SAE oferă și forward secrecy."
+    }
+   ],
+   "commands": [],
+   "traps": [
+    "WPA folosește TKIP, WPA2 folosește AES-CCMP. Combinațiile inversate sunt variante greșite tipice.",
+    "SAE = WPA3-Personal; WPA3-Enterprise folosește tot 802.1X/EAP.",
+    "O parolă mai puternică nu oprește deautentificarea falsificată; PMF o oprește.",
+    "Rogue AP este orice AP neautorizat; evil twin imită intenționat SSID-ul legitim.",
+    "OWE criptează, dar nu autentifică rețeaua, deci un evil twin rămâne posibil."
+   ]
+  },
+  {
+   "topic": "m4-infrastructura",
+   "summary": "Cine atacă rețelele, cum se gestionează riscul și ce echipamente și servicii formează infrastructura de securitate.",
+   "sections": [
+    {
+     "heading": "Termeni și atacatori",
+     "body": "- Activ (asset): orice are valoare pentru organizație.\n- Vulnerabilitate: o slăbiciune. Amenințare: un pericol potențial. Exploit: mijlocul prin care slăbiciunea este folosită.\n- Risc: probabilitatea ca amenințarea să exploateze vulnerabilitatea, combinată cu impactul.\n\n- White hat: testează cu acord. Gray hat: fără acord, dar nu pentru câștig sau pagube. Black hat: cu scop malițios.\n- Script kiddies, hacktiviști, infractori cibernetici, atacatori sponsorizați de state.\n- Atacatorii interni (insiders) pot produce pagube mai mari, deoarece au deja acces."
+    },
+    {
+     "heading": "Gestionarea riscului",
+     "body": "- Acceptare: costul protecției depășește paguba posibilă.\n- Evitare: se renunță la activitatea riscantă.\n- Reducere: controale care scad probabilitatea sau impactul (patch-uri, firewall).\n- Transfer: asigurare sau externalizare către un terț."
+    },
+    {
+     "heading": "Echipamente de securitate",
+     "body": "- Firewall și NGFW: filtrează traficul dintre zone.\n- IPS/IDS: detectează și, la IPS, blochează atacurile.\n- ESA: protejează e-mailul (spam, phishing, atașamente). WSA: protejează accesul web.\n- ISE: identitate și controlul accesului în rețea.\n- VPN: confidențialitate, integritate și autentificare printr-o rețea nesigură.\n\nServerele publice stau în DMZ. Bazele de date stau în rețeaua internă și sunt accesibile doar de la serverele care au nevoie de ele, pe portul necesar."
+    },
+    {
+     "heading": "Servicii și administrare sigură",
+     "body": "- SSHv2 în loc de Telnet, HTTPS în loc de HTTP, SNMPv3 authPriv în loc de SNMPv2c.\n- SNMPv3: noAuthNoPriv, authNoPriv (autentificare), authPriv (autentificare și criptare).\n- Syslog centralizat, ceasuri sincronizate prin NTP, conturi administrate prin AAA.\n- SPAN copiază traficul din switch, dar poate pierde cadre când portul destinație este supraîncărcat. TAP este un dispozitiv pe legătură care copiază tot, inclusiv erorile de nivel fizic.",
+     "code": "R1(config)# ip domain-name acadnet.local\nR1(config)# crypto key generate rsa general-keys modulus 2048\nR1(config)# ip ssh version 2\nR1(config)# username admin algorithm-type scrypt secret Acad2026\nR1(config)# logging host 10.0.0.50\nR1(config)# logging trap informational\nR1(config)# ntp server 10.0.0.10\nR1(config)# line vty 0 4\nR1(config-line)# login local\nR1(config-line)# transport input ssh\nR1(config-line)# exec-timeout 5 0"
+    }
+   ],
+   "commands": [
+    {
+     "cmd": "logging host 10.0.0.50",
+     "desc": "Trimite mesajele syslog către server"
+    },
+    {
+     "cmd": "ip ssh version 2",
+     "desc": "Acceptă numai SSH versiunea 2"
+    },
+    {
+     "cmd": "transport input ssh",
+     "desc": "Permite pe VTY numai conexiuni SSH"
+    },
+    {
+     "cmd": "show snmp user",
+     "desc": "Afișează utilizatorii SNMPv3"
+    }
+   ],
+   "traps": [
+    "Asigurarea înseamnă transferul riscului, nu evitarea lui.",
+    "Amenințarea este pericolul, vulnerabilitatea este slăbiciunea; termenii nu sunt sinonimi.",
+    "ESA este pentru e-mail, WSA pentru web.",
+    "SNMPv3 authNoPriv autentifică, dar nu criptează.",
+    "Baza de date nu se pune în DMZ împreună cu serverul web public."
+   ]
+  },
+  {
+   "topic": "m4-windows",
+   "summary": "Structura Windows, registrul, jurnalele, PowerShell și comenzile folosite la investigarea unei stații.",
+   "sections": [
+    {
+     "heading": "NTFS și pornirea sistemului",
+     "body": "NTFS oferă permisiuni (ACL), fișiere mai mari de 4 GB, jurnalizare, criptare EFS și Alternate Data Streams. Un flux ADS se notează `fișier:flux`, nu apare într-un `dir` obișnuit și poate ascunde malware; se vede cu `dir /r`.\n\n- MBR: cel mult 4 partiții primare, discuri până la 2 TB. GPT: până la 128 de partiții în Windows, folosit cu UEFI.\n\nPornirea cu UEFI: firmware, `bootmgfw.efi`, BCD, `winload.efi`, `ntoskrnl.exe`, `smss.exe`, apoi sesiunile și autentificarea. Cu BIOS: MBR, `bootmgr`, BCD, `winload.exe`."
+    },
+    {
+     "heading": "Registrul",
+     "body": "- HKEY_LOCAL_MACHINE (HKLM): setările calculatorului.\n- HKEY_CURRENT_USER (HKCU): setările utilizatorului curent.\n- HKEY_USERS (HKU): profilurile încărcate ale utilizatorilor.\n- HKEY_CLASSES_ROOT (HKCR): asocieri de fișiere și obiecte.\n- HKEY_CURRENT_CONFIG (HKCC): profilul hardware curent.\n\nMalware-ul se înscrie des în cheia `Software\\Microsoft\\Windows\\CurrentVersion\\Run`, în HKLM (toți utilizatorii) sau în HKCU (doar utilizatorul curent). Registrul se editează cu `regedit`."
+    },
+    {
+     "heading": "Event Viewer",
+     "body": "- Application: evenimente ale programelor.\n- System: servicii, drivere, sistem.\n- Security: autentificări și alte evenimente de audit.\n- Setup: instalarea componentelor și a actualizărilor.\n\nNiveluri: Information, Warning, Error, Critical; în Security, Audit Success și Audit Failure. Evenimentul 4624 este o autentificare reușită, iar 4625 una eșuată."
+    },
+    {
+     "heading": "PowerShell și linia de comandă",
+     "body": "Un cmdlet are forma Verb-Substantiv și transmite prin pipeline obiecte, nu text. Scripturile au extensia `.ps1`.\n\n- `net user`, `net share`, `net start`, `net stop`: conturi, partajări, servicii.\n- `netstat -ano`: conexiuni, porturi în ascultare și PID; `-b` arată executabilul și cere drepturi de administrator.\n- `sfc /scannow`: verifică fișierele de sistem.",
+     "code": "Get-Service | Where-Object Status -eq 'Running'\nGet-Process | Sort-Object CPU -Descending | Select-Object -First 5\nGet-FileHash .\\program.exe -Algorithm SHA256\nGet-Item .\\raport.txt -Stream *\nGet-Help Get-Process -Examples"
+    },
+    {
+     "heading": "Protejarea sistemului",
+     "body": "- Actualizări la zi și Microsoft Defender activ.\n- Cont obișnuit pentru lucru; UAC cere confirmare la acțiuni administrative.\n- Local Security Policy: parole, blocarea contului, audit. În domeniu se folosește Group Policy.\n- Defender Firewall are profilurile Domain, Private și Public.\n- BitLocker criptează volumul, EFS criptează fișiere individuale.\n- SMB folosește portul TCP 445 și nu trebuie expus în Internet."
+    }
+   ],
+   "commands": [
+    {
+     "cmd": "netstat -ano",
+     "desc": "Conexiuni și porturi, în format numeric, cu PID"
+    },
+    {
+     "cmd": "dir /r",
+     "desc": "Afișează și fluxurile alternative de date"
+    },
+    {
+     "cmd": "sfc /scannow",
+     "desc": "Verifică și repară fișierele de sistem"
+    },
+    {
+     "cmd": "Get-FileHash fisier",
+     "desc": "Calculează hash-ul unui fișier (implicit SHA256)"
+    },
+    {
+     "cmd": "net user",
+     "desc": "Listează conturile locale"
+    }
+   ],
+   "traps": [
+    "Autentificările eșuate sunt în jurnalul Security, nu în System.",
+    "HKLM afectează toți utilizatorii, HKCU numai utilizatorul curent.",
+    "ADS nu modifică dimensiunea afișată a fișierului.",
+    "`netstat -n` nu arată PID-ul; pentru el este necesar `-o`.",
+    "EFS lucrează pe fișiere, BitLocker pe întregul volum."
+   ]
+  },
+  {
+   "topic": "m4-linux",
+   "summary": "Permisiuni, jurnale, procese și iptables în Linux. Sunt frecvente calculele octale și interpretarea regulilor de firewall.",
+   "sections": [
+    {
+     "heading": "Permisiuni",
+     "body": "r = 4, w = 2, x = 1, în ordinea proprietar, grup, ceilalți. `rwxr-x---` = 750. Se aplică un singur set: dacă utilizatorul este proprietar, contează doar primul.\n\nPe foldere, `r` permite listarea, `w` crearea și ștergerea fișierelor (împreună cu `x`), iar `x` intrarea în folder.\n\n- SUID (4000): programul rulează cu drepturile proprietarului.\n- SGID (2000): programul rulează cu drepturile grupului; pe folder, fișierele noi moștenesc grupul.\n- Sticky bit (1000): într-un folder comun, fișierele pot fi șterse numai de proprietarul fișierului, proprietarul folderului sau root (ex. `/tmp`).\n\numask elimină drepturi din 666 la fișiere și din 777 la foldere. Cu 027: fișiere 640, foldere 750.",
+     "code": "chmod 750 script.sh\nchown ana:profesori note.txt\numask 027\nfind / -perm -4000 -type f 2>/dev/null"
+    },
+    {
+     "heading": "Fișiere, legături și jurnale",
+     "body": "Hard link: alt nume pentru același inode; datele rămân cât există cel puțin un nume. Symbolic link: păstrează calea și devine nefuncțional dacă ținta dispare. Doar symbolic link-ul poate indica spre alt sistem de fișiere sau spre un folder.\n\n- `/var/log/auth.log`: autentificări pe Debian și Ubuntu. `/var/log/secure`: pe Red Hat și CentOS.\n- `/var/log/messages`: mesaje generale de sistem (Red Hat); `/var/log/syslog` pe Debian.\n- `/var/log/dmesg`: mesaje ale kernelului despre hardware și drivere. `/var/log/boot.log`: pornirea.\n- `/var/log/cron`: sarcini programate.\n- `/etc/passwd`: conturi, vizibil tuturor. `/etc/shadow`: parolele în formă hash."
+    },
+    {
+     "heading": "iptables",
+     "body": "Lanțuri în tabela filter: INPUT (spre server), OUTPUT (generat de server), FORWARD (trafic care trece prin el).\n\nRegulile se verifică de sus în jos și se aplică prima potrivire. Dacă nu se potrivește niciuna, se aplică politica lanțului (`-P`).\n\n`-A` adaugă la final, `-I` inserează la început, `-D` șterge, `-L` listează, `-F` golește lanțul. `DROP` aruncă fără răspuns, `REJECT` trimite o eroare expeditorului.",
+     "code": "iptables -A INPUT -i lo -j ACCEPT\niptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\niptables -A INPUT -p tcp -s 10.0.0.0/8 --dport 22 -j ACCEPT\niptables -A INPUT -p tcp --dport 80 -j ACCEPT\niptables -P INPUT DROP\niptables -L INPUT -n -v --line-numbers"
+    },
+    {
+     "heading": "Procese și hardening",
+     "body": "- `ps aux` și `top`: procese. `kill PID` trimite SIGTERM (15), iar `kill -9` SIGKILL, care nu poate fi ignorat.\n- `ss -tulpn` sau `netstat -tulpn`: porturi în ascultare și procesele lor.\n- `tail -f fișier`: urmărește jurnalul în timp real. `grep` filtrează liniile.\n- `apt update` reîmprospătează lista de pachete, `apt upgrade` le instalează.\n\nHardening: dezactivarea serviciilor inutile, SSH cu chei și fără autentificare directă ca root, `sudo` în locul contului root, actualizări, expirarea parolelor, verificarea rootkiturilor cu `chkrootkit`."
+    }
+   ],
+   "commands": [
+    {
+     "cmd": "chmod 640 fisier",
+     "desc": "Proprietar rw, grup r, ceilalți nimic"
+    },
+    {
+     "cmd": "chown user:grup fisier",
+     "desc": "Schimbă proprietarul și grupul"
+    },
+    {
+     "cmd": "ss -tulpn",
+     "desc": "Porturile TCP și UDP în ascultare, cu procesele"
+    },
+    {
+     "cmd": "tail -f /var/log/auth.log",
+     "desc": "Urmărește autentificările în timp real"
+    },
+    {
+     "cmd": "iptables -L -n --line-numbers",
+     "desc": "Listează regulile, numerotate"
+    }
+   ],
+   "traps": [
+    "Fișierele noi pornesc de la 666, nu de la 777; folderele pornesc de la 777.",
+    "În iptables contează ordinea: un DROP aflat mai sus anulează un ACCEPT de mai jos.",
+    "`-A` adaugă la final, deci după un DROP general regula nouă nu mai are efect.",
+    "`--dport` cere mai întâi `-p tcp` sau `-p udp`.",
+    "Parolele în formă hash sunt în `/etc/shadow`, nu în `/etc/passwd`.",
+    "După ștergerea originalului funcționează hard link-ul, nu symbolic link-ul."
+   ]
+  },
+  {
+   "topic": "m4-principii",
+   "summary": "Principiile CIA, evaluarea vulnerabilităților cu CVSS, răspunsul la incidente și continuitatea activității.",
+   "sections": [
+    {
+     "heading": "CIA și cubul McCumber",
+     "body": "- Confidențialitate: numai persoanele autorizate văd datele (criptare, controlul accesului).\n- Integritate: datele nu sunt modificate fără drept (hash, semnături).\n- Disponibilitate: datele pot fi folosite când este nevoie (redundanță, backup).\n\nCubul McCumber are trei dimensiuni: principiile CIA, stările datelor și măsurile de protecție (tehnologii, politici și proceduri, oameni).\n\nStările datelor: în repaus (stocare), în tranzit (transmisie), în procesare (introducere, calcul, modificare)."
+    },
+    {
+     "heading": "CVSS 3.1",
+     "body": "Scor între 0 și 10: 0,1-3,9 Low; 4,0-6,9 Medium; 7,0-8,9 High; 9,0-10,0 Critical.\n\n- Base: caracteristici constante. Include exploatabilitatea (vector, complexitate, privilegii, interacțiunea utilizatorului), scope și impactul CIA.\n- Temporal: se schimbă în timp (exploit disponibil, corecție publicată).\n- Environmental: adaptat organizației (importanța sistemului afectat).\n\nCVE este identificatorul unei vulnerabilități, iar CVSS este scorul ei de gravitate.\n\nCiclul de gestionare a vulnerabilităților: descoperire, prioritizarea activelor, evaluare, raportare, remediere, verificare."
+    },
+    {
+     "heading": "Răspunsul la incidente",
+     "body": "NIST SP 800-61, revizia 2, are patru faze:\n\n- 1. Preparation: echipă, instrumente, proceduri.\n- 2. Detection and Analysis: precursori, indicatori, stabilirea amplorii.\n- 3. Containment, Eradication, and Recovery: limitare, eliminare, restaurare.\n- 4. Post-Incident Activity: concluzii (lessons learned).\n\nEtapele criminalisticii digitale (NIST SP 800-86): colectare, examinare, analiză, raportare. Dovezile se strâng începând cu cele mai volatile: registre și cache, RAM, apoi discul. Lanțul de custodie (chain of custody) documentează cine a avut acces la dovezi."
+    },
+    {
+     "heading": "Modele ale atacului",
+     "body": "Cyber Kill Chain: Reconnaissance, Weaponization, Delivery, Exploitation, Installation, Command and Control, Actions on Objectives.\n\nModelul Diamond descrie o intruziune prin patru elemente: adversar, capabilitate, infrastructură, victimă.\n\nMITRE ATT&CK este o bază de cunoștințe cu tactici și tehnici reale ale atacatorilor."
+    },
+    {
+     "heading": "Risc și continuitate",
+     "body": "- SLE = valoarea activului × factorul de expunere.\n- ALE = SLE × ARO (de câte ori pe an are loc evenimentul).\n- RPO: câte date se pot pierde, deci cât de des se face backup.\n- RTO: în cât timp trebuie repornit serviciul.\n- MTTR: timpul mediu de reparare. MTBF: timpul mediu dintre defecțiuni.\n\nBackup incremental: modificările de la ultimul backup de orice tip. Diferențial: modificările de la ultimul backup complet. Restaurarea din incremental cere backup-ul complet și toate incrementalele, iar cea din diferențial doar backup-ul complet și ultimul diferențial."
+    }
+   ],
+   "commands": [],
+   "traps": [
+    "RPO privește datele pierdute, RTO timpul de repornire.",
+    "Grupurile Base, Temporal și Environmental aparțin CVSS 3.1; în versiunea 4.0 denumirile s-au schimbat.",
+    "Importanța serverului pentru firmă se reflectă în Environmental, nu în Base.",
+    "În Kill Chain, Weaponization vine înainte de Delivery, iar Installation înainte de Command and Control.",
+    "Un eveniment produs o dată la 5 ani are ARO = 0,2, nu 5.",
+    "Eradicarea și recuperarea fac parte din aceeași fază NIST cu limitarea."
+   ]
+  }
+ ]
+}

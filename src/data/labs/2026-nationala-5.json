@@ -1,0 +1,981 @@
+{
+ "id": "2026-nationala-5",
+ "title": "Națională 2026 · Subiectul 5: Depanare",
+ "source": "acadnet",
+ "stage": "nationala",
+ "year": 2026,
+ "difficulty": 3,
+ "durationMin": 24,
+ "topics": [
+  "m3-depanare",
+  "m2-vlan",
+  "m2-etherchannel",
+  "m2-intervlan",
+  "m2-dhcpv4",
+  "m2-ospf",
+  "m2-statica"
+ ],
+ "intro": "Rețeaua are trei zone legate prin `Router1`: cluster-ul VLAN + PORT (`Router0`, `SW1`, `SW2`), zona Root (`Router3`, `SW_Root`, `Server_DHCP`) și cluster-ul OSPF (`Iasi`, `Prahova`, `Router2`). Configurația conține greșeli în fiecare zonă.\n\nEnunțul este cel original; topologia și greșelile sunt reconstruite din barem, pentru că fișierul Packet Tracer nu a putut fi citit. Topologia a fost redusă la echipamentele reprezentative: lipsesc `SW3`, `Timis` și o parte din calculatoare.\n\nCluster VLAN + PORT:\n- `SW1` Fa0/1 - `Router0` Gi0/1 (trunk, Router-on-a-Stick, câte o subinterfață cu numărul VLAN-ului)\n- `SW1` Fa0/2-4 - `SW2` Fa0/1-3 (EtherChannel, grupul 1 pe ambele switch-uri, trunk)\n- `SW2`: Fa0/7 - `PC1_30`, Fa0/9 - `PC1_20`, Fa0/10 - `PC1_10`\n\nRoot:\n- `SW_Root`: Gi0/1 - `Router3` Gi0/1 (trunk), Fa0/1 - `PC_101`, Fa0/4 - `PC_404`\n- `Router3` Gi0/2 (170.170.170.1) - `Server_DHCP` Gi0/0 (170.170.170.2); `Server_DHCP` este un router cu rol de server DHCP\n\nLegături între routere (toate /24):\n- `Router0` 140.140.140.1 - `Router1` 140.140.140.2\n- `Router1` 150.150.150.1 - `Router2` 150.150.150.2\n- `Router1` 160.160.160.1 - `Router3` 160.160.160.2\n- `Router2` 220.220.220.2 - `Prahova` 220.220.220.1\n- `Iasi` 200.200.200.1 - `Prahova` 200.200.200.2\n\nRețelele cluster-ului OSPF cu calculatoare:\n- `PC_Iasi`: 210.210.210.0/24 (routerul `Iasi`), `PC_Prahova`: 50.50.50.0/24 (routerul `Prahova`)",
+ "topology": {
+  "devices": [
+   {
+    "id": "Router0",
+    "kind": "router",
+    "x": 270,
+    "y": 230,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1"
+    ],
+    "startup": [
+     "hostname Router0",
+     "interface GigabitEthernet0/0",
+     "ip address 140.140.140.1 255.255.255.0",
+     "no shutdown",
+     "exit",
+     "ip route 150.150.150.0 255.255.255.0 140.140.140.2",
+     "ip route 160.160.160.0 255.255.255.0 140.140.140.2",
+     "ip route 200.200.200.0 255.255.255.0 140.140.140.2",
+     "ip route 220.220.220.0 255.255.255.0 140.140.140.2",
+     "ip route 100.100.100.0 255.255.255.0 140.140.140.2",
+     "ip route 110.110.110.0 255.255.255.0 140.140.140.2",
+     "ip route 120.120.120.0 255.255.255.0 140.140.140.2",
+     "ip route 130.130.130.0 255.255.255.0 140.140.140.2",
+     "ip route 170.170.170.0 255.255.255.0 140.140.140.2",
+     "ip route 210.210.210.0 255.255.255.0 141.141.141.2",
+     "interface GigabitEthernet0/1",
+     "no shutdown",
+     "interface GigabitEthernet0/1.10",
+     "encapsulation dot1Q 30",
+     "ip address 10.10.10.1 255.255.255.0",
+     "interface GigabitEthernet0/1.20",
+     "encapsulation dot1Q 20",
+     "ip address 20.20.20.1 255.255.255.0",
+     "interface GigabitEthernet0/1.30",
+     "encapsulation dot1Q 10",
+     "ip address 30.30.30.1 255.255.255.0"
+    ]
+   },
+   {
+    "id": "Router1",
+    "kind": "router",
+    "x": 490,
+    "y": 230,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1",
+     "GigabitEthernet0/2"
+    ],
+    "startup": [
+     "hostname Router1",
+     "interface GigabitEthernet0/0",
+     "ip address 140.140.140.2 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/1",
+     "ip address 150.150.150.1 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/2",
+     "ip address 160.160.160.1 255.255.255.0",
+     "no shutdown",
+     "exit",
+     "ip route 10.10.10.0 255.255.255.0 140.140.140.1",
+     "ip route 20.20.20.0 255.255.255.0 140.140.140.1",
+     "ip route 50.50.50.0 255.255.255.0 150.150.150.2",
+     "ip route 200.200.200.0 255.255.255.0 150.150.150.2",
+     "ip route 210.210.210.0 255.255.255.0 150.150.150.2",
+     "ip route 220.220.220.0 255.255.255.0 160.160.160.2",
+     "ip route 100.100.100.0 255.255.255.0 160.160.160.2",
+     "ip route 110.110.110.0 255.255.255.0 160.160.160.2",
+     "ip route 120.120.120.0 255.255.255.0 160.160.160.2",
+     "ip route 130.130.130.0 255.255.255.0 160.160.160.2",
+     "ip route 170.170.170.0 255.255.255.0 160.160.160.2"
+    ]
+   },
+   {
+    "id": "Router2",
+    "kind": "router",
+    "x": 680,
+    "y": 230,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1"
+    ],
+    "startup": [
+     "hostname Router2",
+     "interface GigabitEthernet0/0",
+     "ip address 150.150.150.2 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/1",
+     "ip address 220.220.220.2 255.255.255.0",
+     "no shutdown",
+     "exit",
+     "ip route 10.10.10.0 255.255.255.0 150.150.150.1",
+     "ip route 20.20.20.0 255.255.255.0 150.150.150.1",
+     "ip route 30.30.30.0 255.255.255.0 150.150.150.1",
+     "ip route 140.140.140.0 255.255.255.0 150.150.150.1",
+     "ip route 160.160.160.0 255.255.255.0 150.150.150.1",
+     "ip route 100.100.100.0 255.255.255.0 150.150.150.1",
+     "ip route 110.110.110.0 255.255.255.0 150.150.150.1",
+     "ip route 120.120.120.0 255.255.255.0 150.150.150.1",
+     "ip route 130.130.130.0 255.255.255.0 150.150.150.1",
+     "ip route 170.170.170.0 255.255.255.0 150.150.150.1",
+     "router ospf 1",
+     "router-id 4.4.4.4"
+    ]
+   },
+   {
+    "id": "Router3",
+    "kind": "router",
+    "x": 490,
+    "y": 370,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1",
+     "GigabitEthernet0/2"
+    ],
+    "startup": [
+     "hostname Router3",
+     "interface GigabitEthernet0/0",
+     "ip address 160.160.160.2 255.255.255.0",
+     "no shutdown",
+     "exit",
+     "ip route 0.0.0.0 0.0.0.0 160.160.160.1",
+     "interface GigabitEthernet0/1",
+     "no shutdown",
+     "interface GigabitEthernet0/1.101",
+     "encapsulation dot1Q 101",
+     "ip address 100.100.100.1 255.255.255.0",
+     "interface GigabitEthernet0/1.202",
+     "encapsulation dot1Q 202",
+     "ip address 110.110.110.1 255.255.255.0",
+     "interface GigabitEthernet0/1.303",
+     "encapsulation dot1Q 303",
+     "ip address 120.120.120.1 255.255.255.0",
+     "interface GigabitEthernet0/1.404",
+     "encapsulation dot1Q 404",
+     "ip address 130.130.130.1 255.255.255.0",
+     "interface GigabitEthernet0/2",
+     "ip address 170.170.170.1 255.255.255.0",
+     "shutdown"
+    ]
+   },
+   {
+    "id": "Server_DHCP",
+    "kind": "router",
+    "x": 680,
+    "y": 370,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1"
+    ],
+    "startup": [
+     "hostname Server_DHCP",
+     "interface GigabitEthernet0/0",
+     "ip address 170.170.170.2 255.255.255.0",
+     "shutdown",
+     "exit",
+     "ip dhcp excluded-address 100.100.100.1",
+     "ip dhcp excluded-address 110.110.110.1",
+     "ip dhcp excluded-address 120.120.120.1",
+     "ip dhcp excluded-address 130.130.130.1",
+     "ip dhcp pool POOL_101",
+     "network 100.100.100.0 255.255.255.0",
+     "default-router 112.112.112.1",
+     "ip dhcp pool POOL_202",
+     "network 110.110.110.0 255.255.254.0",
+     "default-router 110.110.110.1",
+     "ip dhcp pool POOL_303",
+     "network 120.120.120.0 255.255.255.128",
+     "default-router 120.120.120.1",
+     "ip dhcp pool POOL_404",
+     "network 172.16.3.128 255.255.255.128",
+     "default-router 172.16.3.129"
+    ]
+   },
+   {
+    "id": "Prahova",
+    "kind": "router",
+    "x": 860,
+    "y": 230,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1",
+     "GigabitEthernet0/2"
+    ],
+    "startup": [
+     "hostname Prahova",
+     "interface GigabitEthernet0/0",
+     "ip address 220.220.220.1 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/1",
+     "ip address 200.200.200.2 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/2",
+     "ip address 50.50.50.1 255.255.255.0",
+     "no shutdown",
+     "exit",
+     "ip route 0.0.0.0 0.0.0.0 220.220.220.2",
+     "router ospf 2",
+     "router-id 1.1.1.1",
+     "network 50.50.50.0 0.0.0.255 area 0",
+     "network 200.200.200.0 0.0.0.255 area 0"
+    ]
+   },
+   {
+    "id": "Iasi",
+    "kind": "router",
+    "x": 860,
+    "y": 90,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1"
+    ],
+    "startup": [
+     "hostname Iasi",
+     "interface GigabitEthernet0/0",
+     "ip address 200.200.200.1 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/1",
+     "ip address 210.210.210.1 255.255.255.0",
+     "no shutdown",
+     "exit",
+     "ip route 10.10.10.0 255.255.255.0 200.200.210.2",
+     "ip route 20.20.20.0 255.255.255.0 200.200.210.2",
+     "ip route 30.30.30.0 255.255.255.0 200.200.210.2",
+     "ip route 140.140.140.0 255.255.255.0 200.200.200.2",
+     "ip route 150.150.150.0 255.255.255.0 200.200.200.2",
+     "ip route 160.160.160.0 255.255.255.0 200.200.200.2",
+     "ip route 100.100.100.0 255.255.255.0 200.200.200.2",
+     "ip route 110.110.110.0 255.255.255.0 200.200.200.2",
+     "ip route 120.120.120.0 255.255.255.0 200.200.200.2",
+     "ip route 130.130.130.0 255.255.255.0 200.200.200.2",
+     "ip route 170.170.170.0 255.255.255.0 200.200.200.2",
+     "router ospf 1",
+     "router-id 1.1.1.1",
+     "network 200.200.200.0 0.0.0.255 area 1",
+     "network 210.210.210.0 0.0.0.255 area 0"
+    ]
+   },
+   {
+    "id": "SW1",
+    "kind": "switch",
+    "x": 110,
+    "y": 230,
+    "startup": [
+     "hostname SW1",
+     "vlan 10",
+     "name unu",
+     "vlan 30",
+     "name trei",
+     "interface range FastEthernet0/1 - 4",
+     "switchport mode trunk",
+     "channel-group 1 mode desirable",
+     "interface Port-channel1",
+     "switchport mode trunk",
+     "interface range FastEthernet0/3 - 4",
+     "switchport mode access"
+    ]
+   },
+   {
+    "id": "SW2",
+    "kind": "switch",
+    "x": 110,
+    "y": 370,
+    "startup": [
+     "hostname SW2",
+     "vlan 10",
+     "name unu",
+     "vlan 20",
+     "name doi",
+     "vlan 30",
+     "name trei",
+     "interface range FastEthernet0/1 - 3",
+     "switchport mode trunk",
+     "channel-group 3 mode active",
+     "interface Port-channel3",
+     "switchport mode trunk",
+     "interface FastEthernet0/7",
+     "switchport mode access",
+     "interface FastEthernet0/9",
+     "switchport mode access",
+     "switchport access vlan 10",
+     "interface FastEthernet0/10",
+     "switchport mode access"
+    ]
+   },
+   {
+    "id": "SW_Root",
+    "kind": "switch",
+    "x": 490,
+    "y": 480,
+    "startup": [
+     "hostname SW_Root",
+     "vlan 101",
+     "vlan 202",
+     "vlan 303",
+     "vlan 404",
+     "interface GigabitEthernet0/1",
+     "switchport mode trunk",
+     "interface FastEthernet0/1",
+     "switchport mode access",
+     "switchport access vlan 101",
+     "interface FastEthernet0/2",
+     "switchport mode access",
+     "switchport access vlan 202",
+     "interface FastEthernet0/3",
+     "switchport mode access",
+     "switchport access vlan 303",
+     "interface FastEthernet0/4",
+     "switchport mode access",
+     "switchport access vlan 404"
+    ]
+   },
+   {
+    "id": "PC1_10",
+    "kind": "pc",
+    "x": 50,
+    "y": 520,
+    "config": {
+     "ip": "10.10.10.10",
+     "mask": "255.255.255.0",
+     "gateway": "10.10.10.1"
+    }
+   },
+   {
+    "id": "PC1_20",
+    "kind": "pc",
+    "x": 170,
+    "y": 520,
+    "config": {
+     "ip": "20.20.20.10",
+     "mask": "255.255.255.0",
+     "gateway": "20.20.20.1"
+    }
+   },
+   {
+    "id": "PC1_30",
+    "kind": "pc",
+    "x": 270,
+    "y": 430,
+    "config": {
+     "ip": "30.30.30.10",
+     "mask": "255.255.255.0",
+     "gateway": "30.30.30.1"
+    }
+   },
+   {
+    "id": "PC_101",
+    "kind": "pc",
+    "x": 400,
+    "y": 570,
+    "config": {}
+   },
+   {
+    "id": "PC_404",
+    "kind": "pc",
+    "x": 580,
+    "y": 570,
+    "config": {}
+   },
+   {
+    "id": "PC_Iasi",
+    "kind": "pc",
+    "x": 700,
+    "y": 90,
+    "config": {
+     "ip": "210.210.210.10",
+     "mask": "255.255.255.0",
+     "gateway": "210.210.210.1"
+    }
+   },
+   {
+    "id": "PC_Prahova",
+    "kind": "pc",
+    "x": 860,
+    "y": 370,
+    "config": {
+     "ip": "50.50.50.10",
+     "mask": "255.255.255.0",
+     "gateway": "50.50.50.1"
+    }
+   }
+  ],
+  "links": [
+   {
+    "a": "Router0:GigabitEthernet0/1",
+    "b": "SW1:FastEthernet0/1"
+   },
+   {
+    "a": "SW1:FastEthernet0/2",
+    "b": "SW2:FastEthernet0/1"
+   },
+   {
+    "a": "SW1:FastEthernet0/3",
+    "b": "SW2:FastEthernet0/2"
+   },
+   {
+    "a": "SW1:FastEthernet0/4",
+    "b": "SW2:FastEthernet0/3"
+   },
+   {
+    "a": "SW2:FastEthernet0/10",
+    "b": "PC1_10:FastEthernet0"
+   },
+   {
+    "a": "SW2:FastEthernet0/9",
+    "b": "PC1_20:FastEthernet0"
+   },
+   {
+    "a": "SW2:FastEthernet0/7",
+    "b": "PC1_30:FastEthernet0"
+   },
+   {
+    "a": "Router0:GigabitEthernet0/0",
+    "b": "Router1:GigabitEthernet0/0"
+   },
+   {
+    "a": "Router1:GigabitEthernet0/1",
+    "b": "Router2:GigabitEthernet0/0"
+   },
+   {
+    "a": "Router1:GigabitEthernet0/2",
+    "b": "Router3:GigabitEthernet0/0"
+   },
+   {
+    "a": "Router3:GigabitEthernet0/2",
+    "b": "Server_DHCP:GigabitEthernet0/0"
+   },
+   {
+    "a": "Router3:GigabitEthernet0/1",
+    "b": "SW_Root:GigabitEthernet0/1"
+   },
+   {
+    "a": "SW_Root:FastEthernet0/1",
+    "b": "PC_101:FastEthernet0"
+   },
+   {
+    "a": "SW_Root:FastEthernet0/4",
+    "b": "PC_404:FastEthernet0"
+   },
+   {
+    "a": "Router2:GigabitEthernet0/1",
+    "b": "Prahova:GigabitEthernet0/0"
+   },
+   {
+    "a": "Prahova:GigabitEthernet0/1",
+    "b": "Iasi:GigabitEthernet0/0"
+   },
+   {
+    "a": "Prahova:GigabitEthernet0/2",
+    "b": "PC_Prahova:FastEthernet0"
+   },
+   {
+    "a": "Iasi:GigabitEthernet0/1",
+    "b": "PC_Iasi:FastEthernet0"
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "Debug Cluster: VLAN + PORT",
+   "points": 25,
+   "text": "În cluster-ul VLAN + PORT, calculatoarele nu pot comunica între ele. Verificați configurațiile switch-urilor și ale router-ului și corectați orice problemă legată de VLAN-uri, trunk-uri, EtherChannel și Router-on-a-Stick, astfel încât comunicația să fie funcțională între toate calculatoarele.\n\nFiecare VLAN corespunde unui spațiu de adrese și are un nume, conform asocierilor de mai jos:\n- VLAN 10 - 10.10.10.0/24, nume: unu - `PC1_10`\n- VLAN 20 - 20.20.20.0/24, nume: doi - `PC1_20`\n- VLAN 30 - 30.30.30.0/24, nume: trei - `PC1_30`\n\nEtherChannel-ul (grupul 1 pe ambele switch-uri) conține doar porturile dintre `SW1` și `SW2`; portul spre `Router0` nu face parte din el.\n\nAtenție! Nu aveți voie să modificați niciun IP și nicio mască de pe niciun dispozitiv.",
+   "hints": [
+    "Comparați `show vlan brief`, `show interfaces trunk` și `show etherchannel summary` pe cele două switch-uri.",
+    "Capetele unui EtherChannel trebuie să folosească același protocol: PAgP (`desirable`/`auto`) sau LACP (`active`/`passive`).",
+    "La `Router0`, scoateți întâi ambele încapsulări greșite (`no encapsulation dot1Q ...`), apoi puneți-le pe cele corecte împreună cu aceleași adrese IP."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "vlan 20",
+     "has": "name doi",
+     "desc": "SW1: lipsește VLAN 20 cu numele doi"
+    },
+    {
+     "type": "etherchannel",
+     "device": "SW1",
+     "group": 1,
+     "ports": [
+      "FastEthernet0/2",
+      "FastEthernet0/3",
+      "FastEthernet0/4"
+     ]
+    },
+    {
+     "type": "etherchannel",
+     "device": "SW2",
+     "group": 1,
+     "ports": [
+      "FastEthernet0/1",
+      "FastEthernet0/2",
+      "FastEthernet0/3"
+     ]
+    },
+    {
+     "type": "config",
+     "device": "SW1",
+     "section": "interface FastEthernet0/1",
+     "lacks": "channel-group 1 mode desirable",
+     "desc": "SW1 Fa0/1: portul spre Router0 nu face parte din EtherChannel"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "section": "interface FastEthernet0/7",
+     "has": "switchport access vlan 30",
+     "desc": "SW2 Fa0/7: PC1_30 trebuie să fie în VLAN 30"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "section": "interface FastEthernet0/9",
+     "has": "switchport access vlan 20",
+     "desc": "SW2 Fa0/9: PC1_20 trebuie să fie în VLAN 20"
+    },
+    {
+     "type": "config",
+     "device": "SW2",
+     "section": "interface FastEthernet0/10",
+     "has": "switchport access vlan 10",
+     "desc": "SW2 Fa0/10: PC1_10 trebuie să fie în VLAN 10"
+    },
+    {
+     "type": "config",
+     "device": "Router0",
+     "section": "interface GigabitEthernet0/1.10",
+     "matches": "^encapsulation dot1Q 10$",
+     "desc": "Router0 Gi0/1.10: încapsularea trebuie să corespundă VLAN-ului 10"
+    },
+    {
+     "type": "config",
+     "device": "Router0",
+     "section": "interface GigabitEthernet0/1.20",
+     "matches": "^encapsulation dot1Q 20$",
+     "desc": "Router0 Gi0/1.20: încapsularea trebuie să corespundă VLAN-ului 20"
+    },
+    {
+     "type": "config",
+     "device": "Router0",
+     "section": "interface GigabitEthernet0/1.30",
+     "matches": "^encapsulation dot1Q 30$",
+     "desc": "Router0 Gi0/1.30: încapsularea trebuie să corespundă VLAN-ului 30"
+    },
+    {
+     "type": "ping",
+     "from": "PC1_10",
+     "to": "PC1_20",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC1_10",
+     "to": "PC1_30",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC1_20",
+     "to": "PC1_30",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "SW1": [
+     "enable",
+     "configure terminal",
+     "vlan 20",
+     "name doi",
+     "exit",
+     "interface FastEthernet0/1",
+     "no channel-group",
+     "switchport mode trunk",
+     "interface range FastEthernet0/2 - 4",
+     "switchport mode trunk",
+     "channel-group 1 mode desirable",
+     "interface Port-channel1",
+     "switchport mode trunk",
+     "end",
+     "write memory"
+    ],
+    "SW2": [
+     "enable",
+     "configure terminal",
+     "interface FastEthernet0/7",
+     "switchport access vlan 30",
+     "interface FastEthernet0/9",
+     "switchport access vlan 20",
+     "interface FastEthernet0/10",
+     "switchport access vlan 10",
+     "interface range FastEthernet0/1 - 3",
+     "no channel-group",
+     "channel-group 1 mode auto",
+     "interface Port-channel1",
+     "switchport mode trunk",
+     "end",
+     "write memory"
+    ],
+    "Router0": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/1.10",
+     "no encapsulation dot1Q 30",
+     "interface GigabitEthernet0/1.30",
+     "no encapsulation dot1Q 10",
+     "interface GigabitEthernet0/1.10",
+     "encapsulation dot1Q 10",
+     "ip address 10.10.10.1 255.255.255.0",
+     "interface GigabitEthernet0/1.30",
+     "encapsulation dot1Q 30",
+     "ip address 30.30.30.1 255.255.255.0",
+     "end",
+     "write memory"
+    ]
+   }
+  },
+  {
+   "id": "t2",
+   "title": "Debug Root",
+   "points": 25,
+   "text": "În Root, calculatoarele ar trebui să își asigneze IP-urile corecte automat după ce se activează DHCP-ul pe ele, dar acest lucru nu se întâmplă. Verificați configurațiile DHCP astfel încât să permită clienților să obțină adrese IP valide, apoi activați DHCP pe `PC_101` și `PC_404`.\n\nServer-ul va folosi pool-urile de adrese pentru fiecare VLAN conform următorului model:\n- VLAN 101 - 100.100.100.0/24, nume: `POOL_101`\n- VLAN 202 - 110.110.110.0/24, nume: `POOL_202`\n- VLAN 303 - 120.120.120.0/24, nume: `POOL_303`\n- VLAN 404 - 130.130.130.0/24, nume: `POOL_404`\n\nGateway-ul fiecărui VLAN este prima adresă din rețea, configurată pe `Router3`.\n\nAtenție! Nu aveți voie să configurați manual niciun IP și nicio mască pe niciun dispozitiv.",
+   "hints": [
+    "Serverul DHCP este în altă rețea decât clienții: pe fiecare subinterfață a lui `Router3` e nevoie de `ip helper-address`.",
+    "Verificați starea interfețelor dintre `Router3` și `Server_DHCP` și dacă serverul știe drumul înapoi spre clienți.",
+    "Comparați fiecare pool (rețea, mască, default-router) cu tabelul din enunț."
+   ],
+   "checks": [
+    {
+     "type": "pcip",
+     "device": "PC_101",
+     "inSubnet": "100.100.100.0/24",
+     "gateway": "100.100.100.1"
+    },
+    {
+     "type": "pcip",
+     "device": "PC_404",
+     "inSubnet": "130.130.130.0/24",
+     "gateway": "130.130.130.1"
+    },
+    {
+     "type": "ping",
+     "from": "PC_101",
+     "to": "PC_404",
+     "expect": true
+    },
+    {
+     "type": "config",
+     "device": "Server_DHCP",
+     "section": "ip dhcp pool POOL_101",
+     "has": "network 100.100.100.0 255.255.255.0",
+     "desc": "Server_DHCP: POOL_101 trebuie să folosească rețeaua 100.100.100.0/24"
+    },
+    {
+     "type": "config",
+     "device": "Server_DHCP",
+     "section": "ip dhcp pool POOL_101",
+     "has": "default-router 100.100.100.1",
+     "desc": "Server_DHCP: default-router greșit în POOL_101"
+    },
+    {
+     "type": "config",
+     "device": "Router3",
+     "section": "interface GigabitEthernet0/1.101",
+     "has": "ip helper-address 170.170.170.2",
+     "desc": "Router3 Gi0/1.101: cererile DHCP nu sunt retransmise către server"
+    },
+    {
+     "type": "config",
+     "device": "Server_DHCP",
+     "section": "ip dhcp pool POOL_202",
+     "has": "network 110.110.110.0 255.255.255.0",
+     "desc": "Server_DHCP: POOL_202 trebuie să folosească rețeaua 110.110.110.0/24"
+    },
+    {
+     "type": "config",
+     "device": "Server_DHCP",
+     "section": "ip dhcp pool POOL_202",
+     "has": "default-router 110.110.110.1",
+     "desc": "Server_DHCP: default-router greșit în POOL_202"
+    },
+    {
+     "type": "config",
+     "device": "Router3",
+     "section": "interface GigabitEthernet0/1.202",
+     "has": "ip helper-address 170.170.170.2",
+     "desc": "Router3 Gi0/1.202: cererile DHCP nu sunt retransmise către server"
+    },
+    {
+     "type": "config",
+     "device": "Server_DHCP",
+     "section": "ip dhcp pool POOL_303",
+     "has": "network 120.120.120.0 255.255.255.0",
+     "desc": "Server_DHCP: POOL_303 trebuie să folosească rețeaua 120.120.120.0/24"
+    },
+    {
+     "type": "config",
+     "device": "Server_DHCP",
+     "section": "ip dhcp pool POOL_303",
+     "has": "default-router 120.120.120.1",
+     "desc": "Server_DHCP: default-router greșit în POOL_303"
+    },
+    {
+     "type": "config",
+     "device": "Router3",
+     "section": "interface GigabitEthernet0/1.303",
+     "has": "ip helper-address 170.170.170.2",
+     "desc": "Router3 Gi0/1.303: cererile DHCP nu sunt retransmise către server"
+    },
+    {
+     "type": "config",
+     "device": "Server_DHCP",
+     "section": "ip dhcp pool POOL_404",
+     "has": "network 130.130.130.0 255.255.255.0",
+     "desc": "Server_DHCP: POOL_404 trebuie să folosească rețeaua 130.130.130.0/24"
+    },
+    {
+     "type": "config",
+     "device": "Server_DHCP",
+     "section": "ip dhcp pool POOL_404",
+     "has": "default-router 130.130.130.1",
+     "desc": "Server_DHCP: default-router greșit în POOL_404"
+    },
+    {
+     "type": "config",
+     "device": "Router3",
+     "section": "interface GigabitEthernet0/1.404",
+     "has": "ip helper-address 170.170.170.2",
+     "desc": "Router3 Gi0/1.404: cererile DHCP nu sunt retransmise către server"
+    }
+   ],
+   "solution": {
+    "Router3": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/2",
+     "no shutdown",
+     "interface GigabitEthernet0/1.101",
+     "ip helper-address 170.170.170.2",
+     "interface GigabitEthernet0/1.202",
+     "ip helper-address 170.170.170.2",
+     "interface GigabitEthernet0/1.303",
+     "ip helper-address 170.170.170.2",
+     "interface GigabitEthernet0/1.404",
+     "ip helper-address 170.170.170.2",
+     "end",
+     "write memory"
+    ],
+    "Server_DHCP": [
+     "enable",
+     "configure terminal",
+     "ip route 0.0.0.0 0.0.0.0 170.170.170.1",
+     "interface GigabitEthernet0/0",
+     "no shutdown",
+     "exit",
+     "ip dhcp pool POOL_101",
+     "no default-router 112.112.112.1",
+     "default-router 100.100.100.1",
+     "exit",
+     "ip dhcp pool POOL_202",
+     "network 110.110.110.0 255.255.255.0",
+     "exit",
+     "ip dhcp pool POOL_303",
+     "network 120.120.120.0 255.255.255.0",
+     "exit",
+     "ip dhcp pool POOL_404",
+     "network 130.130.130.0 255.255.255.0",
+     "no default-router 172.16.3.129",
+     "default-router 130.130.130.1",
+     "end",
+     "write memory"
+    ],
+    "PC_101": [
+     "ip dhcp"
+    ],
+    "PC_404": [
+     "ip dhcp"
+    ]
+   }
+  },
+  {
+   "id": "t3",
+   "title": "Debug Cluster: OSPF",
+   "points": 25,
+   "text": "În cluster-ul OSPF, calculatoarele nu pot comunica între ele. Verificați configurațiile de OSPF de pe cele 3 routere (`Iasi`, `Prahova`, `Router2`) și corectați orice problemă legată de acestea, astfel încât să se poată trimite pachete între ele. Toate rețelele cluster-ului aparțin ariei 0.\n\nAtenție! Comunicarea trebuie să fie disponibilă și către `Router2` (rețeaua 220.220.220.0/24).\n\nAtenție! Nu aveți voie să modificați niciun IP și nicio mască de pe niciun dispozitiv.",
+   "hints": [
+    "Două routere devin vecine doar dacă interfețele comune sunt în aceeași arie.",
+    "Router ID-ul trebuie să fie unic în rețea.",
+    "Verificați cu `show ip protocols` ce rețele anunță fiecare router; pentru rețeaua 220.220.220.0/24 e nevoie de OSPF la ambele capete."
+   ],
+   "checks": [
+    {
+     "type": "neighbor",
+     "device": "Iasi",
+     "proto": "ospf",
+     "with": "Prahova"
+    },
+    {
+     "type": "neighbor",
+     "device": "Prahova",
+     "proto": "ospf",
+     "with": "Router2"
+    },
+    {
+     "type": "ping",
+     "from": "PC_Iasi",
+     "to": "PC_Prahova",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Iasi",
+     "to": "220.220.220.2",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Prahova",
+     "to": "220.220.220.2",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Iasi": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "no network 200.200.200.0 0.0.0.255 area 1",
+     "network 200.200.200.0 0.0.0.255 area 0",
+     "end",
+     "write memory"
+    ],
+    "Prahova": [
+     "enable",
+     "configure terminal",
+     "no router ospf 2",
+     "router ospf 1",
+     "router-id 2.2.2.2",
+     "network 50.50.50.0 0.0.0.255 area 0",
+     "network 200.200.200.0 0.0.0.255 area 0",
+     "network 220.220.220.0 0.0.0.255 area 0",
+     "end",
+     "write memory"
+    ],
+    "Router2": [
+     "enable",
+     "configure terminal",
+     "router ospf 1",
+     "network 220.220.220.0 0.0.0.255 area 0",
+     "end",
+     "write memory"
+    ]
+   }
+  },
+  {
+   "id": "t4",
+   "title": "Debug Rutare",
+   "points": 25,
+   "text": "În final, calculatoarele trebuie să comunice între ele în cadrul întregii topologii. Verificați pe toate routerele configurațiile de rutare statică astfel încât acest lucru să fie posibil.",
+   "hints": [
+    "Porniți de la un ping care eșuează și urmăriți-l cu `tracert`, router cu router, în ambele sensuri.",
+    "Next hop-ul unei rute statice trebuie să fie o adresă dintr-o rețea direct conectată.",
+    "Verificați `show ip route static` pe `Router0`, `Router1` și `Iasi`."
+   ],
+   "checks": [
+    {
+     "type": "ping",
+     "from": "PC1_10",
+     "to": "PC_Iasi",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC1_20",
+     "to": "PC_Iasi",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC1_30",
+     "to": "PC_Iasi",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC1_10",
+     "to": "PC_Prahova",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC1_30",
+     "to": "PC_Prahova",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC1_30",
+     "to": "PC_101",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_101",
+     "to": "PC_Iasi",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_404",
+     "to": "PC_Prahova",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC1_10",
+     "to": "220.220.220.1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_101",
+     "to": "220.220.220.1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Router0": [
+     "enable",
+     "configure terminal",
+     "ip route 50.50.50.0 255.255.255.0 140.140.140.2",
+     "no ip route 210.210.210.0 255.255.255.0 141.141.141.2",
+     "ip route 210.210.210.0 255.255.255.0 140.140.140.2",
+     "end",
+     "write memory"
+    ],
+    "Router1": [
+     "enable",
+     "configure terminal",
+     "ip route 30.30.30.0 255.255.255.0 140.140.140.1",
+     "no ip route 220.220.220.0 255.255.255.0 160.160.160.2",
+     "ip route 220.220.220.0 255.255.255.0 150.150.150.2",
+     "end",
+     "write memory"
+    ],
+    "Iasi": [
+     "enable",
+     "configure terminal",
+     "no ip route 10.10.10.0 255.255.255.0 200.200.210.2",
+     "ip route 10.10.10.0 255.255.255.0 200.200.200.2",
+     "no ip route 20.20.20.0 255.255.255.0 200.200.210.2",
+     "ip route 20.20.20.0 255.255.255.0 200.200.200.2",
+     "no ip route 30.30.30.0 255.255.255.0 200.200.210.2",
+     "ip route 30.30.30.0 255.255.255.0 200.200.200.2",
+     "end",
+     "write memory"
+    ]
+   }
+  }
+ ]
+}

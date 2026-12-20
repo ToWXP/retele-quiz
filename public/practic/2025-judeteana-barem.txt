@@ -1,0 +1,767 @@
+----Subiectul 1------
+
+====Router_Marvel1
+en
+conf t
+hostname Router_Marvel1
+banner motd #ACADNET2025#
+no ip domain-lookup
+exit
+write
+exit
+
+5pct
+
+=====Router_Marvel2
+en
+conf t
+hostname Router_Marvel2
+banner motd #ACADNET2025#
+no ip domain-lookup
+exit
+write
+exit
+
+5pct
+
+=====Router_Disney1
+en
+conf t
+hostname Router_Disney1
+banner motd #ACADNET2025#
+no ip domain-lookup
+exit
+write
+exit
+
+5pct
+
+=====Router_Disney2
+en
+conf t
+hostname Router_Disney2
+banner motd #ACADNET2025#
+no ip domain-lookup
+exit
+write
+exit
+
+5pct
+
+=====Router_Pixar
+en
+conf t
+hostname Router_Pixar
+banner motd #ACADNET2025#
+no ip domain-lookup
+exit
+write
+exit
+
+5pct
+
+
+=====Router_Rapunzel
+en
+conf t
+hostname Router_Rapunzel
+banner motd #ACADNET2025#
+no ip domain-lookup
+exit
+write
+exit
+
+5pct
+
+=====Router_Jasmin
+en
+conf t
+hostname Router_Jasmin
+banner motd #ACADNET2025#
+no ip domain-lookup
+exit
+write
+exit
+
+5pct
+
+=====Router_Aurora
+en
+conf t
+hostname Router_Aurora
+banner motd #ACADNET2025#
+no ip domain-lookup
+exit
+write
+exit
+
+5pct
+
+=====Router_Cars
+en
+conf t
+hostname Router_Cars
+banner motd #ACADNET2025#
+no ip domain-lookup
+exit
+write
+exit
+
+5pct
+
+TOTAL 45pct
+
+-------Subiectul 2-------
+
+
+Cars: 588	->	145.96.0.0/22 - 145.96.3.255/22
+Aurora:	159	->	145.96.4.0/24 - 145.96.4.255/24
+Rapunzel:80	->  145.96.5.0/25 - 145.96.5.127/25
+Jasmin:	67	->  145.96.5.128/25 - 145.96.5.255/25
+Wolverine: 42 -> 145.96.6.0/26 - 145.96.6.63/26
+Hulk: 36 ->	145.96.6.64/26 - 145.96.6.127/26
+Deadpool:20	-> 145.96.6.128/27 - 145.96.6.159/27
+Router_Marvel1 - Router_Marvel2: 2 -> 145.96.6.160/30 - 145.96.6.163/30	
+Router_Marvel2 - Router_Disney2: 2 -> 145.96.6.164/30 - 145.96.6.167/30	
+Router_Marvel2 - Router_Pixar: 2 ->	145.96.6.168/30 - 145.96.6.171/30
+Router_Disney2 - Router_Pixar: 2 ->	145.96.6.172/30	- 145.96.6.175/30
+Router_Disney2 - Router_Disney1: 2 -> 145.96.6.176/30 - 145.96.6.179/30
+Router_Disney1 - Router_Rapunzel: 2 -> 145.96.6.180/30 - 145.96.6.183/30
+Router_Disney1 - Router_Jasmin: 2 -> 145.96.6.184/30 - 145.96.6.187/30
+Router_Disney1 - Router_Aurora:	2 -> 145.96.6.188/30 - 145.96.6.191/30 
+Router_Rapunzel - Router_Jasmin: 2 -> 145.96.6.192/30 - 145.96.6.195/30
+Router_Jasmin - Router_Aurora: 2 ->	145.96.6.196/30	- 145.96.6.199/30
+Router_Pixar - Router_Cars:	2 -> 145.96.6.200/30 - 145.96.6.203/30
+
+
+-------Subiectul 3-----------
+
+Cluster DISNEY_STUDIO
+
+=====Router_Rapunzel
+en
+conf t
+int Gig0/0
+ip add 145.96.5.1 255.255.255.128
+no sh
+exit
+int Se0/3/0
+ip add 145.96.6.182 255.255.255.252
+no sh
+exit
+int Se0/3/1
+ip add 145.96.6.193 255.255.255.252
+no sh
+exit
+exit
+write
+exit
+
+30pct
+
+=====Router_Jasmin
+en
+conf t
+int Gig0/0
+ip add 145.96.5.129 255.255.255.128
+no sh
+exit
+int Se0/3/0
+ip add 145.96.6.194 255.255.255.252
+no sh
+exit
+int Se0/3/1
+ip add 145.96.6.197 255.255.255.252
+no sh
+exit
+int Se0/2/0
+ip add 145.96.6.186 255.255.255.252
+no sh
+exit
+exit
+write
+exit
+
+40pct
+
+======Router_Aurora
+en
+conf t
+int Gig0/0
+ip add 145.96.4.1 255.255.255.0
+no sh
+exit
+int Se0/3/0
+ip add 145.96.6.190 255.255.255.252
+no sh
+exit
+int Se0/3/1
+ip add 145.96.6.198 255.255.255.252
+no sh
+exit
+exit
+write
+exit
+
+30pct
+
+==========Router_Disney1
+en
+conf t
+int Se0/0/1
+ip add 145.96.6.177 255.255.255.252
+no sh
+exit
+int Se0/2/1
+ip add 145.96.6.185 255.255.255.252
+no sh
+exit
+int Se0/3/1
+ip add 145.96.6.189 255.255.255.252
+no sh
+exit
+int Se0/3/0
+ip add 145.96.6.181 255.255.255.252
+no sh
+exit
+exit
+write
+exit
+
+40pct
+
+
+Cluster PIXAR_STUDIO
+
+=======Router_Cars
+en
+conf t
+int Gig0/0
+ip add 145.96.0.1 255.255.252.0
+no sh
+int Se0/3/0
+ip add 145.96.6.201 255.255.255.252
+no sh
+exit
+exit
+write 
+exite
+
+20pct
+
+
+Root
+
+======Router_Pixar
+en
+conf t
+int Se0/3/0
+ip add 145.96.6.202 255.255.255.252
+no sh
+int Se0/1/1
+ip add 145.96.6.174 255.255.255.252
+no sh
+int Se0/3/1
+ip add 145.96.6.170 255.255.255.252
+no sh
+exit
+exit
+write
+exit
+
+30pct
+
+=====Router_Disney2
+en
+conf t
+int Se0/2/0
+ip add 145.96.6.178 255.255.255.252
+no sh
+int Se0/1/0
+ip add 145.96.6.173 255.255.255.252
+no sh
+int Se0/1/1
+ip add 145.96.6.166 255.255.255.252
+no sh
+exit
+exit
+write
+exit
+
+30pct
+
+========Router_Marvel2
+en
+conf t
+int Se0/0/1
+ip add 145.96.6.165 255.255.255.252
+no sh
+int Se0/3/0
+ip add 145.96.6.169 255.255.255.252
+no sh
+int Se0/0/0
+ip add 145.96.6.162 255.255.255.252
+no sh
+exit
+exit
+write
+exit
+
+30pct
+
+
+=====Router_Marvel1
+en
+conf t
+int Se0/0/0
+ip add 145.96.6.161 255.255.255.252
+no sh
+exit
+exit
+write
+exit
+
+10pct
+
+
+Statii: 70 pct => 5pct pe statie
+TOTAL:330
+
+
+------Subiectul 4------
+
+=====SW_Marvel1
+en
+conf t
+vlan 10
+name Deadpool
+vlan 20
+name Wolverine
+vlan 30
+name Hulk
+exit
+int range Fa0/1 - 3
+sw mo tr
+exit
+exit
+write
+exit
+
+15pct
+
+
+=====SW_Marvel2
+en
+conf t
+vlan 10
+name Deadpool
+vlan 20
+name Wolverine
+vlan 30
+name Hulk
+exit
+int range Fa0/1 - 3
+sw mo tr
+exit
+exit
+write
+exit
+
+15pct
+
+
+=====SW_Marvel3
+en
+conf t
+vlan 10
+name Deadpool
+vlan 20
+name Wolverine
+vlan 30
+name Hulk
+exit
+int range Fa0/4 - 5
+sw mo tr
+int range Fa0/1 - 3
+sw mo acc
+int Fa0/1
+sw acc vlan 10
+int Fa0/2
+sw acc vlan 20
+int Fa0/3
+sw acc vlan 30
+exit
+exit
+write
+exit
+
+22pct
+
+
+=====SW_Marvel4
+en
+conf t
+vlan 10
+name Deadpool
+vlan 20
+name Wolverine
+vlan 30
+name Hulk
+exit
+int range Fa0/1 - 3
+sw mo tr
+exit
+exit
+write
+exit
+
+15pct
+
+=====SW_Marvel5
+en
+conf t
+vlan 10
+name Deadpool
+vlan 20
+name Wolverine
+vlan 30
+name Hulk
+exit
+int Fa0/1
+sw mo tr
+int range Fa0/4 - 6
+sw mo acc
+int Fa0/6
+sw acc vlan 10
+int Fa0/5
+sw acc vlan 20
+int Fa0/4
+sw acc vlan 30
+exit
+exit
+write
+exit
+
+20pct
+
+=====SW_Marvel6
+en
+conf t
+vlan 10
+name Deadpool
+vlan 20
+name Wolverine
+vlan 30
+name Hulk
+exit
+int Fa0/1
+sw mo tr
+int range Fa0/4 - 6
+sw mo acc
+int Fa0/6
+sw acc vlan 10
+int Fa0/5
+sw acc vlan 20
+int Fa0/4
+sw acc vlan 30
+exit
+exit
+write
+exit
+
+17pct
+
+TOTAL: 104pct
+
+
+-------Subiectul 5---------
+====Router_Marvel1
+en
+conf t
+int Gig0/0.10
+encapsulation dot1q 10
+ip add 145.96.6.129 255.255.255.224	
+int Gig0/0.20
+encapsulation dot1q 20
+ip add 145.96.6.1 255.255.255.192
+int Gig0/0.30
+encapsulation dot1q 30
+ip add 145.96.6.65 255.255.255.192
+int Gig0/0
+no sh
+ex
+ex
+write
+ex
+
+53pct
+
+TOTAL: 53pct
+
+
+--------Subiectul 6--------
+
+=========Router_Marvel1
+en
+conf t
+ip dhcp excluded-address 145.96.6.129
+ip dhcp pool Deadpool
+network 145.96.6.128 255.255.255.224
+default-router 145.96.6.129
+ip dhcp excluded-address 145.96.6.1
+ip dhcp pool Wolverine
+network 145.96.6.0 255.255.255.192
+default-router 145.96.6.1
+ip dhcp excluded-address 145.96.6.65
+ip dhcp pool Hulk
+network 145.96.6.64 255.255.255.192
+default-router 145.96.6.65
+ex
+ex
+write
+ex
+
+75pct
+
+Statii: 27pct
+
+TOTAL: 102pct
+
+
+-------Subiectul 7----------
+
+=======SW_Cars1
+en
+conf t
+int range Fa0/1 - 3
+switchport mode trunk
+channel-group 1 mode desirable
+int range Fa0/8 - 10
+switchport mode trunk
+channel-group 2 mode desirable
+ex
+ex
+write
+ex
+
+94pct
+
+
+=======SW_Cars2
+en
+conf t
+int range Fa0/1 - 3
+switchport mode trunk
+channel-group 1 mode desirable
+int range Fa0/4 - 6
+switchport mode trunk
+channel-group 3 mode active
+ex
+ex
+write
+ex
+
+94pct
+
+=======SW_Cars3
+en
+conf t
+int range Fa0/4 - 6
+switchport mode trunk
+channel-group 3 mode active
+int range Fa0/8 - 10
+switchport mode trunk
+channel-group 2 mode desirable
+ex
+ex
+write
+ex
+
+94pct
+
+TOTAL: 282pct
+
+--------Subiectul 8-------
+======Router_Cars
+en
+conf t
+router ospf 25
+router-id 9.9.9.9
+network 145.96.0.0 0.0.3.255 area 0
+network 145.96.6.200 0.0.0.3 area 0
+ex
+ex
+write
+ex
+
+26pct
+
+=======Router_Pixar
+en
+conf t
+router ospf 25
+router-id 8.8.8.8
+network 145.96.6.172 0.0.0.3 area 0
+network 145.96.6.168 0.0.0.3 area 0
+network 145.96.6.200 0.0.0.3 area 0
+ex
+ex
+write
+ex
+
+36pct
+
+=======Router_Disney2
+en
+conf t
+router ospf 25
+router-id 3.3.3.3
+network 145.96.6.172 0.0.0.3 area 0
+network 145.96.6.164 0.0.0.3 area 0
+network 145.96.6.176 0.0.0.3 area 0
+ex
+ex
+write
+ex
+
+36pct
+
+=======Router_Disney1
+en
+conf t
+router ospf 25
+router-id 4.4.4.4
+network 145.96.6.180 0.0.0.3 area 0
+network 145.96.6.184 0.0.0.3 area 0
+network 145.96.6.188 0.0.0.3 area 0
+network 145.96.6.176 0.0.0.3 area 0
+ex
+ex
+write
+ex
+
+46pct
+
+=======Router_Rapunzel
+en
+conf t
+router ospf 25
+router-id 5.5.5.5
+network 145.96.6.180 0.0.0.3 area 0
+network 145.96.6.192 0.0.0.3 area 0
+network 145.96.5.0 0.0.0.127 area 0
+ex
+ex
+write
+ex
+
+36pct
+
+=======Router_Jasmin
+en
+conf t
+router ospf 25
+router-id 6.6.6.6
+network 145.96.6.184 0.0.0.3 area 0
+network 145.96.6.192 0.0.0.3 area 0
+network 145.96.6.196 0.0.0.3 area 0
+network 145.96.5.128 0.0.0.127 area 0
+ex
+ex
+write
+ex
+
+46pct
+
+=======Router_Aurora
+en
+conf t
+router ospf 25
+router-id 7.7.7.7
+network 145.96.6.188 0.0.0.3 area 0
+network 145.96.6.196 0.0.0.3 area 0
+network 145.96.4.0 0.0.0.255 area 0
+ex
+ex
+write
+ex
+
+36pct
+
+=======Router_Marvel2
+en
+conf t
+router ospf 25
+router-id 2.2.2.2
+network 145.96.6.164 0.0.0.3 area 0
+network 145.96.6.168 0.0.0.3 area 0
+network 145.96.6.160 0.0.0.3 area 0
+ex
+ex
+write
+ex
+
+36pct
+
+=======Router_Marvel1
+en
+conf t
+router ospf 25
+router-id 1.1.1.1
+network 145.96.6.0 0.0.0.63 area 0
+network 145.96.6.64 0.0.0.63 area 0
+network 145.96.6.128 0.0.0.31 area 0
+network 145.96.6.160 0.0.0.3 area 0
+ex
+ex
+write
+ex
+
+46pct
+
+TOTAL: 344pct
+
+
+--------Subiectul 9--------
+=======Router_Marvel1
+en
+conf t
+ip access-list extended Block-Marvel-to-Disney
+10 deny icmp 145.96.6.128 0.0.0.31 145.96.5.0 0.0.0.127
+20 deny icmp 145.96.6.0 0.0.0.63 145.96.5.128 0.0.0.127
+30 deny icmp 145.96.6.64 0.0.0.63 145.96.4.0 0.0.0.255
+100 permit icmp any any
+110 permit ip any any
+int Se0/0/0
+ip access-group Block-Marvel-to-Disney out
+ex
+ex
+write
+ex
+
+50pct
+
+TOTAL: 50pct
+
+
+--------Subiectul 10--------
+======Router_Cars
+en
+conf t
+ip domain-name ACADNET2025
+crypto key generate rsa general-keys modulus 1024 
+username elev password ACAD25
+ip ssh version 2 
+line vty 0 4 
+transport input ssh 
+login local
+exit
+exit
+write
+exit
+
+90pct
+
+TOTAL: 90pct
+
+TOTAL SUBIECTE: 1400pct

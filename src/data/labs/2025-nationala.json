@@ -1,0 +1,2039 @@
+{
+ "id": "2025-nationala",
+ "title": "Practic · Etapa națională 2025",
+ "source": "acadnet",
+ "stage": "nationala",
+ "year": 2025,
+ "difficulty": 3,
+ "durationMin": 120,
+ "topics": [
+  "m1-ipv6",
+  "m2-vlan",
+  "m2-intervlan",
+  "m2-dhcpv4",
+  "m2-dhcpv6",
+  "m2-fhrp",
+  "m2-statica",
+  "m2-securitate-switch",
+  "m2-ospf",
+  "m3-eigrp",
+  "m3-nat"
+ ],
+ "intro": "Un producător de procesoare grafice își leagă laboratorul de testare GPU, ferma AI și filiala OAI printr-o rețea core.\n\nEnunțul a fost reconstruit din baremul oficial. Topologia este redusă la dispozitivele reprezentative, iar unele adrese au fost adaptate la ea.\n\nHostname-urile și adresele IPv4 de mai jos sunt deja configurate:\n- `Core_R1`: `Gi0/0/1` `70.70.70.1/24` (server DHCP pentru `GPU_Gateway`, care primește `70.70.70.2`), `Se0/1/0` `162.199.26.1/30`; are și o rută statică spre `10.169.0.0/24`\n- `Distribution_R1`: `Se0/1/0` `162.199.26.2/30` (spre Core_R1), `Se0/1/1` `172.33.1.1/30` (spre R4), `Se0/2/0` `172.33.2.1/30` (spre R3)\n- `Distribution_R3`: `Gi0/0/0` `192.168.10.3/24`, `Se0/1/0` `172.33.2.2/30` (spre R1), `Se0/1/1` `172.33.2.5/30` (spre R4), `Loopback0` `155.190.63.6/29`\n- `Distribution_R4`: `Gi0/0/0` `192.168.10.2/24`, `Se0/1/0` `172.33.1.2/30` (spre R1), `Se0/1/1` `172.33.2.6/30` (spre R3)\n- `DHCP_Server`: `10.169.0.1/25`, gateway `10.169.0.126`\n- `AI_Server`: `192.168.10.10/24`, gateway `192.168.10.1`\n\nRețelele laboratorului GPU:\n- VLAN 101 `Corp_A`: `10.169.0.0/25`\n- VLAN 202 `Corp_B`: `10.169.0.128/26`\n- VLAN 303 `Corp_C`: `10.169.0.192/28`\n- VLAN 808 `Management`: `10.169.0.208/28`",
+ "topology": {
+  "devices": [
+   {
+    "id": "Core_R1",
+    "kind": "router",
+    "x": 150,
+    "y": 70,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "GigabitEthernet0/0/1",
+     "Serial0/1/0",
+     "Serial0/1/1"
+    ],
+    "startup": [
+     "hostname Core_R1",
+     "interface GigabitEthernet0/0/1",
+     "ip address 70.70.70.1 255.255.255.0",
+     "no shutdown",
+     "exit",
+     "interface Serial0/1/0",
+     "ip address 162.199.26.1 255.255.255.252",
+     "no shutdown",
+     "exit",
+     "ip dhcp excluded-address 70.70.70.1",
+     "ip dhcp pool GPU_Uplink",
+     "network 70.70.70.0 255.255.255.0",
+     "exit",
+     "ip route 10.169.0.0 255.255.255.0 70.70.70.2"
+    ]
+   },
+   {
+    "id": "GPU_Gateway",
+    "kind": "l3switch",
+    "x": 150,
+    "y": 200,
+    "startup": [
+     "hostname GPU_Gateway",
+     "interface GigabitEthernet1/0/1",
+     "no switchport",
+     "exit"
+    ]
+   },
+   {
+    "id": "GPU_SW5",
+    "kind": "switch",
+    "x": 150,
+    "y": 330,
+    "startup": [
+     "hostname GPU_SW5"
+    ]
+   },
+   {
+    "id": "DHCP_Server",
+    "kind": "server",
+    "x": 40,
+    "y": 460,
+    "config": {
+     "ip": "10.169.0.1",
+     "mask": "255.255.255.128",
+     "gateway": "10.169.0.126",
+     "services": []
+    }
+   },
+   {
+    "id": "PC_CorpA",
+    "kind": "pc",
+    "x": 150,
+    "y": 460
+   },
+   {
+    "id": "PC_CorpB",
+    "kind": "pc",
+    "x": 260,
+    "y": 460
+   },
+   {
+    "id": "Distribution_R1",
+    "kind": "router",
+    "x": 430,
+    "y": 70,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "Serial0/1/0",
+     "Serial0/1/1",
+     "Serial0/2/0"
+    ],
+    "startup": [
+     "hostname Distribution_R1",
+     "interface Serial0/1/0",
+     "ip address 162.199.26.2 255.255.255.252",
+     "no shutdown",
+     "exit",
+     "interface Serial0/1/1",
+     "ip address 172.33.1.1 255.255.255.252",
+     "no shutdown",
+     "exit",
+     "interface Serial0/2/0",
+     "ip address 172.33.2.1 255.255.255.252",
+     "no shutdown",
+     "exit"
+    ]
+   },
+   {
+    "id": "Distribution_R3",
+    "kind": "router",
+    "x": 320,
+    "y": 210,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "Serial0/1/0",
+     "Serial0/1/1"
+    ],
+    "startup": [
+     "hostname Distribution_R3",
+     "interface GigabitEthernet0/0/0",
+     "ip address 192.168.10.3 255.255.255.0",
+     "no shutdown",
+     "exit",
+     "interface Serial0/1/0",
+     "ip address 172.33.2.2 255.255.255.252",
+     "no shutdown",
+     "exit",
+     "interface Serial0/1/1",
+     "ip address 172.33.2.5 255.255.255.252",
+     "no shutdown",
+     "exit",
+     "interface Loopback0",
+     "ip address 155.190.63.6 255.255.255.248",
+     "no shutdown",
+     "exit"
+    ]
+   },
+   {
+    "id": "Distribution_R4",
+    "kind": "router",
+    "x": 540,
+    "y": 210,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "Serial0/1/0",
+     "Serial0/1/1",
+     "Serial0/2/0"
+    ],
+    "startup": [
+     "hostname Distribution_R4",
+     "interface GigabitEthernet0/0/0",
+     "ip address 192.168.10.2 255.255.255.0",
+     "standby 1 ip 192.168.10.1",
+     "standby 1 priority 150",
+     "no shutdown",
+     "exit",
+     "interface Serial0/1/0",
+     "ip address 172.33.1.2 255.255.255.252",
+     "no shutdown",
+     "exit",
+     "interface Serial0/1/1",
+     "ip address 172.33.2.6 255.255.255.252",
+     "no shutdown",
+     "exit"
+    ]
+   },
+   {
+    "id": "AI_Farm_SW",
+    "kind": "switch",
+    "x": 430,
+    "y": 340,
+    "startup": [
+     "hostname AI_Farm_SW"
+    ]
+   },
+   {
+    "id": "AI_Server",
+    "kind": "server",
+    "x": 430,
+    "y": 460,
+    "config": {
+     "ip": "192.168.10.10",
+     "mask": "255.255.255.0",
+     "gateway": "192.168.10.1",
+     "services": [
+      "http"
+     ]
+    }
+   },
+   {
+    "id": "OAI_DevR1",
+    "kind": "router",
+    "x": 710,
+    "y": 210,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "Serial0/1/0",
+     "Serial0/1/1"
+    ],
+    "startup": [
+     "hostname OAI_DevR1"
+    ]
+   },
+   {
+    "id": "OAI_UPSR1",
+    "kind": "router",
+    "x": 890,
+    "y": 210,
+    "interfaces": [
+     "GigabitEthernet0/0/0",
+     "Serial0/1/0"
+    ],
+    "startup": [
+     "hostname OAI_UPSR1"
+    ]
+   },
+   {
+    "id": "PC_Dev",
+    "kind": "pc",
+    "x": 710,
+    "y": 340
+   },
+   {
+    "id": "PC_UPS",
+    "kind": "pc",
+    "x": 890,
+    "y": 340
+   }
+  ],
+  "links": [
+   {
+    "a": "Core_R1:GigabitEthernet0/0/1",
+    "b": "GPU_Gateway:GigabitEthernet1/0/1"
+   },
+   {
+    "a": "GPU_Gateway:GigabitEthernet1/0/2",
+    "b": "GPU_SW5:FastEthernet0/1"
+   },
+   {
+    "a": "GPU_SW5:FastEthernet0/2",
+    "b": "DHCP_Server:FastEthernet0"
+   },
+   {
+    "a": "GPU_SW5:FastEthernet0/3",
+    "b": "PC_CorpA:FastEthernet0"
+   },
+   {
+    "a": "GPU_SW5:FastEthernet0/4",
+    "b": "PC_CorpB:FastEthernet0"
+   },
+   {
+    "a": "Core_R1:Serial0/1/0",
+    "b": "Distribution_R1:Serial0/1/0"
+   },
+   {
+    "a": "Distribution_R1:Serial0/2/0",
+    "b": "Distribution_R3:Serial0/1/0"
+   },
+   {
+    "a": "Distribution_R1:Serial0/1/1",
+    "b": "Distribution_R4:Serial0/1/0"
+   },
+   {
+    "a": "Distribution_R3:Serial0/1/1",
+    "b": "Distribution_R4:Serial0/1/1"
+   },
+   {
+    "a": "Distribution_R3:GigabitEthernet0/0/0",
+    "b": "AI_Farm_SW:FastEthernet0/1"
+   },
+   {
+    "a": "Distribution_R4:GigabitEthernet0/0/0",
+    "b": "AI_Farm_SW:FastEthernet0/2"
+   },
+   {
+    "a": "AI_Farm_SW:FastEthernet0/3",
+    "b": "AI_Server:FastEthernet0"
+   },
+   {
+    "a": "Distribution_R4:Serial0/2/0",
+    "b": "OAI_DevR1:Serial0/1/0"
+   },
+   {
+    "a": "OAI_DevR1:Serial0/1/1",
+    "b": "OAI_UPSR1:Serial0/1/0"
+   },
+   {
+    "a": "OAI_DevR1:GigabitEthernet0/0/0",
+    "b": "PC_Dev:FastEthernet0"
+   },
+   {
+    "a": "OAI_UPSR1:GigabitEthernet0/0/0",
+    "b": "PC_UPS:FastEthernet0"
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "VLAN-uri și trunk în laboratorul GPU",
+   "points": 10,
+   "text": "Pe `GPU_SW5` și `GPU_Gateway` creați VLAN-urile 101 `Corp_A`, 202 `Corp_B`, 303 `Corp_C`, 808 `Management`, 99 `Native` și 999 `Unused`.\n\nLegătura dintre ele (`GPU_SW5` `Fa0/1`, `GPU_Gateway` `Gi1/0/2`) este trunk static, cu VLAN nativ 99 și numai VLAN-urile 101, 202, 303 și 808 permise.\n\nPorturi de acces pe `GPU_SW5`: `Fa0/2` și `Fa0/3` în VLAN 101, `Fa0/4` în VLAN 202, `Fa0/5` în VLAN 303, `Fa0/6` în VLAN 808.",
+   "hints": [
+    "VLAN-ul nativ trebuie să fie același la ambele capete ale trunk-ului.",
+    "`switchport trunk allowed vlan 101,202,303,808` înlocuiește lista întreagă."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "vlan 101",
+     "has": "name Corp_A"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "vlan 202",
+     "has": "name Corp_B"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "vlan 303",
+     "has": "name Corp_C"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "vlan 808",
+     "has": "name Management"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "vlan 99",
+     "has": "name Native"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "vlan 999",
+     "has": "name Unused"
+    },
+    {
+     "type": "config",
+     "device": "GPU_Gateway",
+     "section": "vlan 101",
+     "has": "name Corp_A"
+    },
+    {
+     "type": "config",
+     "device": "GPU_Gateway",
+     "section": "vlan 202",
+     "has": "name Corp_B"
+    },
+    {
+     "type": "config",
+     "device": "GPU_Gateway",
+     "section": "vlan 303",
+     "has": "name Corp_C"
+    },
+    {
+     "type": "config",
+     "device": "GPU_Gateway",
+     "section": "vlan 808",
+     "has": "name Management"
+    },
+    {
+     "type": "config",
+     "device": "GPU_Gateway",
+     "section": "vlan 99",
+     "has": "name Native"
+    },
+    {
+     "type": "config",
+     "device": "GPU_Gateway",
+     "section": "vlan 999",
+     "has": "name Unused"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/1",
+     "has": "switchport mode trunk"
+    },
+    {
+     "type": "config",
+     "device": "GPU_Gateway",
+     "section": "interface GigabitEthernet1/0/2",
+     "has": "switchport mode trunk"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/1",
+     "has": "switchport trunk native vlan 99"
+    },
+    {
+     "type": "config",
+     "device": "GPU_Gateway",
+     "section": "interface GigabitEthernet1/0/2",
+     "has": "switchport trunk native vlan 99"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/1",
+     "has": "switchport trunk allowed vlan 101,202,303,808"
+    },
+    {
+     "type": "config",
+     "device": "GPU_Gateway",
+     "section": "interface GigabitEthernet1/0/2",
+     "has": "switchport trunk allowed vlan 101,202,303,808"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport access vlan 101"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport access vlan 101"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport access vlan 202"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport access vlan 303"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/6",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/6",
+     "has": "switchport access vlan 808"
+    }
+   ],
+   "solution": {
+    "GPU_SW5": [
+     "enable",
+     "configure terminal",
+     "vlan 101",
+     "name Corp_A",
+     "exit",
+     "vlan 202",
+     "name Corp_B",
+     "exit",
+     "vlan 303",
+     "name Corp_C",
+     "exit",
+     "vlan 808",
+     "name Management",
+     "exit",
+     "vlan 99",
+     "name Native",
+     "exit",
+     "vlan 999",
+     "name Unused",
+     "exit",
+     "interface fa0/1",
+     "switchport mode trunk",
+     "switchport trunk native vlan 99",
+     "switchport trunk allowed vlan 101,202,303,808",
+     "exit",
+     "interface fa0/2",
+     "switchport mode access",
+     "switchport access vlan 101",
+     "exit",
+     "interface fa0/3",
+     "switchport mode access",
+     "switchport access vlan 101",
+     "exit",
+     "interface fa0/4",
+     "switchport mode access",
+     "switchport access vlan 202",
+     "exit",
+     "interface fa0/5",
+     "switchport mode access",
+     "switchport access vlan 303",
+     "exit",
+     "interface fa0/6",
+     "switchport mode access",
+     "switchport access vlan 808",
+     "exit",
+     "end"
+    ],
+    "GPU_Gateway": [
+     "enable",
+     "configure terminal",
+     "vlan 101",
+     "name Corp_A",
+     "exit",
+     "vlan 202",
+     "name Corp_B",
+     "exit",
+     "vlan 303",
+     "name Corp_C",
+     "exit",
+     "vlan 808",
+     "name Management",
+     "exit",
+     "vlan 99",
+     "name Native",
+     "exit",
+     "vlan 999",
+     "name Unused",
+     "exit",
+     "interface GigabitEthernet1/0/2",
+     "switchport mode trunk",
+     "switchport trunk native vlan 99",
+     "switchport trunk allowed vlan 101,202,303,808",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t2",
+   "title": "Securizarea porturilor de acces",
+   "points": 8,
+   "text": "Pe `GPU_SW5`:\n- porturile nefolosite `Fa0/7 - 24` și `Gi0/1 - 2` devin porturi de acces în VLAN 999 și sunt oprite administrativ;\n- pe `Fa0/3 - 5` activați port security cu maximum 3 adrese MAC, învățate sticky; la încălcare portul se oprește (shutdown).",
+   "hints": [
+    "Port security funcționează doar pe porturi cu mod static (access sau trunk).",
+    "Fără comanda simplă `switchport port-security`, celelalte opțiuni nu au efect.",
+    "Modul `shutdown` este cel implicit la încălcare."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/7",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/7",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/7",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/8",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/8",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/8",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/9",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/9",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/9",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/10",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/10",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/10",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/11",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/11",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/11",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/12",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/12",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/12",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/13",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/13",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/13",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/14",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/14",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/14",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/15",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/15",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/15",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/16",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/16",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/16",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/17",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/17",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/17",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/18",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/18",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/18",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/19",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/19",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/19",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/20",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/20",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/20",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/21",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/21",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/21",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/22",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/22",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/22",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/23",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/23",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/23",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/24",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/24",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/24",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface GigabitEthernet0/1",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface GigabitEthernet0/1",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface GigabitEthernet0/1",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface GigabitEthernet0/2",
+     "has": "switchport mode access"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface GigabitEthernet0/2",
+     "has": "switchport access vlan 999"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface GigabitEthernet0/2",
+     "has": "shutdown"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport port-security"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport port-security maximum 3"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport port-security mac-address sticky"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/3",
+     "lacks": "switchport port-security violation restrict",
+     "desc": "Fa0/3: reacția la încălcare trebuie să fie shutdown."
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/3",
+     "lacks": "switchport port-security violation protect",
+     "desc": "Fa0/3: reacția la încălcare trebuie să fie shutdown."
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport port-security"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport port-security maximum 3"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport port-security mac-address sticky"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/4",
+     "lacks": "switchport port-security violation restrict",
+     "desc": "Fa0/4: reacția la încălcare trebuie să fie shutdown."
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/4",
+     "lacks": "switchport port-security violation protect",
+     "desc": "Fa0/4: reacția la încălcare trebuie să fie shutdown."
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport port-security"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport port-security maximum 3"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport port-security mac-address sticky"
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/5",
+     "lacks": "switchport port-security violation restrict",
+     "desc": "Fa0/5: reacția la încălcare trebuie să fie shutdown."
+    },
+    {
+     "type": "config",
+     "device": "GPU_SW5",
+     "section": "interface FastEthernet0/5",
+     "lacks": "switchport port-security violation protect",
+     "desc": "Fa0/5: reacția la încălcare trebuie să fie shutdown."
+    }
+   ],
+   "solution": {
+    "GPU_SW5": [
+     "enable",
+     "configure terminal",
+     "interface range fa0/7 - 24, gi0/1 - 2",
+     "switchport mode access",
+     "switchport access vlan 999",
+     "shutdown",
+     "exit",
+     "interface range fa0/3 - 5",
+     "switchport port-security",
+     "switchport port-security maximum 3",
+     "switchport port-security mac-address sticky",
+     "switchport port-security violation shutdown",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t3",
+   "title": "Rutare pe GPU_Gateway",
+   "points": 9,
+   "text": "Pe `GPU_Gateway`:\n- activați rutarea IPv4;\n- creați interfețele `Vlan101`, `Vlan202`, `Vlan303` și `Vlan808`, fiecare cu ultima adresă utilizabilă din subrețeaua ei;\n- `Gi1/0/1` (port rutat, spre `Core_R1`) primește adresa prin DHCP;\n- adăugați o rută statică implicită către `70.70.70.1`.",
+   "hints": [
+    "Un switch de nivel 3 nu rutează până nu primește `ip routing`.",
+    "Ultimele adrese: `.126`, `.190`, `.206` și `.222`.",
+    "Ruta implicită: `ip route 0.0.0.0 0.0.0.0 70.70.70.1`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "GPU_Gateway",
+     "has": "ip routing"
+    },
+    {
+     "type": "config",
+     "device": "GPU_Gateway",
+     "section": "interface Vlan101",
+     "has": "ip address 10.169.0.126 255.255.255.128"
+    },
+    {
+     "type": "config",
+     "device": "GPU_Gateway",
+     "section": "interface Vlan202",
+     "has": "ip address 10.169.0.190 255.255.255.192"
+    },
+    {
+     "type": "config",
+     "device": "GPU_Gateway",
+     "section": "interface Vlan303",
+     "has": "ip address 10.169.0.206 255.255.255.240"
+    },
+    {
+     "type": "config",
+     "device": "GPU_Gateway",
+     "section": "interface Vlan808",
+     "has": "ip address 10.169.0.222 255.255.255.240"
+    },
+    {
+     "type": "config",
+     "device": "GPU_Gateway",
+     "section": "interface GigabitEthernet1/0/1",
+     "has": "ip address dhcp"
+    },
+    {
+     "type": "config",
+     "device": "GPU_Gateway",
+     "has": "ip route 0.0.0.0 0.0.0.0 70.70.70.1"
+    },
+    {
+     "type": "ping",
+     "from": "GPU_Gateway",
+     "to": "162.199.26.1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "DHCP_Server",
+     "to": "10.169.0.126",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "DHCP_Server",
+     "to": "10.169.0.190",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "DHCP_Server",
+     "to": "10.169.0.206",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "DHCP_Server",
+     "to": "10.169.0.222",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "GPU_Gateway": [
+     "enable",
+     "configure terminal",
+     "ip routing",
+     "interface vlan 101",
+     "ip address 10.169.0.126 255.255.255.128",
+     "no shutdown",
+     "exit",
+     "interface vlan 202",
+     "ip address 10.169.0.190 255.255.255.192",
+     "no shutdown",
+     "exit",
+     "interface vlan 303",
+     "ip address 10.169.0.206 255.255.255.240",
+     "no shutdown",
+     "exit",
+     "interface vlan 808",
+     "ip address 10.169.0.222 255.255.255.240",
+     "no shutdown",
+     "exit",
+     "interface GigabitEthernet1/0/1",
+     "ip address dhcp",
+     "no shutdown",
+     "exit",
+     "ip route 0.0.0.0 0.0.0.0 70.70.70.1",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t4",
+   "title": "DHCP centralizat cu relay",
+   "points": 10,
+   "text": "Pe `DHCP_Server` activați serviciul DHCP și creați pool-urile (nume: gateway, adresa de start, mască, număr maxim de utilizatori):\n- `Corp_A`: `10.169.0.126`, `10.169.0.2`, `255.255.255.128`, 124\n- `Corp_B`: `10.169.0.190`, `10.169.0.129`, `255.255.255.192`, 61\n- `Corp_C`: `10.169.0.206`, `10.169.0.193`, `255.255.255.240`, 13\n- `Management`: `10.169.0.222`, `10.169.0.209`, `255.255.255.240`, 13\n\nPe `GPU_Gateway` configurați releul DHCP către `10.169.0.1` pentru VLAN-urile 202, 303 și 808. Setați `PC_CorpA` și `PC_CorpB` să primească adresa prin DHCP.",
+   "hints": [
+    "Cererile DHCP sunt broadcast și nu trec de un router fără `ip helper-address`.",
+    "VLAN 101 nu are nevoie de releu: serverul este în aceeași rețea.",
+    "Pe server: `dhcp on`, apoi, pentru fiecare rețea, `dhcp pool <nume> gateway <ip> dns <ip> start <ip> mask <mască> max <n>` (DNS `0.0.0.0`)."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "DHCP_Server",
+     "has": "dhcp on"
+    },
+    {
+     "type": "config",
+     "device": "DHCP_Server",
+     "matches": "^dhcp pool Corp_A gateway 10\\.169\\.0\\.126 dns \\S+ start 10\\.169\\.0\\.2 mask 255\\.255\\.255\\.128 max 124$",
+     "desc": "Pool-ul Corp_A lipsește sau are alte valori."
+    },
+    {
+     "type": "config",
+     "device": "DHCP_Server",
+     "matches": "^dhcp pool Corp_B gateway 10\\.169\\.0\\.190 dns \\S+ start 10\\.169\\.0\\.129 mask 255\\.255\\.255\\.192 max 61$",
+     "desc": "Pool-ul Corp_B lipsește sau are alte valori."
+    },
+    {
+     "type": "config",
+     "device": "DHCP_Server",
+     "matches": "^dhcp pool Corp_C gateway 10\\.169\\.0\\.206 dns \\S+ start 10\\.169\\.0\\.193 mask 255\\.255\\.255\\.240 max 13$",
+     "desc": "Pool-ul Corp_C lipsește sau are alte valori."
+    },
+    {
+     "type": "config",
+     "device": "DHCP_Server",
+     "matches": "^dhcp pool Management gateway 10\\.169\\.0\\.222 dns \\S+ start 10\\.169\\.0\\.209 mask 255\\.255\\.255\\.240 max 13$",
+     "desc": "Pool-ul Management lipsește sau are alte valori."
+    },
+    {
+     "type": "config",
+     "device": "GPU_Gateway",
+     "section": "interface Vlan202",
+     "has": "ip helper-address 10.169.0.1"
+    },
+    {
+     "type": "config",
+     "device": "GPU_Gateway",
+     "section": "interface Vlan303",
+     "has": "ip helper-address 10.169.0.1"
+    },
+    {
+     "type": "config",
+     "device": "GPU_Gateway",
+     "section": "interface Vlan808",
+     "has": "ip helper-address 10.169.0.1"
+    },
+    {
+     "type": "config",
+     "device": "PC_CorpA",
+     "has": "ip dhcp",
+     "desc": "PC_CorpA trebuie să folosească DHCP."
+    },
+    {
+     "type": "pcip",
+     "device": "PC_CorpA",
+     "inSubnet": "10.169.0.0/25",
+     "gateway": "10.169.0.126"
+    },
+    {
+     "type": "config",
+     "device": "PC_CorpB",
+     "has": "ip dhcp",
+     "desc": "PC_CorpB trebuie să folosească DHCP."
+    },
+    {
+     "type": "pcip",
+     "device": "PC_CorpB",
+     "inSubnet": "10.169.0.128/26",
+     "gateway": "10.169.0.190"
+    }
+   ],
+   "solution": {
+    "DHCP_Server": [
+     "dhcp on",
+     "dhcp pool Corp_A gateway 10.169.0.126 dns 0.0.0.0 start 10.169.0.2 mask 255.255.255.128 max 124",
+     "dhcp pool Corp_B gateway 10.169.0.190 dns 0.0.0.0 start 10.169.0.129 mask 255.255.255.192 max 61",
+     "dhcp pool Corp_C gateway 10.169.0.206 dns 0.0.0.0 start 10.169.0.193 mask 255.255.255.240 max 13",
+     "dhcp pool Management gateway 10.169.0.222 dns 0.0.0.0 start 10.169.0.209 mask 255.255.255.240 max 13"
+    ],
+    "GPU_Gateway": [
+     "enable",
+     "configure terminal",
+     "interface vlan 202",
+     "ip helper-address 10.169.0.1",
+     "exit",
+     "interface vlan 303",
+     "ip helper-address 10.169.0.1",
+     "exit",
+     "interface vlan 808",
+     "ip helper-address 10.169.0.1",
+     "exit",
+     "end"
+    ],
+    "PC_CorpA": [
+     "ip dhcp"
+    ],
+    "PC_CorpB": [
+     "ip dhcp"
+    ]
+   }
+  },
+  {
+   "id": "t5",
+   "title": "OSPF cu autentificare MD5",
+   "points": 11,
+   "text": "Configurați OSPF cu procesul 100, aria 0, între `Core_R1` și `Distribution_R1`, pe legătura serială dintre ele.\n- `Core_R1` are router ID `1.1.1.1` și anunță și rețeaua `70.70.70.0/24`, cu `Gi0/0/1` interfață pasivă.\n- Activați autentificarea message-digest pentru toată aria 0, pe ambele routere.\n- Pe ambele capete ale legăturii, cheia MD5 cu ID-ul 1 este `nvidiapower`.\n\nNu includeți în OSPF legăturile `172.33.x.x`.",
+   "hints": [
+    "Cheia se pune pe interfață: `ip ospf message-digest-key 1 md5 nvidiapower`.",
+    "Pentru toată aria: `area 0 authentication message-digest`, în modul `router ospf 100`.",
+    "Dacă vecinul nu apare, verificați că ID-ul și cheia sunt identice la ambele capete."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Core_R1",
+     "section": "router ospf 100",
+     "has": "router-id 1.1.1.1"
+    },
+    {
+     "type": "config",
+     "device": "Core_R1",
+     "section": "router ospf 100",
+     "matches": "^passive-interface (default|GigabitEthernet0/0/1)$",
+     "desc": "Gi0/0/1 de pe Core_R1 trebuie să fie interfață pasivă."
+    },
+    {
+     "type": "config",
+     "device": "Core_R1",
+     "section": "router ospf 100",
+     "has": "area 0 authentication message-digest"
+    },
+    {
+     "type": "config",
+     "device": "Core_R1",
+     "section": "interface Serial0/1/0",
+     "has": "ip ospf message-digest-key 1 md5 nvidiapower"
+    },
+    {
+     "type": "config",
+     "device": "Distribution_R1",
+     "section": "router ospf 100",
+     "has": "area 0 authentication message-digest"
+    },
+    {
+     "type": "config",
+     "device": "Distribution_R1",
+     "section": "interface Serial0/1/0",
+     "has": "ip ospf message-digest-key 1 md5 nvidiapower"
+    },
+    {
+     "type": "neighbor",
+     "device": "Core_R1",
+     "proto": "ospf",
+     "with": "Distribution_R1"
+    },
+    {
+     "type": "route",
+     "device": "Distribution_R1",
+     "prefix": "70.70.70.0/24",
+     "source": "O"
+    }
+   ],
+   "solution": {
+    "Core_R1": [
+     "enable",
+     "configure terminal",
+     "router ospf 100",
+     "router-id 1.1.1.1",
+     "passive-interface GigabitEthernet0/0/1",
+     "area 0 authentication message-digest",
+     "exit",
+     "interface GigabitEthernet0/0/1",
+     "ip ospf 100 area 0",
+     "exit",
+     "interface Serial0/1/0",
+     "ip ospf 100 area 0",
+     "ip ospf message-digest-key 1 md5 nvidiapower",
+     "end"
+    ],
+    "Distribution_R1": [
+     "enable",
+     "configure terminal",
+     "router ospf 100",
+     "area 0 authentication message-digest",
+     "exit",
+     "interface Serial0/1/0",
+     "ip ospf 100 area 0",
+     "ip ospf message-digest-key 1 md5 nvidiapower",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t6",
+   "title": "EIGRP în rețeaua de distribuție",
+   "points": 10,
+   "text": "Configurați EIGRP cu AS 100 pe `Distribution_R1`, `Distribution_R3` și `Distribution_R4`, fără sumarizare automată:\n- router ID: `11.11.11.11` pe R1, `33.33.33.33` pe R3, `44.44.44.44` pe R4;\n- anunțați legăturile seriale dintre cele trei routere (`172.33.1.0/30`, `172.33.2.0/30`, `172.33.2.4/30`);\n- `Distribution_R3` anunță și `155.190.63.0/29` (Loopback0).\n\nNu anunțați rețeaua privată `192.168.10.0/24` și nici legătura spre `Core_R1`.",
+   "hints": [
+    "Comanda `network` acceptă wildcard mask: `network 172.33.1.0 0.0.0.3`.",
+    "Verificați cu `show ip eigrp neighbors`: fiecare router trebuie să aibă doi vecini."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Distribution_R1",
+     "section": "router eigrp 100",
+     "has": "eigrp router-id 11.11.11.11"
+    },
+    {
+     "type": "config",
+     "device": "Distribution_R1",
+     "section": "router eigrp 100",
+     "lacks": "auto-summary"
+    },
+    {
+     "type": "config",
+     "device": "Distribution_R3",
+     "section": "router eigrp 100",
+     "has": "eigrp router-id 33.33.33.33"
+    },
+    {
+     "type": "config",
+     "device": "Distribution_R3",
+     "section": "router eigrp 100",
+     "lacks": "auto-summary"
+    },
+    {
+     "type": "config",
+     "device": "Distribution_R4",
+     "section": "router eigrp 100",
+     "has": "eigrp router-id 44.44.44.44"
+    },
+    {
+     "type": "config",
+     "device": "Distribution_R4",
+     "section": "router eigrp 100",
+     "lacks": "auto-summary"
+    },
+    {
+     "type": "neighbor",
+     "device": "Distribution_R1",
+     "proto": "eigrp",
+     "with": "Distribution_R3"
+    },
+    {
+     "type": "neighbor",
+     "device": "Distribution_R1",
+     "proto": "eigrp",
+     "with": "Distribution_R4"
+    },
+    {
+     "type": "neighbor",
+     "device": "Distribution_R3",
+     "proto": "eigrp",
+     "with": "Distribution_R4"
+    },
+    {
+     "type": "route",
+     "device": "Distribution_R1",
+     "prefix": "155.190.63.0/29",
+     "source": "D"
+    },
+    {
+     "type": "route",
+     "device": "Distribution_R4",
+     "prefix": "155.190.63.0/29",
+     "source": "D"
+    },
+    {
+     "type": "ping",
+     "from": "Distribution_R1",
+     "to": "192.168.10.10",
+     "expect": false,
+     "desc": "Rețeaua privată 192.168.10.0/24 nu trebuie anunțată."
+    }
+   ],
+   "solution": {
+    "Distribution_R1": [
+     "enable",
+     "configure terminal",
+     "router eigrp 100",
+     "eigrp router-id 11.11.11.11",
+     "network 172.33.1.0 0.0.0.3",
+     "network 172.33.2.0 0.0.0.3",
+     "no auto-summary",
+     "end"
+    ],
+    "Distribution_R3": [
+     "enable",
+     "configure terminal",
+     "router eigrp 100",
+     "eigrp router-id 33.33.33.33",
+     "network 155.190.63.0 0.0.0.7",
+     "network 172.33.2.0 0.0.0.3",
+     "network 172.33.2.4 0.0.0.3",
+     "no auto-summary",
+     "end"
+    ],
+    "Distribution_R4": [
+     "enable",
+     "configure terminal",
+     "router eigrp 100",
+     "eigrp router-id 44.44.44.44",
+     "network 172.33.1.0 0.0.0.3",
+     "network 172.33.2.4 0.0.0.3",
+     "no auto-summary",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t7",
+   "title": "Redistribuire OSPF - EIGRP",
+   "points": 8,
+   "text": "Pe `Distribution_R1` redistribuiți reciproc rutele între OSPF 100 și EIGRP 100, inclusiv subrețelele, astfel încât `Core_R1` să ajungă la rețelele de distribuție, iar R3 și R4 la `70.70.70.0/24`. Alegeți voi valorile metricii inițiale pentru EIGRP.",
+   "hints": [
+    "EIGRP ignoră rutele OSPF redistribuite fără metrică: `redistribute ospf 100 metric 10000 100 255 1 1500`.",
+    "În OSPF, cuvântul `subnets` include și rețelele cu mască diferită de cea classful."
+   ],
+   "checks": [
+    {
+     "type": "route",
+     "device": "Core_R1",
+     "prefix": "155.190.63.0/29"
+    },
+    {
+     "type": "route",
+     "device": "Core_R1",
+     "prefix": "172.33.2.4/30"
+    },
+    {
+     "type": "route",
+     "device": "Distribution_R3",
+     "prefix": "70.70.70.0/24"
+    },
+    {
+     "type": "route",
+     "device": "Distribution_R4",
+     "prefix": "70.70.70.0/24"
+    },
+    {
+     "type": "ping",
+     "from": "Core_R1",
+     "to": "155.190.63.6",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "Distribution_R4",
+     "to": "70.70.70.1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Distribution_R1": [
+     "enable",
+     "configure terminal",
+     "router eigrp 100",
+     "redistribute ospf 100 metric 10000 100 255 1 1500",
+     "exit",
+     "router ospf 100",
+     "redistribute eigrp 100 subnets",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t8",
+   "title": "PAT pe Core_R1",
+   "points": 8,
+   "text": "Pe `Core_R1` configurați NAT cu supraîncărcare (PAT) pentru laboratorul GPU:\n- ACL-ul standard 10 permite `10.169.0.0/24`;\n- traducerea folosește adresa interfeței `Se0/1/0`;\n- `Gi0/0/1` este interfața inside, `Se0/1/0` interfața outside.",
+   "hints": [
+    "Cuvântul care permite mai multor stații să folosească aceeași adresă publică este `overload`.",
+    "Wildcard-ul pentru /24 este `0.0.0.255`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Core_R1",
+     "section": "interface GigabitEthernet0/0/1",
+     "has": "ip nat inside"
+    },
+    {
+     "type": "config",
+     "device": "Core_R1",
+     "section": "interface Serial0/1/0",
+     "has": "ip nat outside"
+    },
+    {
+     "type": "config",
+     "device": "Core_R1",
+     "has": "access-list 10 permit 10.169.0.0 0.0.0.255"
+    },
+    {
+     "type": "config",
+     "device": "Core_R1",
+     "has": "ip nat inside source list 10 interface Serial0/1/0 overload"
+    },
+    {
+     "type": "ping",
+     "from": "PC_CorpA",
+     "to": "172.33.1.2",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_CorpB",
+     "to": "172.33.2.2",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Core_R1": [
+     "enable",
+     "configure terminal",
+     "access-list 10 permit 10.169.0.0 0.0.0.255",
+     "ip nat inside source list 10 interface Serial0/1/0 overload",
+     "interface GigabitEthernet0/0/1",
+     "ip nat inside",
+     "exit",
+     "interface Serial0/1/0",
+     "ip nat outside",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t9",
+   "title": "HSRP pentru ferma AI",
+   "points": 6,
+   "text": "Ferma AI are gateway-ul virtual `192.168.10.1`, grupul HSRP 1, pe `Gi0/0/0` de la `Distribution_R3` și `Distribution_R4`. R4 are deja grupul configurat, dar cu o prioritate greșită.\n- Adăugați `Distribution_R3` în grup.\n- Readuceți prioritatea lui `Distribution_R4` la valoarea implicită.\n- Activați preempt pe ambele.\n\nLa final, `Distribution_R3` trebuie să fie routerul activ.",
+   "hints": [
+    "Prioritatea implicită este 100; `no standby 1 priority` revine la ea.",
+    "La prioritate egală câștigă adresa IP mai mare, aici R3.",
+    "Verificați cu `show standby brief`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Distribution_R3",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "standby 1 ip 192.168.10.1"
+    },
+    {
+     "type": "config",
+     "device": "Distribution_R3",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "standby 1 preempt"
+    },
+    {
+     "type": "config",
+     "device": "Distribution_R4",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "standby 1 ip 192.168.10.1"
+    },
+    {
+     "type": "config",
+     "device": "Distribution_R4",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "standby 1 preempt"
+    },
+    {
+     "type": "config",
+     "device": "Distribution_R4",
+     "section": "interface GigabitEthernet0/0/0",
+     "lacks": "standby 1 priority 150",
+     "desc": "Prioritatea lui Distribution_R4 nu a revenit la valoarea implicită."
+    },
+    {
+     "type": "ping",
+     "from": "AI_Server",
+     "to": "192.168.10.1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Distribution_R3": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0/0",
+     "standby 1 ip 192.168.10.1",
+     "standby 1 preempt",
+     "end"
+    ],
+    "Distribution_R4": [
+     "enable",
+     "configure terminal",
+     "interface GigabitEthernet0/0/0",
+     "no standby 1 priority",
+     "standby 1 preempt",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t10",
+   "title": "NAT cu pool pentru ferma AI",
+   "points": 7,
+   "text": "Pe `Distribution_R3` configurați PAT pentru `192.168.10.0/24`:\n- ACL-ul standard 1 permite rețeaua fermei;\n- pool-ul `AI-Farm-IP-Pool` conține `155.190.63.1` - `155.190.63.5`, masca `255.255.255.248`, folosit cu overload;\n- `Gi0/0/0` este inside, iar `Se0/1/0` și `Se0/1/1` sunt outside.\n\n`AI_Server` trebuie să ajungă la `70.70.70.1`.",
+   "hints": [
+    "`ip nat pool <nume> <prima> <ultima> netmask <mască>`.",
+    "Traficul serverului trece prin routerul HSRP activ, deci mai întâi R3 trebuie să fie activ."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Distribution_R3",
+     "has": "ip nat pool AI-Farm-IP-Pool 155.190.63.1 155.190.63.5 netmask 255.255.255.248"
+    },
+    {
+     "type": "config",
+     "device": "Distribution_R3",
+     "has": "access-list 1 permit 192.168.10.0 0.0.0.255"
+    },
+    {
+     "type": "config",
+     "device": "Distribution_R3",
+     "has": "ip nat inside source list 1 pool AI-Farm-IP-Pool overload"
+    },
+    {
+     "type": "config",
+     "device": "Distribution_R3",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "ip nat inside"
+    },
+    {
+     "type": "config",
+     "device": "Distribution_R3",
+     "section": "interface Serial0/1/0",
+     "has": "ip nat outside"
+    },
+    {
+     "type": "config",
+     "device": "Distribution_R3",
+     "section": "interface Serial0/1/1",
+     "has": "ip nat outside"
+    },
+    {
+     "type": "ping",
+     "from": "AI_Server",
+     "to": "70.70.70.1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Distribution_R3": [
+     "enable",
+     "configure terminal",
+     "ip nat pool AI-Farm-IP-Pool 155.190.63.1 155.190.63.5 netmask 255.255.255.248",
+     "access-list 1 permit 192.168.10.0 0.0.0.255",
+     "ip nat inside source list 1 pool AI-Farm-IP-Pool overload",
+     "interface GigabitEthernet0/0/0",
+     "ip nat inside",
+     "exit",
+     "interface Serial0/1/0",
+     "ip nat outside",
+     "exit",
+     "interface Serial0/1/1",
+     "ip nat outside",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t11",
+   "title": "IPv6: adresare și rute statice",
+   "points": 7,
+   "text": "Activați rutarea IPv6 pe `Distribution_R4`, `OAI_DevR1` și `OAI_UPSR1`, apoi configurați și activați interfețele:\n- `Distribution_R4` `Se0/2/0`: `2002:db8:acad:60::1/64`\n- `OAI_DevR1` `Se0/1/0` (spre Distribution_R4): `2002:db8:acad:60::2/64`; `Se0/1/1` (spre OAI_UPSR1): `2002:db8:acad:64::1/64`; `Gi0/0/0`: `2002:db8:acad:66::1/64`\n- `OAI_UPSR1` `Se0/1/0`: `2002:db8:acad:64::2/64`; `Gi0/0/0`: `2002:db8:acad:67::1/64`\n\nPe ambele interfețe `Gi0/0/0` din OAI adresa link-local este `fe80::1`. Adăugați rute statice IPv6 astfel încât fiecare dintre cele trei routere să ajungă la toate rețelele IPv6.",
+   "hints": [
+    "Fără `ipv6 unicast-routing`, routerul nu rutează IPv6.",
+    "`OAI_DevR1` are nevoie de o singură rută, spre `2002:db8:acad:67::/64`.",
+    "Este acceptată și o rută implicită `::/0`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Distribution_R4",
+     "has": "ipv6 unicast-routing"
+    },
+    {
+     "type": "config",
+     "device": "OAI_DevR1",
+     "has": "ipv6 unicast-routing"
+    },
+    {
+     "type": "config",
+     "device": "OAI_UPSR1",
+     "has": "ipv6 unicast-routing"
+    },
+    {
+     "type": "config",
+     "device": "Distribution_R4",
+     "section": "interface Serial0/2/0",
+     "has": "ipv6 address 2002:DB8:ACAD:60::1/64"
+    },
+    {
+     "type": "config",
+     "device": "OAI_DevR1",
+     "section": "interface Serial0/1/0",
+     "has": "ipv6 address 2002:DB8:ACAD:60::2/64"
+    },
+    {
+     "type": "config",
+     "device": "OAI_DevR1",
+     "section": "interface Serial0/1/1",
+     "has": "ipv6 address 2002:DB8:ACAD:64::1/64"
+    },
+    {
+     "type": "config",
+     "device": "OAI_DevR1",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "ipv6 address 2002:DB8:ACAD:66::1/64"
+    },
+    {
+     "type": "config",
+     "device": "OAI_UPSR1",
+     "section": "interface Serial0/1/0",
+     "has": "ipv6 address 2002:DB8:ACAD:64::2/64"
+    },
+    {
+     "type": "config",
+     "device": "OAI_UPSR1",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "ipv6 address 2002:DB8:ACAD:67::1/64"
+    },
+    {
+     "type": "config",
+     "device": "OAI_DevR1",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "ipv6 address FE80::1 link-local"
+    },
+    {
+     "type": "config",
+     "device": "OAI_UPSR1",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "ipv6 address FE80::1 link-local"
+    },
+    {
+     "type": "ping",
+     "from": "Distribution_R4",
+     "to": "2002:db8:acad:67::1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "Distribution_R4",
+     "to": "2002:db8:acad:66::1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "Distribution_R4",
+     "to": "2002:db8:acad:64::2",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "OAI_UPSR1",
+     "to": "2002:db8:acad:60::1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "OAI_UPSR1",
+     "to": "2002:db8:acad:66::1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Distribution_R4": [
+     "enable",
+     "configure terminal",
+     "ipv6 unicast-routing",
+     "interface Serial0/2/0",
+     "ipv6 address 2002:db8:acad:60::1/64",
+     "no shutdown",
+     "exit",
+     "ipv6 route 2002:db8:acad:64::/64 2002:db8:acad:60::2",
+     "ipv6 route 2002:db8:acad:66::/64 2002:db8:acad:60::2",
+     "ipv6 route 2002:db8:acad:67::/64 2002:db8:acad:60::2",
+     "end"
+    ],
+    "OAI_DevR1": [
+     "enable",
+     "configure terminal",
+     "ipv6 unicast-routing",
+     "interface Serial0/1/0",
+     "ipv6 address 2002:db8:acad:60::2/64",
+     "no shutdown",
+     "exit",
+     "interface Serial0/1/1",
+     "ipv6 address 2002:db8:acad:64::1/64",
+     "no shutdown",
+     "exit",
+     "interface GigabitEthernet0/0/0",
+     "ipv6 address 2002:db8:acad:66::1/64",
+     "ipv6 address fe80::1 link-local",
+     "no shutdown",
+     "exit",
+     "ipv6 route 2002:db8:acad:67::/64 2002:db8:acad:64::2",
+     "end"
+    ],
+    "OAI_UPSR1": [
+     "enable",
+     "configure terminal",
+     "ipv6 unicast-routing",
+     "interface Serial0/1/0",
+     "ipv6 address 2002:db8:acad:64::2/64",
+     "no shutdown",
+     "exit",
+     "interface GigabitEthernet0/0/0",
+     "ipv6 address 2002:db8:acad:67::1/64",
+     "ipv6 address fe80::1 link-local",
+     "no shutdown",
+     "exit",
+     "ipv6 route 2002:db8:acad:60::/64 2002:db8:acad:64::1",
+     "ipv6 route 2002:db8:acad:66::/64 2002:db8:acad:64::1",
+     "end"
+    ]
+   }
+  },
+  {
+   "id": "t12",
+   "title": "DHCPv6 stateless și stateful",
+   "points": 6,
+   "text": "Pe `OAI_DevR1`, DHCPv6 stateless pe `Gi0/0/0`: pool-ul `DevPool`, DNS `2002:db8:acad:66::254`, domeniul `nvidia.com`. `PC_Dev` își formează adresa prin SLAAC.\n\nPe `OAI_UPSR1`, DHCPv6 stateful pe `Gi0/0/0`: pool-ul `UPSPool`, prefixul `2002:db8:acad:67::/64`, DNS `2002:db8:acad:67::254`, domeniul `nvidia.com`. `PC_UPS` primește adresa prin DHCPv6.\n\nSetați corespunzător flag-urile din Router Advertisement și configurați cele două PC-uri.",
+   "hints": [
+    "Stateless folosește flag-ul O (`ipv6 nd other-config-flag`), stateful flag-ul M (`ipv6 nd managed-config-flag`).",
+    "Pool-ul se leagă de interfață cu `ipv6 dhcp server <pool>`.",
+    "Pe PC: `ipv6 auto`, respectiv `ipv6 dhcp`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "OAI_DevR1",
+     "section": "ipv6 dhcp pool DevPool",
+     "has": "dns-server 2002:DB8:ACAD:66::254"
+    },
+    {
+     "type": "config",
+     "device": "OAI_DevR1",
+     "section": "ipv6 dhcp pool DevPool",
+     "has": "domain-name nvidia.com"
+    },
+    {
+     "type": "config",
+     "device": "OAI_DevR1",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "ipv6 dhcp server DevPool"
+    },
+    {
+     "type": "config",
+     "device": "OAI_UPSR1",
+     "section": "ipv6 dhcp pool UPSPool",
+     "has": "dns-server 2002:DB8:ACAD:67::254"
+    },
+    {
+     "type": "config",
+     "device": "OAI_UPSR1",
+     "section": "ipv6 dhcp pool UPSPool",
+     "has": "domain-name nvidia.com"
+    },
+    {
+     "type": "config",
+     "device": "OAI_UPSR1",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "ipv6 dhcp server UPSPool"
+    },
+    {
+     "type": "config",
+     "device": "OAI_DevR1",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "ipv6 nd other-config-flag"
+    },
+    {
+     "type": "config",
+     "device": "OAI_DevR1",
+     "section": "interface GigabitEthernet0/0/0",
+     "lacks": "ipv6 nd managed-config-flag"
+    },
+    {
+     "type": "config",
+     "device": "OAI_UPSR1",
+     "section": "interface GigabitEthernet0/0/0",
+     "has": "ipv6 nd managed-config-flag"
+    },
+    {
+     "type": "config",
+     "device": "OAI_UPSR1",
+     "section": "ipv6 dhcp pool UPSPool",
+     "matches": "^address prefix 2002:DB8:ACAD:67::/64",
+     "desc": "Pool-ul UPSPool nu are prefixul cerut."
+    },
+    {
+     "type": "config",
+     "device": "PC_Dev",
+     "has": "ipv6 auto"
+    },
+    {
+     "type": "config",
+     "device": "PC_UPS",
+     "has": "ipv6 dhcp"
+    },
+    {
+     "type": "ping",
+     "from": "PC_Dev",
+     "to": "2002:db8:acad:67::1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_UPS",
+     "to": "2002:db8:acad:66::1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_UPS",
+     "to": "2002:db8:acad:60::1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "OAI_DevR1": [
+     "enable",
+     "configure terminal",
+     "ipv6 dhcp pool DevPool",
+     "dns-server 2002:db8:acad:66::254",
+     "domain-name nvidia.com",
+     "exit",
+     "interface GigabitEthernet0/0/0",
+     "ipv6 dhcp server DevPool",
+     "ipv6 nd other-config-flag",
+     "end"
+    ],
+    "OAI_UPSR1": [
+     "enable",
+     "configure terminal",
+     "ipv6 dhcp pool UPSPool",
+     "address prefix 2002:db8:acad:67::/64",
+     "dns-server 2002:db8:acad:67::254",
+     "domain-name nvidia.com",
+     "exit",
+     "interface GigabitEthernet0/0/0",
+     "ipv6 dhcp server UPSPool",
+     "ipv6 nd managed-config-flag",
+     "end"
+    ],
+    "PC_Dev": [
+     "ipv6 auto"
+    ],
+    "PC_UPS": [
+     "ipv6 dhcp"
+    ]
+   }
+  }
+ ]
+}

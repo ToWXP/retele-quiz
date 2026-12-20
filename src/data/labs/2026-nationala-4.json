@@ -1,0 +1,727 @@
+{
+ "id": "2026-nationala-4",
+ "title": "Națională 2026 · Subiectul 4: Liste de control al accesului",
+ "source": "acadnet",
+ "stage": "nationala",
+ "year": 2026,
+ "difficulty": 3,
+ "durationMin": 24,
+ "topics": [
+  "m3-acl",
+  "m3-securitate"
+ ],
+ "intro": "Trei routere conectează șase LAN-uri și serverul `Server_GameHost` (100.100.100.2, rețeaua 100.100.100.0/24). Adresarea și rutarea sunt configurate pe toate routerele. Serverul oferă HTTP, FTP și Telnet.\n\nEnunțul este cel original; topologia este reconstruită din enunț și barem, pentru că fișierul Packet Tracer nu a putut fi citit. Din fiecare LAN a fost păstrat câte un calculator.\n\nRouterul `Router0`:\n- LAN_PVP - 192.168.11.0/24 - Gi0/0 - `PC_PVP_1`\n- LAN_RaidTeam - 192.168.10.0/24 - Gi0/1 - `PC_Raid_1`\n\nRouterul `Router1` (numit R1 în enunț; adrese: 10.10.10.2, 20.20.20.1, 192.168.20.1, 192.168.21.1):\n- LAN_Strategy - 192.168.21.0/24 - Gi0/0 - `PC_Strategy_1`\n- LAN_CosmeticShop - 192.168.20.0/24 - Gi0/1 - `PC_Shop_1`\n\nRouterul `Router2`:\n- `Server_GameHost` - Gi0/0\n- LAN_DevTest - 192.168.31.0/24 - Gi0/1 - `PC_Dev_1`\n- LAN_CasualGaming - 192.168.30.0/24 - Gi0/2 - `PC_Casual_1`\n\n`Router1` acceptă deja Telnet (parola `cisco`). Cerințele sunt cumulative: la final trebuie respectate toate simultan.",
+ "topology": {
+  "devices": [
+   {
+    "id": "Router0",
+    "kind": "router",
+    "x": 250,
+    "y": 290,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1",
+     "GigabitEthernet0/2",
+     "Serial0/0/0",
+     "Serial0/0/1"
+    ],
+    "startup": [
+     "hostname Router0",
+     "interface GigabitEthernet0/0",
+     "ip address 192.168.11.1 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/1",
+     "ip address 192.168.10.1 255.255.255.0",
+     "no shutdown",
+     "interface Serial0/0/0",
+     "ip address 10.10.10.1 255.255.255.0",
+     "no shutdown",
+     "exit",
+     "ip route 192.168.20.0 255.255.255.0 10.10.10.2",
+     "ip route 192.168.21.0 255.255.255.0 10.10.10.2",
+     "ip route 192.168.30.0 255.255.255.0 10.10.10.2",
+     "ip route 192.168.31.0 255.255.255.0 10.10.10.2",
+     "ip route 20.20.20.0 255.255.255.0 10.10.10.2",
+     "ip route 100.100.100.0 255.255.255.0 10.10.10.2"
+    ]
+   },
+   {
+    "id": "Router1",
+    "kind": "router",
+    "x": 500,
+    "y": 290,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1",
+     "GigabitEthernet0/2",
+     "Serial0/0/0",
+     "Serial0/0/1"
+    ],
+    "startup": [
+     "hostname Router1",
+     "interface GigabitEthernet0/0",
+     "ip address 192.168.21.1 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/1",
+     "ip address 192.168.20.1 255.255.255.0",
+     "no shutdown",
+     "interface Serial0/0/1",
+     "ip address 10.10.10.2 255.255.255.0",
+     "no shutdown",
+     "interface Serial0/0/0",
+     "ip address 20.20.20.1 255.255.255.0",
+     "no shutdown",
+     "exit",
+     "ip route 192.168.10.0 255.255.255.0 10.10.10.1",
+     "ip route 192.168.11.0 255.255.255.0 10.10.10.1",
+     "ip route 192.168.30.0 255.255.255.0 20.20.20.2",
+     "ip route 192.168.31.0 255.255.255.0 20.20.20.2",
+     "ip route 100.100.100.0 255.255.255.0 20.20.20.2",
+     "line vty 0 4",
+     "password cisco",
+     "login",
+     "transport input telnet"
+    ]
+   },
+   {
+    "id": "Router2",
+    "kind": "router",
+    "x": 750,
+    "y": 290,
+    "interfaces": [
+     "GigabitEthernet0/0",
+     "GigabitEthernet0/1",
+     "GigabitEthernet0/2",
+     "Serial0/0/0",
+     "Serial0/0/1"
+    ],
+    "startup": [
+     "hostname Router2",
+     "interface GigabitEthernet0/0",
+     "ip address 100.100.100.1 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/1",
+     "ip address 192.168.31.1 255.255.255.0",
+     "no shutdown",
+     "interface GigabitEthernet0/2",
+     "ip address 192.168.30.1 255.255.255.0",
+     "no shutdown",
+     "interface Serial0/0/1",
+     "ip address 20.20.20.2 255.255.255.0",
+     "no shutdown",
+     "exit",
+     "ip route 192.168.10.0 255.255.255.0 20.20.20.1",
+     "ip route 192.168.11.0 255.255.255.0 20.20.20.1",
+     "ip route 192.168.20.0 255.255.255.0 20.20.20.1",
+     "ip route 192.168.21.0 255.255.255.0 20.20.20.1",
+     "ip route 10.10.10.0 255.255.255.0 20.20.20.1"
+    ]
+   },
+   {
+    "id": "PC_Raid_1",
+    "kind": "pc",
+    "x": 160,
+    "y": 120,
+    "config": {
+     "ip": "192.168.10.10",
+     "mask": "255.255.255.0",
+     "gateway": "192.168.10.1"
+    }
+   },
+   {
+    "id": "PC_PVP_1",
+    "kind": "pc",
+    "x": 160,
+    "y": 460,
+    "config": {
+     "ip": "192.168.11.10",
+     "mask": "255.255.255.0",
+     "gateway": "192.168.11.1"
+    }
+   },
+   {
+    "id": "PC_Shop_1",
+    "kind": "pc",
+    "x": 420,
+    "y": 120,
+    "config": {
+     "ip": "192.168.20.10",
+     "mask": "255.255.255.0",
+     "gateway": "192.168.20.1"
+    }
+   },
+   {
+    "id": "PC_Strategy_1",
+    "kind": "pc",
+    "x": 580,
+    "y": 120,
+    "config": {
+     "ip": "192.168.21.10",
+     "mask": "255.255.255.0",
+     "gateway": "192.168.21.1"
+    }
+   },
+   {
+    "id": "PC_Casual_1",
+    "kind": "pc",
+    "x": 670,
+    "y": 460,
+    "config": {
+     "ip": "192.168.30.10",
+     "mask": "255.255.255.0",
+     "gateway": "192.168.30.1"
+    }
+   },
+   {
+    "id": "PC_Dev_1",
+    "kind": "pc",
+    "x": 830,
+    "y": 460,
+    "config": {
+     "ip": "192.168.31.10",
+     "mask": "255.255.255.0",
+     "gateway": "192.168.31.1"
+    }
+   },
+   {
+    "id": "Server_GameHost",
+    "kind": "server",
+    "x": 830,
+    "y": 120,
+    "config": {
+     "ip": "100.100.100.2",
+     "mask": "255.255.255.0",
+     "gateway": "100.100.100.1",
+     "services": [
+      "http",
+      "ftp",
+      "telnet"
+     ]
+    }
+   }
+  ],
+  "links": [
+   {
+    "a": "Router0:Serial0/0/0",
+    "b": "Router1:Serial0/0/1"
+   },
+   {
+    "a": "Router1:Serial0/0/0",
+    "b": "Router2:Serial0/0/1"
+   },
+   {
+    "a": "Router0:GigabitEthernet0/1",
+    "b": "PC_Raid_1:FastEthernet0"
+   },
+   {
+    "a": "Router0:GigabitEthernet0/0",
+    "b": "PC_PVP_1:FastEthernet0"
+   },
+   {
+    "a": "Router1:GigabitEthernet0/1",
+    "b": "PC_Shop_1:FastEthernet0"
+   },
+   {
+    "a": "Router1:GigabitEthernet0/0",
+    "b": "PC_Strategy_1:FastEthernet0"
+   },
+   {
+    "a": "Router2:GigabitEthernet0/0",
+    "b": "Server_GameHost:FastEthernet0"
+   },
+   {
+    "a": "Router2:GigabitEthernet0/1",
+    "b": "PC_Dev_1:FastEthernet0"
+   },
+   {
+    "a": "Router2:GigabitEthernet0/2",
+    "b": "PC_Casual_1:FastEthernet0"
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "Restricționare LAN_RaidTeam",
+   "points": 25,
+   "text": "Creați pe `Router0` un ACL extins care:\n- Blochează accesul HTTP către server-ul `Server_GameHost` pentru LAN-ul LAN_RaidTeam\n- Restul LAN-urilor au acces complet\n- Are descrierea: `Blocheaza HTTP pentru LAN_RaidTeam catre Server`\n- Are numele: `BLOCK_HTTP`",
+   "hints": [
+    "Descrierea unui ACL este o linie `remark`.",
+    "Un ACL extins se aplică cât mai aproape de sursă: interfața din LAN_RaidTeam, direcția `in`.",
+    "Nu uitați regula implicită `deny any` de la final: adăugați `permit ip any any`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router0",
+     "section": "ip access-list extended BLOCK_HTTP",
+     "has": "remark Blocheaza HTTP pentru LAN_RaidTeam catre Server",
+     "desc": "ACL-ul BLOCK_HTTP trebuie să existe pe Router0, cu descrierea cerută"
+    },
+    {
+     "type": "connect",
+     "from": "PC_Raid_1",
+     "to": "Server_GameHost",
+     "proto": "tcp",
+     "port": 80,
+     "expect": false
+    },
+    {
+     "type": "ping",
+     "from": "PC_Raid_1",
+     "to": "Server_GameHost",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Raid_1",
+     "to": "PC_PVP_1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Raid_1",
+     "to": "PC_Dev_1",
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC_PVP_1",
+     "to": "Server_GameHost",
+     "proto": "tcp",
+     "port": 80,
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Router0": [
+     "enable",
+     "configure terminal",
+     "ip access-list extended BLOCK_HTTP",
+     "remark Blocheaza HTTP pentru LAN_RaidTeam catre Server",
+     "deny tcp 192.168.10.0 0.0.0.255 host 100.100.100.2 eq 80",
+     "permit ip any any",
+     "exit",
+     "interface GigabitEthernet0/1",
+     "ip access-group BLOCK_HTTP in",
+     "end",
+     "write memory"
+    ]
+   }
+  },
+  {
+   "id": "t2",
+   "title": "ICMP într-un singur sens",
+   "points": 25,
+   "text": "Configurați pe `Router1` un ACL extins astfel încât:\n- Rețeaua LAN_CosmeticShop să nu poată face ping către LAN_CasualGaming\n- Ping-ul dinspre LAN_CasualGaming către LAN_CosmeticShop trebuie să funcționeze\n- Are descrierea: `Blocheaza LAN_CosmeticShop catre LAN_CasualGaming`\n- Are numele: `BLOCK_PING`\n\nAtenție! ACL-ul trebuie aplicat în direcția corectă și să nu afecteze alte tipuri de trafic.",
+   "hints": [
+    "Un ping înseamnă două mesaje ICMP diferite: `echo` și `echo-reply`.",
+    "Blocați doar `echo` dinspre LAN_CosmeticShop; răspunsurile `echo-reply` trebuie să treacă."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router1",
+     "section": "ip access-list extended BLOCK_PING",
+     "matches": "^remark Blocheaza LAN_CosmeticShop (din LAN3 )?catre LAN_CasualGaming$",
+     "desc": "ACL-ul BLOCK_PING trebuie să existe pe Router1, cu descrierea cerută"
+    },
+    {
+     "type": "ping",
+     "from": "PC_Shop_1",
+     "to": "PC_Casual_1",
+     "expect": false
+    },
+    {
+     "type": "ping",
+     "from": "PC_Casual_1",
+     "to": "PC_Shop_1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Shop_1",
+     "to": "PC_Dev_1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Shop_1",
+     "to": "PC_Raid_1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Strategy_1",
+     "to": "PC_Casual_1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Router1": [
+     "enable",
+     "configure terminal",
+     "ip access-list extended BLOCK_PING",
+     "remark Blocheaza LAN_CosmeticShop catre LAN_CasualGaming",
+     "deny icmp 192.168.20.0 0.0.0.255 192.168.30.0 0.0.0.255 echo",
+     "permit ip any any",
+     "exit",
+     "interface GigabitEthernet0/1",
+     "ip access-group BLOCK_PING in",
+     "end",
+     "write memory"
+    ]
+   }
+  },
+  {
+   "id": "t3",
+   "title": "Control multiplu pentru Server",
+   "points": 25,
+   "text": "Creați pe `Router2` un ACL extins în care:\n- LAN_Strategy are acces doar FTP către `Server_GameHost`\n- LAN_DevTest are acces doar Telnet către `Server_GameHost`\n- LAN_CosmeticShop nu are deloc acces la `Server_GameHost`\n- Toate celelalte rețele au acces doar HTTP și ping la Server\n- Are descrierea: `Reguli multiple pentru Server`\n- Are numele: `SERVER_RULES`\n\nInterdicția HTTP pentru LAN_RaidTeam de la primul subpunct rămâne valabilă.",
+   "hints": [
+    "Toate drumurile spre server trec printr-o singură interfață a routerului `Router2`.",
+    "Regulile se evaluează de sus în jos: pentru fiecare LAN întâi `permit` pe portul dorit, apoi `deny ip`.",
+    "Dacă la final rămâne un `permit ip any`, celelalte rețele au acces complet, nu doar HTTP și ping."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router2",
+     "section": "ip access-list extended SERVER_RULES",
+     "has": "remark Reguli multiple pentru Server",
+     "desc": "ACL-ul SERVER_RULES trebuie să existe pe Router2, cu descrierea cerută"
+    },
+    {
+     "type": "connect",
+     "from": "PC_Strategy_1",
+     "to": "Server_GameHost",
+     "proto": "tcp",
+     "port": 21,
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC_Strategy_1",
+     "to": "Server_GameHost",
+     "proto": "tcp",
+     "port": 80,
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC_Strategy_1",
+     "to": "Server_GameHost",
+     "proto": "tcp",
+     "port": 23,
+     "expect": false
+    },
+    {
+     "type": "ping",
+     "from": "PC_Strategy_1",
+     "to": "Server_GameHost",
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC_Dev_1",
+     "to": "Server_GameHost",
+     "proto": "tcp",
+     "port": 23,
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC_Dev_1",
+     "to": "Server_GameHost",
+     "proto": "tcp",
+     "port": 80,
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC_Dev_1",
+     "to": "Server_GameHost",
+     "proto": "tcp",
+     "port": 21,
+     "expect": false
+    },
+    {
+     "type": "ping",
+     "from": "PC_Dev_1",
+     "to": "Server_GameHost",
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC_Shop_1",
+     "to": "Server_GameHost",
+     "proto": "tcp",
+     "port": 80,
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC_Shop_1",
+     "to": "Server_GameHost",
+     "proto": "tcp",
+     "port": 21,
+     "expect": false
+    },
+    {
+     "type": "ping",
+     "from": "PC_Shop_1",
+     "to": "Server_GameHost",
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC_PVP_1",
+     "to": "Server_GameHost",
+     "proto": "tcp",
+     "port": 80,
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_PVP_1",
+     "to": "Server_GameHost",
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC_PVP_1",
+     "to": "Server_GameHost",
+     "proto": "tcp",
+     "port": 21,
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC_PVP_1",
+     "to": "Server_GameHost",
+     "proto": "tcp",
+     "port": 23,
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC_Casual_1",
+     "to": "Server_GameHost",
+     "proto": "tcp",
+     "port": 80,
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Casual_1",
+     "to": "Server_GameHost",
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC_Casual_1",
+     "to": "Server_GameHost",
+     "proto": "tcp",
+     "port": 21,
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC_Casual_1",
+     "to": "Server_GameHost",
+     "proto": "tcp",
+     "port": 23,
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC_Raid_1",
+     "to": "Server_GameHost",
+     "proto": "tcp",
+     "port": 21,
+     "expect": false
+    }
+   ],
+   "solution": {
+    "Router2": [
+     "enable",
+     "configure terminal",
+     "ip access-list extended SERVER_RULES",
+     "remark Reguli multiple pentru Server",
+     "permit tcp 192.168.21.0 0.0.0.255 host 100.100.100.2 eq 21",
+     "deny ip 192.168.21.0 0.0.0.255 host 100.100.100.2",
+     "permit tcp 192.168.31.0 0.0.0.255 host 100.100.100.2 eq 23",
+     "deny ip 192.168.31.0 0.0.0.255 host 100.100.100.2",
+     "deny ip 192.168.20.0 0.0.0.255 host 100.100.100.2",
+     "permit tcp any host 100.100.100.2 eq 80",
+     "permit icmp any host 100.100.100.2",
+     "exit",
+     "interface GigabitEthernet0/0",
+     "ip access-group SERVER_RULES out",
+     "end",
+     "write memory"
+    ]
+   }
+  },
+  {
+   "id": "t4",
+   "title": "ACL-uri mixte pentru R1",
+   "points": 25,
+   "text": "- Creați pe `Router1` un ACL numerotat cu 101 care să permită doar rețelei LAN_PVP acces Telnet la R1 (`Router1`).\n- Creați pe `Router2` un ACL extins denumit `BLOCK_LAN_CasualGaming` care să blocheze complet LAN_CasualGaming către R1 (toate adresele lui `Router1`).\n\nAtenție! Restul rețelelor trebuie să poată face ping la R1, iar LAN_CasualGaming trebuie să ajungă în continuare la celelalte rețele.",
+   "hints": [
+    "Un ACL aplicat pe liniile VTY cu `access-class` filtrează doar conexiunile de administrare, nu și ping-ul.",
+    "`Router1` are patru adrese IP; blocați-le pe toate, apoi permiteți restul traficului."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "Router1",
+     "matches": "^access-list 101 permit ",
+     "desc": "ACL-ul 101 trebuie să existe pe Router1"
+    },
+    {
+     "type": "config",
+     "device": "Router2",
+     "section": "ip access-list extended BLOCK_LAN_CasualGaming",
+     "matches": "^deny ",
+     "desc": "ACL-ul BLOCK_LAN_CasualGaming trebuie să existe pe Router2"
+    },
+    {
+     "type": "connect",
+     "from": "PC_PVP_1",
+     "to": "10.10.10.2",
+     "proto": "tcp",
+     "port": 23,
+     "expect": true
+    },
+    {
+     "type": "connect",
+     "from": "PC_Raid_1",
+     "to": "10.10.10.2",
+     "proto": "tcp",
+     "port": 23,
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC_Shop_1",
+     "to": "192.168.20.1",
+     "proto": "tcp",
+     "port": 23,
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC_Strategy_1",
+     "to": "192.168.21.1",
+     "proto": "tcp",
+     "port": 23,
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC_Dev_1",
+     "to": "20.20.20.1",
+     "proto": "tcp",
+     "port": 23,
+     "expect": false
+    },
+    {
+     "type": "connect",
+     "from": "PC_Casual_1",
+     "to": "20.20.20.1",
+     "proto": "tcp",
+     "port": 23,
+     "expect": false
+    },
+    {
+     "type": "ping",
+     "from": "PC_Raid_1",
+     "to": "10.10.10.2",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_PVP_1",
+     "to": "10.10.10.2",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Shop_1",
+     "to": "192.168.20.1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Strategy_1",
+     "to": "192.168.21.1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Dev_1",
+     "to": "20.20.20.1",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "PC_Casual_1",
+     "to": "20.20.20.1",
+     "expect": false
+    },
+    {
+     "type": "ping",
+     "from": "PC_Casual_1",
+     "to": "10.10.10.2",
+     "expect": false
+    },
+    {
+     "type": "ping",
+     "from": "PC_Casual_1",
+     "to": "192.168.20.1",
+     "expect": false
+    },
+    {
+     "type": "ping",
+     "from": "PC_Casual_1",
+     "to": "192.168.21.1",
+     "expect": false
+    },
+    {
+     "type": "ping",
+     "from": "PC_Casual_1",
+     "to": "PC_PVP_1",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "Router1": [
+     "enable",
+     "configure terminal",
+     "access-list 101 permit tcp 192.168.11.0 0.0.0.255 any eq 23",
+     "line vty 0 4",
+     "access-class 101 in",
+     "end",
+     "write memory"
+    ],
+    "Router2": [
+     "enable",
+     "configure terminal",
+     "ip access-list extended BLOCK_LAN_CasualGaming",
+     "remark Blocheaza complet LAN_CasualGaming catre R1",
+     "deny ip 192.168.30.0 0.0.0.255 host 20.20.20.1",
+     "deny ip 192.168.30.0 0.0.0.255 host 10.10.10.2",
+     "deny ip 192.168.30.0 0.0.0.255 host 192.168.20.1",
+     "deny ip 192.168.30.0 0.0.0.255 host 192.168.21.1",
+     "permit ip any any",
+     "exit",
+     "interface GigabitEthernet0/2",
+     "ip access-group BLOCK_LAN_CasualGaming in",
+     "end",
+     "write memory"
+    ]
+   }
+  }
+ ]
+}

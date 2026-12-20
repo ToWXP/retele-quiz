@@ -1,0 +1,2616 @@
+{
+ "module": 2,
+ "questions": [
+  {
+   "id": "m2-switching-001",
+   "type": "single",
+   "topic": "m2-switching",
+   "difficulty": 1,
+   "question": "Ce câmp al cadrului Ethernet folosește un switch pentru a-și completa tabela de adrese MAC?",
+   "options": [
+    "Adresa MAC sursă",
+    "Adresa IP sursă",
+    "Câmpul FCS",
+    "Adresa MAC destinație",
+    "Câmpul Type/Length"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Switch-ul învață asociind MAC-ul sursă cu portul pe care a intrat cadrul. MAC-ul destinație este folosit doar pentru decizia de transmitere."
+  },
+  {
+   "id": "m2-switching-002",
+   "type": "single",
+   "topic": "m2-switching",
+   "difficulty": 1,
+   "question": "Ce face un switch cu un cadru unicast a cărui adresă MAC destinație nu se află în tabela MAC?",
+   "options": [
+    "Îl trimite pe toate porturile active din același VLAN, cu excepția celui de intrare",
+    "Îl aruncă și trimite un mesaj ICMP sursei",
+    "Îl trimite pe toate porturile active din același VLAN, inclusiv pe cel de intrare",
+    "Îl trimite doar către default gateway",
+    "Îl păstrează în memorie până învață adresa destinație",
+    "Trimite o cerere ARP pentru a afla portul destinației"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Este un unicast necunoscut, deci switch-ul face flooding în VLAN. Cadrul nu se întoarce pe portul de intrare, iar switch-ul de nivel 2 nu folosește ARP pentru a localiza porturi."
+  },
+  {
+   "id": "m2-switching-003",
+   "type": "single",
+   "topic": "m2-switching",
+   "difficulty": 2,
+   "question": "PC-A, conectat la portul Fa0/1, trimite un cadru către PC-C. Toate porturile sunt în VLAN 1, iar tabela MAC a switch-ului este cea de mai jos. Adresele sunt: PC-A `00d0.ba11.0001`, PC-C `00d0.ba11.0003`. Ce face switch-ul?",
+   "code": "S1# show mac address-table\n          Mac Address Table\n-------------------------------------------\nVlan    Mac Address       Type        Ports\n----    -----------       --------    -----\n   1    00d0.ba11.0002    DYNAMIC     Fa0/2\n   1    00d0.ba11.0003    DYNAMIC     Fa0/3",
+   "options": [
+    "Nu modifică tabela și trimite cadrul doar pe Fa0/3",
+    "Adaugă MAC-ul lui PC-A pe Fa0/1 și trimite cadrul doar pe Fa0/3",
+    "Aruncă cadrul, deoarece sursa nu este în tabelă",
+    "Adaugă MAC-ul lui PC-A pe Fa0/3 și trimite cadrul pe Fa0/1",
+    "Adaugă MAC-ul lui PC-A pe Fa0/1 și trimite cadrul pe toate porturile, mai puțin Fa0/1"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "MAC-ul sursă lipsește din tabelă, deci este învățat pe Fa0/1. MAC-ul destinație este deja cunoscut pe Fa0/3, deci nu este nevoie de flooding."
+  },
+  {
+   "id": "m2-switching-004",
+   "type": "multi",
+   "topic": "m2-switching",
+   "difficulty": 2,
+   "question": "Care afirmații despre comutarea store-and-forward sunt adevărate? (alegeți 2 variante)",
+   "options": [
+    "Transmite mai departe și cadrele cu erori CRC",
+    "Are cea mai mică latență dintre toate metodele",
+    "Verifică FCS înainte de a transmite cadrul",
+    "Permite comutarea între porturi cu viteze diferite",
+    "Transmite cadrul imediat după citirea adresei MAC destinație",
+    "Citește doar primii 64 de octeți înainte de a transmite"
+   ],
+   "answers": [
+    2,
+    3
+   ],
+   "explanation": "Cadrul este primit complet în buffer, deci switch-ul poate verifica FCS și poate adapta viteza. Transmiterea imediată după MAC-ul destinație descrie fast-forward, iar citirea primilor 64 de octeți descrie fragment-free."
+  },
+  {
+   "id": "m2-switching-005",
+   "type": "numeric",
+   "topic": "m2-switching",
+   "difficulty": 2,
+   "question": "Un router are două interfețe active. Interfața G0/0 este legată la un switch cu 5 PC-uri. Interfața G0/1 este legată la un hub cu 3 PC-uri. Toate legăturile sunt Ethernet. Câte domenii de coliziune există în rețea?",
+   "accept": [
+    "7"
+   ],
+   "explanation": "Switch-ul are 6 legături (5 PC-uri și routerul), deci 6 domenii. Hub-ul, cele 3 PC-uri și interfața G0/1 formează împreună un singur domeniu. Total: 6 + 1 = 7."
+  },
+  {
+   "id": "m2-switching-006",
+   "type": "single",
+   "topic": "m2-switching",
+   "difficulty": 2,
+   "question": "Doi administratori au configurat manual o legătură între switch-uri. Pe S1 observă contoarele de mai jos, iar utilizatorii reclamă viteze mici. Care este cauza cea mai probabilă?",
+   "code": "S1# show interfaces fa0/24\nFastEthernet0/24 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s\n     0 runts, 0 giants, 0 throttles\n     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored\n     1873 output errors, 940 collisions, 2 interface resets\n     0 babbles, 933 late collision, 0 deferred",
+   "options": [
+    "Portul a fost blocat de STP",
+    "Capătul opus funcționează în full-duplex",
+    "Capătul opus funcționează la altă viteză",
+    "Interfața S1 a fost oprită administrativ",
+    "VLAN-ul nativ este diferit la cele două capete"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Coliziunile târzii pe o interfață half-duplex sunt semnul clasic al unui duplex mismatch. O diferență de viteză ar ține legătura down, iar aici interfața este up/up."
+  },
+  {
+   "id": "m2-switching-007",
+   "type": "order",
+   "topic": "m2-switching",
+   "difficulty": 2,
+   "question": "Ordonați etapele pornirii unui switch Cisco Catalyst.",
+   "options": [
+    "Boot loader-ul încarcă imaginea IOS și îi predă controlul",
+    "Se rulează POST din ROM",
+    "Boot loader-ul inițializează sistemul de fișiere flash",
+    "Boot loader-ul inițializează registrele procesorului",
+    "Se încarcă boot loader-ul din ROM"
+   ],
+   "answers": [
+    1,
+    4,
+    3,
+    2,
+    0
+   ],
+   "explanation": "Testul hardware se face primul, apoi boot loader-ul pregătește procesorul și memoria flash. Imaginea IOS poate fi citită abia după inițializarea sistemului de fișiere flash."
+  },
+  {
+   "id": "m2-switching-008",
+   "type": "single",
+   "topic": "m2-switching",
+   "difficulty": 3,
+   "question": "Administratorul primește mesajul de mai jos când încearcă să activeze SSH. Ce trebuie să facă mai întâi?",
+   "code": "Switch(config)# ip domain-name acadnet.local\nSwitch(config)# username admin secret Retele2026\nSwitch(config)# crypto key generate rsa\n% Please define a hostname other than Switch.",
+   "options": [
+    "Să înlocuiască `secret` cu `password` la utilizator",
+    "Să dea `ip ssh version 2` înainte de generarea cheilor",
+    "Să configureze o adresă IP pe interfața VLAN 1",
+    "Să configureze un nume cu comanda `hostname`",
+    "Să configureze `transport input ssh` pe liniile VTY"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Cheile RSA primesc numele format din hostname și domeniu, iar IOS refuză hostname-ul implicit. Celelalte setări sunt necesare pentru SSH, dar nu condiționează generarea cheilor."
+  },
+  {
+   "id": "m2-switching-009",
+   "type": "multi",
+   "topic": "m2-switching",
+   "difficulty": 3,
+   "question": "Un switch de nivel 2 S1 are configurația de mai jos. Portul Fa0/1 este up și aparține VLAN-ului 99. Un administrator din rețeaua 172.16.5.0/24 nu se poate conecta prin SSH la S1, dar un PC din 172.16.99.0/24 se poate conecta. Ce afirmații sunt adevărate? (alegeți 2 variante)",
+   "code": "interface Vlan99\n ip address 172.16.99.2 255.255.255.0\n!\nline vty 0 15\n login local\n transport input ssh",
+   "options": [
+    "Lipsește comanda `ip default-gateway` cu adresa routerului din VLAN 99",
+    "Liniile VTY nu acceptă conexiuni SSH",
+    "SVI-ul VLAN 99 este în starea up/up",
+    "Interfața VLAN 99 trebuie ștearsă și înlocuită cu VLAN 1",
+    "Trebuie configurată o adresă IP pe portul Fa0/1",
+    "Cheile RSA nu au fost generate"
+   ],
+   "answers": [
+    0,
+    2
+   ],
+   "explanation": "Accesul din aceeași subrețea dovedește că SVI-ul, cheile și liniile VTY funcționează. Fără gateway, switch-ul nu poate răspunde hosturilor din alte rețele."
+  },
+  {
+   "id": "m2-vlan-001",
+   "type": "single",
+   "topic": "m2-vlan",
+   "difficulty": 1,
+   "question": "Câți octeți adaugă un tag IEEE 802.1Q la un cadru Ethernet?",
+   "options": [
+    "8",
+    "16",
+    "4",
+    "2",
+    "12"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Tag-ul are 4 octeți: 2 pentru TPID și 2 pentru PCP, DEI și VLAN ID. Cei 12 biți ai câmpului VLAN ID sunt doar o parte din tag."
+  },
+  {
+   "id": "m2-vlan-002",
+   "type": "single",
+   "topic": "m2-vlan",
+   "difficulty": 1,
+   "question": "Unde sunt salvate implicit VLAN-urile din intervalul normal pe un switch Cisco Catalyst aflat în modul VTP server?",
+   "options": [
+    "În fișierul startup-config din NVRAM",
+    "În ROM",
+    "În fișierul running-config din RAM",
+    "În fișierul vlan.dat din memoria flash",
+    "În tabela MAC"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Baza de date VLAN se află în vlan.dat, în flash. De aceea ștergerea configurației de pornire nu elimină VLAN-urile."
+  },
+  {
+   "id": "m2-vlan-003",
+   "type": "match",
+   "topic": "m2-vlan",
+   "difficulty": 2,
+   "question": "Asociați fiecare câmp al tag-ului 802.1Q cu rolul sau dimensiunea lui.",
+   "left": [
+    "TPID",
+    "PCP",
+    "DEI/CFI",
+    "VID"
+   ],
+   "right": [
+    "12 biți, numărul VLAN-ului",
+    "8 biți, numărul de hopuri",
+    "3 biți, prioritatea pentru QoS",
+    "1 bit",
+    "16 biți, valoarea 0x8100"
+   ],
+   "answers": [
+    4,
+    2,
+    3,
+    0
+   ],
+   "explanation": "Cele patru câmpuri însumează 16 + 3 + 1 + 12 = 32 de biți, adică 4 octeți. În tag nu există un contor de hopuri."
+  },
+  {
+   "id": "m2-vlan-004",
+   "type": "single",
+   "topic": "m2-vlan",
+   "difficulty": 2,
+   "question": "Trunk-ul dintre S1 și S2 transportă VLAN-urile 10 și 20. Administratorul vrea să permită și VLAN 30 și introduce comanda de mai jos pe Gi0/1. Care este efectul?",
+   "code": "S1(config)# interface gi0/1\nS1(config-if)# switchport trunk allowed vlan 30",
+   "options": [
+    "Doar VLAN 30 rămâne permis pe trunk",
+    "VLAN-urile 10, 20 și 30 sunt permise pe trunk",
+    "Comanda este refuzată, deoarece lipsește cuvântul `add`",
+    "Portul devine port de acces în VLAN 30",
+    "VLAN 30 devine VLAN nativ"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Fără cuvântul `add`, comanda înlocuiește lista existentă. Pentru a păstra VLAN-urile 10 și 20 trebuia folosit `switchport trunk allowed vlan add 30`."
+  },
+  {
+   "id": "m2-vlan-005",
+   "type": "single",
+   "topic": "m2-vlan",
+   "difficulty": 2,
+   "question": "Porturile Fa0/5 - Fa0/8 sunt asignate VLAN-ului 20. Administratorul dă comanda `no vlan 20` în modul de configurare globală. Ce se întâmplă cu hosturile conectate la aceste porturi?",
+   "options": [
+    "Comunică doar cu hosturile din VLAN-ul nativ",
+    "Porturile intră în starea err-disabled",
+    "Nu mai pot comunica până când porturile sunt mutate în alt VLAN sau VLAN 20 este recreat",
+    "Trec automat în VLAN 1 și comunică între ele",
+    "Comunică normal, deoarece porturile păstrează VLAN-ul 20"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Porturile rămân asociate cu un VLAN care nu mai există, deci devin inactive. Ele nu revin singure în VLAN 1 și nu sunt err-disabled."
+  },
+  {
+   "id": "m2-vlan-006",
+   "type": "multi",
+   "topic": "m2-vlan",
+   "difficulty": 2,
+   "question": "Care afirmații despre VLAN-ul 1 pe un switch Cisco cu setările din fabrică sunt adevărate? (alegeți 3 variante)",
+   "options": [
+    "Este VLAN-ul nativ",
+    "Are implicit o adresă IP pe interfața VLAN 1",
+    "Poate fi redenumit cu comanda `name`",
+    "Nu poate fi șters",
+    "Face parte din intervalul extins de VLAN-uri",
+    "Toate porturile de comutare îi aparțin"
+   ],
+   "answers": [
+    0,
+    3,
+    5
+   ],
+   "explanation": "VLAN 1 este simultan VLAN implicit și nativ și nu poate fi șters sau redenumit. Interfața VLAN 1 există, dar nu are adresă IP din fabrică."
+  },
+  {
+   "id": "m2-vlan-007",
+   "type": "multi",
+   "topic": "m2-vlan",
+   "difficulty": 2,
+   "question": "Ce condiții trebuie îndeplinite pentru ca un client VTP versiunea 2 să preia VLAN-urile de la un server? (alegeți 3 variante)",
+   "options": [
+    "Parola VTP să fie aceeași",
+    "Numele domeniului VTP să fie același",
+    "Clientul să aibă un număr de revizie mai mare decât serverul",
+    "Legătura dintre switch-uri să fie trunk",
+    "Switch-urile să aibă același hostname",
+    "Porturile de acces să fie asignate identic pe cele două switch-uri"
+   ],
+   "answers": [
+    0,
+    1,
+    3
+   ],
+   "explanation": "Anunțurile VTP circulă numai pe trunk-uri și sunt acceptate doar cu domeniu și parolă identice. Clientul preia baza dacă revizia serverului este mai mare decât a lui, iar asignarea porturilor nu este transmisă prin VTP."
+  },
+  {
+   "id": "m2-vlan-008",
+   "type": "single",
+   "topic": "m2-vlan",
+   "difficulty": 3,
+   "question": "Un switch folosit anterior în laborator este conectat prin trunk la rețeaua companiei. După câteva secunde, VLAN-urile 10, 20 și 30 dispar de pe toate switch-urile companiei. Domeniul și parola VTP sunt identice. Ținând cont de ieșirile de mai jos, obținute înainte de conectare, care este explicația?",
+   "code": "LAB# show vtp status\nVTP Operating Mode                : Client\nVTP Domain Name                   : ACADNET\nConfiguration Revision            : 41\nNumber of existing VLANs          : 5\n\nCORE# show vtp status\nVTP Operating Mode                : Server\nVTP Domain Name                   : ACADNET\nConfiguration Revision            : 17\nNumber of existing VLANs          : 8",
+   "options": [
+    "Switch-ul CORE a trecut automat în modul transparent",
+    "Switch-ul LAB are numărul de revizie mai mare, deci baza lui de date a fost preluată de celelalte",
+    "Trunk-ul nu permitea decât VLAN-ul nativ",
+    "Switch-ul CORE avea numărul de revizie mai mare și a șters VLAN-urile",
+    "Un client VTP șterge întotdeauna VLAN-urile serverului la conectare"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "În VTP decide numărul de revizie, nu modul: baza cu revizia 41, care conține doar cele 5 VLAN-uri implicite, a înlocuit-o pe cea cu revizia 17. Revizia trebuia adusă la 0 înainte de conectare, de exemplu prin schimbarea domeniului."
+  },
+  {
+   "id": "m2-vlan-009",
+   "type": "single",
+   "topic": "m2-vlan",
+   "difficulty": 3,
+   "question": "Legătura dintre S1 și S2 are configurația de mai jos. PC1 este în VLAN 10 pe S1, iar PC2 în VLAN 10 pe S2. PC3 și PC4 sunt în VLAN 20 pe S1, respectiv S2. VLAN-urile 10, 20 și 99 există pe ambele switch-uri, iar PC-urile din același VLAN au adrese din aceeași subrețea. Ce perechi de PC-uri pot comunica?",
+   "code": "S1:\ninterface GigabitEthernet0/1\n switchport mode trunk\n switchport trunk native vlan 99\n switchport trunk allowed vlan 10,20,99\n\nS2:\ninterface GigabitEthernet0/1\n switchport mode trunk\n switchport trunk native vlan 99\n switchport trunk allowed vlan 10,99",
+   "options": [
+    "PC1 cu PC2 și PC3 cu PC4",
+    "Toate PC-urile între ele",
+    "Doar PC1 cu PC2",
+    "Niciuna, deoarece VLAN-ul nativ nu este 1",
+    "Doar PC3 cu PC4"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "VLAN 10 este permis la ambele capete. VLAN 20 lipsește din lista lui S2, deci traficul lui nu trece. VLAN-ul nativ coincide, iar valoarea 99 nu creează probleme."
+  },
+  {
+   "id": "m2-vlan-010",
+   "type": "text",
+   "topic": "m2-vlan",
+   "difficulty": 2,
+   "question": "Un port de switch trebuie să transporte traficul unui telefon IP în VLAN 150, pe lângă VLAN-ul de date deja configurat. Ce comandă se introduce în modul de configurare a interfeței?",
+   "accept": [
+    "switchport voice vlan 150"
+   ],
+   "explanation": "Un port de acces poate avea un VLAN de date și un VLAN de voce. Al doilea se setează cu `switchport voice vlan`, fără a transforma portul în trunk.",
+   "cli": true
+  },
+  {
+   "id": "m2-vlan-011",
+   "type": "numeric",
+   "topic": "m2-vlan",
+   "difficulty": 3,
+   "question": "Un switch are 24 de porturi. Porturile 1-8 sunt în VLAN 10, 9-16 în VLAN 20, 17-22 în VLAN 30, iar porturile 23 și 24 sunt trunk-uri. Fiecare port de acces are conectat un host activ, iar trunk-urile sunt active și permit toate VLAN-urile. Un host din VLAN 30 trimite un cadru broadcast. Pe câte porturi ale switch-ului este retransmis cadrul?",
+   "accept": [
+    "7"
+   ],
+   "explanation": "VLAN 30 are 6 porturi de acces, iar cadrul nu se întoarce pe portul de intrare, deci 5 porturi de acces. Se adaugă cele 2 trunk-uri: 5 + 2 = 7."
+  },
+  {
+   "id": "m2-vlan-012",
+   "type": "single",
+   "topic": "m2-vlan",
+   "difficulty": 3,
+   "question": "Un PC din VLAN 10 de pe S1 nu comunică cu un PC din VLAN 10 de pe S2. Pe baza ieșirii de mai jos, care este cauza?",
+   "code": "S1# show interfaces trunk\nPort        Mode         Encapsulation  Status        Native vlan\nGi0/1       on           802.1q         trunking      99\n\nPort        Vlans allowed on trunk\nGi0/1       10,20,99\n\nPort        Vlans allowed and active in management domain\nGi0/1       20,99\n\nPort        Vlans in spanning tree forwarding state and not pruned\nGi0/1       20,99",
+   "options": [
+    "VLAN 10 nu este creat sau este inactiv pe S1",
+    "VLAN 10 nu este permis pe trunk",
+    "STP blochează Gi0/1 pentru VLAN 20",
+    "Interfața Gi0/1 nu funcționează ca trunk",
+    "VLAN-ul nativ trebuie să fie 10"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "VLAN 10 este în lista permisă, dar lipsește din lista celor permise și active, deci nu există sau este suspendat în baza de date VLAN a lui S1. Trunk-ul funcționează, iar VLAN 20 este în forwarding."
+  },
+  {
+   "id": "m2-intervlan-001",
+   "type": "single",
+   "topic": "m2-intervlan",
+   "difficulty": 1,
+   "question": "Ce comandă trebuie dată pe un switch de nivel 3 pentru ca acesta să ruteze pachete IPv4 între SVI-uri?",
+   "options": [
+    "`no switchport`",
+    "`ip routing`",
+    "`encapsulation dot1q`",
+    "`switchport mode trunk`",
+    "`ipv6 unicast-routing`",
+    "`ip default-gateway`"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Rutarea IPv4 se activează global cu `ip routing`. Comanda `no switchport` transformă un singur port în port rutat, iar `ip default-gateway` folosește doar managementului unui switch fără rutare."
+  },
+  {
+   "id": "m2-intervlan-002",
+   "type": "single",
+   "topic": "m2-intervlan",
+   "difficulty": 1,
+   "question": "Într-o rețea router-on-a-stick, cum trebuie configurat portul switch-ului spre router?",
+   "options": [
+    "Ca port de acces în VLAN-ul nativ",
+    "Ca port rutat, cu `no switchport`",
+    "Ca port de acces în VLAN-ul de management",
+    "Ca port dynamic auto",
+    "Ca trunk 802.1Q"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "O singură legătură trebuie să transporte toate VLAN-urile, deci portul este trunk. Modul dynamic auto nu ajunge, deoarece routerul nu răspunde la DTP."
+  },
+  {
+   "id": "m2-intervlan-003",
+   "type": "single",
+   "topic": "m2-intervlan",
+   "difficulty": 2,
+   "question": "Fie configurația de mai jos. Subrețeaua VLAN-ului 10 este 192.168.10.0/24, iar portul switch-ului este trunk și permite toate VLAN-urile. Interfața fizică este activă. Ce se poate spune despre hosturile din VLAN 10 care folosesc gateway-ul 192.168.10.1?",
+   "code": "interface GigabitEthernet0/0/0.5\n encapsulation dot1Q 10\n ip address 192.168.10.1 255.255.255.0",
+   "options": [
+    "Nu ajung la gateway, deoarece subinterfața aparține VLAN-ului 5",
+    "Nu ajung la gateway, deoarece subinterfața ar trebui să se numească .10",
+    "Ajung la gateway, deoarece VLAN-ul este stabilit de comanda `encapsulation`",
+    "Ajung la gateway doar dacă VLAN-ul nativ este 10",
+    "Nu ajung la gateway, deoarece lipsește `no shutdown` pe subinterfață"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Numărul subinterfeței este doar un identificator local. `encapsulation dot1Q 10` leagă subinterfața de VLAN 10, iar subinterfața este activă când interfața fizică este activă."
+  },
+  {
+   "id": "m2-intervlan-004",
+   "type": "multi",
+   "topic": "m2-intervlan",
+   "difficulty": 2,
+   "question": "Ce condiții trebuie îndeplinite pentru ca un SVI să fie în starea up/up? (alegeți 3 variante)",
+   "options": [
+    "Numărul VLAN-ului să fie mai mic decât 100",
+    "Comanda `ip routing` să fie activă",
+    "VLAN-ul corespunzător să existe și să fie activ în baza de date",
+    "Toate porturile din VLAN să fie în full-duplex",
+    "SVI-ul să nu fie oprit administrativ",
+    "SVI-ul să aibă un port fizic asignat cu comanda `switchport access`",
+    "Cel puțin un port din acel VLAN să fie up și în starea forwarding"
+   ],
+   "answers": [
+    2,
+    4,
+    6
+   ],
+   "explanation": "Starea SVI-ului depinde de existența VLAN-ului, de un port activ în el și de `no shutdown`. `ip routing` este necesar pentru rutare, nu pentru starea interfeței."
+  },
+  {
+   "id": "m2-intervlan-005",
+   "type": "single",
+   "topic": "m2-intervlan",
+   "difficulty": 2,
+   "question": "PC1 din VLAN 10 trimite un pachet către PC2 din VLAN 20 printr-o topologie router-on-a-stick. Cum arată cadrul trimis de router înapoi către switch?",
+   "options": [
+    "Tag VLAN 20, MAC sursă al lui PC1, MAC destinație al lui PC2",
+    "Tag VLAN 20, MAC sursă al routerului, MAC destinație al lui PC2",
+    "Fără tag, MAC sursă al routerului, MAC destinație al switch-ului",
+    "Tag VLAN 10, MAC sursă al lui PC1, MAC destinație al routerului",
+    "Tag VLAN 10, MAC sursă al routerului, MAC destinație al lui PC2"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Routerul reîncapsulează pachetul pentru subrețeaua de ieșire: tag-ul este cel al VLAN-ului 20, iar MAC-urile sunt noi. Adresele IP rămân ale celor două PC-uri."
+  },
+  {
+   "id": "m2-intervlan-006",
+   "type": "single",
+   "topic": "m2-intervlan",
+   "difficulty": 2,
+   "question": "Care este avantajul principal al rutării inter-VLAN cu un switch de nivel 3 față de router-on-a-stick?",
+   "options": [
+    "Nu este nevoie de adrese IP pentru VLAN-uri",
+    "Toate VLAN-urile devin un singur domeniu de broadcast",
+    "Traficul este rutat în hardware, fără să treacă printr-o legătură trunk spre un router extern",
+    "Hosturile nu mai au nevoie de default gateway",
+    "VLAN-urile diferite pot folosi aceeași subrețea"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Switch-ul de nivel 3 rutează intern, în hardware, cu latență mică. Fiecare VLAN rămâne un domeniu de broadcast separat, cu propria subrețea și propriul gateway."
+  },
+  {
+   "id": "m2-intervlan-007",
+   "type": "single",
+   "topic": "m2-intervlan",
+   "difficulty": 3,
+   "question": "Pe switch-ul de nivel 3 D1, hosturile din VLAN 10 și VLAN 20 pot da ping către propriul gateway, dar nu pot comunica între ele. Hosturile au gateway-ul corect și nu au firewall. Pe baza ieșirilor de mai jos, care este cauza?",
+   "code": "D1# show ip interface brief | include Vlan\nVlan10     192.168.10.1    YES manual up      up\nVlan20     192.168.20.1    YES manual up      up\n\nD1# show running-config | include routing\nD1#",
+   "options": [
+    "Lipsește comanda `ip routing`",
+    "Porturile hosturilor trebuie configurate ca trunk",
+    "Lipsește o rută statică între 192.168.10.0/24 și 192.168.20.0/24",
+    "VLAN-urile nu au fost create",
+    "SVI-urile trebuie configurate cu `encapsulation dot1Q`"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "SVI-urile sunt up/up, dar configurația nu conține `ip routing`, deci switch-ul nu transmite pachete între ele. Rețelele sunt direct conectate, așa că nu ar fi necesară nicio rută statică."
+  },
+  {
+   "id": "m2-intervlan-008",
+   "type": "single",
+   "topic": "m2-intervlan",
+   "difficulty": 3,
+   "question": "Hosturile din VLAN 10 comunică normal cu gateway-ul lor. Hosturile din VLAN 20 folosesc adrese din 10.0.20.0/24 și gateway-ul 10.0.20.1, dar nu ajung la el. Switch-ul este configurat corect. Ce modificare rezolvă problema?",
+   "code": "R1# show running-config | section interface\ninterface GigabitEthernet0/0/1\n no ip address\ninterface GigabitEthernet0/0/1.10\n encapsulation dot1Q 10\n ip address 10.0.10.1 255.255.255.0\ninterface GigabitEthernet0/0/1.20\n encapsulation dot1Q 200\n ip address 10.0.20.1 255.255.255.0",
+   "options": [
+    "O adresă IP pe interfața G0/0/1",
+    "Comanda `no shutdown` pe interfața G0/0/1",
+    "Schimbarea adresei subinterfeței .20 în 10.0.200.1",
+    "Comanda `encapsulation dot1Q 20` pe subinterfața .20",
+    "Comanda `encapsulation dot1Q 20 native` pe interfața G0/0/1"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Subinterfața .20 așteaptă cadre cu tag 200, iar switch-ul le trimite cu tag 20. Interfața fizică este activă, altfel nici VLAN 10 nu ar funcționa."
+  },
+  {
+   "id": "m2-intervlan-009",
+   "type": "multi",
+   "topic": "m2-intervlan",
+   "difficulty": 3,
+   "question": "Un port al switch-ului de nivel 3 D1 este legat la un router și trebuie configurat ca port rutat cu adresa 10.10.10.2/30. Ce afirmații sunt adevărate? (alegeți 2 variante)",
+   "options": [
+    "Portul nu mai aparține niciunui VLAN",
+    "Portul trebuie configurat cu `encapsulation dot1Q`",
+    "Portul continuă să trimită cadre DTP spre router",
+    "Portul trebuie asignat mai întâi unui VLAN de tranzit",
+    "Comanda `no switchport` trebuie dată înainte de `ip address`",
+    "Adresa IP se configurează pe un SVI, nu pe port"
+   ],
+   "answers": [
+    0,
+    4
+   ],
+   "explanation": "Un port de nivel 2 nu acceptă adresă IP, de aceea se dă întâi `no switchport`. După aceea portul se comportă ca o interfață de router, fără VLAN, DTP sau încapsulare 802.1Q."
+  },
+  {
+   "id": "m2-rutare-001",
+   "type": "single",
+   "topic": "m2-rutare",
+   "difficulty": 1,
+   "question": "Ce cod apare în tabela de rutare a unui router Cisco în dreptul unei rute învățate prin EIGRP?",
+   "options": [
+    "S",
+    "R",
+    "I",
+    "D",
+    "C",
+    "E"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "EIGRP folosește codul D, de la algoritmul DUAL. Codul C arată o rețea direct conectată, S o rută statică, iar R o rută RIP."
+  },
+  {
+   "id": "m2-rutare-002",
+   "type": "match",
+   "topic": "m2-rutare",
+   "difficulty": 1,
+   "question": "Asociați fiecare sursă de rute cu distanța administrativă implicită pe Cisco IOS.",
+   "left": [
+    "Rută statică",
+    "eBGP",
+    "EIGRP intern",
+    "OSPF",
+    "RIP"
+   ],
+   "right": [
+    "120",
+    "20",
+    "200",
+    "110",
+    "1",
+    "115",
+    "90"
+   ],
+   "answers": [
+    4,
+    1,
+    6,
+    3,
+    0
+   ],
+   "explanation": "Cu cât distanța este mai mică, cu atât sursa este considerată mai de încredere. Valoarea 115 este a IS-IS, iar 200 a iBGP."
+  },
+  {
+   "id": "m2-rutare-003",
+   "type": "single",
+   "topic": "m2-rutare",
+   "difficulty": 2,
+   "question": "Un router primește un pachet cu destinația 172.16.18.77. Ce rută folosește?",
+   "code": "S     172.16.0.0/16 [1/0] via 10.0.0.1\nO     172.16.16.0/20 [110/20] via 10.0.0.2\nR     172.16.18.64/27 [120/3] via 10.0.0.3\nO     172.16.18.96/27 [110/10] via 10.0.0.4\nS*    0.0.0.0/0 [1/0] via 10.0.0.5",
+   "options": [
+    "172.16.0.0/16 via 10.0.0.1",
+    "172.16.18.96/27 via 10.0.0.4",
+    "172.16.18.64/27 via 10.0.0.3",
+    "0.0.0.0/0 via 10.0.0.5",
+    "172.16.16.0/20 via 10.0.0.2"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Adresa .77 se află în blocul 172.16.18.64 - 172.16.18.95, deci se potrivește cu prefixul /27 al rutei RIP. Cea mai lungă potrivire decide înaintea distanței administrative, iar 172.16.18.96/27 nu conține adresa."
+  },
+  {
+   "id": "m2-rutare-004",
+   "type": "single",
+   "topic": "m2-rutare",
+   "difficulty": 2,
+   "question": "Ce reprezintă valorile din paranteza `[110/65]` în linia de mai jos?",
+   "code": "O    10.20.30.0/24 [110/65] via 10.0.0.2, 00:12:04, Serial0/1/0",
+   "options": [
+    "110 este metrica, 65 este distanța administrativă",
+    "110 este distanța administrativă, 65 este metrica",
+    "110 este process ID-ul OSPF, 65 este aria",
+    "110 este numărul de hopuri, 65 este costul",
+    "110 este lățimea de bandă, 65 este întârzierea"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Prima valoare este distanța administrativă a sursei, aici OSPF, iar a doua este metrica rutei. Process ID și aria nu apar în această linie."
+  },
+  {
+   "id": "m2-rutare-005",
+   "type": "multi",
+   "topic": "m2-rutare",
+   "difficulty": 2,
+   "question": "Un router OSPF are configurată interfața G0/0/0 cu adresa 192.168.5.1/24. Interfața este up/up. Ce rute apar în tabela de rutare datorită acestei interfețe? (alegeți 2 variante)",
+   "options": [
+    "`L 192.168.5.1/32 is directly connected`",
+    "`C 192.168.5.1/32 is directly connected`",
+    "`C 192.168.5.0/24 is directly connected`",
+    "`S 192.168.5.0/24 is directly connected`",
+    "`L 192.168.5.0/24 is directly connected`",
+    "`O 192.168.5.0/24 [110/1] via 192.168.5.1`"
+   ],
+   "answers": [
+    0,
+    2
+   ],
+   "explanation": "O interfață activă generează o rută C pentru rețea și o rută L, cu /32, pentru propria adresă. Varianta OSPF a aceleiași rețele nu se instalează, deoarece ruta direct conectată are distanța 0."
+  },
+  {
+   "id": "m2-rutare-006",
+   "type": "single",
+   "topic": "m2-rutare",
+   "difficulty": 2,
+   "question": "Ce mecanism de transmitere Cisco folosește structuri construite dinainte, FIB și tabela de adiacențe, astfel încât pachetele să nu aștepte după căutări în tabela de rutare?",
+   "options": [
+    "Cut-through",
+    "Process switching",
+    "CEF",
+    "Store-and-forward",
+    "Fast switching"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "CEF construiește FIB din tabela de rutare și tabela de adiacențe din informațiile de nivel 2. Fast switching depinde de primul pachet al fiecărui flux, iar store-and-forward și cut-through sunt metode ale switch-urilor."
+  },
+  {
+   "id": "m2-rutare-007",
+   "type": "multi",
+   "topic": "m2-rutare",
+   "difficulty": 3,
+   "question": "Un router află simultan despre rutele de mai jos. Toate interfețele sunt active. Ce rute vor fi instalate în tabela de rutare? (alegeți 2 variante)",
+   "options": [
+    "Statică: 10.1.4.0/22, distanță configurată 130",
+    "RIP: 10.1.0.0/16, metrica 2",
+    "RIP: 10.1.4.0/22, metrica 4",
+    "OSPF: 10.1.0.0/16, cost 300",
+    "EIGRP extern: 10.1.0.0/16, metrica 28160"
+   ],
+   "answers": [
+    2,
+    3
+   ],
+   "explanation": "Pentru 10.1.0.0/16 se compară distanțele: OSPF 110, RIP 120, EIGRP extern 170, deci rămâne OSPF. Pentru 10.1.4.0/22, RIP cu 120 învinge ruta statică flotantă cu 130. Prefixele de lungimi diferite sunt rute diferite și coexistă."
+  },
+  {
+   "id": "m2-rutare-008",
+   "type": "single",
+   "topic": "m2-rutare",
+   "difficulty": 3,
+   "question": "PC-A (192.168.1.10/24) trimite un pachet către serverul 172.16.5.20/24 prin routerele R1 și R2, legate prin Ethernet. Ce adrese conține cadrul de pe legătura dintre R1 și R2?",
+   "options": [
+    "MAC sursă R1, MAC destinație R2, IP sursă PC-A, IP destinație server",
+    "MAC sursă PC-A, MAC destinație R2, IP sursă PC-A, IP destinație server",
+    "MAC sursă R1, MAC destinație R2, IP sursă R1, IP destinație R2",
+    "MAC sursă R1, MAC destinație server, IP sursă PC-A, IP destinație server",
+    "MAC sursă PC-A, MAC destinație server, IP sursă PC-A, IP destinație server"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Antetul de nivel 2 se schimbă la fiecare hop și conține interfețele de la capetele legăturii. Fără NAT, adresele IP rămân neschimbate pe tot traseul."
+  },
+  {
+   "id": "m2-rutare-009",
+   "type": "single",
+   "topic": "m2-rutare",
+   "difficulty": 3,
+   "question": "R1 are în tabelă o rută către 10.50.0.0/16 prin R2, iar R2 are o rută către aceeași rețea prin R3, care este direct conectat la ea. Un host din LAN-ul lui R1 trimite ping către 10.50.1.1 și nu primește răspuns, deși pachetele ajung la destinație. Ce trebuie verificat mai întâi?",
+   "options": [
+    "Dacă R1 are o rută către rețeaua dintre R2 și R3",
+    "Dacă R3 și R2 au rute către LAN-ul lui R1",
+    "Dacă R1 are o metrică mai mică decât R2",
+    "Dacă R3 folosește aceeași distanță administrativă ca R1",
+    "Dacă toate routerele au același conținut al tabelei de rutare"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Cererile ajung la destinație, deci drumul dus este bun. Existența unei rute spre destinație nu garantează ruta de întoarcere, care depinde de tabelele lui R3 și R2."
+  },
+  {
+   "id": "m2-statica-001",
+   "type": "single",
+   "topic": "m2-statica",
+   "difficulty": 1,
+   "question": "Ce comandă configurează o rută implicită IPv4 către următorul hop 203.0.113.1?",
+   "options": [
+    "`ip route 0.0.0.0 255.255.255.255 203.0.113.1`",
+    "`ip route 0.0.0.0 0.0.0.0 203.0.113.1`",
+    "`ip route 203.0.113.1 0.0.0.0 0.0.0.0`",
+    "`ip default-route 203.0.113.1`",
+    "`ip route 255.255.255.255 0.0.0.0 203.0.113.1`"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Ruta implicită are rețeaua 0.0.0.0 și masca 0.0.0.0, deci se potrivește cu orice destinație. Comanda `ip route` așteaptă rețeaua, masca, apoi următorul hop."
+  },
+  {
+   "id": "m2-statica-002",
+   "type": "text",
+   "topic": "m2-statica",
+   "difficulty": 1,
+   "question": "Ce comandă de configurare globală activează rutarea pachetelor IPv6 pe un router Cisco?",
+   "accept": [
+    "ipv6 unicast-routing"
+   ],
+   "explanation": "Fără această comandă, routerul poate avea adrese IPv6, dar nu transmite pachete IPv6 între interfețe și nu trimite mesaje RA.",
+   "cli": true
+  },
+  {
+   "id": "m2-statica-003",
+   "type": "single",
+   "topic": "m2-statica",
+   "difficulty": 2,
+   "question": "Un router învață rețeaua 10.10.0.0/16 prin OSPF. Administratorul vrea o rută statică de rezervă, folosită doar dacă ruta OSPF dispare. Ce comandă este potrivită?",
+   "options": [
+    "`ip route 10.10.0.0 255.255.0.0 172.16.1.2 90`",
+    "`ip route 10.10.0.0 255.255.0.0 172.16.1.2 130`",
+    "`ip route 10.10.0.0 255.255.0.0 172.16.1.2`",
+    "`ip route 10.10.0.0 255.255.255.0 172.16.1.2 130`",
+    "`ip route 10.10.0.0 255.255.0.0 172.16.1.2 1`"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Rezerva trebuie să aibă distanța mai mare decât 110, distanța OSPF. Cu 1 sau 90 ar înlocui ruta OSPF, iar masca /24 ar crea o rută mai specifică, folosită imediat."
+  },
+  {
+   "id": "m2-statica-004",
+   "type": "single",
+   "topic": "m2-statica",
+   "difficulty": 2,
+   "question": "Care este ruta sumară cea mai restrânsă care acoperă rețelele 192.168.20.0/24, 192.168.21.0/24, 192.168.22.0/24 și 192.168.23.0/24?",
+   "options": [
+    "192.168.20.0/23",
+    "192.168.16.0/21",
+    "192.168.20.0/22",
+    "192.168.0.0/16",
+    "192.168.16.0/20",
+    "192.168.20.0/21"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Valorile 20-23 ale celui de-al treilea octet au în comun primii 6 biți (000101), deci prefixul este 16 + 6 = 22. Un /23 ar acoperi doar primele două rețele, iar /21 ar include și rețele în plus."
+  },
+  {
+   "id": "m2-statica-005",
+   "type": "multi",
+   "topic": "m2-statica",
+   "difficulty": 2,
+   "question": "Ce afirmații despre ruta statică flotantă sunt adevărate? (alegeți 2 variante)",
+   "options": [
+    "Nu apare în tabela de rutare cât timp ruta principală este activă",
+    "Are o metrică mai mică decât a rutei principale",
+    "Are o distanță administrativă mai mare decât a rutei principale",
+    "Dispare din running-config când ruta principală revine",
+    "Este marcată cu litera F în tabela de rutare",
+    "Trebuie să aibă o mască mai lungă decât a rutei principale"
+   ],
+   "answers": [
+    0,
+    2
+   ],
+   "explanation": "Ruta flotantă stă în configurație și intră în tabelă doar când ruta principală dispare. Cu o mască mai lungă ar fi o rută diferită, preferată prin cea mai lungă potrivire."
+  },
+  {
+   "id": "m2-statica-006",
+   "type": "single",
+   "topic": "m2-statica",
+   "difficulty": 2,
+   "question": "De ce refuză routerul comanda de mai jos?",
+   "code": "R1(config)# ipv6 route 2001:db8:acad:4::/64 fe80::2\n% Interface has to be specified for a link-local nexthop",
+   "options": [
+    "O adresă link-local poate exista pe mai multe legături, deci trebuie indicată interfața de ieșire",
+    "Prefixul destinație trebuie să fie /128",
+    "Adresele link-local nu pot fi folosite ca următor hop",
+    "Următorul hop trebuie să fie în rețeaua 2001:db8:acad:4::/64",
+    "Lipsește distanța administrativă"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Adresele link-local sunt unice doar pe legătura lor. Forma corectă este complet specificată: prefix, interfața de ieșire, apoi adresa fe80::2."
+  },
+  {
+   "id": "m2-statica-007",
+   "type": "single",
+   "topic": "m2-statica",
+   "difficulty": 3,
+   "question": "Hosturile din LAN-ul lui R1 (172.16.3.0/24) nu pot comunica cu LAN-ul lui R3 (192.168.2.0/24). Legătura R1-R2 este 172.16.2.0/24 (R1 are .1, R2 are .2), iar legătura R2-R3 este 192.168.1.0/24 (R2 are .2, R3 are .1). R1 și R3 sunt configurate corect. Pe baza tabelei lui R2, ce trebuie făcut?",
+   "code": "R2# show ip route | begin Gateway\nGateway of last resort is not set\nC    172.16.2.0/24 is directly connected, Serial0/1/0\nL    172.16.2.2/32 is directly connected, Serial0/1/0\nS    172.16.3.0/24 [1/0] via 192.168.1.1\nC    192.168.1.0/24 is directly connected, Serial0/1/1\nL    192.168.1.2/32 is directly connected, Serial0/1/1\nS    192.168.2.0/24 [1/0] via 192.168.1.1",
+   "options": [
+    "Trebuie adăugată o rută implicită către 192.168.1.1",
+    "Ruta către 172.16.3.0/24 trebuie refăcută cu următorul hop 172.16.2.2",
+    "Ruta către 192.168.2.0/24 trebuie refăcută cu următorul hop 172.16.2.1",
+    "Trebuie adăugată o rută către 172.16.2.0/24 prin 192.168.1.1",
+    "Ruta către 172.16.3.0/24 trebuie ștearsă și refăcută cu următorul hop 172.16.2.1"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "LAN-ul 172.16.3.0/24 se află în spatele lui R1, deci următorul hop corect este 172.16.2.1. Ruta actuală trimite răspunsurile înapoi spre R3. Adresa 172.16.2.2 este chiar a lui R2."
+  },
+  {
+   "id": "m2-statica-008",
+   "type": "single",
+   "topic": "m2-statica",
+   "difficulty": 3,
+   "question": "Pe R1 sunt configurate rutele de mai jos. Toate interfețele sunt active, iar ambii vecini sunt accesibili. Pe unde trimite R1 un pachet către 10.1.1.200?",
+   "code": "ip route 10.1.1.0 255.255.255.0 172.16.1.2\nip route 10.1.1.128 255.255.255.128 172.16.2.2 200\nip route 0.0.0.0 0.0.0.0 172.16.1.2",
+   "options": [
+    "Către 172.16.2.2, deoarece prefixul /25 este mai specific",
+    "Alternativ către ambii vecini, prin echilibrare",
+    "Către 172.16.1.2, prin ruta implicită",
+    "Către 172.16.1.2, deoarece distanța administrativă este 1",
+    "Pachetul este aruncat, deoarece distanța 200 face ruta inactivă"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Distanța administrativă se compară doar între rute cu același prefix și aceeași lungime. Ruta /25 este singura de acest fel, deci este instalată și câștigă prin cea mai lungă potrivire."
+  },
+  {
+   "id": "m2-statica-009",
+   "type": "multi",
+   "topic": "m2-statica",
+   "difficulty": 3,
+   "question": "R1 are configurate cele două rute de mai jos. Interfața G0/0/0 spre 10.0.1.2 este down, iar interfața G0/0/1 spre 10.0.2.2 este up/up. Ce afirmații sunt adevărate? (alegeți 2 variante)",
+   "code": "ip route 0.0.0.0 0.0.0.0 10.0.1.2\nip route 0.0.0.0 0.0.0.0 10.0.2.2 5",
+   "options": [
+    "În tabela de rutare apare `S* 0.0.0.0/0 [5/0] via 10.0.2.2`",
+    "Tabela de rutare nu conține nicio rută implicită",
+    "Ruta prin 10.0.2.2 apare cu distanța administrativă 1",
+    "Ruta prin 10.0.1.2 trebuie reconfigurată după repornirea interfeței",
+    "În tabela de rutare apar ambele rute implicite",
+    "Ruta prin 10.0.1.2 este în continuare în running-config"
+   ],
+   "answers": [
+    0,
+    5
+   ],
+   "explanation": "Căderea interfeței scoate din tabelă ruta principală și face loc celei flotante, cu distanța 5. Configurația rămâne neschimbată, deci ruta principală revine singură când interfața este din nou activă."
+  },
+  {
+   "id": "m2-dhcpv4-001",
+   "type": "single",
+   "topic": "m2-dhcpv4",
+   "difficulty": 1,
+   "question": "Pe ce port UDP ascultă un server DHCPv4?",
+   "options": [
+    "53",
+    "68",
+    "69",
+    "547",
+    "67",
+    "546"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Serverul DHCPv4 folosește UDP 67, iar clientul UDP 68. Porturile 546 și 547 sunt ale DHCPv6, 53 este DNS, iar 69 este TFTP."
+  },
+  {
+   "id": "m2-dhcpv4-002",
+   "type": "single",
+   "topic": "m2-dhcpv4",
+   "difficulty": 1,
+   "question": "Ce adresă IP sursă are un mesaj DHCPDISCOVER trimis de un host care tocmai a pornit?",
+   "options": [
+    "255.255.255.255",
+    "Adresa serverului DHCP",
+    "0.0.0.0",
+    "127.0.0.1",
+    "169.254.0.1"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Hostul nu are încă adresă, deci folosește 0.0.0.0 ca sursă. Adresa 255.255.255.255 este destinația mesajului."
+  },
+  {
+   "id": "m2-dhcpv4-003",
+   "type": "single",
+   "topic": "m2-dhcpv4",
+   "difficulty": 2,
+   "question": "PC-urile dintr-un LAN primesc adrese din 169.254.0.0/16. Serverul DHCP 10.0.5.10 se află în altă rețea, este funcțional și are pool-ul corect. Routerul are rută către server. Pe interfața LAN a routerului nu este configurată decât adresa IP. Ce lipsește?",
+   "options": [
+    "`ip helper-address 10.0.5.10` pe interfața LAN a routerului",
+    "`ip address dhcp` pe interfața LAN a routerului",
+    "`ip dhcp excluded-address 10.0.5.10` în modul de configurare globală",
+    "`ip helper-address 10.0.5.10` pe interfața routerului dinspre server",
+    "`default-router 10.0.5.10` în modul de configurare globală"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Mesajele DISCOVER sunt broadcast și se opresc la router. Releul se configurează pe interfața care primește broadcastul, adică pe cea dinspre clienți."
+  },
+  {
+   "id": "m2-dhcpv4-004",
+   "type": "order",
+   "topic": "m2-dhcpv4",
+   "difficulty": 2,
+   "question": "Ordonați comenzile și mesajele în ordinea în care un host Windows renunță la adresa curentă și obține una nouă de la server.",
+   "options": [
+    "DHCPDISCOVER",
+    "DHCPREQUEST",
+    "DHCPACK",
+    "ipconfig /release",
+    "ipconfig /renew",
+    "DHCPOFFER"
+   ],
+   "answers": [
+    3,
+    4,
+    0,
+    5,
+    1,
+    2
+   ],
+   "explanation": "După eliberarea adresei, reînnoirea pornește schimbul complet. Clientul caută un server, primește oferta, o cere explicit, iar serverul confirmă."
+  },
+  {
+   "id": "m2-dhcpv4-005",
+   "type": "single",
+   "topic": "m2-dhcpv4",
+   "difficulty": 2,
+   "question": "Ce se întâmplă când se atinge 50% din durata de închiriere a unei adrese DHCPv4?",
+   "options": [
+    "Clientul trimite un DHCPREQUEST unicast către serverul care i-a oferit adresa",
+    "Serverul trimite un DHCPOFFER cu o adresă nouă",
+    "Serverul trimite un DHCPNAK clientului",
+    "Clientul trimite un DHCPDISCOVER broadcast",
+    "Clientul renunță la adresă și folosește APIPA"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "La jumătatea perioadei clientul încearcă să reînnoiască direct la serverul lui. Abia dacă nu primește răspuns trece, la 87,5%, la DHCPREQUEST prin broadcast."
+  },
+  {
+   "id": "m2-dhcpv4-006",
+   "type": "multi",
+   "topic": "m2-dhcpv4",
+   "difficulty": 2,
+   "question": "Ce comenzi se introduc în modul `dhcp-config` al unui router Cisco? (alegeți 3 variante)",
+   "options": [
+    "`ip address dhcp`",
+    "`ip helper-address 192.168.1.1`",
+    "`default-router 192.168.1.1`",
+    "`dns-server 8.8.8.8`",
+    "`network 192.168.1.0 255.255.255.0`",
+    "`ip dhcp excluded-address 192.168.1.1`"
+   ],
+   "answers": [
+    2,
+    3,
+    4
+   ],
+   "explanation": "Rețeaua, gateway-ul și serverul DNS sunt parametri ai pool-ului. Excluderea este o comandă globală, iar celelalte două se dau pe interfață."
+  },
+  {
+   "id": "m2-dhcpv4-007",
+   "type": "numeric",
+   "topic": "m2-dhcpv4",
+   "difficulty": 3,
+   "question": "Câte adrese poate oferi clienților serverul DHCP configurat mai jos?",
+   "code": "ip dhcp excluded-address 10.8.0.1 10.8.0.10\nip dhcp excluded-address 10.8.0.62\nip dhcp pool LAB\n network 10.8.0.0 255.255.255.192\n default-router 10.8.0.1",
+   "accept": [
+    "51"
+   ],
+   "explanation": "O rețea /26 are 62 de adrese utilizabile, de la 10.8.0.1 la 10.8.0.62. Sunt excluse 10 adrese din primul interval și încă una, deci rămân 62 - 11 = 51."
+  },
+  {
+   "id": "m2-dhcpv4-008",
+   "type": "single",
+   "topic": "m2-dhcpv4",
+   "difficulty": 3,
+   "question": "Routerul R1 este agent relay pentru două LAN-uri: G0/0/0 cu 192.168.10.1/24 și G0/0/1 cu 192.168.20.1/24. Serverul DHCP aflat la distanță are câte un pool pentru fiecare rețea. După ce informație alege serverul pool-ul potrivit pentru un client din al doilea LAN?",
+   "options": [
+    "După adresa 192.168.20.1 scrisă de R1 în câmpul giaddr",
+    "După adresa MAC a clientului",
+    "După portul UDP sursă al cererii",
+    "După VLAN ID-ul păstrat în tag-ul 802.1Q al cererii",
+    "După adresa IP a interfeței lui R1 dinspre server"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Agentul relay completează giaddr cu adresa interfeței pe care a primit cererea. Serverul alege pool-ul a cărui rețea conține această adresă. Tag-ul 802.1Q nu trece de router."
+  },
+  {
+   "id": "m2-dhcpv4-009",
+   "type": "single",
+   "topic": "m2-dhcpv4",
+   "difficulty": 3,
+   "question": "Clienții din 192.168.30.0/24 primesc adrese, dar nu pot comunica în afara rețelei locale. Interfața routerului din acest LAN are adresa 192.168.30.1 și este up/up, iar hosturile configurate manual cu gateway-ul corect au acces la Internet. Care este cauza?",
+   "code": "ip dhcp excluded-address 192.168.30.1 192.168.30.20\nip dhcp pool LAN30\n network 192.168.30.0 255.255.255.0\n default-router 192.168.30.254\n dns-server 192.168.30.5",
+   "options": [
+    "Masca pool-ului este greșită",
+    "Adresa routerului este exclusă din pool",
+    "Lipsește `ip helper-address` pe interfața LAN",
+    "Serverul DNS trebuie să fie în altă rețea",
+    "`default-router` indică o adresă care nu este a routerului"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Clienții primesc gateway-ul 192.168.30.254, dar routerul are 192.168.30.1. Excluderea adresei routerului este corectă, iar releul nu este necesar când serverul este în același LAN."
+  },
+  {
+   "id": "m2-stp-001",
+   "type": "single",
+   "topic": "m2-stp",
+   "difficulty": 1,
+   "question": "De ce este o buclă de nivel 2 mai periculoasă decât una de nivel 3?",
+   "options": [
+    "Antetul Ethernet nu are un câmp care să limiteze durata de viață a cadrului",
+    "Switch-urile aruncă automat toate cadrele broadcast",
+    "Switch-urile nu pot avea mai mult de o legătură activă",
+    "Cadrele Ethernet nu au sumă de control, deci se corup la fiecare trecere",
+    "Adresele MAC sunt rescrise la fiecare trecere printr-un switch"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Pachetele IP au TTL sau Hop Limit și sunt aruncate la zero, dar cadrele Ethernet circulă la nesfârșit. Rezultă broadcast storm și instabilitatea tabelei MAC."
+  },
+  {
+   "id": "m2-stp-002",
+   "type": "order",
+   "topic": "m2-stp",
+   "difficulty": 1,
+   "question": "Ordonați stările prin care trece un port 802.1D până când începe să transmită date, pornind de la blocare.",
+   "options": [
+    "Forwarding",
+    "Learning",
+    "Blocking",
+    "Listening"
+   ],
+   "answers": [
+    2,
+    3,
+    1,
+    0
+   ],
+   "explanation": "În listening portul participă la alegerea rolurilor, în learning completează tabela MAC, iar în forwarding transmite date. Listening și learning durează implicit câte 15 secunde."
+  },
+  {
+   "id": "m2-stp-003",
+   "type": "single",
+   "topic": "m2-stp",
+   "difficulty": 2,
+   "question": "Toate switch-urile sunt conectate între ele și rulează PVST+. Ce switch devine root bridge pentru VLAN 10?",
+   "code": "Switch   Prioritate (cu sys-id-ext 10)   Adresă MAC\nSW1      32778                           0001.42AA.1111\nSW2      24586                           00D0.BC11.0001\nSW3      24586                           0002.17E5.3A10\nSW4      28682                           0001.0000.0001",
+   "options": [
+    "SW2 și SW3 împreună",
+    "SW4",
+    "SW2",
+    "SW3",
+    "SW1"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "SW2 și SW3 au cea mai mică prioritate, iar la egalitate câștigă MAC-ul mai mic, deci SW3. SW4 are cel mai mic MAC, dar prioritatea se compară prima."
+  },
+  {
+   "id": "m2-stp-004",
+   "type": "multi",
+   "topic": "m2-stp",
+   "difficulty": 2,
+   "question": "Ce valori pot fi configurate cu `spanning-tree vlan 1 priority` pe un switch care folosește extended system ID? (alegeți 3 variante)",
+   "options": [
+    "20480",
+    "8192",
+    "61440",
+    "10000",
+    "32769",
+    "65536"
+   ],
+   "answers": [
+    0,
+    1,
+    2
+   ],
+   "explanation": "Prioritatea are doar 4 biți, deci valorile sunt multipli de 4096 între 0 și 61440. Valoarea 32769 este afișată pentru VLAN 1, ca sumă dintre 32768 și numărul VLAN-ului."
+  },
+  {
+   "id": "m2-stp-005",
+   "type": "numeric",
+   "topic": "m2-stp",
+   "difficulty": 2,
+   "question": "Trei switch-uri formează un triunghi. S1 este root bridge. Legătura S1-S2 este la 100 Mbps, iar legăturile S1-S3 și S3-S2 sunt la 1 Gbps. Se folosesc costurile 802.1D scurte. Care este costul căii lui S2 până la root?",
+   "accept": [
+    "8"
+   ],
+   "explanation": "Drumul direct costă 19, iar drumul prin S3 costă 4 + 4 = 8. S2 alege costul mai mic, deci root port-ul lui este cel spre S3."
+  },
+  {
+   "id": "m2-stp-006",
+   "type": "match",
+   "topic": "m2-stp",
+   "difficulty": 2,
+   "question": "Asociați fiecare rol sau tip de port RSTP cu descrierea lui.",
+   "left": [
+    "Root port",
+    "Designated port",
+    "Alternate port",
+    "Backup port",
+    "Edge port"
+   ],
+   "right": [
+    "Rezervă spre un segment partajat la care switch-ul este deja conectat",
+    "Rezervă pentru root port, oferă alt drum spre root bridge",
+    "Portul unui switch non-root cu cel mai bun drum spre root bridge",
+    "Portul care transmite pentru segment, cu cel mai mic cost spre root",
+    "Port legat la un dispozitiv final, trece imediat în forwarding"
+   ],
+   "answers": [
+    2,
+    3,
+    1,
+    0,
+    4
+   ],
+   "explanation": "Alternate și backup sunt ambele în discarding, dar primul primește BPDU-uri mai bune de la alt switch, iar al doilea chiar de la propriul switch."
+  },
+  {
+   "id": "m2-stp-007",
+   "type": "single",
+   "topic": "m2-stp",
+   "difficulty": 2,
+   "question": "Pe portul Fa0/7 sunt configurate `spanning-tree portfast` și `spanning-tree bpduguard enable`. Un utilizator conectează la acest port un switch cu setările din fabrică. Ce se întâmplă?",
+   "options": [
+    "Portul rămâne în forwarding, iar BPDU-urile sunt ignorate",
+    "Portul devine root port",
+    "Portul trece în starea blocking până la deconectarea switch-ului",
+    "Portul intră în starea err-disabled",
+    "Portul pierde PortFast și trece prin listening și learning"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Switch-ul nou trimite BPDU-uri, iar BPDU Guard oprește portul la primul BPDU primit. Fără BPDU Guard, portul și-ar fi pierdut doar statutul PortFast."
+  },
+  {
+   "id": "m2-stp-008",
+   "type": "multi",
+   "topic": "m2-stp",
+   "difficulty": 2,
+   "question": "Ce afirmații despre ieșirea de mai jos sunt adevărate? (alegeți 3 variante)",
+   "code": "S2# show spanning-tree vlan 20\nVLAN0020\n  Spanning tree enabled protocol rstp\n  Root ID    Priority    24596\n             Address     0002.4A11.90C3\n             Cost        4\n             Port        25(GigabitEthernet0/1)\n             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec\n\n  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)\n             Address     0060.5C7B.1E02\n\nInterface        Role Sts Cost      Prio.Nbr Type\n---------------- ---- --- --------- -------- ----\nGi0/1            Root FWD 4         128.25   P2p\nGi0/2            Altn BLK 4         128.26   P2p\nFa0/5            Desg FWD 19        128.5    P2p",
+   "options": [
+    "Fa0/5 este cel mai bun drum al lui S2 spre root",
+    "S2 nu este root bridge pentru VLAN 20",
+    "Gi0/1 este legat direct la root bridge",
+    "Switch-ul rulează Rapid PVST+",
+    "Gi0/2 transmite trafic de date din VLAN 20",
+    "Prioritatea configurată pe S2 este 32788"
+   ],
+   "answers": [
+    1,
+    2,
+    3
+   ],
+   "explanation": "Costul total 4 este egal cu costul unei singure legături Gigabit, deci root bridge este vecinul direct de pe Gi0/1. Protocolul rstp înseamnă Rapid PVST+. Prioritatea configurată este 32768, la care se adaugă VLAN 20."
+  },
+  {
+   "id": "m2-stp-009",
+   "type": "single",
+   "topic": "m2-stp",
+   "difficulty": 3,
+   "question": "S1 este root bridge și este legat la S2 prin două cabluri de aceeași viteză: portul Fa0/1 al lui S1 la portul Fa0/8 al lui S2 și portul Fa0/2 al lui S1 la portul Fa0/3 al lui S2. Prioritățile porturilor sunt implicite. Ce port devine root port pe S2?",
+   "options": [
+    "Cel care a devenit activ primul",
+    "Fa0/8",
+    "Ambele porturi",
+    "Niciunul, deoarece costurile sunt egale",
+    "Fa0/3"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Costul și Bridge ID-ul vecinului sunt egale, deci decide port ID-ul vecinului. Portul Fa0/1 al lui S1 este mai mic decât Fa0/2, iar la celălalt capăt al lui se află Fa0/8. Numărul portului local nu se compară."
+  },
+  {
+   "id": "m2-stp-010",
+   "type": "numeric",
+   "topic": "m2-stp",
+   "difficulty": 3,
+   "question": "Root bridge-ul pentru VLAN 10 are prioritatea configurată 20480. Pe S3 se introduce comanda `spanning-tree vlan 10 root primary`. Ce prioritate va afișa S3 în linia Bridge ID pentru VLAN 10, inclusiv extended system ID?",
+   "accept": [
+    "16394"
+   ],
+   "explanation": "Root-ul actual are deja o prioritate sub 24576, deci comanda alege o valoare cu 4096 mai mică decât a lui: 20480 - 4096 = 16384. Se adaugă VLAN-ul 10: 16394."
+  },
+  {
+   "id": "m2-stp-011",
+   "type": "numeric",
+   "topic": "m2-stp",
+   "difficulty": 3,
+   "question": "Patru switch-uri sunt conectate fiecare cu fiecare prin câte o singură legătură Gigabit. Toate rulează STP pentru un singur VLAN, iar costurile sunt implicite. Câte porturi sunt blocate după convergență?",
+   "accept": [
+    "3"
+   ],
+   "explanation": "Sunt 6 legături, iar arborele fără bucle al celor 4 switch-uri folosește 3. Pe fiecare dintre celelalte 3 legături un capăt este designated, iar celălalt este blocat."
+  },
+  {
+   "id": "m2-stp-012",
+   "type": "single",
+   "topic": "m2-stp",
+   "difficulty": 3,
+   "question": "Într-o rețea 802.1D cu temporizatoare implicite, un switch nu mai primește BPDU-uri pe root port din cauza unei defecțiuni indirecte, care nu îi închide portul. Cât durează până când portul lui blocat începe să transmită date?",
+   "options": [
+    "Aproximativ 30 de secunde",
+    "Aproximativ 20 de secunde",
+    "Aproximativ 15 secunde",
+    "Aproximativ 2 secunde",
+    "Aproximativ 50 de secunde"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Switch-ul așteaptă expirarea max age (20 s), apoi portul trece prin listening (15 s) și learning (15 s). Doar 30 de secunde ar fi necesare dacă defectul ar fi detectat direct, prin căderea interfeței."
+  },
+  {
+   "id": "m2-etherchannel-001",
+   "type": "single",
+   "topic": "m2-etherchannel",
+   "difficulty": 1,
+   "question": "Care este avantajul EtherChannel față de mai multe legături paralele independente între două switch-uri?",
+   "options": [
+    "VLAN-urile nu mai trebuie permise pe trunk",
+    "STP tratează grupul ca pe o singură legătură, deci niciun membru nu este blocat",
+    "STP este dezactivat pe ambele switch-uri",
+    "Fiecare cadru este trimis simultan pe toate legăturile",
+    "Legăturile pot avea viteze și duplex diferite"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Cu legături independente, STP ar lăsa activă doar una. Ca port logic unic, toate legăturile transportă trafic, iar STP rămâne activ. Fiecare cadru merge pe un singur membru."
+  },
+  {
+   "id": "m2-etherchannel-002",
+   "type": "multi",
+   "topic": "m2-etherchannel",
+   "difficulty": 1,
+   "question": "Ce combinații de moduri formează un EtherChannel prin LACP? (alegeți 2 variante)",
+   "options": [
+    "passive - passive",
+    "on - passive",
+    "active - passive",
+    "on - active",
+    "active - active",
+    "desirable - auto"
+   ],
+   "answers": [
+    2,
+    4
+   ],
+   "explanation": "LACP cere ca măcar un capăt să inițieze negocierea, adică să fie active. Modul on nu trimite pachete LACP, iar desirable și auto aparțin protocolului PAgP."
+  },
+  {
+   "id": "m2-etherchannel-003",
+   "type": "match",
+   "topic": "m2-etherchannel",
+   "difficulty": 2,
+   "question": "Asociați fiecare mod de configurare cu descrierea lui.",
+   "left": [
+    "active",
+    "passive",
+    "desirable",
+    "auto",
+    "on"
+   ],
+   "right": [
+    "LACP, doar răspunde",
+    "Fără protocol de negociere",
+    "LACP, inițiază negocierea",
+    "PAgP, doar răspunde",
+    "PAgP, inițiază negocierea"
+   ],
+   "answers": [
+    2,
+    0,
+    4,
+    3,
+    1
+   ],
+   "explanation": "LACP este protocolul standard IEEE, iar PAgP este proprietar Cisco. Modul on creează canalul static, deci celălalt capăt trebuie să fie tot on."
+  },
+  {
+   "id": "m2-etherchannel-004",
+   "type": "single",
+   "topic": "m2-etherchannel",
+   "difficulty": 2,
+   "question": "Administratorul vrea ca S1 și S2, de la producători diferiți, să negocieze automat un EtherChannel. Ce comandă este potrivită pe porturile lui S1, un switch Cisco?",
+   "options": [
+    "`channel-group 1 mode on`",
+    "`channel-group 1 mode auto`",
+    "`switchport mode dynamic desirable`",
+    "`channel-group 1 mode active`",
+    "`channel-group 1 mode desirable`"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Între producători diferiți se folosește LACP, protocol standard, iar active inițiază negocierea. Modul on nu negociază, desirable și auto sunt PAgP, iar `dynamic desirable` ține de DTP."
+  },
+  {
+   "id": "m2-etherchannel-005",
+   "type": "multi",
+   "topic": "m2-etherchannel",
+   "difficulty": 2,
+   "question": "Ce parametri trebuie să fie identici pe toate porturile fizice ale unui EtherChannel de tip trunk? (alegeți 3 variante)",
+   "options": [
+    "Lista de VLAN-uri permise",
+    "Modul duplex",
+    "Adresa MAC a interfeței",
+    "Descrierea interfeței",
+    "Viteza",
+    "Numărul port-channel de la ambele capete"
+   ],
+   "answers": [
+    0,
+    1,
+    4
+   ],
+   "explanation": "Porturile din grup trebuie să aibă aceeași viteză, același duplex și aceeași configurație de trunk. Numărul port-channel are semnificație locală."
+  },
+  {
+   "id": "m2-etherchannel-006",
+   "type": "single",
+   "topic": "m2-etherchannel",
+   "difficulty": 2,
+   "question": "Ce arată ieșirea de mai jos?",
+   "code": "S1# show etherchannel summary\nFlags:  D - down        P - in port-channel\n        I - stand-alone s - suspended\n        R - Layer3      S - Layer2\n        U - in use\n\nGroup  Port-channel  Protocol    Ports\n------+-------------+-----------+------------------------------\n1      Po1(SU)         LACP      Fa0/1(P)    Fa0/2(P)\n2      Po2(SD)         PAgP      Fa0/3(I)    Fa0/4(I)",
+   "options": [
+    "Po1 este suspendat, iar Po2 este în așteptare",
+    "Po1 funcționează la nivelul 2, iar Po2 nu s-a format",
+    "Ambele canale sunt active, cu protocoale diferite",
+    "Po1 nu s-a format, iar Po2 funcționează la nivelul 2",
+    "Po1 funcționează la nivelul 3, iar Po2 la nivelul 2"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "SU înseamnă nivel 2 și în folosință, iar P arată porturi membre active. SD înseamnă canal de nivel 2 căzut, iar porturile lui funcționează individual."
+  },
+  {
+   "id": "m2-etherchannel-007",
+   "type": "single",
+   "topic": "m2-etherchannel",
+   "difficulty": 3,
+   "question": "De ce nu se formează EtherChannel-ul dintre S1 și S2?",
+   "code": "S1# show running-config | begin 0/1\ninterface FastEthernet0/1\n switchport mode trunk\n channel-group 1 mode passive\ninterface FastEthernet0/2\n switchport mode trunk\n channel-group 1 mode passive\n\nS2# show running-config | begin 0/1\ninterface FastEthernet0/1\n switchport mode trunk\n channel-group 5 mode passive\ninterface FastEthernet0/2\n switchport mode trunk\n channel-group 5 mode passive",
+   "options": [
+    "Niciun capăt nu inițiază negocierea LACP",
+    "Capetele folosesc protocoale de negociere diferite",
+    "Numărul grupului trebuie să fie același pe ambele switch-uri",
+    "Porturile trunk nu pot face parte dintr-un EtherChannel",
+    "Lipsește comanda `switchport nonegotiate`"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Ambele capete sunt passive, deci doar așteaptă pachete LACP. Un capăt trebuie trecut în active. Numărul grupului este local și poate fi diferit."
+  },
+  {
+   "id": "m2-etherchannel-008",
+   "type": "single",
+   "topic": "m2-etherchannel",
+   "difficulty": 3,
+   "question": "Un EtherChannel are 4 legături de 1 Gbps și folosește metoda `src-dst-ip`. Un singur server copiază un fișier mare către un singur client, într-o singură sesiune. Ce viteză maximă poate atinge transferul prin canal?",
+   "options": [
+    "250 Mbps",
+    "1 Gbps",
+    "4 Gbps",
+    "2 Gbps",
+    "8 Gbps"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Echilibrarea se face per flux: aceeași pereche de adrese IP dă mereu aceeași legătură. Cei 4 Gbps sunt disponibili doar cumulat, pentru mai multe fluxuri."
+  },
+  {
+   "id": "m2-etherchannel-009",
+   "type": "multi",
+   "topic": "m2-etherchannel",
+   "difficulty": 3,
+   "question": "Pe S1, Po1 este un trunk funcțional format din Fa0/1 și Fa0/2. Administratorul trebuie să permită suplimentar VLAN 40 și vrea ca grupul să rămână stabil. Ce afirmații sunt adevărate? (alegeți 2 variante)",
+   "options": [
+    "Modificarea se face pe `interface port-channel 1`",
+    "Comanda potrivită este `switchport trunk allowed vlan add 40`",
+    "Modificarea se face doar pe Fa0/1, primul membru",
+    "Modificarea se face doar pe Fa0/2, iar Fa0/1 o preia automat",
+    "Grupul trebuie șters și recreat pentru orice modificare de VLAN",
+    "Comanda potrivită este `switchport access vlan 40`"
+   ],
+   "answers": [
+    0,
+    1
+   ],
+   "explanation": "Configurația dată pe interfața port-channel se aplică tuturor membrilor. Modificarea unui singur membru creează o nepotrivire și îl poate scoate din canal."
+  },
+  {
+   "id": "m2-dtp-001",
+   "type": "single",
+   "topic": "m2-dtp",
+   "difficulty": 1,
+   "question": "Ce rol are protocolul DTP?",
+   "options": [
+    "Negociază automat formarea unui trunk între două switch-uri Cisco",
+    "Descoperă adresa IP a dispozitivelor vecine",
+    "Distribuie baza de date VLAN între switch-uri",
+    "Elimină buclele de nivel 2",
+    "Negociază formarea unui EtherChannel"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "DTP stabilește dacă legătura devine trunk sau rămâne acces. VLAN-urile sunt distribuite de VTP, iar canalele sunt negociate de PAgP sau LACP."
+  },
+  {
+   "id": "m2-dtp-002",
+   "type": "single",
+   "topic": "m2-dtp",
+   "difficulty": 1,
+   "question": "Două switch-uri Catalyst 2960 cu setările din fabrică, conectate direct, vor forma automat un trunk.",
+   "options": [
+    "Adevărat",
+    "Fals"
+   ],
+   "answers": [
+    1
+   ],
+   "fixedOrder": true,
+   "explanation": "Modul implicit pe 2960 este dynamic auto, care doar răspunde la negociere. Cu auto la ambele capete, legătura rămâne în modul acces."
+  },
+  {
+   "id": "m2-dtp-003",
+   "type": "match",
+   "topic": "m2-dtp",
+   "difficulty": 2,
+   "question": "Porturile a două switch-uri Cisco sunt conectate direct și nu au alte setări de trunking. Asociați fiecare combinație de moduri cu rezultatul legăturii.",
+   "left": [
+    "dynamic auto - dynamic auto",
+    "dynamic auto - dynamic desirable",
+    "dynamic desirable - trunk",
+    "access - dynamic desirable",
+    "access - trunk"
+   ],
+   "right": [
+    "Trunk",
+    "Conectivitate limitată, configurație nepotrivită",
+    "Acces"
+   ],
+   "answers": [
+    2,
+    0,
+    0,
+    2,
+    1
+   ],
+   "explanation": "Trunk-ul se formează dacă un capăt îl cere și celălalt îl acceptă. Combinația access cu trunk nu negociază nimic și lasă capetele în moduri diferite."
+  },
+  {
+   "id": "m2-dtp-004",
+   "type": "single",
+   "topic": "m2-dtp",
+   "difficulty": 2,
+   "question": "Portul lui S2 este `dynamic auto` și nu poate fi modificat. Ce comandă dată pe portul lui S1 formează un trunk și păstrează DTP activ?",
+   "options": [
+    "`channel-group 1 mode desirable`",
+    "`switchport mode access`",
+    "`switchport mode dynamic desirable`",
+    "`switchport nonegotiate`",
+    "`switchport mode dynamic auto`"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Portul auto are nevoie de un vecin care să ceară trunk-ul, adică desirable sau trunk. Comanda `channel-group` configurează PAgP, nu trunking."
+  },
+  {
+   "id": "m2-dtp-005",
+   "type": "multi",
+   "topic": "m2-dtp",
+   "difficulty": 2,
+   "question": "Pe ce moduri de port este acceptată comanda `switchport nonegotiate`? (alegeți 2 variante)",
+   "options": [
+    "Pe orice port, indiferent de mod",
+    "`switchport mode dynamic desirable`",
+    "`switchport mode access`",
+    "`switchport mode trunk`",
+    "`switchport mode dynamic auto`"
+   ],
+   "answers": [
+    2,
+    3
+   ],
+   "explanation": "Modurile dynamic depind de cadrele DTP, deci oprirea lor contrazice configurația. DTP poate fi oprit doar când modul este stabilit manual."
+  },
+  {
+   "id": "m2-dtp-006",
+   "type": "text",
+   "topic": "m2-dtp",
+   "difficulty": 2,
+   "question": "Un port este deja configurat cu `switchport mode trunk`. Ce comandă, în modul de configurare a interfeței, oprește trimiterea cadrelor DTP?",
+   "accept": [
+    "switchport nonegotiate"
+   ],
+   "explanation": "Modul trunk static continuă să trimită cadre DTP. `switchport nonegotiate` le oprește, recomandare utilă împotriva VLAN hopping și spre echipamente care nu înțeleg DTP.",
+   "cli": true
+  },
+  {
+   "id": "m2-dtp-007",
+   "type": "single",
+   "topic": "m2-dtp",
+   "difficulty": 2,
+   "question": "Ce arată ieșirea de mai jos despre portul Gi0/1?",
+   "code": "S1# show interfaces gi0/1 switchport\nName: Gi0/1\nSwitchport: Enabled\nAdministrative Mode: dynamic auto\nOperational Mode: static access\nAdministrative Trunking Encapsulation: dot1q\nOperational Trunking Encapsulation: native\nNegotiation of Trunking: On\nAccess Mode VLAN: 1 (default)\nTrunking Native Mode VLAN: 1 (default)",
+   "options": [
+    "Portul este un port rutat",
+    "Portul are DTP oprit prin `switchport nonegotiate`",
+    "Portul a fost configurat manual în modul acces",
+    "Portul acceptă negocierea, dar legătura funcționează acum ca acces",
+    "Portul funcționează acum ca trunk cu VLAN nativ 1"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Modul administrativ este cel configurat, dynamic auto, iar modul operațional este cel rezultat, acces. Negocierea este On, deci DTP este activ."
+  },
+  {
+   "id": "m2-dtp-008",
+   "type": "single",
+   "topic": "m2-dtp",
+   "difficulty": 3,
+   "question": "Legătura dintre S1 și S2 are configurația de mai jos. VLAN 10 și VLAN 20 există pe ambele switch-uri, dar hosturile din VLAN 20 de pe S1 nu comunică cu cele din VLAN 20 de pe S2. De ce?",
+   "code": "S1:\ninterface GigabitEthernet0/1\n switchport mode trunk\n switchport nonegotiate\n\nS2:\ninterface GigabitEthernet0/1\n switchport mode dynamic desirable",
+   "options": [
+    "S2 nu primește cadre DTP, deci portul lui rămâne în modul acces",
+    "Modul dynamic desirable nu poate forma trunk cu un port trunk",
+    "S2 oprește portul și îl trece în err-disabled",
+    "Ambele porturi devin acces în VLAN 20",
+    "S1 refuză modul trunk când DTP este oprit"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Desirable ar forma trunk cu un vecin trunk, dar `nonegotiate` oprește cadrele DTP ale lui S1. S2 rămâne acces în VLAN 1, iar cadrele tag-uite cu VLAN 20 nu ajung la destinație."
+  },
+  {
+   "id": "m2-dtp-009",
+   "type": "multi",
+   "topic": "m2-dtp",
+   "difficulty": 3,
+   "question": "Un atacator conectat la portul Fa0/12 încearcă un atac de tip switch spoofing. Portul are setările din fabrică ale unui Catalyst 2960. Ce măsuri, aplicate pe Fa0/12, împiedică formarea trunk-ului? (alegeți 2 variante)",
+   "options": [
+    "`switchport access vlan 20`, fără altă comandă",
+    "`switchport mode dynamic desirable`",
+    "`shutdown`, dacă portul nu este folosit",
+    "`switchport trunk native vlan 999`",
+    "`switchport mode access`",
+    "`spanning-tree portfast`"
+   ],
+   "answers": [
+    2,
+    4
+   ],
+   "explanation": "Portul este implicit dynamic auto, deci acceptă cererea de trunk a atacatorului. Doar modul acces explicit sau oprirea portului elimină negocierea. Schimbarea VLAN-ului de acces nu schimbă modul portului."
+  },
+  {
+   "id": "m2-dhcpv6-001",
+   "type": "single",
+   "topic": "m2-dhcpv6",
+   "difficulty": 1,
+   "question": "Ce tip de mesaj ICMPv6 trimite un host pentru a cere imediat informații de adresare de la routerele din rețea?",
+   "options": [
+    "Neighbor Advertisement",
+    "Router Advertisement",
+    "Router Solicitation",
+    "Neighbor Solicitation",
+    "DHCPv6 SOLICIT"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Hostul trimite RS către ff02::2, iar routerul răspunde cu RA. Neighbor Solicitation servește la rezolvarea adreselor și la DAD, iar SOLICIT este un mesaj DHCPv6, nu ICMPv6."
+  },
+  {
+   "id": "m2-dhcpv6-002",
+   "type": "match",
+   "topic": "m2-dhcpv6",
+   "difficulty": 1,
+   "question": "Asociați fiecare metodă de configurare cu flagurile din mesajul RA.",
+   "left": [
+    "Doar SLAAC",
+    "SLAAC cu DHCPv6 stateless",
+    "Doar DHCPv6 stateful"
+   ],
+   "right": [
+    "A=0, O=0, M=1",
+    "A=1, O=1, M=0",
+    "A=1, O=0, M=0",
+    "A=0, O=0, M=0"
+   ],
+   "answers": [
+    2,
+    1,
+    0
+   ],
+   "explanation": "Flagul A permite generarea adresei din prefix, O trimite hostul la un server pentru alte informații, iar M îl trimite la un server pentru adresă."
+  },
+  {
+   "id": "m2-dhcpv6-003",
+   "type": "single",
+   "topic": "m2-dhcpv6",
+   "difficulty": 2,
+   "question": "Un host primește prefixul 2001:db8:5:20::/64 printr-un RA și folosește EUI-64. Adresa lui MAC este 3C97.0E4B.A2D1. Ce adresă globală își generează?",
+   "options": [
+    "2001:db8:5:20:fffe:3c97:e4b:a2d1",
+    "2001:db8:5:20:3c97:eff:fe4b:a2d1",
+    "2001:db8:5:20:3d97:eff:fe4b:a2d1",
+    "2001:db8:5:20:3e97:eff:fe4b:a2d1",
+    "2001:db8:5:20:3e97:eff:ff4b:a2d1",
+    "2001:db8:5:20:3e97:e4b:fffe:a2d1"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Se inserează FFFE la mijlocul MAC-ului și se inversează al șaptelea bit al primului octet: 3C (00111100) devine 3E (00111110). Grupul 0EFF se scrie prescurtat eff."
+  },
+  {
+   "id": "m2-dhcpv6-004",
+   "type": "order",
+   "topic": "m2-dhcpv6",
+   "difficulty": 2,
+   "question": "Ordonați mesajele schimbate de un host care obține adresa de la un server DHCPv6 stateful.",
+   "options": [
+    "REPLY",
+    "Router Advertisement cu M=1",
+    "ADVERTISE",
+    "Router Solicitation",
+    "REQUEST",
+    "SOLICIT"
+   ],
+   "answers": [
+    3,
+    1,
+    5,
+    2,
+    4,
+    0
+   ],
+   "explanation": "RA-ul îi spune hostului să folosească DHCPv6. Clientul caută un server cu SOLICIT, serverul se anunță cu ADVERTISE, apoi adresa este cerută prin REQUEST și confirmată prin REPLY."
+  },
+  {
+   "id": "m2-dhcpv6-005",
+   "type": "single",
+   "topic": "m2-dhcpv6",
+   "difficulty": 2,
+   "question": "De unde află adresa default gateway-ului un host configurat prin DHCPv6 stateful?",
+   "options": [
+    "Din adresa sursă link-local a mesajului Router Advertisement",
+    "Din prefixul configurat cu `address prefix` în pool",
+    "Dintr-un mesaj Neighbor Advertisement trimis de server",
+    "Din mesajul DHCPv6 REPLY",
+    "Din mesajul DHCPv6 ADVERTISE"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "DHCPv6 nu are un echivalent pentru `default-router`. Gateway-ul este întotdeauna routerul care a trimis RA-ul, identificat prin adresa lui link-local."
+  },
+  {
+   "id": "m2-dhcpv6-006",
+   "type": "multi",
+   "topic": "m2-dhcpv6",
+   "difficulty": 2,
+   "question": "Ce afirmații despre un server DHCPv6 stateless sunt adevărate? (alegeți 2 variante)",
+   "options": [
+    "Nu păstrează evidența adreselor folosite de clienți",
+    "Ascultă pe portul UDP 67",
+    "Oferă clientului default gateway-ul",
+    "Alocă adresa IPv6 a clientului dintr-un pool",
+    "Oferă informații precum adresa serverului DNS și numele domeniului",
+    "Este indicat prin flagul M setat la 1"
+   ],
+   "answers": [
+    0,
+    4
+   ],
+   "explanation": "La stateless, hostul își face singur adresa prin SLAAC, iar serverul oferă doar parametri comuni. Este indicat de flagul O, iar serverul DHCPv6 ascultă pe UDP 547."
+  },
+  {
+   "id": "m2-dhcpv6-007",
+   "type": "single",
+   "topic": "m2-dhcpv6",
+   "difficulty": 3,
+   "question": "Administratorul vrea ca hosturile din LAN să folosească numai adrese de la serverul DHCPv6 stateful. Observă însă că fiecare PC are și o adresă generată prin SLAAC. Ce comandă trebuie adăugată?",
+   "code": "interface GigabitEthernet0/0/0\n ipv6 address fe80::1 link-local\n ipv6 address 2001:db8:acad:2::1/64\n ipv6 nd managed-config-flag\n ipv6 dhcp server LAN-STATEFUL",
+   "options": [
+    "`ipv6 address autoconfig`",
+    "`ipv6 nd prefix default no-autoconfig`",
+    "`ipv6 nd other-config-flag`",
+    "`no ipv6 unicast-routing`",
+    "`no ipv6 nd managed-config-flag`"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Flagul M nu oprește flagul A, care este activ implicit. `no-autoconfig` setează A la 0 pentru prefix, deci hosturile nu mai generează adrese proprii."
+  },
+  {
+   "id": "m2-dhcpv6-008",
+   "type": "single",
+   "topic": "m2-dhcpv6",
+   "difficulty": 3,
+   "question": "Hosturile din LAN nu primesc niciun prefix global, deși interfața routerului este up/up. Fiecare host are doar o adresă link-local. Ce lipsește?",
+   "code": "R1# show running-config\n!\nhostname R1\n!\ninterface GigabitEthernet0/0/1\n ipv6 address fe80::1 link-local\n ipv6 address 2001:db8:acad:1::1/64\n!\nend",
+   "options": [
+    "Comanda `ipv6 nd other-config-flag` pe interfață",
+    "O rută implicită IPv6 către ISP",
+    "Un pool DHCPv6 legat de interfață",
+    "Comanda globală `ipv6 unicast-routing`",
+    "Comanda `ipv6 enable` pe interfață"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Fără `ipv6 unicast-routing`, routerul nu trimite mesaje RA, deci hosturile nu află prefixul. Pentru SLAAC simplu nu este nevoie de pool sau de flagul O, iar interfața are deja IPv6 activ."
+  },
+  {
+   "id": "m2-dhcpv6-009",
+   "type": "multi",
+   "topic": "m2-dhcpv6",
+   "difficulty": 3,
+   "question": "Serverul DHCPv6 are adresa 2001:db8:f::10 și se află în altă rețea decât clienții. Clienții sunt în LAN-ul interfeței G0/0/1 a lui R1. Ce afirmații despre releul DHCPv6 sunt adevărate? (alegeți 2 variante)",
+   "options": [
+    "Clienții trimit SOLICIT către adresa de broadcast a rețelei",
+    "Clienții trimit SOLICIT către adresa multicast ff02::1:2",
+    "Comanda `ipv6 dhcp relay destination 2001:db8:f::10` se dă pe G0/0/1",
+    "Comanda `ip helper-address 2001:db8:f::10` se dă pe G0/0/1",
+    "Releul este inutil, deoarece ff02::1:2 este transmisă mai departe de routere",
+    "Comanda de releu se dă pe interfața lui R1 dinspre server"
+   ],
+   "answers": [
+    1,
+    2
+   ],
+   "explanation": "Adresa ff02::1:2 are valabilitate doar pe legătura locală, deci este nevoie de releu pe interfața dinspre clienți. IPv6 nu are broadcast, iar `ip helper-address` este doar pentru IPv4."
+  },
+  {
+   "id": "m2-fhrp-001",
+   "type": "single",
+   "topic": "m2-fhrp",
+   "difficulty": 1,
+   "question": "Ce adresă trebuie configurată ca default gateway pe hosturile dintr-un LAN care folosește HSRP?",
+   "options": [
+    "Adresa IP reală a routerului standby",
+    "Adresa de loopback a routerului activ",
+    "Adresa IP virtuală a grupului",
+    "Adresa IP reală a routerului activ",
+    "Adresa multicast 224.0.0.2"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Adresa virtuală este preluată de oricare router devine activ, deci hosturile nu trebuie reconfigurate. Adresa reală a unui router dispare odată cu el."
+  },
+  {
+   "id": "m2-fhrp-002",
+   "type": "match",
+   "topic": "m2-fhrp",
+   "difficulty": 1,
+   "question": "Asociați fiecare protocol cu caracteristica lui.",
+   "left": [
+    "HSRP",
+    "VRRP",
+    "GLBP"
+   ],
+   "right": [
+    "Standard IETF, cu roluri master și backup",
+    "Proprietar Cisco, cu roluri active și standby",
+    "Proprietar Cisco, echilibrează traficul în același grup prin AVG și AVF",
+    "Standard IEEE, negociază agregarea legăturilor"
+   ],
+   "answers": [
+    1,
+    0,
+    2
+   ],
+   "explanation": "GLBP este singurul dintre cele trei care împarte traficul în cadrul unui singur grup. Agregarea legăturilor este funcția LACP, nu a unui protocol FHRP."
+  },
+  {
+   "id": "m2-fhrp-003",
+   "type": "single",
+   "topic": "m2-fhrp",
+   "difficulty": 2,
+   "question": "R1 și R2 au aceeași versiune HSRP și sunt în același grup. Ambele pornesc simultan. R1 are adresa 10.0.0.2 și prioritate implicită, iar R2 are adresa 10.0.0.3 și prioritate implicită. Care router devine activ?",
+   "options": [
+    "R2, deoarece are adresa IP mai mare",
+    "R1, deoarece are adresa IP mai mică",
+    "R1, deoarece are adresa MAC mai mică",
+    "Ambele, deoarece prioritățile sunt egale",
+    "Niciunul, deoarece lipsește comanda `standby preempt`"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Cu prioritatea egală, 100, câștigă adresa IP cea mai mare de pe interfață. Preempția nu este necesară pentru alegerea inițială."
+  },
+  {
+   "id": "m2-fhrp-004",
+   "type": "single",
+   "topic": "m2-fhrp",
+   "difficulty": 2,
+   "question": "R1 are prioritatea HSRP 150 și R2 are 100. Niciunul nu are preempție. R1 se defectează, R2 devine activ, apoi R1 este repus în funcțiune. Ce se întâmplă?",
+   "options": [
+    "Prioritatea lui R1 scade automat la 100",
+    "R1 redevine activ după expirarea hold time",
+    "R2 rămâne activ",
+    "Ambele routere devin active",
+    "R1 redevine activ imediat"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Fără `standby preempt`, un router cu prioritate mai mare nu ia rolul unuia activ funcțional. Comanda ar trebui dată pe R1."
+  },
+  {
+   "id": "m2-fhrp-005",
+   "type": "single",
+   "topic": "m2-fhrp",
+   "difficulty": 2,
+   "question": "Care este adresa MAC virtuală a grupului 47 în HSRP versiunea 1?",
+   "options": [
+    "0000.0c07.ac2f",
+    "0000.0c9f.f02f",
+    "0000.0c07.ac47",
+    "0000.5e00.012f",
+    "0007.b400.2f01"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "HSRP v1 folosește 0000.0c07.acXX, unde XX este grupul în hexazecimal: 47 = 2 × 16 + 15, adică 2F. Prefixul 0000.0c9f.f este al versiunii 2, iar 0000.5e00.01 al VRRP."
+  },
+  {
+   "id": "m2-fhrp-006",
+   "type": "multi",
+   "topic": "m2-fhrp",
+   "difficulty": 2,
+   "question": "Ce afirmații despre temporizatoarele și valorile implicite HSRP sunt adevărate? (alegeți 3 variante)",
+   "options": [
+    "Prioritatea implicită este 100",
+    "Prioritatea implicită este 1",
+    "Hold time este de 10 secunde",
+    "Mesajele hello se trimit la fiecare 3 secunde",
+    "Mesajele hello se trimit la fiecare 10 secunde",
+    "Preempția este activată"
+   ],
+   "answers": [
+    0,
+    2,
+    3
+   ],
+   "explanation": "Hello 3 s, hold 10 s și prioritate 100 sunt valorile implicite HSRP. Preempția trebuie configurată explicit, spre deosebire de VRRP, unde este activă implicit."
+  },
+  {
+   "id": "m2-fhrp-007",
+   "type": "single",
+   "topic": "m2-fhrp",
+   "difficulty": 3,
+   "question": "Ambele routere au `standby 1 preempt`. Interfața S0/1/0 a lui R1 spre Internet cade, dar R1 rămâne activ. De ce?",
+   "code": "R1:\ninterface GigabitEthernet0/0/0\n ip address 10.1.1.2 255.255.255.0\n standby 1 ip 10.1.1.1\n standby 1 priority 120\n standby 1 preempt\n standby 1 track Serial0/1/0 10\n\nR2:\ninterface GigabitEthernet0/0/0\n ip address 10.1.1.3 255.255.255.0\n standby 1 ip 10.1.1.1\n standby 1 preempt",
+   "options": [
+    "Preempția trebuie dezactivată pe R2",
+    "R2 nu are configurată prioritatea, deci nu poate deveni activ",
+    "Prioritatea lui R1 scade doar la 110, peste cea a lui R2",
+    "Prioritatea lui R1 scade la 10, dar hold time nu a expirat",
+    "Urmărirea funcționează doar pentru interfețe Ethernet"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Urmărirea scade 10 din 120, rezultă 110, iar R2 are prioritatea implicită 100. Scăderea trebuie să fie mai mare de 20 pentru ca R2 să preia rolul."
+  },
+  {
+   "id": "m2-fhrp-008",
+   "type": "single",
+   "topic": "m2-fhrp",
+   "difficulty": 3,
+   "question": "Ce se poate concluziona din ieșirea de mai jos?",
+   "code": "R2# show standby brief\n                     P indicates configured to preempt.\n                     |\nInterface   Grp  Pri P State    Active          Standby         Virtual IP\nGi0/0/0     10   100 P Standby  172.16.1.2      local           172.16.1.1\nGi0/0/1     20   150 P Active   local           172.16.2.2      172.16.2.1",
+   "options": [
+    "În grupul 10, hosturile folosesc gateway-ul 172.16.1.2",
+    "R2 are adresa reală 172.16.1.2 pe Gi0/0/0",
+    "R2 nu are preempția configurată în niciun grup",
+    "R2 răspunde la cererile ARP pentru 172.16.2.1, dar nu și pentru 172.16.1.1",
+    "R2 răspunde la cererile ARP pentru ambele adrese virtuale"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Doar routerul activ răspunde pentru IP-ul virtual, iar R2 este activ în grupul 20. În grupul 10, activ este routerul cu adresa 172.16.1.2, iar gateway-ul hosturilor este 172.16.1.1."
+  },
+  {
+   "id": "m2-fhrp-009",
+   "type": "multi",
+   "topic": "m2-fhrp",
+   "difficulty": 3,
+   "question": "Două routere, R1 și R2, formează un grup GLBP cu setări implicite de echilibrare. R1 este AVG. Ce afirmații sunt adevărate? (alegeți 2 variante)",
+   "options": [
+    "R2 nu transmite trafic cât timp R1 funcționează",
+    "R1 răspunde la toate cererile ARP pentru adresa IP virtuală",
+    "Fiecare router răspunde la cererile ARP cu adresa lui MAC fizică",
+    "Grupul folosește două adrese IP virtuale, câte una pentru fiecare router",
+    "Hosturile trebuie configurate cu gateway-uri IP diferite",
+    "Hosturi diferite pot primi adrese MAC virtuale diferite pentru același gateway"
+   ],
+   "answers": [
+    1,
+    5
+   ],
+   "explanation": "AVG răspunde la ARP pe rând cu MAC-urile virtuale ale routerelor din grup. Există o singură adresă IP virtuală, iar ambele routere transmit trafic ca AVF."
+  },
+  {
+   "id": "m2-securitate-lan-001",
+   "type": "single",
+   "topic": "m2-securitate-lan",
+   "difficulty": 1,
+   "question": "Ce urmărește un atac de tip MAC flooding?",
+   "options": [
+    "Să epuizeze adresele IP din pool-ul serverului DHCP",
+    "Să schimbe adresa MAC a default gateway-ului pe hosturi",
+    "Să negocieze un trunk între atacator și switch",
+    "Să umple tabela MAC, astfel încât switch-ul să trimită cadrele unicast pe toate porturile din VLAN",
+    "Să transforme switch-ul atacatorului în root bridge"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Cu tabela plină, switch-ul nu mai poate învăța adrese noi, iar cadrele către adrese necunoscute ajung și la atacator. Celelalte variante descriu DHCP starvation, ARP spoofing, manipularea STP și switch spoofing."
+  },
+  {
+   "id": "m2-securitate-lan-002",
+   "type": "match",
+   "topic": "m2-securitate-lan",
+   "difficulty": 1,
+   "question": "Asociați fiecare rol 802.1X cu dispozitivul corespunzător.",
+   "left": [
+    "Supplicant",
+    "Authenticator",
+    "Authentication server"
+   ],
+   "right": [
+    "PC-ul care cere acces la rețea",
+    "Serverul RADIUS",
+    "Serverul DHCP",
+    "Switch-ul la care este conectat PC-ul"
+   ],
+   "answers": [
+    0,
+    3,
+    1
+   ],
+   "explanation": "Switch-ul doar intermediază: preia datele de la client și le trimite serverului. Decizia de acces este luată de serverul RADIUS."
+  },
+  {
+   "id": "m2-securitate-lan-003",
+   "type": "match",
+   "topic": "m2-securitate-lan",
+   "difficulty": 2,
+   "question": "Asociați fiecare atac cu contramăsura de pe switch care îl vizează direct.",
+   "left": [
+    "MAC flooding",
+    "DHCP spoofing",
+    "ARP spoofing",
+    "IP spoofing",
+    "Conectarea unui switch neautorizat care trimite BPDU-uri"
+   ],
+   "right": [
+    "DHCP snooping",
+    "BPDU Guard",
+    "Dynamic ARP Inspection",
+    "IP Source Guard",
+    "Port security"
+   ],
+   "answers": [
+    4,
+    0,
+    2,
+    3,
+    1
+   ],
+   "explanation": "DHCP snooping construiește tabela de binding folosită apoi de DAI și IP Source Guard. Port security limitează numărul de adrese MAC, iar BPDU Guard oprește portul care primește BPDU-uri."
+  },
+  {
+   "id": "m2-securitate-lan-004",
+   "type": "multi",
+   "topic": "m2-securitate-lan",
+   "difficulty": 2,
+   "question": "Ce caracteristici aparțin protocolului TACACS+? (alegeți 3 variante)",
+   "options": [
+    "Criptează doar parola",
+    "Folosește UDP, porturile 1812 și 1813",
+    "Separă autentificarea, autorizarea și contabilizarea",
+    "Combină autentificarea cu autorizarea",
+    "Folosește TCP, portul 49",
+    "Criptează tot corpul pachetului"
+   ],
+   "answers": [
+    2,
+    4,
+    5
+   ],
+   "explanation": "Celelalte trei caracteristici descriu RADIUS. TACACS+ este preferat pentru administrarea echipamentelor, deoarece permite autorizarea separată a comenzilor."
+  },
+  {
+   "id": "m2-securitate-lan-005",
+   "type": "single",
+   "topic": "m2-securitate-lan",
+   "difficulty": 2,
+   "question": "Un atacator rulează un server DHCP propriu în LAN și oferă hosturilor adresa lui ca default gateway. Cum se numește atacul și ce efect are?",
+   "options": [
+    "DHCP starvation, serverul legitim rămâne fără adrese",
+    "DHCP spoofing, traficul spre alte rețele trece prin atacator",
+    "MAC flooding, switch-ul trimite cadrele pe toate porturile",
+    "ARP spoofing, tabela ARP a hosturilor este modificată prin răspunsuri false",
+    "VLAN hopping, atacatorul ajunge în alt VLAN"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Un server DHCP fals cu gateway greșit produce un atac man-in-the-middle. DHCP starvation îl poate pregăti, epuizând serverul legitim, dar nu schimbă singur gateway-ul hosturilor."
+  },
+  {
+   "id": "m2-securitate-lan-006",
+   "type": "single",
+   "topic": "m2-securitate-lan",
+   "difficulty": 2,
+   "question": "Ce informații utile unui atacator dezvăluie mesajele CDP și cum se oprește CDP pe o singură interfață?",
+   "options": [
+    "Tabela de rutare completă; `cdp disable` pe interfață",
+    "Versiunea IOS, platforma și adresa IP; `no cdp enable` pe interfață",
+    "Conținutul running-config; `no cdp run` în modul global",
+    "Parolele utilizatorilor locali; `no cdp enable` pe interfață",
+    "Versiunea IOS, platforma și adresa IP; `no cdp run` pe interfață"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "CDP trimite necriptat date despre dispozitiv. `no cdp run` este o comandă globală care îl oprește peste tot, iar `no cdp enable` îl oprește pe interfața dorită. Parolele, configurația și tabela de rutare nu sunt trimise."
+  },
+  {
+   "id": "m2-securitate-lan-007",
+   "type": "multi",
+   "topic": "m2-securitate-lan",
+   "difficulty": 3,
+   "question": "Ce condiții fac posibil un atac VLAN hopping prin double-tagging? (alegeți 2 variante)",
+   "options": [
+    "Tag-ul exterior conține VLAN-ul victimei",
+    "Portul atacatorului a negociat un trunk prin DTP",
+    "Portul atacatorului este în VLAN-ul folosit ca nativ pe trunk",
+    "Tag-ul interior conține VLAN-ul victimei",
+    "Victima trimite răspunsuri cu două tag-uri",
+    "Atacatorul și victima sunt conectate la același switch"
+   ],
+   "answers": [
+    2,
+    3
+   ],
+   "explanation": "Primul switch scoate tag-ul exterior, egal cu VLAN-ul nativ, și trimite cadrul pe trunk cu tag-ul interior. Al doilea switch îl livrează în VLAN-ul victimei. Atacul nu are nevoie de DTP și este unidirecțional."
+  },
+  {
+   "id": "m2-securitate-lan-008",
+   "type": "single",
+   "topic": "m2-securitate-lan",
+   "difficulty": 3,
+   "question": "Instrumentul de atac trimite mii de mesaje DHCPDISCOVER. Toate cadrele au aceeași adresă MAC sursă Ethernet, dar câmpul cu adresa hardware a clientului din mesajul DHCP este diferit de fiecare dată. Port security cu maximum 1 adresă este activ pe port. Ce măsură oprește atacul?",
+   "options": [
+    "Reducerea numărului maxim de adrese MAC permise de port security",
+    "Activarea opțiunii sticky pentru port security",
+    "Activarea PortFast pe portul atacatorului",
+    "DHCP snooping cu limitarea ratei pe portul untrusted",
+    "Schimbarea VLAN-ului nativ pe trunk-uri"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Port security vede un singur MAC în antetul Ethernet, deci nu sesizează nimic. DHCP snooping analizează mesajele DHCP și limitează numărul lor pe secundă."
+  },
+  {
+   "id": "m2-securitate-lan-009",
+   "type": "single",
+   "topic": "m2-securitate-lan",
+   "difficulty": 3,
+   "question": "Pe PC-ul unui utilizator, administratorul găsește tabela ARP de mai jos. Gateway-ul legitim al rețelei este routerul cu adresa 192.168.1.1, iar 192.168.1.66 este un PC oarecare. Ce atac este cel mai probabil și ce măsură îl previne?",
+   "code": "C:\\> arp -a\nInterface: 192.168.1.20\n  Internet Address      Physical Address      Type\n  192.168.1.1           00-50-56-aa-bb-66     dynamic\n  192.168.1.66          00-50-56-aa-bb-66     dynamic",
+   "options": [
+    "Manipularea STP, prevenită prin BPDU Guard",
+    "ARP spoofing, prevenit prin Dynamic ARP Inspection",
+    "Double-tagging, prevenit prin schimbarea VLAN-ului nativ",
+    "MAC flooding, prevenit prin port security",
+    "DHCP starvation, prevenit prin port security"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Două adrese IP, printre care gateway-ul, au același MAC: PC-ul .66 s-a declarat gateway prin mesaje ARP false. DAI compară mesajele ARP cu tabela DHCP snooping și le aruncă pe cele false."
+  },
+  {
+   "id": "m2-securitate-switch-001",
+   "type": "single",
+   "topic": "m2-securitate-switch",
+   "difficulty": 1,
+   "question": "Care este acțiunea implicită a port security la o violare?",
+   "options": [
+    "err-recovery",
+    "sticky",
+    "shutdown",
+    "restrict",
+    "protect"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Fără altă configurare, portul trece în err-disabled. Protect și restrict doar aruncă traficul, iar sticky este o metodă de învățare a adreselor."
+  },
+  {
+   "id": "m2-securitate-switch-002",
+   "type": "single",
+   "topic": "m2-securitate-switch",
+   "difficulty": 1,
+   "question": "Pe un switch cu DHCP snooping, ce port trebuie configurat ca trusted?",
+   "options": [
+    "Toate porturile hosturilor care folosesc DHCP",
+    "Portul pe care se află imprimanta cu adresă statică",
+    "Portul prin care se ajunge la serverul DHCP legitim",
+    "Portul cu cele mai multe cereri DHCP",
+    "Porturile nefolosite"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Mesajele OFFER și ACK sunt acceptate doar pe porturile trusted. Porturile clienților rămân untrusted, ca un server fals conectat acolo să fie blocat."
+  },
+  {
+   "id": "m2-securitate-switch-003",
+   "type": "match",
+   "topic": "m2-securitate-switch",
+   "difficulty": 2,
+   "question": "Asociați fiecare mod de violare port security cu comportamentul lui la apariția unui MAC nepermis.",
+   "left": [
+    "protect",
+    "restrict",
+    "shutdown"
+   ],
+   "right": [
+    "Permite traficul, dar trimite un mesaj syslog",
+    "Aruncă traficul, trimite syslog și crește contorul de violări",
+    "Aruncă traficul, fără syslog și fără să crească contorul de violări",
+    "Trece portul în err-disabled"
+   ],
+   "answers": [
+    2,
+    1,
+    3
+   ],
+   "explanation": "Niciunul dintre cele trei moduri nu lasă să treacă traficul nepermis. Diferența este dacă portul rămâne activ și dacă administratorul este anunțat."
+  },
+  {
+   "id": "m2-securitate-switch-004",
+   "type": "single",
+   "topic": "m2-securitate-switch",
+   "difficulty": 2,
+   "question": "Ce trebuie să facă administratorul pentru a readuce portul în funcțiune, după ce a deconectat dispozitivul neautorizat?",
+   "code": "S1# show port-security interface fa0/3\nPort Security              : Enabled\nPort Status                : Secure-shutdown\nViolation Mode             : Shutdown\nAging Time                 : 0 mins\nMaximum MAC Addresses      : 1\nTotal MAC Addresses        : 1\nConfigured MAC Addresses   : 1\nSticky MAC Addresses       : 0\nLast Source Address:Vlan   : 0050.0f2a.77b1:10\nSecurity Violation Count   : 1",
+   "options": [
+    "Să șteargă tabela MAC cu `clear mac address-table dynamic`",
+    "Să reconecteze dispozitivul autorizat, fără altă comandă",
+    "Să aștepte expirarea timpului de aging",
+    "Să dea `shutdown`, apoi `no shutdown` pe interfață",
+    "Doar să dea `no shutdown` pe interfață"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Starea Secure-shutdown înseamnă că portul este err-disabled. El trebuie oprit administrativ și repornit. Fără recuperare automată configurată, portul nu revine singur."
+  },
+  {
+   "id": "m2-securitate-switch-005",
+   "type": "text",
+   "topic": "m2-securitate-switch",
+   "difficulty": 2,
+   "question": "Ce comandă, în modul de configurare a interfeței, face ca adresele MAC învățate dinamic de port security să fie adăugate în running-config?",
+   "accept": [
+    "switchport port-security mac-address sticky"
+   ],
+   "explanation": "Adresele sticky sunt învățate dinamic, dar apar în running-config. Pentru a supraviețui unei reporniri, configurația trebuie salvată.",
+   "cli": true
+  },
+  {
+   "id": "m2-securitate-switch-006",
+   "type": "single",
+   "topic": "m2-securitate-switch",
+   "difficulty": 2,
+   "question": "Administratorul primește mesajul de mai jos pe un switch Catalyst 2960 cu setările din fabrică. Ce comandă trebuie dată mai întâi pe interfață?",
+   "code": "S1(config-if)# switchport port-security\nCommand rejected: FastEthernet0/4 is a dynamic port.",
+   "options": [
+    "`no switchport`",
+    "`switchport nonegotiate`",
+    "`switchport port-security maximum 1`",
+    "`switchport mode access`",
+    "`spanning-tree portfast`"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Port security cere un port setat manual în acces sau trunk, iar cel din fabrică este dynamic auto. `switchport nonegotiate` este și ea refuzată pe un port dynamic."
+  },
+  {
+   "id": "m2-securitate-switch-007",
+   "type": "multi",
+   "topic": "m2-securitate-switch",
+   "difficulty": 2,
+   "question": "Ce măsuri protejează un switch de atacurile VLAN hopping? (alegeți 3 variante)",
+   "options": [
+    "Activarea PortFast pe toate trunk-urile",
+    "Folosirea VLAN 1 ca VLAN nativ pe toate trunk-urile",
+    "Setarea porturilor de utilizator cu `switchport mode access`",
+    "Oprirea DTP pe trunk-uri cu `switchport nonegotiate`",
+    "Folosirea unui VLAN nativ dedicat, fără utilizatori",
+    "Setarea porturilor nefolosite pe `dynamic desirable`"
+   ],
+   "answers": [
+    2,
+    3,
+    4
+   ],
+   "explanation": "Modul acces și oprirea DTP elimină negocierea trunk-ului de către atacator, iar VLAN-ul nativ dedicat oprește double-tagging. Porturile nefolosite trebuie oprite, nu lăsate în mod dinamic."
+  },
+  {
+   "id": "m2-securitate-switch-008",
+   "type": "numeric",
+   "topic": "m2-securitate-switch",
+   "difficulty": 2,
+   "question": "Pe un port sunt configurate comenzile de mai jos. Port security a învățat deja dinamic o adresă MAC. Câte adrese MAC noi mai pot fi învățate pe port fără violare?",
+   "code": "switchport mode access\nswitchport port-security\nswitchport port-security maximum 4\nswitchport port-security mac-address 0011.2233.4455",
+   "accept": [
+    "2"
+   ],
+   "explanation": "Maximul de 4 include toate adresele securizate: una statică și una dinamică sunt deja ocupate. Rămân 4 - 2 = 2 locuri."
+  },
+  {
+   "id": "m2-securitate-switch-009",
+   "type": "single",
+   "topic": "m2-securitate-switch",
+   "difficulty": 3,
+   "question": "Un PC cu un MAC necunoscut este conectat la Fa0/2 și comunică fără probleme, deși administratorul a vrut să permită doar MAC-ul 00d0.d3aa.0001. De ce?",
+   "code": "interface FastEthernet0/2\n switchport access vlan 10\n switchport mode access\n switchport port-security maximum 1\n switchport port-security mac-address 00d0.d3aa.0001\n switchport port-security violation restrict",
+   "options": [
+    "Modul restrict permite traficul și doar trimite mesaje syslog",
+    "Lipsește opțiunea sticky pentru adresa configurată",
+    "Adresele configurate manual sunt ignorate când maximum este 1",
+    "Port security funcționează doar pe porturi trunk",
+    "Lipsește comanda `switchport port-security`, care activează funcția"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Parametrii sunt configurați, dar funcția nu este pornită, deci nu se verifică nimic. Dacă ar fi activă, restrict ar arunca traficul de la MAC-ul necunoscut."
+  },
+  {
+   "id": "m2-securitate-switch-010",
+   "type": "single",
+   "topic": "m2-securitate-switch",
+   "difficulty": 3,
+   "question": "După configurarea de mai jos, un server DHCP fals conectat la Fa0/9, în VLAN 10, continuă să ofere adrese. Serverul legitim este în spatele portului Gi0/1. Care este problema?",
+   "code": "S1# show running-config | include snooping|interface\nip dhcp snooping vlan 10\ninterface FastEthernet0/9\ninterface GigabitEthernet0/1\n ip dhcp snooping trust",
+   "options": [
+    "DHCP snooping nu funcționează fără DAI",
+    "Portul Gi0/1 trebuie configurat ca untrusted",
+    "DHCP snooping nu este activat global cu `ip dhcp snooping`",
+    "Lipsește limitarea ratei pe portul Gi0/1",
+    "Portul Fa0/9 trebuie configurat ca trusted"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Activarea pe VLAN nu are efect fără activarea globală. Trust-ul de pe Gi0/1 este corect, iar DAI depinde de DHCP snooping, nu invers."
+  },
+  {
+   "id": "m2-securitate-switch-011",
+   "type": "single",
+   "topic": "m2-securitate-switch",
+   "difficulty": 3,
+   "question": "Administratorul introduce, pe rând, comenzile de mai jos. Ce verificări suplimentare face DAI la final?",
+   "code": "S1(config)# ip arp inspection vlan 10\nS1(config)# ip arp inspection validate src-mac\nS1(config)# ip arp inspection validate dst-mac\nS1(config)# ip arp inspection validate ip",
+   "options": [
+    "Verificarea MAC-ului sursă, a MAC-ului destinație și a adreselor IP",
+    "Doar verificarea MAC-ului sursă",
+    "Doar verificarea adreselor IP",
+    "Verificarea MAC-ului sursă și a adreselor IP",
+    "Nicio verificare, comenzile se anulează reciproc"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Fiecare comandă `validate` o înlocuiește pe cea anterioară. Pentru toate verificările se scrie o singură comandă: `ip arp inspection validate src-mac dst-mac ip`."
+  },
+  {
+   "id": "m2-securitate-switch-012",
+   "type": "multi",
+   "topic": "m2-securitate-switch",
+   "difficulty": 3,
+   "question": "DHCP snooping și DAI sunt active în VLAN 10. Un server cu adresă IP statică, conectat la portul untrusted Fa0/6, nu mai comunică cu nimeni. Portul este up/up. Ce afirmații sunt adevărate? (alegeți 2 variante)",
+   "options": [
+    "DAI blochează toate cadrele care nu au trecut printr-un server DHCP",
+    "Portul trebuie trecut în err-disabled și repornit",
+    "Serverul nu are intrare în tabela DHCP snooping binding, deci mesajele lui ARP sunt aruncate",
+    "Serverul trebuie mutat în VLAN-ul nativ, unde DAI verifică alte câmpuri",
+    "DHCP snooping a alocat adresa serverului altui host",
+    "Un ARP ACL cu perechea IP - MAC a serverului, aplicat în VLAN 10, rezolvă problema"
+   ],
+   "answers": [
+    2,
+    5
+   ],
+   "explanation": "DAI verifică doar mesajele ARP, comparându-le cu tabela construită de DHCP snooping. Hosturile cu adresă statică nu apar în tabelă, deci au nevoie de o excepție printr-un ARP ACL."
+  },
+  {
+   "id": "m2-ospf-001",
+   "type": "single",
+   "topic": "m2-ospf",
+   "difficulty": 1,
+   "question": "Ce algoritm folosește OSPF pentru a calcula cele mai bune rute?",
+   "options": [
+    "Algoritmul SPF al lui Dijkstra",
+    "Spanning Tree Algorithm",
+    "Algoritmul path-vector",
+    "DUAL",
+    "Algoritmul Bellman-Ford"
+   ],
+   "answers": [
+    0
+   ],
+   "explanation": "Fiecare router rulează SPF pe baza de date link-state. Bellman-Ford este folosit de RIP, DUAL de EIGRP, iar path-vector este modelul BGP."
+  },
+  {
+   "id": "m2-ospf-002",
+   "type": "match",
+   "topic": "m2-ospf",
+   "difficulty": 1,
+   "question": "Asociați fiecare tip de pachet OSPF cu rolul lui.",
+   "left": [
+    "Hello",
+    "DBD",
+    "LSR",
+    "LSU",
+    "LSAck"
+   ],
+   "right": [
+    "Descoperă și menține vecinii",
+    "Cere informații link-state lipsă",
+    "Confirmă primirea LSA-urilor",
+    "Transportă LSA-urile cerute sau actualizate",
+    "Conține un rezumat al bazei de date link-state"
+   ],
+   "answers": [
+    0,
+    4,
+    1,
+    3,
+    2
+   ],
+   "explanation": "Cele cinci pachete sunt numerotate de la 1 la 5 în această ordine. LSA-urile sunt transportate în interiorul pachetelor LSU, nu invers."
+  },
+  {
+   "id": "m2-ospf-003",
+   "type": "text",
+   "topic": "m2-ospf",
+   "difficulty": 2,
+   "question": "Routerul rulează OSPF cu process ID 1. Interfața lui are adresa 172.16.8.65/27. Ce comandă `network`, dată în modul router, activează OSPF pe interfață în aria 0, folosind adresa subrețelei și wildcard mask-ul ei?",
+   "accept": [
+    "network 172.16.8.64 0.0.0.31 area 0",
+    "network 172.16.8.64 0.0.0.31 area 0.0.0.0"
+   ],
+   "explanation": "Blocul /27 are 32 de adrese, iar .65 se află în subrețeaua 172.16.8.64. Wildcard mask este 255.255.255.255 - 255.255.255.224 = 0.0.0.31.",
+   "cli": true
+  },
+  {
+   "id": "m2-ospf-004",
+   "type": "single",
+   "topic": "m2-ospf",
+   "difficulty": 2,
+   "question": "Ce router ID folosește R1 după pornirea procesului OSPF? Toate interfețele sunt up/up.",
+   "code": "interface Loopback0\n ip address 10.0.0.1 255.255.255.255\ninterface Loopback1\n ip address 10.0.5.1 255.255.255.255\ninterface GigabitEthernet0/0/0\n ip address 192.168.99.1 255.255.255.0\nrouter ospf 10\n network 0.0.0.0 255.255.255.255 area 0",
+   "options": [
+    "10.0.0.1",
+    "255.255.255.255",
+    "0.0.0.10",
+    "10.0.5.1",
+    "192.168.99.1"
+   ],
+   "answers": [
+    3
+   ],
+   "explanation": "Nu există comanda `router-id`, deci se alege cea mai mare adresă de loopback. Interfețele fizice contează doar în lipsa loopback-urilor, chiar dacă au o adresă mai mare."
+  },
+  {
+   "id": "m2-ospf-005",
+   "type": "single",
+   "topic": "m2-ospf",
+   "difficulty": 2,
+   "question": "Patru routere sunt legate la același switch și pornesc OSPF simultan. Care devin DR și BDR?",
+   "code": "Router   Prioritate interfață   Router ID\nR1       1                      4.4.4.4\nR2       0                      9.9.9.9\nR3       1                      3.3.3.3\nR4       1                      2.2.2.2",
+   "options": [
+    "DR este R2, BDR este R1",
+    "DR este R1, BDR este R2",
+    "DR este R1, BDR este R3",
+    "DR este R4, BDR este R3",
+    "DR este R3, BDR este R4"
+   ],
+   "answers": [
+    2
+   ],
+   "explanation": "Prioritatea 0 exclude R2 de la alegere, deși are cel mai mare router ID. Celelalte au prioritate egală, deci contează router ID-ul cel mai mare: 4.4.4.4, apoi 3.3.3.3."
+  },
+  {
+   "id": "m2-ospf-006",
+   "type": "multi",
+   "topic": "m2-ospf",
+   "difficulty": 2,
+   "question": "Ce parametri trebuie să coincidă pentru ca două routere conectate direct prin Ethernet să devină vecine OSPFv2? (alegeți 3 variante)",
+   "options": [
+    "Numărul ariei",
+    "Prioritatea interfeței",
+    "Masca de subrețea",
+    "Intervalele Hello și Dead",
+    "Router ID",
+    "Process ID"
+   ],
+   "answers": [
+    0,
+    2,
+    3
+   ],
+   "explanation": "Pachetele Hello conțin aria, temporizatoarele și masca, iar diferențele duc la respingerea vecinului. Process ID este local, router ID-urile trebuie să difere, iar prioritatea influențează doar alegerea DR."
+  },
+  {
+   "id": "m2-ospf-007",
+   "type": "numeric",
+   "topic": "m2-ospf",
+   "difficulty": 2,
+   "question": "Pe R1 se configurează `auto-cost reference-bandwidth 10000`. Care este costul OSPF al unei interfețe GigabitEthernet care funcționează la 1 Gbps?",
+   "accept": [
+    "10"
+   ],
+   "explanation": "Valoarea este în Mbps: 10000 / 1000 = 10. Cu referința implicită de 100 Mbps, costul ar fi fost 1, la fel ca la Fast Ethernet."
+  },
+  {
+   "id": "m2-ospf-008",
+   "type": "numeric",
+   "topic": "m2-ospf",
+   "difficulty": 3,
+   "question": "R1 este legat la R2 printr-o interfață serială cu banda 1544 Kbps, iar R2 este legat la R3 prin GigabitEthernet. LAN-ul 10.3.0.0/24 este conectat la o interfață FastEthernet a lui R3. Toate routerele folosesc lățimea de bandă de referință implicită. Ce cost apare în tabela lui R1 pentru 10.3.0.0/24?",
+   "accept": [
+    "66"
+   ],
+   "explanation": "Se adună costurile interfețelor de ieșire: seriala lui R1 are 100000 / 1544 = 64, Gigabit al lui R2 are 1, iar FastEthernet al lui R3 are 1. Total: 66."
+  },
+  {
+   "id": "m2-ospf-009",
+   "type": "single",
+   "topic": "m2-ospf",
+   "difficulty": 3,
+   "question": "R1 și R2 sunt legate direct prin G0/0/0, dar `show ip ospf neighbor` nu afișează nimic. Ping-ul între ele funcționează. Care este cauza?",
+   "code": "R1# show ip ospf interface g0/0/0\nGigabitEthernet0/0/0 is up, line protocol is up\n  Internet Address 10.1.1.1/30, Area 0\n  Process ID 1, Router ID 1.1.1.1, Network Type BROADCAST, Cost: 1\n  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5\n\nR2# show ip ospf interface g0/0/0\nGigabitEthernet0/0/0 is up, line protocol is up\n  Internet Address 10.1.1.2/30, Area 0\n  Process ID 20, Router ID 2.2.2.2, Network Type BROADCAST, Cost: 1\n  Timer intervals configured, Hello 5, Dead 20, Wait 20, Retransmit 5",
+   "options": [
+    "Adresele nu fac parte din aceeași subrețea",
+    "Process ID-urile sunt diferite",
+    "Tipul de rețea trebuie să fie POINT_TO_POINT pe Ethernet",
+    "Router ID-urile sunt diferite",
+    "Intervalele Hello și Dead sunt diferite"
+   ],
+   "answers": [
+    4
+   ],
+   "explanation": "Temporizatoarele 10/40 și 5/20 nu coincid, deci pachetele Hello sunt respinse. Process ID este local, iar router ID-urile trebuie să fie diferite."
+  },
+  {
+   "id": "m2-ospf-010",
+   "type": "numeric",
+   "topic": "m2-ospf",
+   "difficulty": 3,
+   "question": "Șase routere OSPF sunt conectate la același segment Ethernet, iar DR și BDR au fost aleși. Câte adiacențe Full există pe segment?",
+   "accept": [
+    "9"
+   ],
+   "explanation": "DR formează adiacențe cu toate celelalte 5 routere, iar BDR cu încă 4 în afară de DR. Total: 5 + 4 = 9. Perechile DROTHER rămân în starea Two-Way."
+  },
+  {
+   "id": "m2-ospf-011",
+   "type": "multi",
+   "topic": "m2-ospf",
+   "difficulty": 3,
+   "question": "Pe R1 toate interfețele de mai jos sunt up/up. Ce interfețe participă la OSPF? (alegeți 2 variante)",
+   "code": "G0/0/0   10.1.2.1/24\nG0/0/1   10.1.3.254/24\nG0/0/2   10.1.4.1/24\nS0/1/0   10.0.1.1/30\nS0/1/1   10.2.0.1/30\n\nrouter ospf 1\n network 10.1.0.0 0.0.3.255 area 0",
+   "options": [
+    "S0/1/1",
+    "G0/0/0",
+    "G0/0/1",
+    "S0/1/0",
+    "G0/0/2"
+   ],
+   "answers": [
+    1,
+    2
+   ],
+   "explanation": "Wildcard-ul 0.0.3.255 acoperă intervalul 10.1.0.0 - 10.1.3.255. Adresele 10.1.2.1 și 10.1.3.254 sunt în interval, iar 10.1.4.1, 10.0.1.1 și 10.2.0.1 sunt în afara lui."
+  },
+  {
+   "id": "m2-ospf-012",
+   "type": "single",
+   "topic": "m2-ospf",
+   "difficulty": 3,
+   "question": "R1 are o rută statică implicită funcțională către ISP și este vecin OSPF cu R2 în starea Full. R2 nu are nicio rută implicită. Administratorul introduce pe R1, în modul router OSPF, comanda `default-information originate`. Cum apare ruta în tabela lui R2?",
+   "options": [
+    "`S* 0.0.0.0/0 [1/0]`",
+    "`O*E2 0.0.0.0/0 [110/1]`",
+    "`O 0.0.0.0/0 [110/1]`",
+    "`O*E2 0.0.0.0/0 [1/1]`",
+    "`O*IA 0.0.0.0/0 [110/1]`"
+   ],
+   "answers": [
+    1
+   ],
+   "explanation": "Ruta implicită este redistribuită de R1 ca rută externă de tip 2, cu cost implicit 1. Pe R2 sursa este OSPF, deci distanța administrativă este 110."
+  }
+ ]
+}

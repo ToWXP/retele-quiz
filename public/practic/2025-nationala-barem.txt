@@ -1,0 +1,1054 @@
+--------Subiectul 1--------
+=====GPU_SW1=====
+en
+conf t
+vlan 101
+name Corp_A
+vlan 202
+name Corp_B
+vlan 303
+name Corp_C
+vlan 808
+name Management
+exit
+int range fa0/1, fa0/3, fa0/6
+sw mo tr
+sw tr native vlan 99
+sw tr all vlan 101,202,303,808
+int range fa0/2, fa0/4 - 5, fa0/7 - 24, gig0/1 - 2
+sw mo acc
+sw acc vlan 999
+shutdown
+exit
+exit
+write
+exit
+
+57 pct
+
+=====GPU_SW2=====
+en
+conf t
+vlan 101
+name Corp_A
+vlan 202
+name Corp_B
+vlan 303
+name Corp_C
+vlan 808
+name Management
+exit
+int fa0/6
+sw mo acc
+sw acc vlan 101
+int range fa0/1 - 5
+sw mo tr
+sw tr native vlan 99
+sw tr all vlan 101,202,303,808
+int range fa0/7 - 24, gig0/1 - 2
+sw mo acc
+sw acc vlan 999
+shutdown
+exit
+exit
+write
+exit
+
+67 pct
+
+=====GPU_SW3=====
+en
+conf t
+vlan 101
+name Corp_A
+vlan 202
+name Corp_B
+vlan 303
+name Corp_C
+vlan 808
+name Management
+exit
+int fa0/7
+sw mo acc
+sw acc vlan 202
+int range fa0/5 - 6
+sw mo acc
+sw acc vlan 303
+int range fa0/1 - 4
+sw mo tr
+sw tr native vlan 99
+sw tr all vlan 101,202,303,808
+int range fa0/8 - 24, gig0/1 - 2
+sw mo acc
+sw acc vlan 999
+shutdown
+exit
+exit
+write
+exit
+
+58 pct
+
+=====GPU_SW4=====
+en
+conf t
+vlan 101
+name Corp_A
+vlan 202
+name Corp_B
+vlan 303
+name Corp_C
+vlan 808
+name Management
+exit
+int fa0/3
+sw mo acc
+sw acc vlan 101
+int fa0/5
+sw mo acc
+sw acc vlan 202
+int range fa0/1 - 2, fa0/4
+sw mo tr
+sw tr native vlan 99
+sw tr all vlan 101,202,303,808
+int range fa0/6 - 24, gig0/1 - 2
+sw mo acc
+sw acc vlan 999
+shutdown
+exit
+exit
+write
+exit
+
+49 pct
+
+=====GPU_SW5=====
+en
+conf t
+vlan 101
+name Corp_A
+vlan 202
+name Corp_B
+vlan 303
+name Corp_C
+vlan 808
+name Management
+exit
+int fa0/3
+sw mo acc
+sw acc vlan 101
+int fa0/4
+sw mo acc
+sw acc vlan 202
+int fa0/5
+sw mo acc
+sw acc vlan 303
+int fa0/6
+sw mo acc
+sw acc vlan 808
+int range fa0/1 - 2
+sw mo tr
+sw tr native vlan 99
+sw tr all vlan 101,202,303,808
+int range fa0/7 - 24, gig0/1 - 2
+sw mo acc
+sw acc vlan 999
+shutdown
+exit
+exit
+write
+exit
+
+40 pct
+
+Total: 271 puncte
+
+--------Subiectul 2--------
+=====GPU_Gateway=====
+en
+conf t
+vlan 101
+name Corp_A
+vlan 202
+name Corp_B
+vlan 303
+name Corp_C
+vlan 808
+name Management
+int gig1/0/2
+sw mo tr
+sw tr native vlan 99
+sw tr all vlan 101,202,303,808
+int range gig1/0/3 - 24, gig1/1/1 - 4
+sw mo acc
+sw acc vlan 999
+shutdown
+exit
+int vlan 101
+ip add 10.169.0.126 255.255.255.128
+no sh
+int vlan 202
+ip add 10.169.0.190 255.255.255.192
+no sh
+int vlan 303
+ip add 10.169.0.206 255.255.255.240
+no sh
+int vlan 808
+ip add 10.169.0.222 255.255.255.240
+no sh
+exit
+ip routing
+int gig1/0/1
+ip address dhcp
+no shutdown
+exit
+ip route 0.0.0.0 0.0.0.0 70.70.70.1
+exit
+write
+exit
+
+55 pct
+
+Total: 55 puncte
+
+--------Subiectul 3--------
+DHCP_Server: DHCP enable 1 pct
+            Corp_A -> 15 pct
+            -Pool Name: Corp_A
+            -Default Gateway: 10.169.0.126
+            -Start IP Address: 10.169.0.2
+            -Subnet Mask: 255.255.255.128
+            -Maximum Number of Users: 124
+            Corp_B -> 15 pct
+            -Pool Name: Corp_B
+            -Default Gateway: 10.169.0.190
+            -Start IP Address: 10.169.0.129
+            -Subnet Mask: 255.255.255.192
+            -Maximum Number of Users: 61
+            Corp_C -> 15 pct
+            -Pool Name: Corp_C
+            -Default Gateway: 10.169.0.206
+            -Start IP Address: 10.169.0.193
+            -Subnet Mask: 255.255.255.240
+            -Maximum Number of Users: 13
+            Management -> 15 pct
+            -Pool Name: Management
+            -Default Gateway: 10.169.0.222
+            -Start IP Address: 10.169.0.209
+            -Subnet Mask: 255.255.255.240
+            -Maximum Number of Users: 13
+
+=====GPU_Gateway=====
+en
+conf t
+int vlan 101
+ip helper-address 10.169.0.1
+int vlan 202
+ip helper-address 10.169.0.1
+int vlan 303
+ip helper-address 10.169.0.1
+int vlan 808
+ip helper-address 10.169.0.1
+exit
+exit
+write
+exit
+
+32 pct
+
+Total: 93 puncte
+
+--------Subiectul 4--------
+=====MathResearch_Gateway=====
+en
+conf t
+vtp mode server
+vtp version 2
+vtp domain nvidia.math.vtp.mng
+vtp password nvidia2025
+exit
+write
+exit
+
+8 pct
+
+=====Math_Switch1=====
+en
+conf t
+vtp mode client
+vtp version 2
+vtp domain nvidia.math.vtp.mng
+vtp password nvidia2025
+exit
+write
+exit
+
+11 pct
+
+=====Math_Switch2=====
+en
+conf t
+vtp mode client
+vtp version 2
+vtp domain nvidia.math.vtp.mng
+vtp password nvidia2025
+exit
+write
+exit
+
+10 pct
+
+=====Math_Switch3=====
+en
+conf t
+vtp mode client
+vtp version 2
+vtp domain nvidia.math.vtp.mng
+vtp password nvidia2025
+exit
+write
+exit
+
+4 pct
+
+=====Math_Switch4=====
+en
+conf t
+vtp mode client
+vtp version 2
+vtp domain nvidia.math.vtp.mng
+vtp password nvidia2025
+exit
+write
+exit
+
+4 pct
+
+=====Math_Switch5=====
+en
+conf t
+vtp mode client
+vtp version 2
+vtp domain nvidia.math.vtp.mng
+vtp password nvidia2025
+exit
+write
+exit
+
+4 pct
+
+=====Math_Switch6=====
+en
+conf t
+vtp mode client
+vtp version 2
+vtp domain nvidia.math.vtp.mng
+vtp password nvidia2025
+exit
+write
+exit
+
+4 pct
+
+=====Math_Switch7=====
+en
+conf t
+vtp mode client
+vtp version 2
+vtp domain nvidia.math.vtp.mng
+vtp password nvidia2025
+exit
+write
+exit
+
+4 pct
+
+=====Math_Switch8=====
+en
+conf t
+vtp mode client
+vtp version 2
+vtp domain nvidia.math.vtp.mng
+vtp password nvidia2025
+exit
+write
+exit
+
+4 pct
+
+Total: 53 puncte
+
+--------Subiectul 5--------
+=====SO_Switch2=====
+en
+conf t
+int range fa0/2 - 4
+switchport port-security
+switchport port-security maximum 3
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+exit
+exit
+write
+exit
+
+36 pct
+
+Total: 36 puncte
+
+--------Subiectul 6--------
+=====Wireless-Server=====
+Activare DHCP pe wireless: 3 pct
+Configurare DHCP: 15 pct
+!Se selectează interfața de wireless!
+-Pool Name: Wifi
+-Default Gateway: 10.10.15.1
+-DNS Server: 10.10.15.1
+-Start IP Address: 10.10.15.3
+-Subnet Mask: 255.255.255.128
+-Maximum Number of Users: 124
+
+
+Total: 18 puncte
+
+--------Subiectul 7--------
+=====Distribution_R3=====
+en
+conf t
+int gig0/0/0
+standby 1 ip 60.60.60.1
+standby 1 preempt
+exit
+exit
+write
+exit
+
+15 pct
+
+=====Distribution_R4=====
+en
+conf t
+int gig0/0/0
+no standby 1 priority
+standby 1 preempt
+exit
+exit
+write
+exit
+
+15 pct
+
+Total: 30 puncte
+
+--------Subiectul 8--------
+=====Core_R1=====(GPU_Testing)
+en
+conf t
+access-list 10 permit 10.169.0.0 0.0.0.255
+ip nat inside source list 10 interface Serial0/1/0 overload
+int gig0/0/1
+ip nat inside
+int Se0/1/0
+ip nat outside
+int Se0/1/1
+ip nat outside
+exit
+ip nat pool MathematicalResearch-IP-Pool 162.199.26.10 162.199.26.10 netmask 255.255.255.0
+access-list 1 permit 192.168.0.0 0.0.7.255
+ip nat inside source list 1 pool MathematicalResearch-IP-Pool
+int gig0/0/0
+ip nat inside
+exit
+exit
+write
+exit
+
+44 pct
+
+=====Core_R2=====
+en
+conf t
+ip nat inside source static 10.10.15.132 77.232.196.1
+ip nat inside source static 10.10.15.130 77.232.196.2
+ip nat inside source static 10.10.15.131 77.232.196.3
+int gig0/0/0.689
+ip nat inside
+int gig0/0/0.968
+ip nat inside
+int Se0/1/1
+ip nat outside
+int Se0/1/0
+ip nat outside
+exit
+ip nat pool SmallOffice-IP-Pool 77.232.196.4 77.232.196.6 netmask 255.255.255.248
+access-list 10 permit 10.10.15.0 0.0.0.127
+ip nat inside source list 10 pool SmallOffice-IP-Pool overload
+exit
+write
+exit
+
+27 pct
+
+=====Distribution_R3=====
+en
+conf t
+ip nat pool AI-Farm-IP-Pool 155.190.63.1 155.190.63.6 netmask 255.255.255.248
+access-list 1 permit 192.168.10.0 0.0.0.255
+ip nat inside source list 1 pool AI-Farm-IP-Pool overload
+int gig0/0/0
+ip nat inside
+int Se0/1/0
+ip nat outside
+int Se0/1/1
+ip nat outside
+exit
+ip nat pool Management-Farm-IP-Pool 185.100.84.1 185.100.84.6 netmask 255.255.255.248
+access-list 10 permit 10.100.98.0 0.0.1.255
+ip nat inside source list 10 pool Management-Farm-IP-Pool overload
+int Se0/2/0
+ip nat inside
+exit
+exit
+write
+exit
+
+72 pct
+
+=====Distribution_R4=====
+en
+conf t
+ip nat pool AI-Farm-IP-Pool 155.190.63.1 155.190.63.6 netmask 255.255.255.248
+access-list 1 permit 192.168.10.0 0.0.0.255
+ip nat inside source list 1 pool AI-Farm-IP-Pool overload
+int gig0/0/0
+ip nat inside
+int Se0/1/0
+ip nat outside
+int Se0/1/1
+ip nat outside
+exit
+exit
+write
+exit
+
+21 pct
+
+
+Total: 164 puncte
+
+--------Subiectul 9--------
+=====Core_R4=====
+en
+conf t
+ip route 0.0.0.0 0.0.0.0 Gig0/0/1
+router ospf 100
+default-information originate
+redistribute static subnets
+exit
+router ospf 100
+int Gig0/0/0
+ip ospf 100 area 0
+int Gig0/0/1
+ip ospf 100 area 0
+int Se0/1/0
+ip ospf 100 area 0
+int Se0/1/1
+ip ospf 100 area 0
+exit
+router ospf 100
+area 0 authentication message-digest
+exit
+int Se0/1/0
+ip ospf message-digest-key 1 md5 nvidiapower
+ip ospf authentication message-digest
+int Se0/1/1
+ip ospf message-digest-key 1 md5 nvidiapower
+ip ospf authentication message-digest
+exit
+exit
+write
+exit
+
+77 pct
+
+=====Core_R1=====
+en
+conf t
+router ospf 100
+router-id 1.1.1.1
+network 162.199.26.10 0.0.0.255 area 0
+int gig0/0/0
+ip ospf 100 area 0
+int gig0/0/1
+ip ospf 100 area 0
+int Se0/1/0
+ip ospf 100 area 0
+int Se0/1/1
+ip ospf 100 area 0
+exit
+router ospf 100
+passive-interface gig0/0/0
+passive-interface gig0/0/1
+area 0 authentication message-digest
+exit
+int Se0/1/0
+ip ospf message-digest-key 1 md5 nvidiapower
+ip ospf authentication message-digest
+int Se0/1/1
+ip ospf message-digest-key 1 md5 nvidiapower
+ip ospf authentication message-digest
+exit
+exit
+write
+exit
+
+79 pct
+
+=====Core_R2=====
+en
+conf t
+router ospf 100
+network 77.232.196.0 0.0.0.7 area 0
+router-id 2.2.2.2
+int gig0/0/0
+ip ospf 100 area 0
+int Se0/1/0
+ip ospf 100 area 0
+int Se0/1/1
+ip ospf 100 area 0
+exit
+router ospf 100
+passive-interface gig0/0/0
+area 0 authentication message-digest
+exit
+int Se0/1/0
+ip ospf message-digest-key 1 md5 nvidiapower
+ip ospf authentication message-digest
+int Se0/1/1
+ip ospf message-digest-key 1 md5 nvidiapower
+ip ospf authentication message-digest
+exit
+exit
+write
+exit
+
+===============(pentru router id)
+en
+clear ip ospf process (trebuie dat "yes")
+===============
+
+69 pct
+
+=====Core_R3=====
+en
+conf t
+router ospf 100
+int Gig0/0/0
+ip ospf 100 area 0
+int Se0/1/0
+ip ospf 100 area 0
+int Se0/1/1
+ip ospf 100 area 0
+exit
+router ospf 100
+area 0 authentication message-digest
+exit
+int Se0/1/0
+ip ospf message-digest-key 1 md5 nvidiapower
+ip ospf authentication message-digest
+int Se0/1/1
+ip ospf message-digest-key 1 md5 nvidiapower
+ip ospf authentication message-digest
+exit
+exit
+write
+exit
+
+72 pct
+
+=====Core_SW1=====
+en
+conf t
+ip routing
+router ospf 100
+router-id 3.3.3.3
+int port-channel 1
+ip ospf 100 area 1
+int port-channel 2
+ip ospf 100 area 1
+int port-channel 6
+ip ospf 100 area 1
+int gig1/0/5
+ip ospf 100 area 0
+exit
+exit
+write
+exit
+
+27 pct
+
+=====Core_SW2=====
+en
+conf t
+ip routing
+router ospf 100
+router-id 4.4.4.4
+int gig1/0/5
+ip ospf 100 area 0
+int port-channel 2
+ip ospf 100 area 1
+int port-channel 3
+ip ospf 100 area 1
+int port-channel 5
+ip ospf 100 area 1
+exit
+exit
+write
+exit
+
+33 pct
+
+=====Core_SW3=====
+en
+conf t
+ip routing
+router ospf 100
+int gig1/0/24
+ip ospf 100 area 1
+int port-channel 3
+ip ospf 100 area 1
+int port-channel 4
+ip ospf 100 area 1
+int port-channel 6
+ip ospf 100 area 1
+exit
+exit
+write
+exit
+
+32 pct
+
+=====Core_SW4=====
+en
+conf t
+ip routing
+router ospf 100
+int gig1/0/24
+ip ospf 100 area 1
+int port-channel 1
+ip ospf 100 area 1
+int port-channel 4
+ip ospf 100 area 1
+int port-channel 5
+ip ospf 100 area 1
+exit
+exit
+write
+exit
+
+26 pct
+
+Total: 415 puncte
+
+--------Subiectul 10--------
+=====Distribution_R1=====
+en
+conf t
+router ospf 100
+int gig0/0/0
+ip ospf 100 area 1
+router eigrp 100
+eigrp router-id 11.11.11.11
+network 172.33.1.0 0.0.0.3
+redistribute ospf 100
+no auto-summary
+router ospf 100
+redistribute eigrp 100
+exit
+exit
+write
+exit
+
+41 pct
+
+=====Distribution_R2=====
+en
+conf t
+router ospf 100
+int gig0/0/0
+ip ospf 100 area 1
+router eigrp 100
+eigrp router-id 22.22.22.22
+network 172.33.2.0 0.0.0.3
+redistribute ospf 100
+no auto-summary
+router ospf 100
+redistribute eigrp 100
+exit
+exit
+write
+exit
+
+41 pct
+
+=====Distribution_R3=====
+en
+conf t
+router eigrp 100
+eigrp router-id 33.33.33.33
+network 155.190.63.0 0.0.0.7
+network 172.33.2.0 0.0.0.3
+network 185.100.84.0 0.0.0.7
+network 172.33.2.4 0.0.0.3
+no auto-summary
+exit
+exit
+write
+exit
+
+47 pct
+
+=====Distribution_R4=====
+en
+conf t
+router eigrp 100
+eigrp router-id 44.44.44.44
+network 185.100.84.0 0.0.0.7
+network 172.33.1.0 0.0.0.3
+network 172.33.2.4 0.0.0.3
+no auto-summary
+exit
+exit
+write
+exit
+
+27 pct
+
+Total: 156 puncte
+
+--------Subiectul 11--------
+=====Distribution_R3=====
+en
+ssh -l maintainer 90.90.90.2
+ssh -l maintainer 190.2.1.12
+ssh -l maintainer 190.2.1.13
+ssh -l maintainer 190.2.1.6
+ssh -l maintainer 190.2.1.5
+en
+conf t
+int lo0
+no sh
+exit
+exit
+write
+exit
+
+321 pct
+
+Total: 321 puncte
+--------Subiectul 12--------
+=====Distribution_R4=====
+en
+conf t
+ipv6 unicast-routing
+int se0/2/0
+ipv6 add 2002:db8:acad:60::0/64
+no sh
+exit
+exit
+write
+exit
+
+13 pct
+
+=====OAI_EntryRouter=====
+en
+conf t
+int se0/1/0
+ipv6 add 2002:db8:acad:60::1/64
+no sh
+int se0/1/1
+ipv6 add 2002:db8:acad:64::0/64
+no sh
+ipv6 address fe80::0 link-local
+int se0/2/0
+ipv6 add 2002:db8:acad:65::0/64
+no sh
+ipv6 address fe80::0 link-local
+exit
+exit
+write
+exit
+
+36 pct
+
+=====OAI_DevR1=====
+en
+conf t
+int se0/1/0
+ipv6 add 2002:db8:acad:64::1/64
+no sh
+ipv6 address fe80::1 link-local
+int gig0/0/0
+ipv6 add 2002:db8:acad:66::0/64
+no sh
+ipv6 address fe80::0 link-local
+exit
+exit
+write
+exit
+
+26 pct
+
+=====OAI_UPSR1=====
+en
+conf t
+int se0/1/0
+ipv6 add 2002:db8:acad:65::1/64
+no sh
+ipv6 address fe80::1 link-local
+int gig0/0/0
+ipv6 add 2002:db8:acad:67::0/64
+no sh
+ipv6 address fe80::0 link-local
+exit
+exit
+write
+exit
+
+26 pct
+
+Total: 101 puncte
+
+--------Subiectul 13--------
+=====OAI_DevR1=====
+en
+conf t
+ipv6 unicast-routing
+ipv6 dhcp pool DevPool
+dns-server 2002:db8:acad:66::254
+domain-name nvidia.com
+exit
+int gig0/0/0
+ipv6 dhcp server DevPool
+ipv6 nd other-config-flag
+exit
+exit
+write
+exit
+
+88 pct
+
+=====OAI_UPSR1=====
+en
+conf t
+ipv6 unicast-routing
+ipv6 dhcp pool UPSPool
+address prefix 2002:db8:acad:67::/64
+dns-server 2002:db8:acad:67::254
+domain-name nvidia.com
+exit
+int gig0/0/0
+ipv6 dhcp server UPSPool
+ipv6 nd managed-config-flag
+exit
+exit
+write
+exit
+
+88 pct
+
+
+Total: 176 puncte
+
+--------Subiectul 14--------
+=====OAI_DevR1=====
+en
+conf t
+ipv6 route 2002:db8:acad:65::/64 2002:db8:acad:64::0
+ipv6 route 2002:db8:acad:67::/64 2002:db8:acad:64::0
+exit
+write
+exit
+
+20 pct
+
+=====OAI_EntryRouter=====
+en
+conf t
+ipv6 unicast-routing
+ipv6 route 2002:db8:acad:66::/64 2002:db8:acad:64::1
+ipv6 route 2002:db8:acad:67::/64 2002:db8:acad:65::1
+exit
+write
+exit
+
+23 pct
+
+=====OAI_UPSR1=====
+en
+conf t
+ipv6 route 2002:db8:acad:66::/64 2002:db8:acad:65::0
+ipv6 route 2002:db8:acad:64::/64 2002:db8:acad:65::0
+exit
+write
+exit
+
+20 pct
+
+Total: 63 pct
+
+--------Subiectul 15--------
+=====OAI_UPSSw1=====
+en
+conf t
+int range fa0/1 - 3
+sw mo tr
+channel-group 3 mode desirable
+speed 100
+duplex full
+int range fa0/4 - 6
+sw mo tr
+channel-group 4 mode active
+speed 100
+duplex full
+exit
+exit
+write
+exit
+
+24 pct
+
+=====OAI_UPSSw2=====
+en
+conf t
+int range fa0/1 - 3
+sw mo tr
+channel-group 3 mode desirable
+speed 100
+duplex full
+exit
+exit
+write
+exit
+
+12 pct
+
+=====OAI_UPSSw3=====
+en
+conf t
+int range fa0/4 - 6
+sw mo tr
+channel-group 4 mode active
+speed 100
+duplex full
+exit
+exit
+write
+exit
+
+12 pct
+
+Total: 48 puncte
+
+TOTAL PKA: 2000/2000

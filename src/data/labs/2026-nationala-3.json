@@ -1,0 +1,782 @@
+{
+ "id": "2026-nationala-3",
+ "title": "Națională 2026 · Subiectul 3: Port security",
+ "source": "acadnet",
+ "stage": "nationala",
+ "year": 2026,
+ "difficulty": 2,
+ "durationMin": 24,
+ "topics": [
+  "m2-securitate-switch",
+  "m2-securitate-lan",
+  "m2-vlan"
+ ],
+ "intro": "VLAN-urile Constanta, Brasov și Timisoara sunt create pe toate switch-urile, porturile sunt deja în modul access, iar calculatoarele au IP-uri corespunzătoare:\n- VLAN 10 - nume: Constanta - 10.10.10.0/24 - calculatoare: Rares, Maria, Mihai, Ana, Oana\n- VLAN 20 - nume: Brasov - 20.20.20.0/24 - calculatoare: Sergiu, Mihnea, Ioan, Catalin\n- VLAN 30 - nume: Timisoara - 30.30.30.0/24 - calculatoare: Marian, Paul, Luca, Elena\n\nRutarea inter-VLAN nu este configurată și nu este necesară.\n\nEnunțul este cel original; topologia este reconstruită din enunț și barem, pentru că fișierul Packet Tracer nu a putut fi citit.\n\nPorturi și adrese MAC, `SEC_SW1`:\n- Fa0/2: Rares `0001.97D8.1187`\n- Fa0/3: Mihai `0002.1747.5149` și Maria `00D0.5861.DB94`, prin `Switch0`\n- Fa0/4: Ana `0060.3EE7.E578`\n- Fa0/5: Oana `000A.F3EB.708B`\n\n`SEC_SW2`:\n- Fa0/2: Sergiu `0030.A385.51D2`\n- Fa0/3: Mihnea `0001.4278.6CCE`\n- Fa0/4: Ioan `0090.0C39.3ABA`\n- Fa0/5: Catalin `00E0.F7A4.3C21`\n\n`SEC_SW3`:\n- Fa0/2: Marian `0001.C907.2145`\n- Fa0/3: Paul `0010.11A6.A173`\n- Fa0/4: Luca `0040.0B10.9C45`\n- Fa0/5: Elena `00D0.D3DA.E60C`",
+ "topology": {
+  "devices": [
+   {
+    "id": "SEC_SW1",
+    "kind": "switch",
+    "x": 200,
+    "y": 220,
+    "startup": [
+     "hostname SEC_SW1",
+     "vlan 10",
+     "name Constanta",
+     "vlan 20",
+     "name Brasov",
+     "vlan 30",
+     "name Timisoara",
+     "interface range GigabitEthernet0/1 - 2",
+     "switchport mode trunk",
+     "interface range FastEthernet0/2 - 5",
+     "switchport mode access",
+     "switchport access vlan 10",
+     "interface FastEthernet0/3",
+     "switchport port-security",
+     "switchport port-security mac-address 1234.5678.9ABC",
+     "switchport port-security aging time 1440"
+    ]
+   },
+   {
+    "id": "SEC_SW2",
+    "kind": "switch",
+    "x": 500,
+    "y": 220,
+    "startup": [
+     "hostname SEC_SW2",
+     "vlan 10",
+     "name Constanta",
+     "vlan 20",
+     "name Brasov",
+     "vlan 30",
+     "name Timisoara",
+     "interface range GigabitEthernet0/1 - 2",
+     "switchport mode trunk",
+     "interface range FastEthernet0/2 - 5",
+     "switchport mode access",
+     "switchport access vlan 20",
+     "interface FastEthernet0/5",
+     "switchport port-security"
+    ]
+   },
+   {
+    "id": "SEC_SW3",
+    "kind": "switch",
+    "x": 800,
+    "y": 220,
+    "startup": [
+     "hostname SEC_SW3",
+     "vlan 10",
+     "name Constanta",
+     "vlan 20",
+     "name Brasov",
+     "vlan 30",
+     "name Timisoara",
+     "interface range GigabitEthernet0/1 - 2",
+     "switchport mode trunk",
+     "interface range FastEthernet0/2 - 5",
+     "switchport mode access",
+     "switchport access vlan 30"
+    ]
+   },
+   {
+    "id": "Switch0",
+    "kind": "switch",
+    "x": 200,
+    "y": 400,
+    "startup": [
+     "hostname Switch0"
+    ]
+   },
+   {
+    "id": "Rares",
+    "kind": "pc",
+    "x": 60,
+    "y": 380,
+    "config": {
+     "ip": "10.10.10.11",
+     "mask": "255.255.255.0",
+     "mac": "0001.97D8.1187"
+    }
+   },
+   {
+    "id": "Mihai",
+    "kind": "pc",
+    "x": 130,
+    "y": 530,
+    "config": {
+     "ip": "10.10.10.12",
+     "mask": "255.255.255.0",
+     "mac": "0002.1747.5149"
+    }
+   },
+   {
+    "id": "Maria",
+    "kind": "pc",
+    "x": 270,
+    "y": 530,
+    "config": {
+     "ip": "10.10.10.13",
+     "mask": "255.255.255.0",
+     "mac": "00D0.5861.DB94"
+    }
+   },
+   {
+    "id": "Ana",
+    "kind": "pc",
+    "x": 130,
+    "y": 70,
+    "config": {
+     "ip": "10.10.10.14",
+     "mask": "255.255.255.0",
+     "mac": "0060.3EE7.E578"
+    }
+   },
+   {
+    "id": "Oana",
+    "kind": "pc",
+    "x": 270,
+    "y": 70,
+    "config": {
+     "ip": "10.10.10.15",
+     "mask": "255.255.255.0",
+     "mac": "000A.F3EB.708B"
+    }
+   },
+   {
+    "id": "Sergiu",
+    "kind": "pc",
+    "x": 430,
+    "y": 70,
+    "config": {
+     "ip": "20.20.20.11",
+     "mask": "255.255.255.0",
+     "mac": "0030.A385.51D2"
+    }
+   },
+   {
+    "id": "Mihnea",
+    "kind": "pc",
+    "x": 570,
+    "y": 70,
+    "config": {
+     "ip": "20.20.20.12",
+     "mask": "255.255.255.0",
+     "mac": "0001.4278.6CCE"
+    }
+   },
+   {
+    "id": "Ioan",
+    "kind": "pc",
+    "x": 430,
+    "y": 380,
+    "config": {
+     "ip": "20.20.20.13",
+     "mask": "255.255.255.0",
+     "mac": "0090.0C39.3ABA"
+    }
+   },
+   {
+    "id": "Catalin",
+    "kind": "pc",
+    "x": 570,
+    "y": 380,
+    "config": {
+     "ip": "20.20.20.14",
+     "mask": "255.255.255.0",
+     "mac": "00E0.F7A4.3C21"
+    }
+   },
+   {
+    "id": "Marian",
+    "kind": "pc",
+    "x": 730,
+    "y": 70,
+    "config": {
+     "ip": "30.30.30.11",
+     "mask": "255.255.255.0",
+     "mac": "0001.C907.2145"
+    }
+   },
+   {
+    "id": "Paul",
+    "kind": "pc",
+    "x": 870,
+    "y": 70,
+    "config": {
+     "ip": "30.30.30.12",
+     "mask": "255.255.255.0",
+     "mac": "0010.11A6.A173"
+    }
+   },
+   {
+    "id": "Luca",
+    "kind": "pc",
+    "x": 730,
+    "y": 380,
+    "config": {
+     "ip": "30.30.30.13",
+     "mask": "255.255.255.0",
+     "mac": "0040.0B10.9C45"
+    }
+   },
+   {
+    "id": "Elena",
+    "kind": "pc",
+    "x": 870,
+    "y": 380,
+    "config": {
+     "ip": "30.30.30.14",
+     "mask": "255.255.255.0",
+     "mac": "00D0.D3DA.E60C"
+    }
+   }
+  ],
+  "links": [
+   {
+    "a": "SEC_SW1:GigabitEthernet0/1",
+    "b": "SEC_SW2:GigabitEthernet0/1"
+   },
+   {
+    "a": "SEC_SW2:GigabitEthernet0/2",
+    "b": "SEC_SW3:GigabitEthernet0/1"
+   },
+   {
+    "a": "SEC_SW1:FastEthernet0/2",
+    "b": "Rares:FastEthernet0"
+   },
+   {
+    "a": "SEC_SW1:FastEthernet0/3",
+    "b": "Switch0:FastEthernet0/1"
+   },
+   {
+    "a": "Switch0:FastEthernet0/2",
+    "b": "Mihai:FastEthernet0"
+   },
+   {
+    "a": "Switch0:FastEthernet0/3",
+    "b": "Maria:FastEthernet0"
+   },
+   {
+    "a": "SEC_SW1:FastEthernet0/4",
+    "b": "Ana:FastEthernet0"
+   },
+   {
+    "a": "SEC_SW1:FastEthernet0/5",
+    "b": "Oana:FastEthernet0"
+   },
+   {
+    "a": "SEC_SW2:FastEthernet0/2",
+    "b": "Sergiu:FastEthernet0"
+   },
+   {
+    "a": "SEC_SW2:FastEthernet0/3",
+    "b": "Mihnea:FastEthernet0"
+   },
+   {
+    "a": "SEC_SW2:FastEthernet0/4",
+    "b": "Ioan:FastEthernet0"
+   },
+   {
+    "a": "SEC_SW2:FastEthernet0/5",
+    "b": "Catalin:FastEthernet0"
+   },
+   {
+    "a": "SEC_SW3:FastEthernet0/2",
+    "b": "Marian:FastEthernet0"
+   },
+   {
+    "a": "SEC_SW3:FastEthernet0/3",
+    "b": "Paul:FastEthernet0"
+   },
+   {
+    "a": "SEC_SW3:FastEthernet0/4",
+    "b": "Luca:FastEthernet0"
+   },
+   {
+    "a": "SEC_SW3:FastEthernet0/5",
+    "b": "Elena:FastEthernet0"
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "Switch-ul SEC_SW2",
+   "points": 25,
+   "text": "- Pe portul Fa0/2 configurați numărul maxim de adrese MAC permise ca fiind 2, dintre care una să fie a lui Sergiu.\n- Pe portul Fa0/3 configurați numărul maxim de adrese MAC permise ca fiind 3, dintre care una să fie a lui Mihnea.\n- Pe portul Fa0/4 configurați numărul maxim de adrese MAC permise ca fiind 2, dintre care una să fie a lui Ioan.\n- Pe portul Fa0/5 dezactivați securitatea portului.\n- Pe porturile Fa0/2 - Fa0/5 ale switch-ului `SEC_SW2` configurați modul de învățare dinamic - Sticky.",
+   "hints": [
+    "`switchport port-security` fără alți parametri activează funcția; restul comenzilor doar setează opțiuni.",
+    "`switchport port-security maximum <n>` și `switchport port-security mac-address <H.H.H>`.",
+    "Dezactivarea cu `no switchport port-security` nu împiedică setarea opțiunii sticky pe Fa0/5."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "SEC_SW2",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport port-security",
+     "desc": "SEC_SW2 Fa0/2: port-security trebuie activat"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW2",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport port-security maximum 2",
+     "desc": "SEC_SW2 Fa0/2: numărul maxim de adrese trebuie să fie 2"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW2",
+     "section": "interface FastEthernet0/2",
+     "matches": "^switchport port-security mac-address (sticky )?0030\\.a385\\.51d2$",
+     "desc": "SEC_SW2 Fa0/2: lipsește adresa MAC a lui Sergiu"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW2",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport port-security",
+     "desc": "SEC_SW2 Fa0/3: port-security trebuie activat"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW2",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport port-security maximum 3",
+     "desc": "SEC_SW2 Fa0/3: numărul maxim de adrese trebuie să fie 3"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW2",
+     "section": "interface FastEthernet0/3",
+     "matches": "^switchport port-security mac-address (sticky )?0001\\.4278\\.6cce$",
+     "desc": "SEC_SW2 Fa0/3: lipsește adresa MAC a lui Mihnea"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW2",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport port-security",
+     "desc": "SEC_SW2 Fa0/4: port-security trebuie activat"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW2",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport port-security maximum 2",
+     "desc": "SEC_SW2 Fa0/4: numărul maxim de adrese trebuie să fie 2"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW2",
+     "section": "interface FastEthernet0/4",
+     "matches": "^switchport port-security mac-address (sticky )?0090\\.0c39\\.3aba$",
+     "desc": "SEC_SW2 Fa0/4: lipsește adresa MAC a lui Ioan"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW2",
+     "section": "interface FastEthernet0/5",
+     "lacks": "switchport port-security",
+     "desc": "SEC_SW2 Fa0/5: port-security trebuie dezactivat"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW2",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport port-security mac-address sticky",
+     "desc": "SEC_SW2 Fa0/2: lipsește învățarea sticky"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW2",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport port-security mac-address sticky",
+     "desc": "SEC_SW2 Fa0/3: lipsește învățarea sticky"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW2",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport port-security mac-address sticky",
+     "desc": "SEC_SW2 Fa0/4: lipsește învățarea sticky"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW2",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport port-security mac-address sticky",
+     "desc": "SEC_SW2 Fa0/5: lipsește învățarea sticky"
+    },
+    {
+     "type": "ping",
+     "from": "Sergiu",
+     "to": "Catalin",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "Mihnea",
+     "to": "Ioan",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "SEC_SW2": [
+     "enable",
+     "configure terminal",
+     "interface FastEthernet0/2",
+     "switchport port-security maximum 2",
+     "switchport port-security mac-address 0030.A385.51D2",
+     "switchport port-security",
+     "interface FastEthernet0/3",
+     "switchport port-security maximum 3",
+     "switchport port-security mac-address 0001.4278.6CCE",
+     "switchport port-security",
+     "interface FastEthernet0/4",
+     "switchport port-security maximum 2",
+     "switchport port-security mac-address 0090.0C39.3ABA",
+     "switchport port-security",
+     "interface FastEthernet0/5",
+     "no switchport port-security",
+     "interface range FastEthernet0/2 - 5",
+     "switchport port-security mac-address sticky",
+     "end",
+     "write memory"
+    ]
+   }
+  },
+  {
+   "id": "t2",
+   "title": "Switch-ul SEC_SW3",
+   "points": 25,
+   "text": "Activați port-security pe porturile Fa0/2 - Fa0/5 și alegeți modul de încălcare a securității potrivit:\n- Pe portul Fa0/2: nu închide portul, trimite mesaje Syslog.\n- Pe portul Fa0/3: elimină traficul, nu închide portul, nu crește violation counter.\n- Pe portul Fa0/4: nu crește violation counter, nu trimite mesaje Syslog.\n- Pe portul Fa0/5: crește violation counter, trimite mesaje Syslog, nu închide portul.\n\nDe asemenea, pe fiecare dintre aceste porturi configurați manual adresa MAC a PC-ului corespunzător.",
+   "hints": [
+    "Modurile posibile sunt `protect`, `restrict` și `shutdown`.",
+    "`protect` doar elimină traficul; `restrict` îl elimină, trimite Syslog și crește contorul; `shutdown` închide portul."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "SEC_SW3",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport port-security",
+     "desc": "SEC_SW3 Fa0/2: port-security trebuie activat"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW3",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport port-security violation restrict",
+     "desc": "SEC_SW3 Fa0/2: modul de încălcare nu este cel descris"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW3",
+     "section": "interface FastEthernet0/2",
+     "matches": "^switchport port-security mac-address (sticky )?0001\\.c907\\.2145$",
+     "desc": "SEC_SW3 Fa0/2: lipsește adresa MAC a lui Marian"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW3",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport port-security",
+     "desc": "SEC_SW3 Fa0/3: port-security trebuie activat"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW3",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport port-security violation protect",
+     "desc": "SEC_SW3 Fa0/3: modul de încălcare nu este cel descris"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW3",
+     "section": "interface FastEthernet0/3",
+     "matches": "^switchport port-security mac-address (sticky )?0010\\.11a6\\.a173$",
+     "desc": "SEC_SW3 Fa0/3: lipsește adresa MAC a lui Paul"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW3",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport port-security",
+     "desc": "SEC_SW3 Fa0/4: port-security trebuie activat"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW3",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport port-security violation protect",
+     "desc": "SEC_SW3 Fa0/4: modul de încălcare nu este cel descris"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW3",
+     "section": "interface FastEthernet0/4",
+     "matches": "^switchport port-security mac-address (sticky )?0040\\.0b10\\.9c45$",
+     "desc": "SEC_SW3 Fa0/4: lipsește adresa MAC a lui Luca"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW3",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport port-security",
+     "desc": "SEC_SW3 Fa0/5: port-security trebuie activat"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW3",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport port-security violation restrict",
+     "desc": "SEC_SW3 Fa0/5: modul de încălcare nu este cel descris"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW3",
+     "section": "interface FastEthernet0/5",
+     "matches": "^switchport port-security mac-address (sticky )?00d0\\.d3da\\.e60c$",
+     "desc": "SEC_SW3 Fa0/5: lipsește adresa MAC a lui Elena"
+    },
+    {
+     "type": "ping",
+     "from": "Marian",
+     "to": "Paul",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "Luca",
+     "to": "Elena",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "SEC_SW3": [
+     "enable",
+     "configure terminal",
+     "interface FastEthernet0/2",
+     "switchport port-security violation restrict",
+     "switchport port-security mac-address 0001.C907.2145",
+     "switchport port-security",
+     "interface FastEthernet0/3",
+     "switchport port-security violation protect",
+     "switchport port-security mac-address 0010.11A6.A173",
+     "switchport port-security",
+     "interface FastEthernet0/4",
+     "switchport port-security violation protect",
+     "switchport port-security mac-address 0040.0B10.9C45",
+     "switchport port-security",
+     "interface FastEthernet0/5",
+     "switchport port-security violation restrict",
+     "switchport port-security mac-address 00D0.D3DA.E60C",
+     "switchport port-security",
+     "end",
+     "write memory"
+    ]
+   }
+  },
+  {
+   "id": "t3",
+   "title": "Switch-ul SEC_SW1",
+   "points": 25,
+   "text": "Atenție! La acest subiect nu trebuie să faceți pe portul Fa0/3 nicio configurație.\n- Pe porturile Fa0/2, Fa0/4 și Fa0/5 activați port-security și configurați manual adresa MAC a PC-ului corespunzător.\n- Pe portul Fa0/2 activați îmbătrânirea și configurați timpul de îmbătrânire la 20 de minute.\n- Pe portul Fa0/4 configurați modul care blochează pachetele necunoscute și generează Syslog (fără să închidă portul) și configurați timpul de îmbătrânire la 60 de minute.\n- Pe portul Fa0/5 configurați modul care blochează pachetele necunoscute și nu generează Syslog și configurați timpul de îmbătrânire la 80 de minute.",
+   "hints": [
+    "Îmbătrânirea se setează cu `switchport port-security aging time <minute>`.",
+    "Aceleași moduri ca la subpunctul anterior: care dintre ele trimite Syslog fără să închidă portul?"
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "SEC_SW1",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport port-security",
+     "desc": "SEC_SW1 Fa0/2: port-security trebuie activat"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW1",
+     "section": "interface FastEthernet0/2",
+     "matches": "^switchport port-security mac-address (sticky )?0001\\.97d8\\.1187$",
+     "desc": "SEC_SW1 Fa0/2: lipsește adresa MAC a lui Rares"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW1",
+     "section": "interface FastEthernet0/2",
+     "has": "switchport port-security aging time 20",
+     "desc": "SEC_SW1 Fa0/2: timpul de îmbătrânire trebuie să fie 20 de minute"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW1",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport port-security",
+     "desc": "SEC_SW1 Fa0/4: port-security trebuie activat"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW1",
+     "section": "interface FastEthernet0/4",
+     "matches": "^switchport port-security mac-address (sticky )?0060\\.3ee7\\.e578$",
+     "desc": "SEC_SW1 Fa0/4: lipsește adresa MAC a lui Ana"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW1",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport port-security violation restrict",
+     "desc": "SEC_SW1 Fa0/4: modul de încălcare nu este cel descris"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW1",
+     "section": "interface FastEthernet0/4",
+     "has": "switchport port-security aging time 60",
+     "desc": "SEC_SW1 Fa0/4: timpul de îmbătrânire trebuie să fie 60 de minute"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW1",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport port-security",
+     "desc": "SEC_SW1 Fa0/5: port-security trebuie activat"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW1",
+     "section": "interface FastEthernet0/5",
+     "matches": "^switchport port-security mac-address (sticky )?000a\\.f3eb\\.708b$",
+     "desc": "SEC_SW1 Fa0/5: lipsește adresa MAC a lui Oana"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW1",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport port-security violation protect",
+     "desc": "SEC_SW1 Fa0/5: modul de încălcare nu este cel descris"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW1",
+     "section": "interface FastEthernet0/5",
+     "has": "switchport port-security aging time 80",
+     "desc": "SEC_SW1 Fa0/5: timpul de îmbătrânire trebuie să fie 80 de minute"
+    },
+    {
+     "type": "ping",
+     "from": "Rares",
+     "to": "Ana",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "Oana",
+     "to": "Rares",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "SEC_SW1": [
+     "enable",
+     "configure terminal",
+     "interface FastEthernet0/2",
+     "switchport port-security mac-address 0001.97D8.1187",
+     "switchport port-security aging time 20",
+     "switchport port-security",
+     "interface FastEthernet0/4",
+     "switchport port-security mac-address 0060.3EE7.E578",
+     "switchport port-security aging time 60",
+     "switchport port-security violation restrict",
+     "switchport port-security",
+     "interface FastEthernet0/5",
+     "switchport port-security mac-address 000A.F3EB.708B",
+     "switchport port-security aging time 80",
+     "switchport port-security violation protect",
+     "switchport port-security",
+     "end",
+     "write memory"
+    ]
+   }
+  },
+  {
+   "id": "t4",
+   "title": "Debug",
+   "points": 25,
+   "text": "În mod normal, în tabela CAM a switch-ului `SEC_SW1` ar trebui să fie înregistrate adresele MAC ale calculatoarelor lui Mihai și Maria pe portul Fa0/3. În prezent, însă, ele nu pot comunica prin acest port.\n\nSarcina voastră este să identificați și să corectați configurațiile astfel încât ambele calculatoare să funcționeze simultan pe portul Fa0/3. Port-security trebuie să rămână activ pe port.\n\nÎn plus, portul are setată opțiunea de „îmbătrânire” și se dorește eliminarea acestei opțiuni de pe port.",
+   "hints": [
+    "Comparați `show running-config` pentru Fa0/3 cu adresele MAC din introducere.",
+    "O adresă MAC greșită ocupă singurul loc permis pe port; e nevoie de două locuri.",
+    "Dacă portul a intrat în err-disabled după o încălcare, dați `shutdown` și apoi `no shutdown`."
+   ],
+   "checks": [
+    {
+     "type": "config",
+     "device": "SEC_SW1",
+     "section": "interface FastEthernet0/3",
+     "has": "switchport port-security",
+     "desc": "SEC_SW1 Fa0/3: port-security trebuie activat"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW1",
+     "section": "interface FastEthernet0/3",
+     "matches": "^switchport port-security maximum ([2-9]|\\d{2,})$",
+     "desc": "SEC_SW1 Fa0/3: trebuie permise cel puțin două adrese MAC"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW1",
+     "section": "interface FastEthernet0/3",
+     "lacks": "switchport port-security mac-address 1234.5678.9abc",
+     "desc": "SEC_SW1 Fa0/3: o adresă MAC configurată nu aparține niciunui calculator"
+    },
+    {
+     "type": "config",
+     "device": "SEC_SW1",
+     "section": "interface FastEthernet0/3",
+     "lacks": "switchport port-security aging time 1440",
+     "desc": "SEC_SW1 Fa0/3: îmbătrânirea trebuie eliminată"
+    },
+    {
+     "type": "ping",
+     "from": "Mihai",
+     "to": "Rares",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "Maria",
+     "to": "Rares",
+     "expect": true
+    },
+    {
+     "type": "ping",
+     "from": "Maria",
+     "to": "Oana",
+     "expect": true
+    }
+   ],
+   "solution": {
+    "SEC_SW1": [
+     "enable",
+     "configure terminal",
+     "interface FastEthernet0/3",
+     "no switchport port-security mac-address 1234.5678.9ABC",
+     "switchport port-security maximum 2",
+     "no switchport port-security aging time",
+     "switchport port-security mac-address 0002.1747.5149",
+     "switchport port-security mac-address 00D0.5861.DB94",
+     "shutdown",
+     "no shutdown",
+     "end",
+     "write memory"
+    ]
+   }
+  }
+ ]
+}
