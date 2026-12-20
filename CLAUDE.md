@@ -47,6 +47,9 @@ Only 2026-nationala has a written statement; the others' statements are inside t
 ## Commands
 `npm run dev` · `npm run validate` · `npm test` · `npm run check` (validate + test + lint + build; run before calling anything done)
 
+## Publishing
+GitHub Pages serves the root of `main`, no Actions workflow. `npm run release` (check + copy the build to the root), then commit and push. Root `index.html`, `assets/`, `img/`, `practic/`, `favicon.svg` are generated; the page source is `src/index.html`.
+
 ## Rules
 - Official answer keys contain mistakes: `answers` = technically right, `officialAnswers` + `keyNote` = what the key says. Scoring accepts both.
 - Question ids are stable: user progress is keyed by them.

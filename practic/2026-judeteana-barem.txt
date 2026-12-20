@@ -1,0 +1,836 @@
+### Subiectul 1
+==== MainRouter_Art ====
+en
+conf t
+hostname MainRouter_Art
+banner motd @###Accesul neautorizat pe acest router este strict interzis!###@
+no ip domain-lookup
+do wr
+ex
+ex
+
+P: 13 pct
+
+==== MainRouter_Development ====
+en
+conf t
+hostname MainRouter_Development
+banner motd @###Accesul neautorizat pe acest router este strict interzis!###@
+no ip domain-lookup
+do wr
+ex
+ex
+
+P: 13 pct
+
+==== MainRouter_Testing ====
+en
+conf t
+hostname MainRouter_Testing
+banner motd @###Accesul neautorizat pe acest router este strict interzis!###@
+no ip domain-lookup
+do wr
+ex
+ex
+
+P: 13 pct
+
+==== MainRouter_Finance ====
+en
+conf t
+hostname MainRouter_Finance
+banner motd @###Accesul neautorizat pe acest router este strict interzis!###@
+no ip domain-lookup
+do wr
+ex
+ex
+
+P: 13 pct
+
+====LinkRouter_1 ====
+en
+conf t
+hostname LinkRouter_1
+banner motd @###Accesul neautorizat pe acest router este strict interzis!###@
+no ip domain-lookup
+do wr
+ex
+ex
+
+P: 13 pct
+
+==== LinkRouter_2 ====
+en
+conf t
+hostname LinkRouter_2
+banner motd @###Accesul neautorizat pe acest router este strict interzis!###@
+no ip domain-lookup
+do wr
+ex
+ex
+
+P: 13 pct
+
+==== LinkRouter_3 ====
+en
+conf t
+hostname LinkRouter_3
+banner motd @###Accesul neautorizat pe acest router este strict interzis!###@
+no ip domain-lookup
+do wr
+ex
+ex
+
+P: 13 pct
+
+==== LinkRouter_4 ====
+en
+conf t
+hostname LinkRouter_4
+banner motd @###Accesul neautorizat pe acest router este strict interzis!###@
+no ip domain-lookup
+do wr
+ex
+ex
+
+P: 13 pct
+
+TOTAL: 104 pct
+
+### Subiectul 2
+#### Departamentul de Dezvoltare
+==== SwDev_1 ====
+en
+conf t
+vlan 31
+name Dev_Floor1
+vlan 32
+name Dev_Floor2
+vlan 33
+name Dev_Floor3
+ex
+int range fa0/1-6
+sw mo tr
+ex
+do wr
+ex
+ex
+
+P: 59 pct
+
+==== SwDev_2 ====
+en
+conf t
+vlan 31
+name Dev_Floor1
+vlan 32
+name Dev_Floor2
+vlan 33
+name Dev_Floor3
+ex
+int range fa0/1-7
+sw mo tr
+ex
+do wr
+ex
+ex
+
+P: 47 pct
+
+==== SwDev_3 ====
+en
+conf t
+vlan 31
+name Dev_Floor1
+vlan 32
+name Dev_Floor2
+vlan 33
+name Dev_Floor3
+ex
+int range fa0/1-10
+sw mo tr
+ex
+do wr
+ex
+ex
+
+P: 63 pct
+
+==== SwDev_4 ====
+en
+conf t
+vlan 31
+name Dev_Floor1
+vlan 32
+name Dev_Floor2
+vlan 33
+name Dev_Floor3
+ex
+int range fa0/1-7
+sw mo tr
+ex
+do wr
+ex
+ex
+
+P: 39 pct
+
+==== SwDev_5 ====
+en
+conf t
+vlan 31
+name Dev_Floor1
+vlan 32
+name Dev_Floor2
+vlan 33
+name Dev_Floor3
+ex
+int range fa0/1-5
+sw mo tr
+ex
+do wr
+ex
+ex
+
+P: 31 pct
+
+
+==== Sw_FL1_1 ====
+en
+conf t
+vlan 31
+name Dev_Floor1
+vlan 32
+name Dev_Floor2
+vlan 33
+name Dev_Floor3
+ex
+int range fa0/1-2
+sw mo tr
+ex
+do wr
+ex
+ex
+
+P: 23 pct
+
+==== Sw_FL1_2 ====
+en
+conf t
+vlan 31
+name Dev_Floor1
+vlan 32
+name Dev_Floor2
+vlan 33
+name Dev_Floor3
+ex
+int range fa0/1-2
+sw mo tr
+ex
+int fa0/3
+sw mo acc
+sw acc vlan 31
+ex
+do wr
+ex
+ex
+
+P: 30 pct
+
+==== Sw_FL1_3 ====
+en
+conf t
+vlan 31
+name Dev_Floor1
+vlan 32
+name Dev_Floor2
+vlan 33
+name Dev_Floor3
+ex
+int range fa0/1-2
+sw mo tr
+ex
+int fa0/3
+sw mo acc
+sw acc vlan 31
+ex
+do wr
+ex
+ex
+
+P: 22 pct
+
+==== Sw_FL2_1 ====
+en
+conf t
+vlan 31
+name Dev_Floor1
+vlan 32
+name Dev_Floor2
+vlan 33
+name Dev_Floor3
+ex
+int range fa0/1-2
+sw mo tr
+ex
+do wr
+ex
+ex
+
+P: 23 pct
+
+==== Sw_FL2_2 ====
+en
+conf t
+vlan 31
+name Dev_Floor1
+vlan 32
+name Dev_Floor2
+vlan 33
+name Dev_Floor3
+ex
+int range fa0/1-2
+sw mo tr
+ex
+int fa0/3
+sw mo acc
+sw acc vlan 32
+ex
+do wr
+ex
+ex
+
+P: 30 pct
+
+==== Sw_FL2_3 ====
+en
+conf t
+vlan 31
+name Dev_Floor1
+vlan 32
+name Dev_Floor2
+vlan 33
+name Dev_Floor3
+ex
+int range fa0/1-2
+sw mo tr
+ex
+int fa0/3
+sw mo acc
+sw acc vlan 32
+ex
+do wr
+ex
+ex
+
+P: 22 pct
+
+==== Sw_FL3_1 ====
+en
+conf t
+vlan 31
+name Dev_Floor1
+vlan 32
+name Dev_Floor2
+vlan 33
+name Dev_Floor3
+ex
+int range fa0/1-2
+sw mo tr
+ex
+int fa0/3
+sw mo acc
+sw acc vlan 33
+ex
+do wr
+ex
+ex
+
+P: 30 pct
+
+==== Sw_FL3_2 ====
+en
+conf t
+vlan 31
+name Dev_Floor1
+vlan 32
+name Dev_Floor2
+vlan 33
+name Dev_Floor3
+ex
+int range fa0/1-2
+sw mo tr
+ex
+int fa0/3
+sw mo acc
+sw acc vlan 33
+ex
+do wr
+ex
+ex
+
+P: 30 pct
+
+==== Sw_FL3_3 ====
+en
+conf t
+vlan 31
+name Dev_Floor1
+vlan 32
+name Dev_Floor2
+vlan 33
+name Dev_Floor3
+ex
+int range fa0/1-2
+sw mo tr
+ex
+do wr
+ex
+ex
+
+P: 15 pct
+
+TOTAL: 464 pct
+
+
+### Subiectul 3
+
+#### Departamentul de Dezvoltare
+==== Router_Dev ====
+en
+conf t
+int gig0/0.31
+enc dot1q 31
+ip add 201.85.32.1 255.255.254.0
+int gig0/0.32
+enc dot1q 32
+ip add 201.85.36.1 255.255.255.192
+int gig0/0.33
+enc dot1q 33
+ip add 201.85.36.97 255.255.255.240
+int gig0/0
+no sh
+ex
+do wr
+ex
+ex
+
+TOTAL: 155 pct
+
+### Subiectul 4
+
+#### Departamentul de Grafica
+==== MultilayerSwitch_Art ====
+en
+conf t
+interface vlan 21
+ip helper-address 193.87.71.2
+interface vlan 22
+ip helper-address 193.87.71.2
+interface vlan 23
+ip helper-address 193.87.71.3
+interface vlan 24
+ip helper-address 193.87.71.3
+ex
+do wr
+ex
+ex
+
+P: 80 pct
+
+VLAN 21 - Design
+Interface: FastEthernet0
+Service: On
+Pool Name: Pool_Design
+Default Gateway: 201.85.34.1
+DNS Server: 193.87.71.4
+Start IP Address: 201.85.34.2
+Subnet Mask: 255.255.255.0
+Maximum Number of Users: 253
+
+P: 55 pct
+
+VLAN 22 - Textures
+Interface: FastEthernet0
+Service: On
+Pool Name: Pool_Textures
+Default Gateway: 201.85.35.129
+DNS Server: 193.87.71.4
+Start IP Address: 201.85.35.130
+Subnet Mask: 255.255.255.128
+Maximum Number of Users: 125
+
+P: 55 pct
+
+VLAN 24 - Rendering
+Interface: FastEthernet0
+Service: On
+Pool Name: Pool_Rendering
+Default Gateway: 201.85.35.1
+DNS Server: 193.87.71.4
+Start IP Address: 201.85.35.2
+Subnet Mask: 255.255.255.128
+Maximum Number of Users: 125
+
+P: 55 pct
+
+VLAN 23 - Models3D
+Interface: FastEthernet0
+Service: On
+Pool Name: Pool_Models3D
+Default Gateway: 201.85.36.65
+DNS Server: 193.87.71.4
+Start IP Address: 201.85.36.66
+Subnet Mask: 255.255.255.224
+Maximum Number of Users: 29
+P: 55 pct
+
+DHCP enable pe PC: 36 pct
+
+TOTAL: 336 pct
+
+### Subiectul 5
+==== SwDev_1 ====
+en
+conf t
+int range fa0/1-3
+channel-group 1 mode desirable
+do wr
+ex
+ex
+ex
+
+P: 30 pct
+
+==== SwDev_2 ====
+en
+conf t
+int range fa0/1-3
+channel-group 1 mode desirable
+int range fa0/4-7
+channel-group 2 mode desirable
+do wr
+ex
+ex
+ex
+
+P: 80 pct
+
+==== SwDev_3 ====
+en
+conf t
+int range fa0/1-4
+channel-group 2 mode desirable
+int range fa0/5-8
+channel-group 3 mode active
+do wr
+ex
+ex
+ex
+
+P: 90 pct
+
+==== SwDev_4 ====
+en
+conf t
+int range fa0/1-4
+channel-group 3 mode active
+int range fa0/5-7
+channel-group 4 mode active
+do wr
+ex
+ex
+ex
+
+P: 80 pct
+
+==== SwDev_5 ====
+en
+conf t
+int range fa0/1-3
+channel-group 4 mode active
+do wr
+ex
+ex
+ex
+
+P: 40 pct
+
+TOTAL: 320 pct
+
+### Subiectul 6
+==== LinkRouter_1 ====
+en
+conf t
+int gig0/0
+standby 202 ip 101.202.101.5
+standby 202 priority 110
+standby preempt
+standby 202 track gig0/1
+standby 202 track gig0/2
+int gig0/0
+standby 202 preempt
+do wr
+ex
+ex
+ex
+
+P: 40 pct
+
+==== LinkRouter_2 ====
+en
+conf t
+int gig0/0
+standby 202 ip 101.202.101.5
+standby preempt
+int gig0/0
+standby 202 preempt
+do wr
+ex
+ex
+ex
+
+P: 40 pct
+
+==== LinkRouter_3 ====
+en
+conf t
+int gig0/0
+standby 202 ip 101.202.101.5
+standby 202 priority 120
+standby preempt
+standby 202 track gig0/1
+standby 202 track gig0/2
+int gig0/0
+standby 202 preempt
+do wr
+ex
+ex
+ex
+
+P: 40 pct
+
+==== LinkRouter_4 ====
+en
+conf t
+int gig0/0
+standby 202 ip 101.202.101.5
+standby preempt
+int gig0/0
+standby 202 preempt
+do wr
+ex
+ex
+ex
+
+P: 40 pct
+
+TOTAL: 160 pct
+
+
+### Subiectul 7
+==== Router_Auto ====
+en
+conf t
+ip access-list extended Block-Access-To-QA_Automation
+15 deny tcp any 192.168.3.0 0.0.0.255 eq 22
+25 permit icmp 192.168.1.0 0.0.0.255 192.168.3.0 0.0.0.255
+35 permit icmp 192.168.2.0 0.0.0.255 192.168.3.0 0.0.0.255
+45 permit icmp 192.168.4.0 0.0.0.255 192.168.3.0 0.0.0.255
+80 deny ip any 192.168.3.0 0.0.0.255
+int gig0/0
+ip access-group Block-Access-To-QA_Automation out
+do wr
+ex
+ex
+ex
+
+TOTAL: 146 pct
+
+### Subiectul 8
+
+==== MainRouter_Development ====
+en
+conf t
+router ospf 1337
+router-id 20.20.20.1
+int range gig0/0-1
+ip ospf 1337 area 0
+ip ospf hello-interval 5
+ip ospf dead-interval 20
+int gig0/2
+ip ospf 1337 area 1
+do wr
+ex
+ex
+ex
+
+P: 75 pct
+
+==== MainRouter_Art ====
+en
+conf t
+router ospf 1337
+router-id 20.20.20.2
+int range gig0/0-1
+ip ospf hello-interval 5
+ip ospf dead-interval 20
+ip ospf 1337 area 0
+int gig0/2
+ip ospf 1337 area 2
+do wr
+ex
+ex
+ex
+
+P: 75 pct
+
+==== MainRouter_Finance ====
+en
+conf t
+router ospf 1337
+router-id 20.20.20.3
+int range gig0/0-1
+ip ospf 1337 area 0
+ip ospf hello-interval 5
+ip ospf dead-interval 20
+do wr
+ex
+ex
+ex
+
+P: 60 pct
+
+==== MainRouter_Testing ====
+en
+conf t
+router ospf 1337
+router-id 20.20.20.4
+int range gig0/0-1
+ip ospf 1337 area 0
+ip ospf hello-interval 5
+ip ospf dead-interval 20
+int gig0/2
+ip ospf 1337 area 4
+do wr
+ex
+ex
+ex
+
+P: 75 pct
+
+==== LinkRouter_1 ====
+en
+conf t
+router ospf 1337
+router-id 10.10.10.10
+int range gig0/0-2
+ip ospf 1337 area 0
+int range gig0/1-2
+ip ospf hello-interval 5
+ip ospf dead-interval 20
+ip ospf priority 150
+do wr
+ex
+ex
+ex
+
+P: 115 pct
+
+==== LinkRouter_2 ====
+en
+conf t
+router ospf 1337
+router-id 10.10.10.9
+int range gig0/0-2
+ip ospf 1337 area 0
+int range gig0/1-2
+ip ospf hello-interval 5
+ip ospf dead-interval 20
+do wr
+ex
+ex
+ex
+
+P: 75 pct
+
+==== LinkRouter_3 ====
+en
+conf t
+router ospf 1337
+router-id 10.10.10.8
+int range gig0/0-2
+ip ospf 1337 area 0
+int range gig0/1-2
+ip ospf hello-interval 5
+ip ospf dead-interval 20
+ip ospf priority 200
+do wr
+ex
+ex
+ex
+
+P: 115 pct
+
+==== LinkRouter_4 ====
+en
+conf t
+router ospf 1337
+router-id 10.10.10.7
+int range gig0/0-2
+ip ospf 1337 area 0
+int range gig0/1-2
+ip ospf hello-interval 5
+ip ospf dead-interval 20
+do wr
+ex
+ex
+ex
+
+P: 75 pct
+
+==== Router_Dev ====
+en
+conf t
+router ospf 1337
+router-id 30.30.30.1
+int gig0/1
+ip ospf 1337 area 1
+int range gig0/0.31, gig0/0.32, gig0/0.33
+ip ospf 1337 area 1
+do wr
+ex
+ex
+ex
+
+P: 70 pct
+
+==== Router_Art ====
+en
+conf t
+router ospf 1337
+router-id 30.30.30.2
+int range gig0/0-1
+ip ospf 1337 area 2
+do wr
+ex
+ex
+ex
+
+P: 40 pct
+
+==== Router_QA ====
+en
+conf t
+router ospf 1337
+router-id 30.30.30.4
+int range gig0/0-1
+ip ospf 1337 area 4
+do wr
+ex
+ex
+ex
+
+P: 40 pct
+
+TOTAL: 815 pct

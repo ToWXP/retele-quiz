@@ -8,16 +8,16 @@ Done
 - [x] IOS simulator `src/ios/` + `tests/ios-*.test.js`
 - [x] 20 labs in `src/data/labs/`: 10 from past papers (2026 nationala = 5), 10 original
 - [x] browser tests in Chrome: all 9 papers walked; all 20 labs solved to 100/100 through the UI, with a reload in between (the scripts were in the session scratchpad, not in the repo)
-- [x] original practical files in `public/practic/`, README, deploy workflow (never run)
+- [x] original practical files in `public/practic/`, README
 
 Open
-- Not a git repo yet, not deployed. `.github/workflows/deploy.yml` is untested.
 - Password recovery exists in the simulator (pseudo-line `!power-cycle`), but the Lab screen has no button for it. No lab needs it.
 - Port labels overlap on very short links in the topology drawing (e.g. 2024-judeteana).
 - Labs from past papers are reconstructions: reduced topologies, some addresses and placements chosen by us (the .pka files could not be opened).
 - UI redesign: later, per the user.
 
 Decisions
+- Published at https://towxp.github.io/retele-quiz/ (repo ToWXP/retele-quiz) by GitHub Pages from `main`, root folder; the user does not want GitHub Actions. The build is committed in the root: run `npm run release` before every push.
 - Gemini admin panel of quiz-calc not ported (reliability first); ask the user if wanted.
 - Contest rule "no partial credit per task" is applied in labs.
 - The UI does not force the number of picks in multi questions (2025-nationala-27 needs this).

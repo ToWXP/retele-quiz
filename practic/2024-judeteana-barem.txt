@@ -1,0 +1,378 @@
+Subiectul 1
+
+Router_Split1
+en
+conf t
+hostname Router_Split1
+no ip domain-lookup
+exit
+wr
+exit
+
+Router_Split2
+en
+conf t
+hostname Router_Split2
+no ip domain-lookup
+exit
+wr
+exit
+
+Router_Bank
+en
+conf t
+hostname Router_Bank
+no ip domain-lookup
+exit
+wr
+exit
+
+Router_Server
+
+en
+conf t
+hostname Router_Server
+no ip domain-lookup
+exit
+wr
+exit
+
+Subiectul 2
+
+122.230.1.0/18 -> 122.230.0.0
+
+Server_Room 				400H + 2H = 402H <= 2^9 -> 122.230.0.0  - 122.230.1.255 /23
+PR							221H + 2H = 223H <= 2^8 -> 122.230.2.0  - 122.230.2.255 /24
+HR			 				54H  + 2H =  56H <= 2^6 -> 122.230.3.0  - 122.230.3.63  /26
+Router_Bank-Router_Split1	 2H  + 2H =   4H <= 2^2 -> 122.230.3.64 - 122.230.3.67  /30
+Router_Bank-Router_Split2	 2H  + 2H =   4H <= 2^2 -> 122.230.3.68 - 122.230.3.71  /30
+Router_Split1-Router_Server	 2H  + 2H =   4H <= 2^2 -> 122.230.3.72 - 122.230.3.75  /30
+Router_Split2-Router_Server	 2H  + 2H =   4H <= 2^2 -> 122.230.3.76 - 122.230.3.79  /30
+
+/23 -> 255.255.254.0
+/24 -> 255.255.255.0
+/26 -> 255.255.255.192
+/30 -> 255.255.255.252
+
+
+Subiectul 3
+
+In server room trebuie sa asignam adresa ip, default gateway si masca pe Server_1 si PC_2
+Default-gateway: 122.230.0.1
+Mask: 255.255.254.0
+
+IP:
+	->Server_1: 122.230.0.2
+	->PC_2	  : 122.230.0.3
+	
+Intre routere:
+
+Router_Split1
+en
+conf t
+int Se0/1/1
+ip add 122.230.3.66 255.255.255.252
+no sh 
+int Se0/1/0
+ip add 122.230.3.73 255.255.255.252
+no sh
+exit
+exit
+wr
+exit
+
+Router_Split2
+en
+conf t
+int Se0/2/0
+ip add 122.230.3.70 255.255.255.252
+no sh 
+int Se0/1/1
+ip add 122.230.3.77 255.255.255.252
+no sh
+exit
+exit
+wr
+exit
+
+Router_Bank
+en
+conf t
+int Se0/2/0
+ip add 122.230.3.69 255.255.255.252
+no sh
+int Se0/1/1
+ip add 122.230.3.65 255.255.255.252
+no sh
+exit
+exit
+wr
+exit
+
+Router_Server
+en
+conf t
+int Se0/1/1
+ip add 122.230.3.78 255.255.255.252
+no sh
+int Se0/1/0
+ip add 122.230.3.74 255.255.255.252
+no sh
+int Gig0/0/0
+ip add 122.230.0.1 255.255.254.0
+no sh
+exit
+exit
+wr
+exit
+
+
+4. SW_Split1 / SW_Split2 / SW_Split3
+
+en
+conf t
+int range fa0/1-3
+sw mode tr
+vlan 101
+name HR
+vlan 202
+name PR
+exit
+exit
+wr
+exit
+
+SW_Split4 / SW_Split5
+en
+conf t
+int fa0/1
+sw mode tr
+int fa0/2
+sw mode acc
+sw acc vlan 101
+int fa0/3
+sw mode acc
+sw acc vlan 202
+vlan 101
+name HR
+vlan 202
+name PR
+exit
+exit
+wr
+exit
+
+SW_Split6 / SW_Split7
+en
+conf t
+int fa0/1
+sw mode tr
+int fa0/3
+sw mode acc
+sw acc vlan 101
+int fa0/2
+sw mode acc
+sw acc vlan 202
+vlan 101
+name HR
+vlan 202
+name PR
+exit
+exit
+wr
+exit
+
+
+Subiectul 5
+
+Router_Bank
+
+en
+conf t
+int Gig0/0/0.101
+encapsulation dot1q 101
+ip add 122.230.3.1 255.255.255.192
+int Gig0/0/0.202
+encapsulation dot1q 202
+ip add 122.230.2.1 255.255.255.0
+int Gig0/0/0
+no sh
+exit
+exit
+wr
+exit
+
+Subiectul 6
+
+en
+conf t
+ip dhcp pool HR
+network 122.230.3.0 255.255.255.192
+default-router 122.230.3.1
+ip dhcp excluded-address 122.230.3.1
+ip dhcp pool PR
+network 122.230.2.0 255.255.255.0
+default-router 122.230.2.1
+ip dhcp excluded-address 122.230.2.1
+exit
+exit
+wr
+exit
+
+Subiectul 7
+
+SW3
+en
+conf t
+int range fa0/1-4
+sw mode tr
+channel-group 5 mode desirable
+exit
+exit
+wr
+exit
+
+SW4
+en
+conf t
+int range fa0/1-4
+sw mode tr
+channel-group 5 mode desirable
+exit
+exit
+wr
+exit
+
+Subiectul 8
+Server_Room 				 122.230.0.0  - 122.230.1.255 /23
+PR							 122.230.2.0  - 122.230.2.255 /24
+HR			 				 122.230.3.0  - 122.230.3.63  /26
+Router_Bank-Router_Split1	 122.230.3.64 - 122.230.3.67  /30
+Router_Bank-Router_Split2	 122.230.3.68 - 122.230.3.71  /30
+Router_Split1-Router_Server	 122.230.3.72 - 122.230.3.75  /30
+Router_Split2-Router_Server	 122.230.3.76 - 122.230.3.79  /30
+
+
+Router_Split1
+en
+conf t
+router ospf 1
+router-id 1.1.1.1
+network 122.230.3.64 0.0.0.3 area 0
+network 122.230.3.72 0.0.0.3 area 0
+exit
+exit
+wr
+exit
+
+Router_Bank
+en
+conf t
+router ospf 1
+router-id 2.2.2.2
+network 122.230.3.64 0.0.0.3 area 0
+network 122.230.3.68 0.0.0.3 area 0
+network 122.230.2.0 0.0.0.255 area 0
+network 122.230.3.0 0.0.0.63 area 0
+exit
+exit
+wr
+exit
+
+Router_Split2
+en
+conf t
+router ospf 1
+router-id 3.3.3.3
+network 122.230.3.68 0.0.0.3 area 0
+network 122.230.3.76 0.0.0.3 area 0
+exit
+exit
+wr
+exit
+
+Router_Server
+en
+conf t
+router ospf 1
+router-id 4.4.4.4
+network 122.230.3.72 0.0.0.3 area 0
+network 122.230.3.76 0.0.0.3 area 0
+network 122.230.0.0 0.0.1.255 area 0
+exit
+exit
+wr
+exit
+
+
+Router_Bank
+en
+conf t
+int Se0/2/0
+ip ospf hello-interval 11
+ip ospf dead-interval 33
+int Se0/1/1
+ip ospf hello-interval 11
+ip ospf dead-interval 33
+exit
+exit
+wr
+exit
+
+Router_Server
+en
+conf t
+int Se0/1/1
+ip ospf hello-interval 11
+ip ospf dead-interval 33
+int Se0/1/0
+ip ospf hello-interval 11
+ip ospf dead-interval 33
+exit
+exit
+wr
+exit
+
+Router_Split1
+en
+conf t
+int Se0/1/1
+ip ospf hello-interval 11
+ip ospf dead-interval 33
+int Se0/1/0
+ip ospf hello-interval 11
+ip ospf dead-interval 33
+exit
+exit
+wr
+exit
+
+Router_Split2
+en
+conf t
+int Se0/1/1
+ip ospf hello-interval 11
+ip ospf dead-interval 33
+int Se0/2/0
+ip ospf hello-interval 11
+ip ospf dead-interval 33
+exit
+exit
+wr
+exit
+
+
+Subiectul 9
+en
+conf t
+access-list 100 deny tcp any host 122.230.0.2 eq 22
+access-list 100 deny tcp any host 122.230.0.2 eq 23
+access-list 100 permit any any
+int Se0/1/1
+ip access-group 100 in
+int Se0/1/0
+ip access-group 100 in
+exit
+exit
+wr
+exit

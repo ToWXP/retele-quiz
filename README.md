@@ -23,4 +23,4 @@ Formatul întrebărilor și al lecțiilor este în `docs/CONTRACT.md`, al labora
 
 ## Publicare
 
-La fiecare push pe `main`, `.github/workflows/deploy.yml` rulează verificările și publică pe GitHub Pages. În repository: Settings → Pages → Source → GitHub Actions. Pentru domeniu propriu, adaugă `public/CNAME`.
+GitHub Pages servește direct rădăcina ramurii `main` (Settings → Pages → Deploy from a branch → `main`, `/ (root)`). Înainte de push rulează `npm run release`: face verificările și copiază site-ul construit în rădăcină (`index.html`, `assets/`, `img/`, `practic/`, `favicon.svg`; nu le edita de mână, sursa paginii este `src/index.html`). Pentru domeniu propriu, adaugă `public/CNAME`.
